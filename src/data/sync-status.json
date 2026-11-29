@@ -1,11 +1,11 @@
 {
-  "last_sync_at": "2026-11-28T03:25:47.653Z",
-  "last_sync_date_ict": "2026-11-28",
+  "last_sync_at": "2026-11-29T02:18:22.055Z",
+  "last_sync_date_ict": "2026-11-29",
   "new_counts": {
     "repos": 9,
-    "papers": 4,
+    "papers": 0,
     "news": 0,
-    "total": 13
+    "total": 9
   },
   "total_counts": {
     "repos_today": 12,
@@ -14,29 +14,24 @@
   },
   "new_ids": {
     "repos": [
-      "1042367133",
-      "1192193764",
-      "1327214801",
-      "1224172037",
-      "1167300963",
-      "1139971460",
-      "1389416650",
-      "1238047523",
-      "1137078255"
+      "1226691771",
+      "1215569807",
+      "1368913638",
+      "1281033762",
+      "1249703818",
+      "1032459340",
+      "572984571",
+      "1314510108",
+      "913030762"
     ],
-    "papers": [
-      "2611.30025",
-      "2611.30723",
-      "2611.33885",
-      "2611.27112"
-    ],
+    "papers": [],
     "news": []
   },
   "highlights": {
-    "top_paper": "DAWIN: นิวรอนแบบใหม่ที่คำนวณ 'เวลา' ในตัว แทนการแก้สมการเชิงอนุพันธ์ที่แสนแพง",
-    "top_repo": "github/spec-kit: Spec Kit คือชุดเครื่องมือ (Toolkit) สำหรับสร้างระบบ 'Spec-Driven Development' ที่ช่วยให้การทำงานร่วมกับ AI Coding Agent มีโครงสร้างและผลลัพธ์ที่วัดผลได้จริง",
+    "top_paper": "แก้ปัญหาคอขวดหน่วยความจำในโมเดล Linear Attention ด้วยเทคนิค Stable Gated DeltaNet-2",
+    "top_repo": "google-research/paper-orchestra: PaperOrchestra คือ Framework แบบ Multi-Agent ที่ช่วยแปลงไอเดียและบันทึกการทดลองดิบๆ ให้กลายเป็นบทความวิจัยที่เขียนด้วย LaTeX พร้อมสำหรับการตีพิมพ์",
     "top_news": "Google DeepMind เปิดตัว Humanity’s First Exam (HFE) เกณฑ์วัด LLM ใหม่ที่เน้นความน่าเชื่อถือในงานทั่วไป"
   },
-  "telegram_sent_at": "2026-11-28T03:25:48.207Z",
+  "telegram_sent_at": "2026-11-29T02:18:23.312Z",
   "run_source": "github-actions"
 }

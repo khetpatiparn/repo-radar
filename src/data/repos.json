@@ -1,6 +1,1414 @@
 {
   "today": [
     {
+      "id": "1042367133",
+      "name": "spec-kit",
+      "owner": "github",
+      "url": "https://github.com/github/spec-kit",
+      "stars": 152733,
+      "stars_today": 516,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "copilot",
+        "development",
+        "engineering",
+        "prd",
+        "spec",
+        "spec-driven"
+      ],
+      "license": "MIT",
+      "open_issues": 260,
+      "one_liner": "Spec Kit คือชุดเครื่องมือ (Toolkit) สำหรับสร้างระบบ 'Spec-Driven Development' ที่ช่วยให้การทำงานร่วมกับ AI Coding Agent มีโครงสร้างและผลลัพธ์ที่วัดผลได้จริง",
+      "problem_solved": "นักพัฒนาส่วนใหญ่ใช้ AI Coding Agent แบบไร้ทิศทาง ทำให้งานที่ได้ขาดมาตรฐานและยากต่อการตรวจสอบ การใช้ Spec Kit เข้ามาบังคับด้วยขั้นตอน (Process) ช่วยเปลี่ยนจาก 'การแชทมั่วๆ' เป็น 'กระบวนการวิศวกรรมซอฟต์แวร์ที่ทำซ้ำได้' ช่วยลดความผิดพลาดและเพิ่มความโปร่งใสในสิ่งที่ AI ลงมือทำจริง",
+      "alternative_comparison": "เทียบกับเครื่องมืออย่าง LangChain หรือ AutoGPT ที่เน้นงานอัตโนมัติทั่วไป Spec Kit ต่างออกไปเพราะมันมุ่งเน้นไปที่ 'กระบวนการทำงานในวงจรชีวิตซอฟต์แวร์' มากกว่าแค่ฟังก์ชันการเรียกใช้ LLM เหมาะสำหรับทีมที่ต้องการมาตรฐานการเขียนโค้ดที่เข้มงวด",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีโครงสร้างที่ดูเป็นทางการและรองรับหลายภาษา แต่ตัวโปรเจกต์ยังอยู่ในช่วงการพัฒนาฟีเจอร์พื้นฐาน CLI (ตามที่มี Issue แก้บั๊กเรื่อง self-upgrade และ CLI command) และมีการเปลี่ยนแปลง API บ่อยครั้งตามแนวทางการจัดการ Workflow",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้สร้างระบบ 'Standardized Development Pipeline' ให้กับฟรีแลนซ์หรือทีมขนาดเล็ก เพื่อรับประกันคุณภาพซอฟต์แวร์ว่าต้องผ่านขั้นตอน Spec -> Plan -> Implementation ตามมาตรฐานที่ตั้งไว้ทุกครั้ง",
+        "stack_synergy": "ใช้ร่วมกับ Python-based CLI, GitHub Copilot, และระบบ CI/CD ใน GitHub Actions ที่ต้องการดึงเอา log ของกระบวนการทำงานมาวิเคราะห์ (Artifact Inventory)"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "เปลี่ยนวิธีใช้ AI จากการถาม-ตอบทั่วไป ให้มีโครงสร้างการทำงาน (Workflow) ที่ชัดเจนและตรวจสอบได้",
+          "มีความยืดหยุ่นสูงผ่านระบบ Extension และ Preset ที่ช่วยให้ทีมปรับเปลี่ยน Methodology ตามมาตรฐานองค์กรได้"
+        ],
+        "gotchas_and_traps": [
+          "เครื่องมือนี้ไม่ได้สร้างโค้ดให้คุณอัตโนมัติ แต่บังคับให้คุณเขียน Spec และวางแผนก่อน ซึ่งอาจรู้สึกว่าเป็น 'ภาระเพิ่ม' ในช่วงแรก",
+          "ระบบ Catalog และ Extension ยังอยู่ในช่วงเริ่มต้น ความพร้อมของ Plugin จาก Community ยังไม่กว้างขวางนัก"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "uv tool install specify-cli && specify init my-project --integration copilot",
+      "updated_at": "2026-11-29T02:15:10.988Z",
+      "first_seen_at": "2026-11-28T03:22:29.745Z",
+      "deep_dive_paragraphs": [
+        "Spec Kit เกิดขึ้นเพื่อแก้ปัญหาคอขวดของ AI Coding Assistants ที่มักจะผลิตโค้ดที่ดูดีแต่ขาดการวางแผนอย่างเป็นระบบ (Spec-Driven Development) โดยนักพัฒนาหลายคนมักตกหลุมพรางของการ 'Prompt Engineering' ไปเรื่อยๆ จนหลงทางจากความต้องการเดิมของโปรเจกต์ ซึ่งตัวเครื่องมือนี้เข้ามาบังคับกระบวนการให้เริ่มจากการกำหนดเป้าหมาย (Spec) ไปสู่การวัดผลที่จับต้องได้ ไม่ใช่แค่พึ่งพาโชคชะตาจากการสุ่มตอบของ AI",
+        "ภายใต้ฝากระโปรง Spec Kit ออกแบบมาเป็น Modular Architecture ที่เน้นการติดตั้ง 'Extension' และ 'Workflow' เป็นหลัก ตัว Core ของโปรเจกต์ประกอบด้วย CLI ที่เขียนด้วย Python ซึ่งทำหน้าที่เป็น Layer ควบคุมลำดับการสั่งงานของ Coding Agent โดยใช้กลไกของ Artifacts และ Catalogs เพื่อจัดการชุดคำสั่งที่นำกลับมาใช้ใหม่ได้ (Reusable) นอกจากนี้ยังรองรับการทำงานแบบ Offline หรือ Air-gapped ซึ่งเป็นหัวใจสำคัญสำหรับองค์กรที่กังวลเรื่องความปลอดภัยของข้อมูล",
+        "ในแง่ของวิศวกรรม ถือว่าเป็นโปรเจกต์ที่น่าศึกษาในเชิง 'System Design' สำหรับการจัดการ AI Agent แม้ว่าตัวซอฟต์แวร์จะยังไม่ได้ Production-ready แบบสมบูรณ์ แต่การอ่านโครงสร้างการจัดการคำสั่ง (Command Registry) และการทำ Workflow Automation ในโค้ดเบสจะช่วยให้คุณเห็นวิธีบริหารจัดการ AI Agent ขนาดใหญ่โดยไม่ให้หลุดกรอบการควบคุม (Control Plane) เหมาะมากสำหรับคนที่ต้องการสร้าง Workflow ส่วนตัวที่ซับซ้อนกว่าแค่แชทใน VS Code"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็น Framework ที่นำหลักการ Spec-Driven Development มาประยุกต์เข้ากับ Coding Agents ผ่านการกำหนด Workflow ที่เป็นระเบียบ",
+          "prerequisite_level": "เข้าใจพื้นฐาน Python 3.11+, การใช้ Terminal/CLI, และมีความคุ้นเคยกับหลักการ Software Development Life Cycle (SDLC)",
+          "worth_deep_dive": "คุ้มค่าสำหรับการเรียนรู้วิธีการออกแบบระบบ (System Design) ให้กับ Agent ถ้าคุณต้องการสร้าง Standard ให้ทีมควรเจาะลึกทันที",
+          "context_lineage": "ต่อยอดจากแนวคิด Spec-Driven Development โดยอ้างอิงจากบทความวิจัยและกระบวนการทำงานของวิศวกรซอฟต์แวร์สายเน้นความปลอดภัยและมาตรฐาน"
+        },
+        "glossary": [
+          {
+            "term": "Spec-Driven Development (SDD)",
+            "meaning": "กระบวนการพัฒนาซอฟต์แวร์ที่เริ่มต้นด้วยการเขียน Spec ให้ชัดเจนก่อนลงมือโค้ด เพื่อให้ AI รู้บริบทที่ถูกต้อง",
+            "analogy": "เหมือนการเขียนแบบพิมพ์เขียวก่อนสร้างบ้าน แทนที่จะหยิบอิฐมาวางเรียงมั่วๆ"
+          },
+          {
+            "term": "Workflow",
+            "meaning": "ชุดขั้นตอนการทำงานที่ถูกกำหนดไว้ล่วงหน้าเพื่อตอบโจทย์งานเฉพาะอย่าง เช่น การแก้ไข Bug หรือการสร้างฟีเจอร์",
+            "analogy": "เปรียบเสมือนสคริปต์อัตโนมัติในเครื่องจักรผลิตของ"
+          },
+          {
+            "term": "Artifact Inventory",
+            "meaning": "รายการบันทึกผลลัพธ์หรือชิ้นส่วนที่ถูกสร้างขึ้นในแต่ละขั้นตอนของงาน",
+            "analogy": "สมุดบันทึกรับ-จ่ายของในคลังสินค้า"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "กำหนด Process และ Workflow",
+            "detail": "เลือกใช้ Workflow สำเร็จรูปหรือสร้างขึ้นใหม่เพื่อกำกับว่า AI ต้องทำตามลำดับขั้นไหน"
+          },
+          {
+            "step": "ส่งคำสั่งผ่าน Agent Integration",
+            "detail": "Spec Kit เชื่อมต่อกับตัวประมวลผล (เช่น Copilot) เพื่อรัน Task ที่ถูกกำหนดไว้ใน Workflow"
+          },
+          {
+            "step": "ตรวจสอบผ่าน Quality Gates",
+            "detail": "รันตรวจสอบผลลัพธ์ตามกฎที่ตั้งไว้ในแต่ละขั้น หากไม่ผ่านก็จะย้อนกลับไปทำใหม่ตามกระบวนการ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนสถานะการทำงาน (Detection Ladder)",
+            "value": "3-tier",
+            "context": "เป็นกลไกการตรวจจับ Runtime ใน CLI (ระบุใน Issues)"
+          },
+          {
+            "metric": "เวอร์ชันต้นฉบับของ self-upgrade",
+            "value": "v0.7.5",
+            "context": "อ้างอิงจากประวัติการแก้ไขใน Issue"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.11+",
+            "uv (Python Package Manager)",
+            "GitHub Copilot (หรือ Agent อื่นที่รองรับ)"
+          ],
+          "try_it_steps": [
+            "ติดตั้ง specify-cli ด้วยคำสั่ง 'uv tool install specify-cli' เพื่อเตรียม environment ให้พร้อม",
+            "รัน 'specify init my-project --integration copilot' เพื่อสร้างโครงสร้างโปรเจกต์ตามมาตรฐาน Spec Kit",
+            "สำรวจโฟลเดอร์ที่ถูกสร้างขึ้นและลองใช้ 'specify workflow run' เพื่อดูว่าระบบจัดการ step อย่างไร"
+          ],
+          "next_to_learn": [
+            "Workflow development (ศึกษาการสร้าง workflow เองเพื่อเข้าใจ logic ในการควบคุม AI)",
+            "Extension API (ศึกษาว่าทำอย่างไรถึงจะเขียนสคริปต์มาต่อพ่วงกับคำสั่งของ Spec Kit ได้)"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "เบื่อไหมที่ AI Coding Agent ช่วยได้แต่โค้ดที่ได้มากลับไร้ทิศทาง?\n\nวันนี้พามาดู GitHub 'Spec Kit' ที่กำลังเป็นกระแส เครื่องมือที่เข้ามาจัดระเบียบให้ AI ทำงานผ่านโครงสร้าง 'Spec-Driven Development' ที่เป็นระบบมากขึ้น ไม่ใช่แค่การแชทแล้วหวังผลลัพธ์\n\nหัวใจสำคัญของ Spec Kit คือ:\n✅ กำหนด Workflow การทำงาน: เปลี่ยนจากการแชทมั่วๆ มาเป็น Process ที่วัดผลได้\n✅ รองรับการขยายตัว: ใช้ระบบ Extension และ Preset ให้ทีมปรับแต่งมาตรฐานตามใจชอบ\n✅ ปลอดภัยและยืดหยุ่น: รองรับ Air-gapped environment สำหรับงานระดับองค์กร\n\nเหมาะมากสำหรับใครที่อยากเปลี่ยนจากการใช้ AI ช่วยเขียนโค้ดแบบเรื่อยเปื่อย ไปสู่การวางระบบ Engineer ให้ AI ช่วยทำงานให้ได้มาตรฐานและตรวจสอบได้\n\nใครเป็นสาย Infrastructure หรืออยากสร้างระบบ AI Agent ให้ทำงานในทีมอย่างเป็นทางการ ตัวนี้โคตรน่าศึกษาครับ! ใครลองเล่นแล้วเป็นไงบ้างมาแชร์กัน\n\n#SpecKit #AI #CodingAgent #SoftwareEngineering #Python"
+    },
+    {
+      "id": "1192193764",
+      "name": "SignuDoc",
+      "owner": "NYLLON-SOFTWARE",
+      "url": "https://github.com/NYLLON-SOFTWARE/SignuDoc",
+      "stars": 3711,
+      "stars_today": 315,
+      "language": "TypeScript",
+      "topics": [],
+      "license": "MIT",
+      "open_issues": 71,
+      "one_liner": "ระบบ E-signature แบบ Open Source ที่ให้คุณเป็นเจ้าของข้อมูล 100% พร้อมรันบน Vercel โดยไม่มีค่าธรรมเนียมรายที่นั่ง",
+      "problem_solved": "แพลตฟอร์มอย่าง DocuSign มีค่าใช้จ่ายต่อที่นั่งที่สูงมากและผูกขาดข้อมูลไว้บน Cloud ของเขาเอง โปรเจกต์นี้จึงเปลี่ยนโมเดลมาเป็นการใช้โครงสร้างพื้นฐานของผู้พัฒนาเองบน Vercel/Neon/Resend ทำให้ลดต้นทุนเหลือ 0 บาทสำหรับโควตาการใช้งานพื้นฐาน และยังรักษาความเป็นส่วนตัวของเอกสารได้อย่างเบ็ดเสร็จ",
+      "alternative_comparison": "หากเทียบกับ DocuSign หรือ HelloSign ตัว SignuDoc ให้ความยืดหยุ่นในแง่ของ Data Sovereignty สูงกว่ามากเพราะทุกอย่างอยู่ใน Account ของคุณเอง เหมาะสำหรับคนที่ต้องการความประหยัดและสิทธิ์ในการควบคุมไฟล์โดยไม่ต้องการจ่ายค่า License รายเดือนที่ผันผวนตามจำนวนผู้ใช้",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issue ค้างอยู่จำนวนมากและอยู่ในขั้นตอนการพัฒนา API V1 รวมถึงการจัดการเรื่อง Compliance ระดับสูง (เช่น eIDAS) ที่ยังอยู่ใน Roadmap ขั้นที่ 3 ซึ่งสะท้อนว่าเป็นช่วงเริ่มต้นของโปรเจกต์ที่ยังต้องการการทดสอบในสภาวะการใช้งานจริง",
+      "ai_opportunity": {
+        "monetization_idea": "สร้าง Internal Tool สำหรับบริษัทรับเหมาหรืออสังหาฯ โดยใช้ SignuDoc เป็นฐานในการส่งสัญญาจ้างอัตโนมัติผ่าน Webhook ที่เชื่อมกับระบบ CRM ขององค์กร",
+        "stack_synergy": "Next.js (App Router), Vercel Blob, Neon (Postgres), และ Resend API เป็น Stack ที่เข้าคู่กันอย่างสมบูรณ์แบบสำหรับการทำ Serverless Event-driven application"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ไม่มีค่า License รายเดือน ไม่จำกัดจำนวนผู้ใช้งานหรือ Envelope นอกเหนือจากโควตาของ Hosting",
+          "รองรับ PAdES seal และการทำ Audit Trail ที่ตรวจสอบความถูกต้องได้ผ่านลิงก์สาธารณะ"
+        ],
+        "gotchas_and_traps": [
+          "การดูแลระบบความปลอดภัยและ Compliance ของข้อมูลถือเป็นความรับผิดชอบของผู้ใช้ 100% (ไม่มีทีม Support ช่วย)",
+          "ต้องบริหารจัดการโควตา Free Tier ของ Vercel/Neon/Resend ด้วยตัวเอง หากเกินขีดจำกัดจะมีค่าใช้จ่ายตาม Provider เหล่านั้น"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "git clone https://github.com/NYLLON-SOFTWARE/SignuDoc && cd SignuDoc && npm install",
+      "updated_at": "2026-11-29T02:15:10.988Z",
+      "first_seen_at": "2026-11-28T03:22:40.833Z",
+      "deep_dive_paragraphs": [
+        "ในโลกที่ซอฟต์แวร์ SaaS ขยับไปสู่โมเดลเก็บเงินต่อหัว (Seat-based pricing) การทำโปรเจกต์ที่ช่วยให้ทีมเล็กๆ สามารถส่งสัญญาโดยไม่ต้องจ่ายค่าธรรมเนียมรายปีที่สูงลิ่วถือเป็นสิ่งที่ตอบโจทย์ Pain point อย่างรุนแรง SignuDoc เข้ามาแก้ปัญหาการติดกับดักในระบบปิด (Vendor Lock-in) ที่ทำให้เอกสารของเราไปกองอยู่ในเซิร์ฟเวอร์ของคนอื่น โดยเปลี่ยนจุดยืนให้ผู้พัฒนากลายเป็นเจ้าของโครงสร้างพื้นฐานเองผ่าน Vercel และ Neon",
+        "ภายใต้ฝากระโปรง SignuDoc ออกแบบโดยเน้นความเป็น Serverless-native ใช้ Vercel Blob สำหรับการจัดเก็บไฟล์ PDF ที่ผ่านการลงนาม และใช้ Neon Postgres เพื่อทำหน้าที่เป็น Transactional storage สำหรับข้อมูล Envelope และสถานะการเซ็น กลไกสำคัญคือการทำงานร่วมกับ Resend API ในการส่งอีเมลแบบ Event-driven รวมถึงการรองรับ Webhook และ API V1 ที่กำลังพัฒนา ซึ่งเปิดทางให้ระบบนี้สามารถกลายเป็นส่วนหนึ่งของ Workflow อัตโนมัติในแอปพลิเคชันอื่นๆ ได้ผ่าน Programmable API",
+        "คำแนะนำในเชิงวิศวกรรมคือ โปรเจกต์นี้คุ้มค่ามากสำหรับการศึกษา Pattern การจัดการเอกสารที่ต้องการความน่าเชื่อถือสูง (Audit Trail, Hash-chaining) อย่างไรก็ตาม ก่อนจะนำไปใช้ในระดับ Production ที่เป็นสัญญาทางกฎหมายจริงๆ ต้องพิจารณาเรื่อง Compliance กฎหมายลายเซ็นอิเล็กทรอนิกส์ในแต่ละประเทศ (เช่น พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ของไทย) เนื่องจากระบบนี้เน้นความเป็น Tech-stack แต่ความถูกต้องตามกฎหมายของเอกสารนั้นเป็นสิ่งที่ผู้ใช้ต้องคอนฟิกและรับผิดชอบเอง"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ระบบจัดการเอกสาร E-signature ที่รันบนคลาวด์ของคุณเองโดยเน้นความโปร่งใสและต้นทุนที่ต่ำ",
+          "prerequisite_level": "เข้าใจการใช้งาน Next.js และพื้นฐานระบบฐานข้อมูล Postgres/ORM รวมถึงมีความรู้เบื้องต้นเรื่อง OAuth/API Keys",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจดูว่าการจัดการไฟล์ PDF ในระบบ Serverless และการทำ Audit Trail ทำได้อย่างไร",
+          "context_lineage": "เป็นทางเลือก Open Source ที่พยายามแก้ปัญหาแบบเดียวกับ Docusign แต่รันในรูปแบบ Self-hosted via Vercel"
+        },
+        "glossary": [
+          {
+            "term": "PAdES",
+            "meaning": "มาตรฐานการลงลายเซ็นอิเล็กทรอนิกส์บน PDF ที่ได้รับการยอมรับในยุโรป เพื่อรับรองความถูกต้องของเอกสาร",
+            "analogy": "เปรียบเสมือนตราประทับขี้ผึ้งดิจิทัลที่บอกว่าเอกสารนี้ห้ามถูกแก้ไขถ้าแก้ลายเซ็นจะพังทันที"
+          },
+          {
+            "term": "Vercel Blob",
+            "meaning": "บริการ Object Storage ของ Vercel ที่ใช้สำหรับเก็บไฟล์แบบเรียบง่ายและ Scale ได้ตามการใช้งาน",
+            "analogy": "คือถังเก็บของบนคลาวด์ที่ใช้ง่ายเหมือน S3 แต่ไม่ต้องยุ่งยากเรื่อง Configure bucket permissions"
+          },
+          {
+            "term": "Audit Certificate",
+            "meaning": "บันทึกประวัติเหตุการณ์ทั้งหมดที่เกิดขึ้นกับเอกสาร เช่น ใครเปิด ใครเซ็น เมื่อไหร่",
+            "analogy": "คือสมุดบันทึกเหตุการณ์ (Log) ที่ระบุว่าใครทำอะไรกับเอกสารบ้างตั้งแต่ต้นจนจบ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การเตรียมเอกสาร",
+            "detail": "ผู้ใช้ Upload PDF เข้า Vercel Blob แล้วระบุตำแหน่ง Fields ต่างๆ ผ่าน UI ซึ่งข้อมูลตำแหน่งจะถูกบันทึกใน Neon DB"
+          },
+          {
+            "step": "กระบวนการเซ็น",
+            "detail": "ระบบส่ง Link ที่มี Token เฉพาะให้ signer ผ่าน Resend เมื่อกดเซ็น ระบบจะบันทึกพิกัดลายเซ็นและ IP address ลงในฐานข้อมูล"
+          },
+          {
+            "step": "การยืนยันความถูกต้อง",
+            "detail": "เมื่อเสร็จสิ้น ระบบจะสร้างไฟล์ PDF ที่ผนวก Audit Trail เข้าไปและทำ Hash-chaining เพื่อให้ผู้ถือเอกสารตรวจสอบความโปร่งใสได้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนเอกสารที่รองรับบน Free tier",
+            "value": "250 documents a month",
+            "context": "เป็นการประมาณการตามโควตาของ Hosting ที่แนะนำ (Vercel, Neon, Resend)"
+          },
+          {
+            "metric": "เปรียบเทียบค่าใช้จ่ายรายปี (ทีม 15 คน)",
+            "value": "$8,100 (Business Pro) / $5,400 (Standard)",
+            "context": "ต้นทุนเปรียบเทียบกับ DocuSign หากใช้แพลตฟอร์มนี้จะมีต้นทุนเริ่มต้นเป็น 0 บาท"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "GitHub Account",
+            "Vercel Account",
+            "Neon DB Account (ฟรี)",
+            "Resend API Key (ฟรี)"
+          ],
+          "try_it_steps": [
+            "กดปุ่ม 'Deploy to Vercel' ใน README เพื่อย้ายโปรเจกต์ไปรันบน Infrastructure ของคุณ",
+            "ทำตาม Wizard ของ Vercel เพื่อเชื่อมต่อกับ Neon และ Resend ตามขั้นตอนที่ระบุไว้",
+            "ทดลอง Upload PDF ตัวอย่างแล้วลองทำรายการส่งให้ตัวเองเพื่อทดสอบ Workflow การเซ็น"
+          ],
+          "next_to_learn": [
+            "PDF Manipulation libraries (เช่น pdf-lib) เพราะเป็นหัวใจของการทำ Signature placement",
+            "eIDAS Regulations เพื่อทำความเข้าใจกฎหมายลายเซ็นอิเล็กทรอนิกส์ในระดับสากล"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "เบื่อไหมกับค่าใช้จ่ายรายเดือนของ DocuSign ที่เก็บแพงแถมยังคุมข้อมูลไม่ได้?\n\nวันนี้ผมแนะนำ 'SignuDoc' โปรเจกต์ Open Source ที่น่าจับตามองมากครับ เขาเปลี่ยนโมเดลจากการเป็น SaaS มาเป็นการ Deploy บน Vercel ของเราเอง 100% \n\nจุดที่น่าสนใจ:\n✅ ฟรี! ถ้าใช้บน Tier ของ Vercel, Neon และ Resend (รองรับราว 250 เอกสาร/เดือน)\n✅ เป็นเจ้าของข้อมูลเอง 100% ไม่ต้องส่งไฟล์ไปฝากที่อื่น\n✅ รองรับการทำ Audit Trail ที่ตรวจสอบความถูกต้องได้จริงผ่าน PAdES seal\n✅ ไม่มีข้อจำกัดเรื่องจำนวน User หรือที่นั่ง จะมีกี่คนเซ็นก็ได้!\n\nเหมาะมากสำหรับ Dev ที่อยากทำ Internal Tool หรือบริษัทเล็กๆ ที่ต้องการประหยัดต้นทุนและเน้น Data Privacy สูงๆ ใครกำลังมองหาทางเลือกนอกจากแพลตฟอร์มยักษ์ใหญ่ตัวนี้คือตัวเลือกที่น่าสนใจมากครับ\n\nลองเข้าไปดูโค้ดกันได้ที่: https://github.com/NYLLON-SOFTWARE/SignuDoc\n\n#OpenSource #SignuDoc #NextJS #Serverless #DevCommunity #SoftwareArchitecture"
+    },
+    {
+      "id": "1327214801",
+      "name": "phone-harness",
+      "owner": "phone-harness",
+      "url": "https://github.com/phone-harness/phone-harness",
+      "stars": 6353,
+      "stars_today": 211,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "automation",
+        "developer-tools",
+        "mobile-ai",
+        "mobile-development"
+      ],
+      "license": "MIT",
+      "open_issues": 115,
+      "one_liner": "เครื่องมือระดับ CLI ที่เปิดทางให้ Agent AI สามารถสั่งงานและโต้ตอบกับสมาร์ทโฟนจริงได้โดยตรงผ่านโปรโตคอลมาตรฐาน",
+      "problem_solved": "นักพัฒนามักติดปัญหาการทำ Test Automation หรือการสั่งงานมือถือที่ซับซ้อนเพราะต้องพึ่งพา SDK เฉพาะทางหรือต้องทำ Jailbreak โปรเจกต์นี้จึงใช้ประโยชน์จากช่องทางมาตรฐานอย่าง iPhone Mirroring และ ADB เพื่อเชื่อมต่อ Agent เข้ากับมือถือโดยไม่ต้องแก้ไขระบบปฏิบัติการเลย นอกจากนี้ยังแก้ปัญหาการสั่งงานแบบ Real-time ที่ปกติทำได้ยากในระบบ Cloud",
+      "alternative_comparison": "เทียบกับ Appium ตัวนี้เน้น 'Agent-based automation' ที่ AI ตัดสินใจเองตามสถานการณ์ ไม่ใช่แค่การเขียน Script ตามลำดับ ส่วนเทียบกับระบบคลาวด์อื่น Phone Harness ให้ความยืดหยุ่นสูงกว่าด้วยการรองรับทั้งเครื่องจริงในมือเราและเครื่องบน Cloud",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issues ค้างอยู่มากกว่า 100 รายการและมีรายงานปัญหาการรองรับ OCR กับระบบปฏิบัติการเวอร์ชันใหม่ๆ บ่งบอกถึงความเป็นซอฟต์แวร์ที่ยังอยู่ในระยะพัฒนาตัว",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นเครื่องมือทำ Personal AI Agent ส่วนตัวที่ช่วยกดสั่งอาหาร จองคิว หรือจัดการแอปธนาคารที่ไม่มี Public API โดยอาศัย Vision โมเดลในการอ่านหน้าจอแทนการเขียนโค้ดเชื่อมต่อ API",
+        "stack_synergy": "เข้าคู่กันได้ดีกับ Python-based LLM Agents เช่น Claude Code, OpenClaw หรือการใช้งานร่วมกับ MCP เพื่อขยายขีดความสามารถการเชื่อมต่อ"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการทำงานกับ iPhone ผ่าน iPhone Mirroring โดยไม่ต้อง Jailbreak",
+          "มีสถาปัตยกรรมที่รองรับหลายแพลตฟอร์มทั้ง macOS, Linux และ Windows"
+        ],
+        "gotchas_and_traps": [
+          "การ OCR ยังมีปัญหาหากเป็นภาษาอื่นที่ไม่ใช่ภาษาละตินหรือระบบอัปเดตเวอร์ชันใหม่",
+          "ต้องมีการตั้งค่า Permission บน macOS/OS ที่สูงมากและอาจเกิดปัญหา Focus ชนกับโปรเซสอื่นได้"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "pip install phone-harness",
+      "updated_at": "2026-11-29T02:15:10.988Z",
+      "first_seen_at": "2026-11-28T03:22:52.846Z",
+      "deep_dive_paragraphs": [
+        "โปรเจกต์นี้ถือกำเนิดขึ้นมาเพื่อทลายกำแพงระหว่าง LLM กับโลกกายภาพที่สมาร์ทโฟนครอบครองอยู่ คอขวดสำคัญที่นักพัฒนาสาย Automation เจอบ่อยคือ 'walled garden' ของมือถือที่การเขียน Script แบบเดิม (เช่น Appium) มักเปราะบางและพังง่ายเมื่อ UI เปลี่ยนเพียงเล็กน้อย Phone Harness เข้ามาแก้ด้วยการเปลี่ยนผ่านจากการเขียน Script มาเป็นการส่ง 'Visual context' ให้ Agent เห็นและตัดสินใจกดตามความเข้าใจมนุษย์ ซึ่งตอบโจทย์การใช้งานแอปพลิเคชันที่ไม่มี API เปิดกว้างให้ใช้งาน",
+        "ข้างในตัวโค้ดใช้ Python เป็นแกนกลางในการเชื่อมต่อกับ Hardware-level primitives เช่น ADB สำหรับ Android และสื่อสารกับระบบ Screen Recording/Accessibility ของ macOS สำหรับ iPhone โดยมีโฟลเดอร์ `src` และ `integrations` ทำหน้าที่เป็น Adapter เชื่อมต่อระหว่างตัว Agent (เช่น Claude Code) เข้ากับโปรโตคอลควบคุมหน้าจอ โครงสร้างนี้ออกแบบมาแบบ Modular เพื่อให้รองรับเครื่องมืออย่าง OpenClaw หรือ MCP ได้โดยไม่ต้องเขียน Backend ใหม่ทั้งหมด",
+        "ในแง่ของความคุ้มค่า หากคุณเป็นสาย Tinker หรือกำลังวิจัยด้าน Agentic Workflow ถือว่าน่าสนใจมากในแง่การศึกษาวิธีเชื่อมต่อ AI เข้ากับระบบปิด แต่อย่าเพิ่งหวังจะใช้ในโปรดักชันสายเถื่อนหรือระบบที่ต้องการความเสถียร 99.9% เพราะ Issue Tracker ยังคงฟ้องว่าตัว OCR และการทำ Gesture มักจะมีปัญหาเมื่อ Apple หรือ Google อัปเดต OS หรือเปลี่ยนโครงสร้าง UI ภายในระบบ"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ทำสะพานเชื่อมระหว่าง LLM กับสมาร์ทโฟน เพื่อให้ AI กดปุ่ม พิมพ์ข้อความ และดูหน้าจอเหมือนคนจริงๆ",
+          "prerequisite_level": "เข้าใจ Python เบื้องต้น, การใช้ CLI บน Terminal, และความเข้าใจในเรื่องการทำ Automation บน OS",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจงานด้าน Agent Framework และการทำ Human-computer interaction",
+          "context_lineage": "เป็นวิวัฒนาการต่อยอดจาก Mobile Automation เดิมๆ มาสู่ยุค LLM-driven Automation"
+        },
+        "glossary": [
+          {
+            "term": "ADB",
+            "meaning": "Android Debug Bridge เครื่องมือสั่งงานโทรศัพท์ Android ผ่านคอมพิวเตอร์",
+            "analogy": "เหมือนรีโมทคอนโทรลสำหรับจูนเครื่อง Android ที่ให้เราสั่งรันคำสั่งลึกๆ ได้"
+          },
+          {
+            "term": "MCP",
+            "meaning": "Model Context Protocol มาตรฐานที่ทำให้ AI เชื่อมต่อกับข้อมูลและเครื่องมือภายนอกได้ง่าย",
+            "analogy": "เหมือนปลั๊กไฟมาตรฐานที่เสียบเครื่องใช้ไฟฟ้ากี่ยี่ห้อก็ได้โดยไม่ต้องดัดแปลง"
+          },
+          {
+            "term": "OCR",
+            "meaning": "Optical Character Recognition การแปลงภาพหน้าจอให้เป็นข้อความที่ AI อ่านได้",
+            "analogy": "เหมือนแว่นตาที่เปลี่ยนภาพกราฟิกบนหน้าจอให้กลายเป็นตัวอักษรให้ AI เข้าใจ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "เชื่อมต่อสมาร์ทโฟน",
+            "detail": "ใช้ ADB สำหรับ Android หรือเปิด iPhone Mirroring บน macOS เพื่อรับ Feed หน้าจอและส่งคำสั่ง Touch/Key event เข้าไป"
+          },
+          {
+            "step": "รับข้อมูลภาพ (Vision)",
+            "detail": "แคปหน้าจอส่งไปยัง Vision Model เพื่อทำ OCR ระบุตำแหน่งองค์ประกอบ UI ที่ Agent ต้องการใช้งาน"
+          },
+          {
+            "step": "ประมวลผลและออกคำสั่ง",
+            "detail": "Agent จะคำนวณตำแหน่งพิกัด (X, Y) และส่งคำสั่ง tap หรือ scroll กลับมายัง Wrapper เพื่อ Execute ลงบนหน้าจอจริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "OS ที่รองรับ",
+            "value": "macOS 15+, iOS 18+, Android (รองรับทุก OS ที่มี adb)",
+            "context": "ข้อกำหนดขั้นต่ำสำหรับการเชื่อมต่อสมาร์ทโฟนจริง"
+          },
+          {
+            "metric": "Issue ค้างอยู่",
+            "value": "113",
+            "context": "จำนวนปัญหาที่เปิดอยู่ใน GitHub ณ เวลาปัจจุบัน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.12, ติดตั้ง uv package manager, สมาร์ทโฟนจริง (iPhone/Android)"
+          ],
+          "try_it_steps": [
+            "ติดตั้งตัว CLI ผ่าน uv ตาม README เพื่อให้พร้อมสำหรับการเชื่อมต่อ",
+            "รันคำสั่ง phone-harness doctor เพื่อตรวจเช็คว่าสภาพแวดล้อมสื่อสารกับ ADB หรือ iPhone Mirroring ได้สำเร็จ",
+            "ทดลองสั่งงานง่ายๆ เช่น 'Open Weather' ผ่าน Agent เพื่อดูว่าระบบสามารถแคปหน้าจอและส่งคำสั่ง Tap ได้แม่นยำแค่ไหน"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง Vision-Language Models (VLM) เพื่อทำความเข้าใจว่า AI ตีความภาพหน้าจออย่างไร",
+            "ศึกษาการทำ Screen Scraping และ Accessibility API ของ Android/iOS เพิ่มเติมเพื่อความเข้าใจที่ลึกขึ้น"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ลองรึยัง? โปรเจกต์ Phone Harness ที่กำลังเป็นกระแสในหมู่ Dev สาย Agentic AI!\n\nใครเคยฝันอยากให้ AI ช่วยกดสั่งข้าว จองตั๋ว หรือเช็คแอปธนาคารที่ไม่มี Public API ให้ใช้? โปรเจกต์นี้ตอบโจทย์มากครับ มันช่วยให้ Agent ของคุณ (เช่น Claude Code) เข้าไปควบคุมสมาร์ทโฟนจริง (iPhone/Android) ได้แบบไม่มี Jailbreak!\n\nหัวใจสำคัญคือการใช้ช่องทางปกติอย่าง ADB หรือ iPhone Mirroring มาทำเป็นสะพานเชื่อมให้ AI เห็นหน้าจอ (Vision) และสั่งการ (Tap/Scroll) ได้เหมือนมนุษย์เป๊ะๆ ไม่ต้องมาเขียน Script แบบเดิมที่พังง่ายอีกต่อไป\n\nจุดที่น่าสนใจ:\n✅ ควบคุม iPhone ผ่านฟีเจอร์ Mirroring ของ macOS\n✅ รองรับ Android ผ่าน ADB ได้ทุก Platform\n✅ เป็นแนวทางใหม่ในการทำ Automation ที่ยืดหยุ่น\n\nข้อควรระวัง: ยังเป็นโปรเจกต์เชิงทดลอง (Experimental) นะครับ Issue ยังเยอะพอสมควร โดยเฉพาะเรื่อง OCR บน OS เวอร์ชันใหม่ๆ ต้องเตรียมใจแก้บัคกันนิดนึง แต่ถ้าใครชอบรื้อระบบ อยากเห็นอนาคตของ AI Automation ลองไปเล่นกันดูครับ\n\nSource: https://github.com/phone-harness/phone-harness\n\n#Python #AI #AgenticAI #MobileAutomation #DeveloperTools"
+    },
+    {
+      "id": "1226691771",
+      "name": "paper-orchestra",
+      "owner": "google-research",
+      "url": "https://github.com/google-research/paper-orchestra",
+      "stars": 6773,
+      "stars_today": 162,
+      "language": "Python",
+      "topics": [
+        "ai-research-assistant",
+        "multi-agent-systems"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 64,
+      "one_liner": "PaperOrchestra คือ Framework แบบ Multi-Agent ที่ช่วยแปลงไอเดียและบันทึกการทดลองดิบๆ ให้กลายเป็นบทความวิจัยที่เขียนด้วย LaTeX พร้อมสำหรับการตีพิมพ์",
+      "problem_solved": "นักวิจัยมักเสียเวลาไปกับการทำ Literature Review, จัดรูปแบบเอกสาร LaTeX และสร้างภาพประกอบที่ซับซ้อนด้วยตัวเอง ทำให้ขาดช่วงจากงานทดลองหลัก โปรเจกต์นี้แก้ปัญหาด้วยการแบ่งงานให้ Agent เฉพาะทางจัดการส่วนงานเอกสารแบบอัตโนมัติ ช่วยปิดช่องว่างระหว่าง Raw Data กับ Draft บทความวิจัยที่พร้อมส่งงานประชุม",
+      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Overleaf ที่เป็นแค่ Editor, PaperOrchestra เป็นระดับ Automation Pipeline ที่ขับเคลื่อนด้วย LLM ส่วนถ้าเทียบกับเครื่องมือเขียน AI ทั่วไป ตัวนี้ออกแบบมาเฉพาะสำหรับงานวิจัยที่ต้องมีการอ้างอิงและจัดการ Template LaTeX ที่เข้มงวด",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "มีการแจ้งปัญหาทางเทคนิคเรื่อง Circular Import และการจัดการไฟล์ภาพที่ยังไม่สมบูรณ์ อีกทั้งมีการระบุว่า Dataset สำหรับใช้รันจริงยังไม่ถูกปล่อยออกมาให้ใช้งานในปัจจุบัน",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นเครื่องมือทุ่นแรงภายในทีมวิจัยหรือ Startup ที่ต้องเขียน Whitepaper หรือ Technical Report จำนวนมากเพื่อนำเสนอผลลัพธ์จาก Experimental Logs",
+        "stack_synergy": "เข้าคู่กันได้ดีกับ Semantic Scholar API เพื่อการค้นหา Reference และการทำงานร่วมกับ LLM ผ่าน LangChain หรือ AutoGen เพื่อขยายขีดความสามารถของ Agent"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "สถาปัตยกรรมแยกส่วนชัดเจน (Outline, Reviewer, Writer, Plotting) ทำให้ง่ายต่อการปรับจูน Prompt ในแต่ละขั้นตอน",
+          "รองรับการใช้งานผ่าน CLI และ Bash script เหมาะสำหรับนักพัฒนาที่ต้องการทำ Pipeline อัตโนมัติใน CI/CD หรือ Local Environment"
+        ],
+        "gotchas_and_traps": [
+          "มีบั๊กเรื่องการ Print API Key ออกหน้าจอ (Stdout) ควรระวังในการตั้งค่า .env และ Environment Variables",
+          "การจัดการไฟล์ภาพหากไม่ใช้ flag --use_plotting จะมีปัญหาเรื่องการอ้างอิงใน LaTeX ที่ไม่ถูกระบุในไฟล์ Output"
+        ],
+        "hype_vs_reality": 6
+      },
+      "quick_start": "python paper_writing_cli.py --raw_materials_dir ./data --latex_template_dir ./templates/cvpr2025 --output_dir ./output",
+      "updated_at": "2026-11-29T02:15:23.166Z",
+      "first_seen_at": "2026-11-29T02:15:23.166Z",
+      "deep_dive_paragraphs": [
+        "ความเจ็บปวดสูงสุดของนักวิจัยสาย AI คือการเปลี่ยน 'ไอเดียในหัว' หรือ 'ผลลัพธ์ใน Log' ให้กลายเป็น Manuscript ที่ดูเป็นมืออาชีพ PaperOrchestra เข้ามาปิดช่องว่างตรงนี้โดยการมองว่าการเขียนเปเปอร์คือกระบวนการผลิต (Manufacturing) ที่ต้องแบ่งขั้นตอน ตั้งแต่การร่างโครงสร้าง ไปจนถึงการหา Reference และวาดกราฟ ซึ่งเครื่องมือส่วนใหญ่มักจะเน้นแค่การเจนข้อความ แต่ตัวนี้พยายามจัดการ Workflow ทั้งหมดให้อยู่ในรูปแบบ LaTeX",
+        "หัวใจสำคัญของโปรเจกต์นี้อยู่ที่โฟลเดอร์ methods/ ซึ่งเก็บ Logic ของ Agent แต่ละตัวไว้ โดยใช้ Python เป็นตัวคุม Pipeline ทั้งหมด ระบบไม่ได้ใช้ความวิเศษใดๆ แต่ใช้ความขยันของ Agent ที่ทำงานต่อเนื่องกัน (Sequential execution) โดยมีการใช้ Template LaTeX จากโฟลเดอร์ templates/ เป็นตัวกำหนด Format งาน หากคุณต้องการใช้งานจริง คุณต้องเข้าใจโครงสร้างของโฟลเดอร์ raw_materials/ ที่โปรเจกต์นี้ต้องการเพื่อให้ Agent เข้าใจบริบทของงานทดลองของคุณ",
+        "หากมองในมุมวิศวกรรม นี่คือ PoC ที่น่าสนใจสำหรับการเรียนรู้การทำ Multi-Agent Pipeline แต่ยังไม่ใช่เครื่องมือที่พร้อมนำไปใช้ในงาน Production จริง (Production-Ready) เนื่องด้วยปัญหาเรื่อง Dependency และบั๊กที่พบใน Issues การอ่านโค้ดในโปรเจกต์นี้จะช่วยให้คุณเห็นวิธีเขียนโค้ดเพื่อควบคุม LLM ให้ทำงานเฉพาะทาง (Specialized Agents) ซึ่งเป็นพื้นฐานที่สำคัญมากหากคุณต้องการต่อยอดไปทำระบบ Automation อื่นๆ ในอนาคต"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ระบบรวมร่าง AI Agent เพื่อเขียนเปเปอร์วิจัยจากข้อมูลดิบโดยแปลงเป็นไฟล์ LaTeX",
+          "prerequisite_level": "เข้าใจ Python เบื้องต้น, เคยใช้ LLM API (OpenAI/Gemini) และรู้วิธีการ Compile ไฟล์ LaTeX พื้นฐาน",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโครงสร้าง Multi-Agent Pipeline แต่ยังไม่แนะนำให้นำไปใช้จริงจนกว่า Issues สำคัญจะถูกแก้",
+          "context_lineage": "เป็นงานวิจัยจาก Google Cloud AI Research ที่ประยุกต์แนวคิด Agentic Workflow มาใช้กับงานเขียนทางวิชาการ"
+        },
+        "glossary": [
+          {
+            "term": "Multi-Agent Framework",
+            "meaning": "ระบบที่มี AI หลายตัวที่แบ่งหน้าที่กันทำคนละอย่างแล้วค่อยเอางานมารวมกัน",
+            "analogy": "เหมือนทีมฟุตบอลที่มีกองหน้า กองหลัง ประตู โดยแต่ละตำแหน่งมีหน้าที่ต่างกันชัดเจน"
+          },
+          {
+            "term": "LaTeX",
+            "meaning": "ภาษาที่ใช้ในการจัดรูปแบบเอกสารสำหรับงานวิชาการที่เน้นความเป๊ะและสัญลักษณ์ทางคณิตศาสตร์",
+            "analogy": "เหมือนการเขียน Code เพื่อสร้างหน้ากระดาษ แทนที่จะใช้เมาส์คลิกแบบใน MS Word"
+          },
+          {
+            "term": "Semantic Scholar API",
+            "meaning": "API สำหรับค้นหาข้อมูลงานวิจัยและ paper ในฐานข้อมูลออนไลน์",
+            "analogy": "เหมือน Google Search แต่สำหรับนักวิชาการโดยเฉพาะ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การร่างโครงสร้าง (Outline Generation)",
+            "detail": "Agent จะอ่านข้อมูลดิบและสร้างโครงร่างเปเปอร์ (Section/Subsection) ตามมาตรฐานงานประชุม"
+          },
+          {
+            "step": "การสังเคราะห์เนื้อหา (Literature Synthesis)",
+            "detail": "Agent จะไปดึงข้อมูลงานวิจัยที่เกี่ยวข้องผ่าน Semantic Scholar เพื่อนำมาเขียนอ้างอิงลงในเนื้อหา"
+          },
+          {
+            "step": "การสร้างภาพประกอบ (Plotting/Diagrams)",
+            "detail": "Agent จะวิเคราะห์ผลทดลองแล้วสร้าง Code หรือกราฟเพื่อใส่ลงใน LaTeX Template ตามที่กำหนด"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Python Version",
+            "value": "3.11",
+            "context": "เป็นเวอร์ชันที่ทางผู้พัฒนาแนะนำในการทำ Environment"
+          },
+          {
+            "metric": "Open Issues",
+            "value": "64",
+            "context": "จำนวนปัญหาที่พบใน Repository ณ ปัจจุบัน ซึ่งบ่งบอกถึงความเสถียรของโปรเจกต์"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.11, Conda, และ API Key (OpenAI/Gemini และ Semantic Scholar)"
+          ],
+          "try_it_steps": [
+            "ติดตั้งสภาพแวดล้อมผ่าน `conda create -n paper_orchestra python=3.11` เพื่อหลีกเลี่ยงปัญหา Dependency",
+            "ตั้งค่าไฟล์ .env ให้เรียบร้อยโดยระบุ API Keys ตามที่ README กำหนด",
+            "ลองรันคำสั่ง python paper_writing_cli.py โดยใช้ตัวอย่าง Sample Data (หากมี) หรือสร้างโฟลเดอร์ raw_materials/ ขึ้นมาทดลองเอง"
+          ],
+          "next_to_learn": [
+            "LangGraph หรือ AutoGen: เพื่อเรียนรู้การจัดการ Agent Workflow ที่ซับซ้อนและเสถียรกว่านี้",
+            "LaTeX Template Structure: ศึกษาว่า template ของงานประชุมต่างๆ ถูกจัดการอย่างไรในโฟลเดอร์ templates/"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่ต้องทำวิจัยหรือเขียน Technical Paper บ่อยๆ แล้วเบื่อการต้องมานั่งเขียน LaTeX หรือหา Reference เอง ต้องลองดูโปรเจกต์ 'PaperOrchestra' จาก Google Cloud AI Research ครับ 🎻\n\nมันคือ Multi-Agent Framework ที่ช่วยเปลี่ยน 'Idea' หรือ 'Log การทดลอง' ดิบๆ ของเรา ให้กลายเป็นเปเปอร์วิจัยที่พร้อมส่งงานประชุม!\n\nสิ่งที่น่าสนใจ:\n✅ มี Agent แบ่งงานชัดเจน: ทั้งคนร่าง Outline, คนหา Literature, คนเขียนเนื้อหา, และคนวาดกราฟ\n✅ เปลี่ยน Raw Material เป็น LaTeX ได้เลย: เหมาะกับสายวิชาการสุดๆ\n✅ เป็น Opensource ที่เปิดให้เห็น Workflow การคุม Agent ใน Python\n\nข้อควรระวัง: ตอนนี้สถานะยังเป็น Experimental และยังมี Issues ต้องแก้เรื่องการจัดการไฟล์และ Credential เล็กน้อย แนะนำให้ลองศึกษาโค้ดเพื่อดูเทคนิคการทำ Pipeline มากกว่าจะเอาไปใช้งานแบบจริงจังในตอนนี้ครับ\n\nใครอยากเริ่มหัดทำ AI Agent ที่ใช้งานได้จริงในระดับ Research ลองไปขุดโค้ดโปรเจกต์นี้ดูครับ เห็นภาพชัดเลยว่าการทำ Multi-Agent Pipeline เขาทำกันยังไง\n\nGithub: https://github.com/google-research/paper-orchestra\n\n#PaperOrchestra #AIResearch #MultiAgent #Python #GoogleAI #LLM"
+    },
+    {
+      "id": "1215569807",
+      "name": "pgrust",
+      "owner": "malisper",
+      "url": "https://github.com/malisper/pgrust",
+      "stars": 6249,
+      "stars_today": 98,
+      "language": "Rust",
+      "topics": [
+        "ai-assisted-development",
+        "database",
+        "postgres",
+        "postgresql",
+        "rust"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 71,
+      "one_liner": "ฐานข้อมูลที่ทำงานได้เหมือน PostgreSQL 18 แต่เขียนขึ้นใหม่ด้วยภาษา Rust เพื่อรีดประสิทธิภาพการทำ Analytics ให้สูงสุดในสถาปัตยกรรมยุคใหม่",
+      "problem_solved": "Postgres ดั้งเดิมมีปัญหาเรื่องการจัดการ memory และ scheduler ที่อาจนำไปสู่ภาวะ OOM และ performance bottleneck ในงานวิเคราะห์ข้อมูลขนาดใหญ่ โครงการนี้จึงแก้ปัญหาด้วยการเขียนใหม่หมดให้เป็น thread-based model แทน process-based ของ Postgres เดิม พร้อมระบบ memory management ที่ควบคุมงบประมาณการใช้หน่วยความจำได้เบ็ดเสร็จ การออกแบบใหม่นี้ช่วยลดความเสี่ยงที่ฐานข้อมูลจะล่มและเพิ่มความเร็วในการประมวลผลข้อมูล",
+      "alternative_comparison": "หากเทียบกับ PostgreSQL มาตรฐาน pgrust ได้เปรียบเรื่องประสิทธิภาพในงาน Analytical แต่ยังเป็นเวอร์ชัน Beta ซึ่งความเสถียรในงาน Production ยังต้องพิสูจน์ หากต้องการความเสถียรสูงสุดและ Ecosystem ของ Extension ที่ครบถ้วน ให้ใช้ PostgreSQL ปกติ แต่หากต้องการทดสอบ Engine ใหม่ที่รองรับ SQL dialect เดียวกันแต่เร็วกว่าในงาน Analytics pgrust คือตัวเลือกที่น่าจับตา",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "สถานะระบุชัดเจนว่าเป็น v0.4-beta และมี Issues ค้างอยู่กว่า 71 รายการ รวมถึงกำลังอยู่ในช่วงพัฒนาฟีเจอร์เชิงโครงสร้างอย่าง objkv (S3 storage) ซึ่งยังไม่พร้อมสำหรับงานที่ต้องการความน่าเชื่อถือสูงในระดับ Production",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็น Data Warehouse เบื้องหลังสำหรับงาน Data Pipeline ที่ต้องการความเร็วสูงโดยไม่ต้องพึ่งพาระบบใหญ่โต และใช้เป็นตัวทดสอบ Query Optimization ด้วย AI-driven JIT compilation ในอนาคต",
+        "stack_synergy": "Rust สำหรับเขียนระบบที่ต้องการ Performance สูงสุด, S3-compatible storage สำหรับเก็บข้อมูลแบบ Cloud-native, และ WASM สำหรับทำ Database-as-a-Service บน Browser"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับ SQL dialect เดียวกับ Postgres 18 ทำให้เปลี่ยนมาใช้ได้ทันทีโดยไม่ต้องแก้โค้ด Application",
+          "มีระบบ Memory Manager ที่ออกแบบมาเพื่อป้องกัน OOM Killer ล่มฐานข้อมูลทั้งก้อน"
+        ],
+        "gotchas_and_traps": [
+          "เนื่องจากเป็นโครงการเขียนใหม่ใน Rust จึงอาจยังไม่รองรับ Extension ของ Postgres ดั้งเดิมทั้งหมด",
+          "สถานะเป็น Beta แปลว่าข้อมูลที่เก็บอาจมีความเสี่ยงหรือบั๊กที่ยังไม่ถูกค้นพบ หากเทียบกับโค้ด C ที่มีอายุหลายสิบปี"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "bin/initdb -D /tmp/pgrust-data --no-locale --encoding UTF8 -U postgres && bin/postgres -D /tmp/pgrust-data -k /tmp -p 5432",
+      "updated_at": "2026-11-29T02:15:39.638Z",
+      "first_seen_at": "2026-11-29T02:15:39.638Z",
+      "deep_dive_paragraphs": [
+        "pgrust เข้ามาแก้คอขวดของ Postgres ดั้งเดิมที่เป็นโปรเจกต์มรดกซึ่งใช้กระบวนการแบบ process-based ที่กินทรัพยากรสูงและจัดการยากในสเกลระดับ Tera-scale สำหรับงานวิเคราะห์ข้อมูล โปรเจกต์นี้จึงกล้าหาญมากที่ตัดสินใจ 'รื้อ' โครงสร้างฐานข้อมูลที่ครองโลกนี้ใหม่ทั้งหมดด้วย Rust เพื่อแก้ปัญหาเรื่อง memory safety และความเร็วในการประมวลผลผ่าน JIT compilation",
+        "หัวใจสำคัญของโปรเจกต์คือการเลียนแบบพฤติกรรม (behavior) ของ Postgres แบบ line-by-line แต่เปลี่ยนวิธีคิดภายในผ่าน Gravity engine ซึ่งเป็น vectorized, push-based, JIT compiled query engine นอกจากนี้ยังมี thread-based concurrency model ที่แทนที่การ fork process แบบเดิม ช่วยให้จัดการ context switching ได้ดีขึ้นมากและมีระบบจัดการ memory แบบรวมศูนย์ที่ทำให้ตัว Database ควบคุมสถานการณ์ได้เองเมื่อหน่วยความจำเริ่มเหลือน้อย",
+        "ในแง่การใช้งานจริง pgrust เหมาะมากสำหรับ Developer สาย Deep Tech ที่ต้องการศึกษาการออกแบบ Database engine ยุคใหม่ หรือใช้เป็นเครื่องมือทดลองรัน Query แบบวิเคราะห์ข้อมูลที่ต้องการ performance สูงกว่า Postgres เดิม แต่สำหรับงาน critical ที่ข้อมูลสำคัญมาก โปรเจกต์นี้ยังคงต้องรอการพิสูจน์ความเสถียรผ่านเวลาอีกพอสมควร การได้ลองรันในเครื่องหรือบน browser ตามที่เขามี demo ให้ลองถือเป็นจุดเริ่มต้นที่ยอดเยี่ยมในการทำความเข้าใจสถาปัตยกรรมฐานข้อมูลยุคหน้า"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ฐานข้อมูลที่ใช้ Postgres protocol ได้ แต่ไส้ในคือ Rust engine ที่ออกแบบมาเพื่องานวิเคราะห์ข้อมูล (OLAP) โดยเฉพาะ",
+          "prerequisite_level": "ต้องเข้าใจหลักการพื้นฐานของ Database (Index, Query Execution), ระบบ Process/Thread, และภาษา Rust ในระดับที่อ่านโค้ดเข้าใจ",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการเรียนรู้สถาปัตยกรรมฐานข้อมูลสมัยใหม่ ลองรันได้เลยผ่าน tarball หรือ Docker",
+          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของ Database ที่เขียนด้วย Rust (เช่นเดียวกับ Neon หรือ DuckDB) แต่เน้นไปที่การเป็น drop-in replacement ของ Postgres 18"
+        },
+        "glossary": [
+          {
+            "term": "Vectorized Query Engine",
+            "meaning": "การประมวลผลข้อมูลครั้งละเป็นกลุ่ม (batch/vector) แทนที่จะทำทีละบรรทัด",
+            "analogy": "เหมือนการขนของขึ้นรถบรรทุกทีละเที่ยว แทนที่จะขนทีละชิ้นด้วยรถเข็น"
+          },
+          {
+            "term": "JIT Compilation",
+            "meaning": "การคอมไพล์โค้ดเป็น Machine code ขณะกำลังรันเพื่อให้ประมวลผล Query ได้เร็วขึ้น",
+            "analogy": "เหมือนการแปลภาษาระหว่างประชุมแบบเรียลไทม์เพื่อให้ผู้ร่วมประชุมทำงานได้ทันที"
+          },
+          {
+            "term": "Wire compatible",
+            "meaning": "คุยด้วยโปรโตคอลเดียวกันได้ ทำให้ Driver เดิมที่มีอยู่ใช้งานได้เลย",
+            "analogy": "เหมือนเปลี่ยนเครื่องยนต์รถแต่ยังใช้พวงมาลัยและระบบเกียร์เดิม คนขับจึงใช้งานได้ทันที"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Parser & Planner",
+            "detail": "รับคำสั่ง SQL ผ่าน Postgres protocol แล้วแปลงเป็น Logical plan โดยใช้ logic เดียวกับ Postgres"
+          },
+          {
+            "step": "Gravity Engine",
+            "detail": "นำแผนงานมาประมวลผลผ่าน Vectorized execution engine ที่คอมไพล์ด้วย JIT เพื่อความเร็วสูง"
+          },
+          {
+            "step": "Memory Management",
+            "detail": "บริหารจัดการ Memory Pool ชุดเดียวทั้งระบบ เพื่อป้องกันการกินทรัพยากรเกินจน OS ต้องเข้ามา Kill process"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Postgres Version Compatibility",
+            "value": "18.6",
+            "context": "เทียบกับมาตรฐาน PostgreSQL รุ่นปัจจุบันที่ตัวโปรเจกต์อ้างอิง"
+          },
+          {
+            "metric": "OS Support (glibc requirement)",
+            "value": "2.34+",
+            "context": "ข้อจำกัดขั้นต่ำสำหรับ Linux เพื่อให้สามารถรัน binary ได้"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "เครื่องที่มี glibc 2.34+ (Ubuntu 22.04+)",
+            "ความเข้าใจเบื้องต้นในการใช้งาน Docker หรือการรัน Binary บน Linux/macOS"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดไฟล์ tarball ตาม architecture ของเครื่องคุณ เพื่อหลีกเลี่ยงปัญหาเรื่อง compatibility",
+            "รัน bin/initdb เพื่อเตรียม storage directory และใช้ bin/postgres พร้อมตั้งค่า --no-locale เพื่อทดสอบการ start",
+            "ใช้ bin/psql เชื่อมต่อเข้า localhost:5432 เพื่อลอง execute คำสั่ง SQL พื้นฐานเทียบกับ Postgres ปกติ"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง Query Optimization ในฐานข้อมูล เพราะ pgrust เน้นเรื่องนี้เป็นหลัก",
+            "อ่านเรื่อง Rust concurrency และ memory safety ในบริบทของ low-level systems programming"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่เบื่อกับความอืดของ PostgreSQL เวลาเจอ Data ชุดใหญ่ๆ หรือเคยโดน OOM Killer จัดการฐานข้อมูลจนล่ม ต้องมาดูโปรเจกต์ 'pgrust' ครับ! \n\nนี่คือฐานข้อมูลที่สร้างขึ้นมาใหม่ด้วยภาษา Rust 100% แต่มีความพิเศษคือมันเป็น 'drop-in replacement' ให้กับ Postgres 18.6 เลยครับ หมายความว่าถ้าคุณมี Application ที่ใช้ Driver ของ Postgres อยู่แล้ว ก็แค่เปลี่ยนมาเชื่อมต่อกับ pgrust ได้เลยโดยไม่ต้องแก้โค้ด \n\nสิ่งที่เจ๋งคือ:\n- ใช้ Gravity Engine: Vectorized, push-based, JIT compiled ที่เน้นทำ Analytics ให้เร็วติดจรวด\n- ระบบจัดการ Memory ที่ออกแบบใหม่: ควบคุมงบการใช้ RAM ได้แม่นยำ ไม่ต้องกลัวเครื่องค้างจากหน่วยความจำเต็ม\n- Thread-based model: เปลี่ยนวิธีจัดการ Concurrency ทำให้ทำงานร่วมกับ CPU สมัยใหม่ได้ดีกว่า process-based แบบเดิม\n\nตอนนี้โปรเจกต์อยู่ในสถานะ Beta (v0.4) เหมาะสำหรับคนที่ชอบเจาะลึกสถาปัตยกรรมระบบ (Systems Programming) หรืออยากทดลอง Performance ใหม่ๆ ให้กับงาน Data งานนี้ถือเป็นอีกหนึ่งความก้าวหน้าของวงการ Database ที่น่าจับตามองมากๆ ครับ\n\nลองเข้าไปดูได้ที่ GitHub: https://github.com/malisper/pgrust \n\n#pgrust #PostgreSQL #RustLang #Database #Engineering"
+    },
+    {
+      "id": "1368913638",
+      "name": "FreeVideo",
+      "owner": "FlashML-org",
+      "url": "https://github.com/FlashML-org/FreeVideo",
+      "stars": 5247,
+      "stars_today": 96,
+      "language": "Python",
+      "topics": [
+        "diffusion-models",
+        "inference",
+        "minimax-h3",
+        "video-generation"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 966,
+      "one_liner": "FreeVideo คือเครื่องมือรันโมเดล MiniMax H3 สำหรับสร้างวิดีโอคุณภาพสูงบนเครื่องคอมพิวเตอร์ส่วนตัวที่เน้นการบริหารจัดการ VRAM อย่างชาญฉลาด",
+      "problem_solved": "โดยทั่วไปการรันโมเดลสร้างวิดีโอต้องใช้ GPU ระดับ Enterprise ที่มี VRAM มหาศาลทำให้คนทั่วไปเข้าถึงไม่ได้ โปรเจกต์นี้แก้ด้วยการทำ Weight streaming และ Chunked computation เพื่อให้รันบนการ์ดจอ Consumer รุ่น RTX 30 ซีรีส์ขึ้นไปได้ นอกจากนี้ยังทำเป็นปลั๊กอิน ComfyUI เพื่อให้เชื่อมต่อกับ Workflow เดิมได้ทันที",
+      "alternative_comparison": "หากเทียบกับ ComfyUI มาตรฐาน โปรเจกต์นี้มี Engine เฉพาะทางอย่าง VDN-H3 ที่ปรับแต่งมาให้ใช้ทรัพยากรน้อยกว่า ส่วนถ้าเทียบกับบริการ Cloud SaaS ตัวนี้จะให้ความเป็นส่วนตัวสูงกว่าแต่แลกมาด้วยการต้องดูแล Hardware เอง",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีฟีเจอร์ใช้งานได้จริงและรองรับ Hardware หลากหลาย แต่การที่ยังมี Open Issues ค้างอยู่กว่า 966 รายการและมีการระบุว่าเป็น 'Preview' สำหรับ Mac แสดงว่ายังมีบั๊กและขอบเขตที่ต้องรอการแก้ไขในอนาคต",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นเครื่องมือสร้าง Asset วิดีโอต้นฉบับสำหรับทำ Content หรือสร้าง Storyboard แบบ Custom ในโปรเจกต์งานสร้างสรรค์ส่วนตัว",
+        "stack_synergy": "เข้าคู่กับ Python สำหรับการเขียน Custom Nodes ใน ComfyUI และการใช้ LoRA เพื่อปรับแต่งแนววิดีโอให้ตรงโจทย์มากขึ้น"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการทำงานแบบ Hardware-adaptive ปรับรูปแบบ Weight ให้เหมาะสมกับการ์ดจอแต่ละรุ่นอัตโนมัติ",
+          "มีระบบ Workflow tracking ที่ให้เราลากวิดีโอที่เจนเสร็จแล้วไปวางใน ComfyUI เพื่อดึง Prompt และ Seed กลับมาใช้ต่อได้ทันที"
+        ],
+        "gotchas_and_traps": [
+          "บังคับใช้การ์ดจอ NVIDIA ที่มี Compute capability 8.0 ขึ้นไปเท่านั้น การ์ดรุ่นเก่ากว่านั้นหรือ AMD/Intel ไม่รองรับ",
+          "การอัปเดตเวอร์ชันบ่อยอาจทำให้ Workflow เก่ามีปัญหาได้ ควรเผื่อใจกับการติดตั้งและแก้ไขปัญหาเบื้องต้นในกรณีที่เครื่องไม่รองรับไดรเวอร์"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "Download the latest release from the repository releases page and run the executable file (.exe for Windows, .dmg for Mac, or .AppImage for Linux).",
+      "updated_at": "2026-11-29T02:15:51.435Z",
+      "first_seen_at": "2026-11-29T02:15:51.435Z",
+      "deep_dive_paragraphs": [
+        "โปรเจกต์นี้เกิดขึ้นเพื่อทำลายกำแพงของ Hardware ราคาแพงในการเข้าถึงโมเดลสร้างวิดีโอระดับท็อปอย่าง MiniMax H3 โดยใช้ความสามารถในการจัดการทรัพยากรแบบ Hardware-adaptive เข้ามาช่วย นักพัฒนาส่วนใหญ่เจอปัญหาคือโมเดลเหล่านี้กิน VRAM เกินกว่าที่การ์ดจอทั่วไปจะรับไหว ซึ่ง FreeVideo เข้ามาแก้ปัญหานี้โดยตรงด้วยเทคนิคการสตรีม Weight และจัดการหน่วยความจำให้กระชับที่สุด",
+        "ภายใต้ฝากระโปรง FreeVideo ไม่ใช่แค่ Wrapper ทั่วไป แต่มันเป็น Engine ที่อาศัย OpenVDN (Video DeltaNet) เพื่อแบ่งส่วนการทำงาน (Chunked computation) และเลือก Precision (int8 หรือ FP8) ตามศักยภาพของชิป GPU ตัวไฟล์มีการวางโครงสร้างไว้รองรับ ComfyUI อย่างชัดเจน ทำให้การทำ Video Generation เป็นส่วนหนึ่งของ Node-based workflow ซึ่งเอื้อต่อการดึงข้อมูล Workflow เก่าออกมาทำซ้ำ (Reproducibility)",
+        "ในมุมมองวิศวกรซอฟต์แวร์ โปรเจกต์นี้คุ้มค่าแก่การเข้าไปศึกษาการทำ Model Optimization สำหรับเครื่อง Client-side มากกว่าจะมองเป็นแค่เครื่องมือใช้ง่ายๆ อย่างไรก็ตาม ด้วย Issues ที่เปิดค้างไว้จำนวนมาก ควรระวังเรื่องความเสถียร หากคุณต้องการใช้งานจริงในงานโปรดักชั่นต้องเผื่อเวลา Debug และศึกษาเรื่องการทำ Optimization ของเครื่องตัวเองให้แม่นยำ"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็นการทำ Inference สำหรับโมเดลวิดีโอ H3 บนเครื่องที่ไม่มี GPU ระดับเซิร์ฟเวอร์",
+          "prerequisite_level": "เข้าใจพื้นฐานการติดตั้ง Python, การใช้งาน GPU Driver และมีความคุ้นเคยกับ ComfyUI หรือการรันโมเดล AI ในเครื่อง",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาเทคนิคการจัดการ VRAM และการทำ Local Inference",
+          "context_lineage": "ต่อยอดจากโมเดลตระกูล Diffusion และงานวิจัยด้าน Video DeltaNet (VDN) เพื่อย่อขนาดงานคำนวณ"
+        },
+        "glossary": [
+          {
+            "term": "VDN (Video DeltaNet)",
+            "meaning": "เทคนิคการประมวลผลวิดีโอที่ช่วยให้โมเดลทำงานเร็วขึ้นและใช้หน่วยความจำน้อยลงโดยเน้นเฉพาะส่วนที่เปลี่ยนแปลง",
+            "analogy": "เหมือนการเก็บเฉพาะส่วนที่แก้ไขในไฟล์วิดีโอ แทนที่จะเรนเดอร์ใหม่ทั้งคลิป"
+          },
+          {
+            "term": "Weight streaming",
+            "meaning": "การค่อยๆ โหลด Weight ของโมเดลเข้า VRAM ทีละส่วนตามความจำเป็น ไม่ต้องโหลดทั้งหมดเข้าแรมการ์ดจอในคราวเดียว",
+            "analogy": "เหมือนการดูหนังแบบ Streaming ที่ไม่ต้องโหลดหนังทั้งเรื่องให้จบก่อนค่อยกดดู"
+          },
+          {
+            "term": "Compute capability",
+            "meaning": "ระดับความสามารถของ GPU NVIDIA ในการประมวลผลคำสั่งพิเศษ ซึ่งต้องมีเวอร์ชัน 8.0 ขึ้นไปสำหรับโปรเจกต์นี้",
+            "analogy": "เหมือนเกณฑ์มาตรฐานความแรงขั้นต่ำของเครื่องยนต์ที่จะขับรถรุ่นนี้ได้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Hardware Probing",
+            "detail": "โปรแกรมจะตรวจสอบสถาปัตยกรรม GPU เพื่อเลือกว่าจะใช้รูปแบบการคำนวณแบบ int8 หรือ FP8 และตั้งค่า Attention kernel ที่เหมาะสมที่สุด"
+          },
+          {
+            "step": "Weight & Memory Orchestration",
+            "detail": "ใช้เทคนิค Weight streaming เพื่อดึงส่วนของโมเดลที่จำเป็นเข้า VRAM เป็นระยะๆ ไม่ให้ Memory ตันจนเกิด Out of memory"
+          },
+          {
+            "step": "ComfyUI Node Integration",
+            "detail": "โมเดลจะรันผ่านโหนดใน ComfyUI โดยมีการเก็บ Metadata ของการตั้งค่าไว้ในไฟล์วิดีโอที่สร้างขึ้นเพื่อใช้ทำซ้ำ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "VRAM Requirements",
+            "value": "8 GB หรือมากกว่า",
+            "context": "เป็นขั้นต่ำที่แนะนำสำหรับการทำ Inference บนการ์ดจอ Consumer"
+          },
+          {
+            "metric": "Memory (RAM)",
+            "value": "16 GB",
+            "context": "ขั้นต่ำที่แนะนำสำหรับเครื่องคอมพิวเตอร์ที่ใช้รันโปรเจกต์นี้"
+          },
+          {
+            "metric": "Performance Improvement",
+            "value": "ประมาณ 2.3 เท่า",
+            "context": "ความเร็วในการสร้างวิดีโอ 5 วินาทีบน RTX 3090 เมื่อเทียบกับเวอร์ชันก่อนหน้า"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "NVIDIA GPU (RTX 30 series+) with VRAM >= 8GB",
+            "16 GB System RAM",
+            "Python 3.10+ (ถ้าติดตั้งผ่าน Source)"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดไฟล์ .exe จาก Releases เพื่อความง่ายในการติดตั้ง Environment",
+            "เลือกโฟลเดอร์สำหรับติดตั้งและเลือก ComfyUI ที่ใช้งานอยู่เดิมเพื่อลองใช้งาน Workspace",
+            "ทดสอบ Prompt แรกและลองลากไฟล์ที่ได้กลับเข้า ComfyUI เพื่อดูข้อมูล Workflow ที่ฝังอยู่"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง Memory Mapping สำหรับงาน AI เพื่อให้เข้าใจว่าทำไมโปรเจกต์นี้ถึงโหลดโมเดลไม่เต็ม VRAM",
+            "เรียนรู้โครงสร้าง Node ของ ComfyUI เพื่อนำไปประยุกต์เขียน Workflow เองในอนาคต"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สาย AI ห้ามพลาด! ถ้าอยากรันโมเดลวิดีโอ H3 บนคอมที่บ้านแบบไม่ต้องง้อ Cloud ราคาแพง ตอนนี้ต้องลอง 'FreeVideo' ครับ\n\nโปรเจกต์นี้ใช้เทคนิคขั้นเทพอย่าง Weight Streaming เพื่อบริหาร VRAM ให้คนที่มีการ์ดจอแค่ 8GB ก็สามารถรันโมเดลสร้างวิดีโอคุณภาพสูงได้ ตัว Engine ถูกออกแบบมาให้เป็นมิตรกับ ComfyUI ทำให้เราลากไฟล์วิดีโอไปวางเพื่อดึง Workflow เดิมกลับมาใช้ซ้ำได้เลย เหมาะมากสำหรับสาย Creative ที่อยากลองเล่นโมเดลใหม่ๆ โดยไม่ต้องมี Server ฟาร์มที่บ้าน\n\nจุดเด่นที่น่าสนใจ:\n✅ Hardware-adaptive: ปรับค่าการรันตามการ์ดจอเราอัตโนมัติ\n✅ Low-memory usage: รันบน RTX 30 Series ขึ้นไปได้สบาย\n✅ Workflow-ready: ฝังข้อมูลการทำวิดีโอไว้ในไฟล์ผลลัพธ์\n\nข้อควรระวัง: ต้องใช้การ์ดจอ NVIDIA รุ่นที่รองรับ (Compute Capability 8.0+) เท่านั้น ใครใช้รุ่นเก่ากว่า RTX 20 ซีรีส์ลงไปอาจต้องข้ามไปก่อนครับ\n\nใครลองแล้วผลงานเป็นไงบ้าง มาแชร์กันได้ครับ!\n\n#AI #VideoGeneration #LocalLLM #FreeVideo #ComfyUI #DeepLearning"
+    },
+    {
+      "id": "1281033762",
+      "name": "edgeever",
+      "owner": "tianma-if",
+      "url": "https://github.com/tianma-if/edgeever",
+      "stars": 3741,
+      "stars_today": 89,
+      "language": "TypeScript",
+      "topics": [
+        "ai-agent",
+        "cloudflare",
+        "cloudflare-workers",
+        "diagrams",
+        "docker",
+        "evernote",
+        "evernote-alternative",
+        "knowledge-base",
+        "markdown",
+        "mcp",
+        "mindmap",
+        "note-taking",
+        "obsidian",
+        "obsidian-alternative",
+        "offline-first",
+        "pkm",
+        "second-brain",
+        "self-hosted",
+        "sqlite",
+        "web-clipper"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 84,
+      "one_liner": "EdgeEver คือแอปจดบันทึกแนว Knowledge Base ที่เน้นความเป็นส่วนตัว รองรับ AI Agent เต็มรูปแบบ และรันได้ฟรีแบบ Serverless บน Cloudflare",
+      "problem_solved": "นักพัฒนาจำนวนมากประสบปัญหาในการหาเครื่องมือจดบันทึกที่รวมข้อดีของ Cloud sync แบบ Evernote, ความอิสระแบบ Markdown ของ Obsidian และความเร็วในการค้นหาเข้าด้วยกัน โดยเครื่องมือเดิมมักมีข้อจำกัดเรื่องราคา, การซิงค์ที่ติดขัด หรือ UI ที่ล้าสมัย EdgeEver จึงเข้ามาแก้ Pain point นี้ด้วยการใช้สถาปัตยกรรมที่รองรับการ Deploy บน Cloudflare ได้ฟรีโดยไม่ต้องมีเซิร์ฟเวอร์",
+      "alternative_comparison": "ต่างจาก Obsidian ตรงที่เป็น Web-native และเน้นการเชื่อมต่อ AI Agent ในขณะที่ Joplin นั้น UI ค่อนข้างเก่ากว่า และ EdgeEver โดดเด่นกว่าด้วยการเป็น Cloud-native ที่มีโหมด Serverless ให้เลือกใช้ฟรี",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "มีการพัฒนาฟีเจอร์อย่างต่อเนื่องผ่าน Issues และ PR รายวัน รวมถึงมีเอกสารรองรับหลายภาษาและรองรับการใช้งานจริงผ่าน Docker/Cloudflare",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นฐานความรู้ส่วนตัวเพื่อทำ RAG (Retrieval-Augmented Generation) เชื่อมต่อกับ LLM API เพื่อสรุปบันทึกหรือค้นหาไอเดียเก่าๆ",
+        "stack_synergy": "TypeScript, Cloudflare Workers, SQLite (D1), MCP (Model Context Protocol)"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการใช้งานฟรี 100% บน Cloudflare ด้วยสถาปัตยกรรม Serverless",
+          "มี UI แบบ Three-pane workflow ที่คุ้นเคยและใช้งานได้ทันที"
+        ],
+        "gotchas_and_traps": [
+          "การอัปเดตเวอร์ชันผ่าน Desktop Client บางครั้งอาจมีปัญหาเรื่องแหล่งที่มาของไฟล์อัปเดต",
+          "ต้องทำความเข้าใจเรื่องการตั้งค่า API Token และ Permission ให้ดีหากใช้ในทีม"
+        ],
+        "hype_vs_reality": 8
+      },
+      "quick_start": "docker compose up -d",
+      "updated_at": "2026-11-29T02:16:02.553Z",
+      "first_seen_at": "2026-11-29T02:16:02.553Z",
+      "deep_dive_paragraphs": [
+        "โปรเจกต์นี้ถือกำเนิดขึ้นจากความต้องการแก้ปัญหาเรื่องความยืดหยุ่นในการจดบันทึก ซึ่งเครื่องมือในตลาดปัจจุบันมักจะแบ่งเป็นสองขั้วคือ แอปที่เน้นความง่ายแบบ Cloud-native แต่ปิดกั้นข้อมูล (SaaS) กับแอปที่เน้นความเป็นส่วนตัว (Local-first) แต่มีปัญหาเรื่องการซิงค์และ UX ที่ซับซ้อนเกินไปสำหรับคนทั่วไป EdgeEver จึงเข้ามาปิดช่องว่างนี้ด้วยการสร้างระบบที่ให้ผู้ใช้เป็นเจ้าของข้อมูล 100% บนโครงสร้างพื้นฐานที่ราคาถูกหรือฟรี",
+        "ในเชิงสถาปัตยกรรม EdgeEver ออกแบบมาให้ทำงานบน Cloudflare Workers ซึ่งเป็นจุดแข็งที่สุดเพราะไม่ต้องดูแล VPS เอง ข้อมูลถูกจัดการผ่าน SQLite และมีการออกแบบระบบให้รองรับ AI Agent ผ่านโปรโตคอลมาตรฐานอย่าง MCP (Model Context Protocol) ทำให้สามารถส่งข้อมูลในโน้ตไปให้ LLM ประมวลผลได้โดยตรงผ่าน Web หรือ Desktop Client ที่รองรับการเชื่อมต่อแบบเรียลไทม์",
+        "สำหรับวิศวกรที่อยากศึกษา โค้ดโปรเจกต์นี้เป็นตัวอย่างที่ดีของการใช้ TypeScript ในโปรเจกต์ที่มีความซับซ้อนสูงและรองรับหลาย Platform อย่างไรก็ตาม ควรระวังเรื่องข้อจำกัดของ Serverless เผื่อไว้กรณีที่ต้องการขยายตัวในอนาคต แต่ในภาพรวมถือเป็นโปรเจกต์ที่น่าศึกษาเรื่องการรวมระบบ AI เข้ากับแอป Productivity ยุคใหม่"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือจดบันทึกที่รวมพลัง AI เข้ากับระบบ Cloud ฟรี",
+          "prerequisite_level": "เข้าใจ TypeScript และพื้นฐานการ Deploy Cloudflare Workers",
+          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะถ้าคุณกำลังมองหา Open-source alternative สำหรับจดบันทึก",
+          "context_lineage": "ต่อยอดจากแนวคิดของ Evernote/Obsidian แต่เพิ่มความเป็น AI-native"
+        },
+        "glossary": [
+          {
+            "term": "MCP",
+            "meaning": "โปรโตคอลมาตรฐานที่ใช้เชื่อมต่อแอปกับ AI Agent",
+            "analogy": "เหมือนช่องเสียบ USB ที่ใช้ต่ออุปกรณ์หลายชนิดเข้ากับคอมพิวเตอร์"
+          },
+          {
+            "term": "Serverless",
+            "meaning": "การรันแอปโดยไม่ต้องจัดการเซิร์ฟเวอร์ด้วยตนเอง",
+            "analogy": "เหมือนการเช่าบ้านที่เจ้าของบ้านจัดการดูแลซ่อมแซมให้ทั้งหมด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การรับข้อมูล",
+            "detail": "รับอินพุตผ่าน Web/Desktop UI แล้วจัดเก็บเป็น Markdown"
+          },
+          {
+            "step": "การซิงค์",
+            "detail": "ซิงค์ข้อมูลผ่าน Cloudflare Workers ไปยังฐานข้อมูล SQLite (D1)"
+          },
+          {
+            "step": "การประมวลผล AI",
+            "detail": "ส่งเนื้อหาผ่าน MCP ไปให้โมเดล AI วิเคราะห์หรือตอบคำถามตาม Context ที่กำหนด"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวน Star บน GitHub",
+            "value": "3741",
+            "context": "จำนวนความนิยมจากนักพัฒนาทั่วโลก ณ เวลาที่เก็บข้อมูล"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Cloudflare Account สำหรับ Deploy",
+            "Node.js และ Bun ติดตั้งไว้ในเครื่อง"
+          ],
+          "try_it_steps": [
+            "Clone repo ลงมาที่เครื่องเพื่อดูโครงสร้างโฟลเดอร์",
+            "ลองรันคำสั่ง Docker เพื่อจำลองสภาพแวดล้อมการใช้งาน",
+            "อ่านไฟล์ AGENTS.md เพื่อทำความเข้าใจวิธีเชื่อมต่อ AI"
+          ],
+          "next_to_learn": [
+            "Cloudflare D1 เพื่อทำความเข้าใจการจัดการฐานข้อมูล Serverless",
+            "MCP Specs เพื่อต่อยอดการเขียน AI Agent"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครกำลังเบื่อแอปจดบันทึกเดิมๆ หรือจ่ายค่ารายเดือนซิงค์โน้ตไม่ไหว ต้องลองดู EdgeEver! 📝✨\n\nEdgeEver เป็นโปรเจกต์โอเพนซอร์สที่กำลังมาแรงมากใน GitHub (ได้ดาวไปกว่า 3,700 ดวงแล้ว!) ที่ตั้งใจมาเป็นทางเลือกใหม่แทน Evernote หรือ Obsidian ด้วยความสามารถแบบ AI-native และที่สำคัญคือรันได้ 'ฟรี' บน Cloudflare!\n\nจุดเด่นที่น่าสนใจ:\n✅ ดีไซน์ 3-pane workflow สบายตา ทำงานได้ต่อเนื่อง\n✅ รองรับการซิงค์ทุกแพลตฟอร์มแบบเนียนๆ\n✅ สาย AI Agent ต้องชอบ เพราะรองรับ MCP มาในตัว\n✅ Self-hosted ได้ผ่าน Docker หรือ Serverless บน Cloudflare\n\nสำหรับนักพัฒนาคนไหนที่อยากมีระบบจัดเก็บความรู้ของตัวเองแบบที่คุมข้อมูลได้ 100% ตัวนี้ตอบโจทย์มากครับ ไม่ต้องกังวลเรื่องค่าธรรมเนียมรายเดือนหรือข้อจำกัดของซอฟต์แวร์แบบปิด ใครที่ชอบลองของใหม่หรือกำลังมองหาโปรเจกต์แนว Knowledge Base ไว้ศึกษาโค้ด แนะนำให้เข้าไปลองเล่นที่ Live Demo หรือดู Source code ใน GitHub ได้เลยครับ\n\n🔗 https://github.com/tianma-if/edgeever\n\n#EdgeEver #KnowledgeBase #AI #OpenSource #DeveloperLife #Productivity"
+    },
+    {
+      "id": "1249703818",
+      "name": "mailflare",
+      "owner": "hieunc229",
+      "url": "https://github.com/hieunc229/mailflare",
+      "stars": 7903,
+      "stars_today": 76,
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare",
+        "cloudflare-workers",
+        "email"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 112,
+      "one_liner": "Mailflare คือแพลตฟอร์มบริหารจัดการอีเมลและออฟฟิศครบวงจรที่โฮสต์บน Cloudflare Workers โดยเน้นใช้โครงสร้างพื้นฐานไร้เซิร์ฟเวอร์เพื่อความเป็นส่วนตัวและประหยัดค่าใช้จ่าย",
+      "problem_solved": "การใช้งาน Google Workspace หรือ Microsoft 365 มีค่าใช้จ่ายรายเดือนที่สูงและจำกัดความเป็นส่วนตัวสำหรับผู้ใช้ทั่วไป รวมถึงการจัดการอีเมลผ่านโดเมนส่วนตัวมักจะยุ่งยากในการตั้งค่า DNS และ Relay. โปรเจกต์นี้จึงเปลี่ยนมาใช้ Cloudflare Workers และ D1 Database เพื่อจัดการอีเมลแบบโปรแกรมมิ่ง ทำให้ลดค่าใช้จ่ายเหลือเพียงค่าธรรมเนียมตามการใช้งานจริง (Pay-per-use). มันช่วยลดภาระการตั้งค่าผ่านการรวมศูนย์บริการ Email Routing, Calendar และ AI Agents ไว้ในที่เดียว",
+      "alternative_comparison": "ต่างจากระบบ Email Server ทั่วไปเช่น Postfix ที่ต้องดูแลจัดการเซิร์ฟเวอร์เอง หรือ SaaS อย่าง Google Workspace ที่เสียค่าสมาชิกรายเดือน Mailflare เน้นการเป็น 'Serverless Email Orchestrator' ที่เหมาะกับคนที่ต้องการความเป็นส่วนตัวและคุ้นเคยกับนิเวศวิทยาของ Cloudflare",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีฟีเจอร์ครบ แต่จำนวน Issue ที่เปิดค้างอยู่มากกว่า 100 รายการแสดงให้เห็นถึงความซับซ้อนในการจัดการสถานะอีเมลและบั๊กที่ยังคงต้องได้รับการปรับปรุงเชิงลึกในหลายส่วน",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้ Mailflare เป็นฐานข้อมูลอีเมลสำหรับทำระบบ Automation ส่วนตัว เช่น การทำ AI Agent มาคัดกรองใบแจ้งหนี้หรือนัดหมายอัตโนมัติจากอีเมลเข้าโดยไม่ต้องพึ่งพาบริการภายนอก",
+        "stack_synergy": "เข้าคู่กับ Cloudflare D1 (Database), R2 (Storage) และ Workers (Computing) ได้อย่างแนบเนียนผ่าน TypeScript ที่เป็นแกนหลัก"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการ Deploy บน Cloudflare/Vercel/Docker ได้ยืดหยุ่นสูง",
+          "มีฟีเจอร์ AI Agent เชื่อมต่อผ่านโปรโตคอล MCP ซึ่งเป็นมาตรฐานใหม่ในวงการ"
+        ],
+        "gotchas_and_traps": [
+          "ความซับซ้อนในการตั้งค่า API Token ของ Cloudflare ที่ต้องสิทธิ์ระดับสูง",
+          "การจัดการ Database Migration ในระบบ Distributed แบบ Serverless มักมีปัญหาหากไม่ใช้เครื่องมือที่ระบุใน Docs"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "cp .env.docker.example .env.docker && docker compose up -d",
+      "updated_at": "2026-11-29T02:16:13.511Z",
+      "first_seen_at": "2026-11-29T02:16:13.511Z",
+      "deep_dive_paragraphs": [
+        "Mailflare เกิดขึ้นจาก Pain point ของคนที่อยากมี 'Digital Sovereignty' หรือความเป็นเจ้าของข้อมูลอีเมลและปฏิทินของตัวเอง แต่ไม่อยากปวดหัวกับ Server maintenance หรือเสียค่าสมาชิกรายเดือนราคาแพงใน SaaS เจ้าใหญ่ๆ โดยใช้จุดแข็งของ Cloudflare Workers ซึ่งเป็นโครงสร้างแบบ Global distributed มาเป็นแกนกลางในการรับ-ส่งอีเมลผ่าน API",
+        "ภายใต้ประทุน Mailflare ใช้ TypeScript เป็นภาษาหลักในการจัดการ Logic ต่างๆ โดยเก็บข้อมูลหลักไว้ที่ Cloudflare D1 (Database) และไฟล์ไว้ใน R2 (Storage) ซึ่งจุดที่น่าสนใจคือการออกแบบให้สามารถทำงานเป็น Agentic system ได้ผ่าน MCP (Model Context Protocol) ทำให้ AI สามารถเข้ามาอ่านหรือโต้ตอบอีเมลในระบบได้โดยตรงจากฐานข้อมูล แทนที่จะเป็นแค่การอ่านหน้าเว็บ UI",
+        "ในแง่การใช้งานจริง ต้องยอมรับว่านี่คือโปรเจกต์ที่ทะเยอทะยานสูงมาก การจะทำตัวเป็น Workspace ทดแทน Google ได้นั้นต้องแลกมาด้วยความซับซ้อนในการตั้งค่า DNS, SPF, DKIM และ DMARC ซึ่งหากคุณไม่ใช่คนที่เข้าใจ Infrastructure พอสมควร อาจเจอกับดักในการ Config อีเมลไม่เข้าหรือถูกตีกลับได้ แต่ถ้าคุณเป็น Developer ที่อยากเรียนรู้การทำระบบ Mail Pipeline แบบ Modern จะพบว่าโค้ดส่วนนี้เป็นแหล่งความรู้ชั้นดี"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยนอีเมลและงานออฟฟิศให้เป็นแอปที่รันบน Cloudflare Workers เพื่อตัดรายจ่ายรายเดือน",
+          "prerequisite_level": "เข้าใจการตั้งค่า DNS, พื้นฐาน TypeScript และการทำงานของ Cloudflare Workers/D1",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่อยากรู้วิธีการทำระบบ Mail Routing ด้วย Serverless",
+          "context_lineage": "เป็นหนึ่งในโปรเจกต์กลุ่ม Open-source Alternative ที่ใช้ Cloudflare Infrastructure แทนการเช่า Hosting ทั่วไป"
+        },
+        "glossary": [
+          {
+            "term": "Cloudflare D1",
+            "meaning": "ฐานข้อมูล SQL แบบ Serverless ที่ให้บริการโดย Cloudflare",
+            "analogy": "เหมือน SQLite ที่กระจายไปรันได้ทั่วโลกตาม Edge Locations"
+          },
+          {
+            "term": "MCP",
+            "meaning": "Model Context Protocol มาตรฐานที่ให้ AI เข้าถึงข้อมูลในแอป",
+            "analogy": "เหมือนช่องทางด่วนที่ให้ AI มาดึงข้อมูลจากไฟล์หรือฐานข้อมูลเราได้ปลอดภัย"
+          },
+          {
+            "term": "Email Routing",
+            "meaning": "บริการของ Cloudflare ที่รับอีเมลแล้วส่งต่อไปยัง Worker หรือที่อยู่อื่น",
+            "analogy": "เหมือนบุรุษไปรษณีย์ที่อ่านจ่าหน้าซองแล้วเลือกว่าจะส่งไปบ้านไหน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "รับอีเมลผ่าน Cloudflare",
+            "detail": "Email Routing รับเมล์เข้ามาแล้วส่งต่อ payload ไปยัง Cloudflare Worker เพื่อประมวลผล"
+          },
+          {
+            "step": "จัดเก็บสถานะ",
+            "detail": "Worker ตรวจสอบกฏ (Rule) แล้วจัดเก็บเนื้อหาเมล์ลง D1 Database หรือ R2 Bucket"
+          },
+          {
+            "step": "AI ทำการประมวลผล",
+            "detail": "AI Agent ดึงข้อมูลจากฐานข้อมูลผ่าน MCP เพื่อสรุปเนื้อหาหรือช่วยร่างคำตอบ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนภาษาที่รองรับ",
+            "value": "34 ภาษา",
+            "context": "ครอบคลุมการใช้งานทั่วโลก"
+          },
+          {
+            "metric": "โควต้าการส่งอีเมล Resend",
+            "value": "3,000 ฉบับ/เดือน",
+            "context": "เป็นโควต้าตามแผน Free Tier ของผู้ให้บริการ Resend"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Cloudflare Account (ที่ผูกโดเมนแล้ว), Node.js v18+, Wrangler CLI"
+          ],
+          "try_it_steps": [
+            "ลองรันด้วยโหมด Docker Compose ในเครื่องก่อนเพื่อดูโครงสร้าง Database Schema",
+            "ตรวจสอบไฟล์ drizzle.config.ts เพื่อดูว่าระบบ Mapping ข้อมูลลงฐานข้อมูลอย่างไร",
+            "ทดลองใช้ wrangler dev ในการรัน Cloudflare Worker เพื่อดู Log การรับส่งเมล์"
+          ],
+          "next_to_learn": [
+            "Cloudflare Workers lifecycle เพื่อเข้าใจการจัดการ Request/Response",
+            "MCP Protocol เพื่อเรียนรู้วิธีเชื่อม AI เข้ากับ Data ใน Local App"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "เบื่อไหมที่ต้องจ่ายค่า Google Workspace รายเดือน? วันนี้ขอแนะนำ Mailflare โปรเจกต์โอเพนซอร์สที่น่าสนใจมากสำหรับสาย Tech ที่อยากย้ายอีเมลมาไว้บน Cloudflare Workers ของตัวเองครับ 📧\n\nMailflare คือทางเลือก Self-hosted ที่รวมเอา Email, Calendar, Drive และ AI Agents เข้าไว้ด้วยกัน โดยใช้โครงสร้างพื้นฐาน Serverless ของ Cloudflare ทำให้เราลดต้นทุนไปได้เยอะมาก\n\nจุดเด่นที่น่าสนใจ:\n✅ รองรับการ Deploy ทั้ง Cloudflare, Vercel หรือจะรัน Docker เองในเครื่องก็ได้\n✅ มีระบบ AI Agent มาช่วยสรุปเมล์และจัดการตารางงาน\n✅ เก็บข้อมูลอีเมลด้วย D1 Database (SQL) และไฟล์ด้วย R2 (S3 compatible)\n✅ ประหยัดค่าส่งอีเมลโดยใช้ผ่าน Resend หรือ Amazon SES ได้\n\nสำหรับสาย Dev นี่คือโปรเจกต์ที่ศึกษาโค้ดสนุกมาก โดยเฉพาะวิธีการทำ Mail Pipeline บนระบบ Distributed\n\nใครอยากลองเปลี่ยนชีวิตมาใช้ระบบที่คุมเองได้ทั้งหมด ลองไปส่องกันครับ (แต่เตือนไว้ก่อนว่าต้องแม่นเรื่อง DNS/Config นะ!)\n\n📍 เข้าไปดูได้ที่: https://github.com/hieunc229/mailflare\n\n#Mailflare #SelfHosted #Cloudflare #TypeScript #OpenSource #DevThai"
+    },
+    {
+      "id": "1032459340",
+      "name": "OpenSpec",
+      "owner": "Fission-AI",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "stars": 75952,
+      "stars_today": 72,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "context-engineering",
+        "engineering",
+        "planning",
+        "prd",
+        "sdd",
+        "sdlc",
+        "spec",
+        "spec-driven-development",
+        "specification"
+      ],
+      "license": "MIT",
+      "open_issues": 220,
+      "one_liner": "OpenSpec คือเฟรมเวิร์กจัดการโปรเจกต์ที่ใช้ AI ช่วยร่าง Spec, ออกแบบงาน, และวางแผน Implementation ให้เป็นระบบก่อนเริ่มเขียนโค้ดจริง",
+      "problem_solved": "นักพัฒนามักกระโดดเข้าสู่การเขียนโค้ดโดยไม่มีเอกสารกำกับ ทำให้งานหลงทิศทางและควบคุมความซับซ้อนของฟีเจอร์ไม่ได้ การใช้ LLM ช่วยเขียนมักจะได้โค้ดที่ไม่มีโครงสร้างมาตรฐาน OpenSpec จึงเข้ามาบังคับให้ AI ต้องเขียนเอกสารประกอบ (Spec/Task/Design) ก่อนลงมือสร้างจริง",
+      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Jira หรือ Notion ตรงที่มันไม่ได้แยกจากตัวโค้ด แต่รวมอยู่ในรูปแบบ Markdown ที่ Git-friendly และคุยกับ Coding Agent ได้โดยตรง เหมาะกับ Solo dev ที่ต้องการความเป็นระเบียบโดยไม่ต้องสลับหน้าจอไปมา",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "สถานะโครงการยังมี Open Issues จำนวน 220 รายการ และฟีเจอร์สำคัญอย่าง 'Stores' ยังคงระบุชัดเจนว่าเป็นช่วง Beta",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นมาตรฐานกลางในการทำ Document Driven Development สำหรับรับงาน Freelance เพื่อให้ลูกค้าเห็น Roadmap ที่ AI ตรวจสอบความถูกต้องมาแล้ว",
+        "stack_synergy": "เข้าคู่ได้ดีที่สุดกับ VS Code, เครือข่ายของ LLM Agents (เช่น Claude Code, Cursor, หรือ GitHub Copilot) เพราะมันถูกออกแบบมาให้ AI อ่านและปรับปรุง Spec ได้โดยตรง"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "เปลี่ยนความคลุมเครือเป็นโครงสร้าง (Spec/Task) ที่ AI เข้าใจและจัดการได้",
+          "มี Workflow จบในตัวตั้งแต่สำรวจปัญหา (Explore) ไปจนถึงเก็บถาวรงาน (Archive)"
+        ],
+        "gotchas_and_traps": [
+          "การติดตั้งและ Config อาจมีจุกจิกเรื่อง Path และ Global/Local configuration",
+          "ต้องระวังเรื่อง 'AI Hallucination' ในขั้นตอนการวางแผนที่อาจสร้าง Task ที่ใช้งานไม่ได้จริงหาก Spec เริ่มต้นไม่ชัดพอ"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "curl -fsSL https://openspec.dev/cli/install.sh | sh",
+      "updated_at": "2026-11-29T02:16:25.083Z",
+      "first_seen_at": "2026-11-29T02:16:25.083Z",
+      "deep_dive_paragraphs": [
+        "OpenSpec เกิดมาเพื่อแก้ปัญหาคอขวดของการทำงานกับ AI ที่คนส่วนใหญ่ทำแค่ 'สั่ง' (Prompting) แล้ว 'รอ' โค้ด แต่ไม่เคยวางมาตรฐานไว้ล่วงหน้า ทำให้เมื่อโปรเจกต์โตขึ้น โค้ดจะกลายเป็นขยะที่ไม่มีใครอ่านออกและไม่มีแผนงานรองรับ OpenSpec จึงผลักดันแนวคิด 'Spec-driven Development' โดยใช้ AI เป็นเลขาส่วนตัวที่ช่วยเขียน Spec และ Task รายวัน",
+        "ตัวโครงสร้างไฟล์ภายในมีการจัดการผ่านโฟลเดอร์ openspec/ ที่เก็บเอกสารทั้ง proposal.md, design.md และ tasks.md ไว้ โดยใช้กลไก CLI Command (เช่น openspec-propose, openspec-apply-change) เป็นตัวสั่งการให้ Agent ทำงานกับไฟล์เหล่านี้ แทนที่จะให้มันแก้โค้ดตรงๆ ระบบนี้เปรียบเสมือนการสร้าง 'เข็มทิศ' ให้กับโปรเจกต์ เพื่อไม่ให้งานไหลไปตามการตัดสินใจสุ่มๆ ของ AI ในแต่ละวัน",
+        "หากคุณเป็น Solo dev ที่ชอบลองของใหม่ นี่คือเครื่องมือที่น่าสนใจมาก แต่ต้องยอมรับว่ามันเพิ่ม 'พิธีกรรม' ในการเขียนโปรแกรมเข้ามา หากคุณขี้เกียจเขียนเอกสารหรือเบื่อกับการต้องมานั่งตรวจทาน Plan ที่ AI เสนอ คุณอาจจะมองว่ามันเป็นภาระมากกว่าตัวช่วย แต่ถ้ามองในมุมการบริหารโปรเจกต์ระยะยาว นี่เป็นทักษะที่คุ้มค่าแก่การฝึก"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยนการพัฒนาแบบด้นสดให้เป็นการวางแผนเชิงเอกสารผ่าน CLI tool ที่ AI ใช้งานได้จริง",
+          "prerequisite_level": "เข้าใจพื้นฐาน Git และความคุ้นเคยกับการใช้งาน CLI รวมถึงหลักการทำงานของ LLM ในการ generate text",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่อยากยกระดับเวิร์กโฟลว์การเขียนโปรแกรมด้วย AI",
+          "context_lineage": "เป็นหนึ่งในเครื่องมือยุคใหม่ที่เน้นเรื่อง Context Engineering และ Agent-driven workflow"
+        },
+        "glossary": [
+          {
+            "term": "Spec-driven Development",
+            "meaning": "การเขียนโปรแกรมที่เริ่มจากเอกสารความต้องการก่อนเริ่มลงมือเขียนโค้ด",
+            "analogy": "เหมือนการมีพิมพ์เขียวบ้านก่อนจะเริ่มก่ออิฐถือปูน"
+          },
+          {
+            "term": "Brownfield",
+            "meaning": "โปรเจกต์เดิมที่มีโค้ดอยู่แล้วและกำลังถูกนำมาปรับปรุงหรือพัฒนาต่อ",
+            "analogy": "การรีโนเวทบ้านเก่าแทนการสร้างบ้านใหม่บนที่ดินเปล่า"
+          },
+          {
+            "term": "Stores",
+            "meaning": "แหล่งเก็บข้อมูล Spec กลางที่สามารถแชร์ข้ามหลาย Repository ได้",
+            "analogy": "ห้องสมุดกลางที่ทีมงานทุกคนสามารถดึงพิมพ์เขียวมาอ่านหรืออ้างอิงได้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Explore",
+            "detail": "AI วิเคราะห์ Source code ปัจจุบันเพื่อช่วยประเมินความซับซ้อนของฟีเจอร์ใหม่"
+          },
+          {
+            "step": "Propose",
+            "detail": "สร้างโฟลเดอร์เก็บ Spec (proposal, design, tasks) ตามโครงสร้างที่ AI วางไว้"
+          },
+          {
+            "step": "Apply",
+            "detail": "AI อ่าน Task ในโฟลเดอร์ที่สร้างไว้แล้วดำเนินการเขียนโค้ดให้ครบตามเช็คลิสต์"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Node.js version",
+            "value": "22.20.0 or higher",
+            "context": "ข้อกำหนดขั้นต่ำสำหรับรัน CLI บนเครื่อง"
+          },
+          {
+            "metric": "Open Issues",
+            "value": "220",
+            "context": "จำนวนบั๊กหรือฟีเจอร์ที่เปิดค้างไว้ ณ วันที่ตรวจสอบ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Node.js 22.20.0+",
+            "Git",
+            "Terminal (macOS/Linux หรือ PowerShell สำหรับ Windows)"
+          ],
+          "try_it_steps": [
+            "รัน `curl -fsSL https://openspec.dev/cli/install.sh | sh` เพื่อติดตั้ง CLI",
+            "เข้าไปในโปรเจกต์แล้วรัน `openspec init` เพื่อลองสร้างโฟลเดอร์มาตรฐาน",
+            "ใช้คำสั่ง `openspec-explore` เพื่อทดลองให้ AI ช่วยวางแผนงานฟีเจอร์ถัดไป"
+          ],
+          "next_to_learn": [
+            "Context Engineering: ศาสตร์การเตรียมข้อมูลให้ AI เข้าใจโปรเจกต์ได้แม่นยำขึ้น",
+            "Multi-agent loop: ศึกษาการทำงานของ AI ที่มีการตรวจทาน (Review) และแก้ไข (Fix) กันเอง"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่เหนื่อยกับการให้ AI เขียนโค้ดแบบสะเปะสะปะ แล้วสุดท้ายโค้ดพังหรือหลงทาง อยากชวนให้ลองดู 'OpenSpec' ครับ!\n\nโปรเจกต์นี้ไม่ได้มาในรูปแบบ SaaS หรูหรา แต่เป็น CLI framework ที่ช่วยเปลี่ยนวิธีพัฒนาโปรเจกต์จากการ 'ด้นสด' ให้กลายเป็น 'Spec-driven development' ด้วยการใช้ AI ช่วยวางแผน\n\nจุดเด่นที่น่าสนใจ:\n✅ วางแผนก่อนเขียน: AI จะช่วยร่าง Spec, Design และ Tasks ให้ก่อนเริ่มเขียนโค้ดจริง\n✅ Workflow ชัดเจน: มีระบบจัดการตั้งแต่สำรวจ (Explore) เสนอไอเดีย (Propose) ไปจนถึงบันทึกงาน (Archive)\n✅ ไม่ทิ้งเอกสาร: ผลลัพธ์ที่ได้อยู่ในรูปแบบ Markdown ที่ Git เก็บประวัติได้ ทำให้ทุกอย่างรวมอยู่ในที่เดียว\n\nเหมาะมากสำหรับ Dev ที่ต้องการความเป็นระบบในโปรเจกต์ส่วนตัว หรือใครที่อยากคุม AI ไม่ให้มั่วโค้ดเกินไป ต้องลองครับ\n\nรายละเอียดเพิ่มเติมดูได้ที่: https://github.com/Fission-AI/OpenSpec\n\n#OpenSpec #AI #DeveloperTools #SpecDrivenDevelopment #CodingAgents #SoftwareEngineering"
+    },
+    {
+      "id": "572984571",
+      "name": "twenty",
+      "owner": "twentyhq",
+      "url": "https://github.com/twentyhq/twenty",
+      "stars": 61620,
+      "stars_today": 61,
+      "language": "TypeScript",
+      "topics": [
+        "crm",
+        "crm-system",
+        "customer",
+        "good-first-issue",
+        "graphql",
+        "hacktoberfest",
+        "javascript",
+        "marketing",
+        "monorepo",
+        "nestjs",
+        "open-source",
+        "postgresql",
+        "react",
+        "reactjs",
+        "sales",
+        "typescript",
+        "web"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 134,
+      "one_liner": "Twenty คือระบบ CRM แบบ Open-Source ที่เน้นแนวคิด Build-as-Code ช่วยให้ทีมพัฒนาสามารถกำหนด Schema และ Workflow ได้เองผ่าน TypeScript",
+      "problem_solved": "CRM สำเร็จรูปทั่วไปมักแก้ไขโครงสร้างข้อมูลได้ยากและไม่สามารถ Version Control ได้เหมือนโค้ดปกติ ระบบนี้จึงแก้ปัญหาด้วยการเปลี่ยน Object definition ให้เป็น Code ที่แก้ไขและ Deploy ผ่าน CLI ได้ทันที ลดคอขวดในการปรับแต่ง CRM ให้เข้ากับธุรกิจเฉพาะทาง",
+      "alternative_comparison": "ต่างจาก Salesforce ที่เป็น SaaS ปิดตาย หรือ CRM สำเร็จรูปทั่วไปตรงที่ Twenty เน้น Developer-first และ Infrastructure-as-code มากกว่า ถ้าคุณต้องการ CRM ที่ปรับแต่งโครงสร้างข้อมูลได้ละเอียดเหมือน Database schema และอยากเก็บการตั้งค่าลง Git ให้ใช้ Twenty หากต้องการระบบที่ไม่ต้องแตะโค้ดเลยให้ใช้ตัวเลือกอื่น",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีฟีเจอร์ครบถ้วนและโครงสร้างที่ชัดเจน แต่การที่ยังมี PR เกี่ยวกับการเปลี่ยนสถาปัตยกรรมภายใน (เช่น การยกเลิก hidden agents) และสถานะ Issues ยังคงมีการพัฒนาฟีเจอร์สำคัญอยู่ต่อเนื่องบ่งบอกว่ายังอยู่ในช่วงขยับขยาย",
+      "ai_opportunity": {
+        "monetization_idea": "สร้างโมดูล Agent พิเศษสำหรับกลุ่มลูกค้า Niche เช่น CRM สำหรับนายหน้าอสังหาที่ต้องการ AI ดึงข้อมูลจากเอกสารเข้าสู่ Object ที่กำหนดเอง",
+        "stack_synergy": "ใช้คู่กับ LLM API เพื่อจัดการงานอัตโนมัติผ่าน workflow steps โดยใช้ TypeScript SDK ในการเขียน Logic ที่ผูกกับ Database ของ Twenty โดยตรง"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "สามารถนิยาม Data Model เป็น TypeScript และจัดการเวอร์ชันผ่าน Git ได้",
+          "มีเครื่องมือ CLI ที่เอื้อต่อ Developer Workflow และการทำ Local development"
+        ],
+        "gotchas_and_traps": [
+          "ความซับซ้อนในการ Setup ตนเอง (Self-hosting) อาจสูงสำหรับคนที่ไม่มีพื้นฐาน Docker Compose",
+          "การเปลี่ยนแปลงโครงสร้างภายใน (Breaking Changes) อาจเกิดขึ้นบ่อยเนื่องจากโปรเจกต์ยังไม่ถึงระดับ Stable เต็มตัว"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "npm install -g twenty && twenty app init my-app",
+      "updated_at": "2026-11-29T02:16:36.437Z",
+      "first_seen_at": "2026-11-29T02:16:36.437Z",
+      "deep_dive_paragraphs": [
+        "ความเจ็บปวดจริงที่ Twenty เข้ามาแก้ไขคือการที่ CRM ในยุคปัจจุบันกลายเป็น 'Silo' ของข้อมูลที่ไม่สามารถเชื่อมต่อกับกระบวนการทำงานของนักพัฒนาได้ การตั้งค่า Salesforce หรือ CRM อื่นๆ มักต้องผ่าน UI กดคลิกหลายขั้นตอน ซึ่งไม่มีการทำ Version Control ทำให้เมื่อธุรกิจโตขึ้น การจัดการความเปลี่ยนแปลงของ Schema กลายเป็นฝันร้าย Twenty จึงแก้คอขวดนี้โดยให้ Developer สามารถมอง CRM เป็นแอปพลิเคชันหนึ่งที่จัดการได้ด้วย Code",
+        "ข้างใน Twenty ถูกออกแบบให้เป็น Monorepo โดยใช้เครื่องมืออย่าง Nx และเขียนด้วย TypeScript เป็นหลัก โครงสร้างโค้ดมีการแยกส่วนของ Frontend (React) และ Backend (NestJS) อย่างชัดเจน กลไกหลักคือการใช้ `twenty-sdk` ในการประกาศ Schema (Object, Fields) ซึ่งระบบจะนำไปสร้างเป็น Database Schema และ API ให้โดยอัตโนมัติ นอกจากนี้ยังมีการจัดการ 'Agents' ซึ่งเปรียบเสมือน Automation Engine ที่รันอยู่บนโครงสร้าง workflow เดิมเพื่อตอบสนองต่อ Event ต่างๆ ในระบบ",
+        "ในแง่ของ Engineering Verdict, Twenty เหมาะมากสำหรับทีมที่ต้องการ CRM ที่เป็น 'Infrastructure' ของบริษัท ไม่ใช่แค่ซอฟต์แวร์สำเร็จรูป ถ้าคุณชอบความท้าทายในการจัดการ Infrastructure เองและต้องการความยืดหยุ่นระดับสูงในการทำ Custom CRM โปรเจกต์นี้คุ้มค่าที่จะอ่านโค้ดและศึกษา Architecture ของมัน อย่างไรก็ตาม ก่อนนำไปใช้ระดับ Production ต้องพิจารณาเรื่อง Maintenance Cost และการที่โปรเจกต์ยังคงมีการเปลี่ยนแปลงโครงสร้างระดับ API บ่อยครั้ง"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยน CRM ให้กลายเป็น Code ที่นักพัฒนาสามารถควบคุม, ทดสอบ และ Deploy ได้เหมือนแอปทั่วไป",
+          "prerequisite_level": "เข้าใจ TypeScript, NestJS/Node.js, และมีประสบการณ์ใช้งาน Docker",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจงานฝั่ง System Integration และการสร้าง Open-source CRM จากศูนย์",
+          "context_lineage": "เป็นทางเลือก Open-source ที่มาตอบโจทย์แทนที่ Salesforce หรือ Pipedrive ในแง่ของ Developer Experience"
+        },
+        "glossary": [
+          {
+            "term": "Schema-as-Code",
+            "meaning": "การนิยามโครงสร้างฐานข้อมูลผ่านโค้ดแทนการกดคลิกบน GUI",
+            "analogy": "เหมือนการใช้ Prisma schema แต่เปลี่ยนจาก Database table เป็น CRM Object"
+          },
+          {
+            "term": "Monorepo",
+            "meaning": "รูปแบบการจัดการโค้ดหลายๆ ส่วนไว้ใน Repository เดียวกัน",
+            "analogy": "เหมือนรวมบ้านทุกหลังในซอยมาไว้ในพื้นที่โครงการเดียวกันเพื่อให้จัดการระบบประปาและไฟฟ้าได้ง่ายขึ้น"
+          },
+          {
+            "term": "Agent",
+            "meaning": "หน่วยงานในระบบที่ทำหน้าที่ประมวลผล Logic หรือ AI workflows",
+            "analogy": "เหมือนเลขาส่วนตัวที่คอยทำภารกิจตามลำดับที่คุณสั่งไว้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Scaffolding",
+            "detail": "ใช้ CLI สร้างโปรเจกต์ใหม่ที่มาพร้อมกับโครงสร้างโฟลเดอร์สำหรับจัดการ Object และ Workflow"
+          },
+          {
+            "step": "Schema Definition",
+            "detail": "เขียนโค้ด TypeScript โดยใช้ `defineObject` เพื่อนิยาม Field และประเภทข้อมูล"
+          },
+          {
+            "step": "Deployment/Sync",
+            "detail": "สั่ง Sync โค้ดที่เขียนไว้ไปยัง Workspace เพื่อให้ระบบปรับโครงสร้างฐานข้อมูลให้ตรงกับที่เขียนไว้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวน Stars",
+            "value": "61620",
+            "context": "เป็นฐานความนิยมที่สูงมากใน GitHub"
+          },
+          {
+            "metric": "Open Issues",
+            "value": "134",
+            "context": "จำนวนปัญหาที่เปิดอยู่ ณ ปัจจุบัน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Node.js (แนะนำให้ใช้ตาม .nvmrc), Docker, Yarn"
+          ],
+          "try_it_steps": [
+            "รันคำสั่ง `npm install -g twenty` เพื่อเตรียมเครื่องมือจัดการ",
+            "ใช้คำสั่ง `twenty app init my-app` เพื่อลอง scaffold โครงสร้างเบื้องต้น",
+            "เข้าไปดูที่โฟลเดอร์ `packages` ใน Repo เพื่อศึกษาสถาปัตยกรรมของตัว Framework เอง"
+          ],
+          "next_to_learn": [
+            "GraphQL (เนื่องจากระบบใช้ GraphQL ในการดึงและจัดการข้อมูล)",
+            "Database Migrations ในบริบทของ TypeScript เพื่อให้เข้าใจว่า CRM จัดการ Schema เปลี่ยนไปอย่างไร"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ลองดูโปรเจกต์ CRM ที่น่าสนใจที่สุดในตอนนี้สำหรับชาว Dev: Twenty 🚀\n\nใครที่เบื่อกับการตั้งค่า CRM แบบกดคลิก หรือการที่ข้อมูลกระจัดกระจายแล้วจัดการผ่าน Version Control ไม่ได้ ต้องดูโปรเจกต์นี้เลย Twenty คือ Open-source CRM ที่ให้เรานิยาม Objects, Fields และ Logic ต่างๆ ได้ด้วย 'TypeScript' ตรงๆ เหมือนเขียน App ปกติ\n\nทำไมมันถึงน่าสนใจสำหรับสาย Dev?\n✅ Schema-as-Code: เปลี่ยน CRM ให้เป็น Code ปรับแต่งได้ตามต้องการ\n✅ Version Control: จัดการทุกอย่างบน Git ได้\n✅ Extensibility: สร้าง Workflow และ Agent ของตัวเองเพื่อรันงานอัตโนมัติ\n\nเหมาะมากสำหรับทีมที่ต้องการสร้าง CRM เฉพาะทาง หรือนักพัฒนาที่อยากเข้าใจการสร้าง Platform/Tooling จริงๆ ใครอยากลองเล่นแนะนำให้เริ่มจาก CLI ที่เขามีให้เลยครับ\n\nพิกัด: https://github.com/twentyhq/twenty\n\n#Twenty #CRM #OpenSource #TypeScript #DevTools #DeveloperExperience"
+    },
+    {
+      "id": "1314510108",
+      "name": "LoopForge",
+      "owner": "Tencent",
+      "url": "https://github.com/Tencent/LoopForge",
+      "stars": 6137,
+      "stars_today": 49,
+      "language": "Go",
+      "topics": [
+        "agent-orchestration",
+        "agentic-workflow",
+        "ai-agents",
+        "ai-coding",
+        "claude-code",
+        "code-review",
+        "codebuddy",
+        "codex",
+        "coding-agents",
+        "cursor",
+        "developer-tools",
+        "human-on-the-loop",
+        "llm",
+        "mcp",
+        "multi-agent",
+        "sdlc",
+        "self-hosted",
+        "sop",
+        "workflow-automation",
+        "workflow-engine"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 506,
+      "one_liner": "แพลตฟอร์ม Self-hosted สำหรับจัดการ Workflow ของ AI Agent ในการเขียนโปรแกรม ตั้งแต่รับ Requirement จนถึงการ Merge Code เข้า Repository จริง",
+      "problem_solved": "นักพัฒนาทั่วไปมักเจอสถานการณ์ที่ AI สั่งงานไปแล้วได้ผลลัพธ์ไม่ซ้ำกัน หรือลืมทำตามขั้นตอน Testing/Review ที่ควรจะเป็น ทำให้ยากต่อการใช้งานจริงในทีม สิ่งนี้แก้ปัญหาด้วยการสร้างระบบ 'LOOP' หรือ Workflow ที่กำหนดขั้นตอนการทำงาน (SOP) ไว้ชัดเจน พร้อม Human-in-the-loop เพื่อการตรวจรับงานก่อน Ship",
+      "alternative_comparison": "ต่างจาก Cursor หรือ Claude Code ตรงที่ตัวเหล่านั้นเป็น Agent เดี่ยวๆ เน้น Chat ใน IDE แต่ LoopForge เป็น Orchestration Platform ที่ออกแบบมาให้รันเป็นทีม Agent บน Infrastructure ของเราเอง เน้นความเป็นระเบียบและซ้ำได้ (Repeatable)",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issue คงค้างกว่า 500 รายการ รวมถึงมีการแก้ไขเรื่องการจัดการ State และ Workflow อยู่บ่อยครั้ง การใช้งานในระดับ Production จึงยังมีความเสี่ยงสูง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นมาตรฐานกลางในการทำ Automate Code Review หรือใช้ใน CI/CD Pipeline เพื่อให้ AI ตรวจสอบโค้ดตามมาตรฐานของบริษัทก่อนเข้าสู่กระบวนการ Review ของมนุษย์",
+        "stack_synergy": "เข้าคู่กับ Docker สำหรับการทำ Isolated Environment และรองรับ CLI ของ Coding Agent หลากหลายค่าย ช่วยให้เราสลับ Model หรือ Agent ได้โดยไม่ติด Lock-in"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการเชื่อมต่อกับ AI Coding Agent หลากหลาย CLI ในตลาด",
+          "มีระบบ Human-gate ที่บังคับให้คนต้องเข้ามาตรวจสอบขั้นตอนสำคัญก่อนไปต่อ"
+        ],
+        "gotchas_and_traps": [
+          "ระบบมีการจัดการ State ที่ซับซ้อน ปัญหาเรื่องการ Reclaim Workspace หรือการเก็บ Checkpoint อาจทำให้งานค้างได้",
+          "ต้องใช้ทรัพยากรเครื่องพอสมควรเพราะรันเป็น Docker Sandbox และมี Service Database/Platform แยกต่างหาก"
+        ],
+        "hype_vs_reality": 6
+      },
+      "quick_start": "git clone https://github.com/Tencent/LoopForge.git && cd LoopForge && ./start.sh",
+      "updated_at": "2026-11-29T02:16:50.270Z",
+      "first_seen_at": "2026-11-29T02:16:50.270Z",
+      "deep_dive_paragraphs": [
+        "ในโลกที่ใครๆ ก็ใช้ AI ช่วยเขียนโค้ด ปัญหาที่ใหญ่ที่สุดไม่ใช่การเขียนโค้ดให้เสร็จ แต่มันคือการทำให้โค้ดที่เขียนมีมาตรฐานและตรวจสอบได้ การรัน Agent ครั้งเดียวแล้วได้ผลลัพธ์ต่างกันในทุกครั้งเป็นอุปสรรคสำคัญในการทำงานเป็นทีม LoopForge เข้ามาแก้คอขวดนี้ด้วยการสร้างสิ่งที่เรียกว่า 'LOOP' ซึ่งเปรียบเสมือนระบบ SOP (Standard Operating Procedure) ให้ AI เดินตาม",
+        "โครงสร้างภายในถูกออกแบบให้เป็น Agent-orchestration platform ที่รันบน Docker sandbox โดยแบ่งงานเป็น Node ต่างๆ เช่น สเต็ปการวางแผน การเขียนโค้ด การรีวิว และการทำ Testing ข้อมูลการทำงานทั้งหมดจะถูกบันทึกไว้ ทำให้เราสามารถตรวจสอบ (Trace) ย้อนหลังได้ว่า Agent ทำอะไรไปบ้าง และถ้าเกิดพังระหว่างทาง เราสามารถสั่ง Retry จากขั้นตอนเดิมได้ทันทีโดยไม่ต้องเริ่มใหม่ทั้งหมด",
+        "ถ้ามองในมุมของนักพัฒนาที่ต้องการทำโปรเจกต์เอง หรือต้องการสร้างมาตรฐานในทีม LoopForge เป็นโปรเจกต์ที่น่าศึกษามากในเชิงของสถาปัตยกรรม Workflow Engine แต่อย่างไรก็ตาม ด้วยจำนวน Issue ที่ยังค้างอยู่จำนวนมาก ต้องยอมรับว่ามันยังไม่พร้อมใช้งานในสเกลใหญ่แบบ 'ติดตั้งแล้วจบ' ต้องอาศัยการปรับจูน (Fine-tuning) และทำความเข้าใจกลไกการสื่อสารระหว่าง Agent ที่อาจมีบั๊กเกิดขึ้นได้"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยนการทำงานของ AI Agent จาก 'แชทแล้วจด' ให้กลายเป็น 'กระบวนการทำงานที่ทำซ้ำได้และเชื่อถือได้'",
+          "prerequisite_level": "เข้าใจการใช้งาน Docker/Docker Compose พื้นฐาน และมีความเข้าใจแนวคิดเรื่อง LLM Agent หรือ workflow automation เบื้องต้น",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจการทำ Workflow Automation หรือ Agentic Architecture",
+          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของเครื่องมือประเภท AI Software Development Life Cycle (SDLC) ที่พยายามแก้ปัญหา 'การควบคุม Agent'"
+        },
+        "glossary": [
+          {
+            "term": "LOOP",
+            "meaning": "workflow การส่งงานของ AI ที่กำหนดสเต็ปไว้ตายตัว",
+            "analogy": "เหมือนกับตารางงานของพนักงานที่ระบุว่าต้องทำอะไรก่อนหลัง"
+          },
+          {
+            "term": "Human-gate",
+            "meaning": "จุดที่ระบบหยุดรอให้มนุษย์เข้ามาตรวจสอบหรืออนุมัติงานก่อนทำสเต็ปถัดไป",
+            "analogy": "ด่านตรวจเช็คเอกสารก่อนอนุมัติจ่ายเงิน"
+          },
+          {
+            "term": "MCP",
+            "meaning": "Model Context Protocol โปรโตคอลมาตรฐานที่ใช้เชื่อมต่อ AI กับข้อมูลภายนอก",
+            "analogy": "เหมือนปลั๊กไฟมาตรฐานที่เสียบกับอุปกรณ์อะไรก็ได้ที่เป็นมาตรฐานเดียวกัน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Workspace Setup",
+            "detail": "ระบบทำการ Spin-up Docker sandbox ขึ้นมาโดยมีการ clone repo ของคุณเข้าไปเพื่อสร้างสภาพแวดล้อมที่สะอาด"
+          },
+          {
+            "step": "Task Delegation",
+            "detail": "ระบบจะแบ่งงานตาม Role ที่กำหนดไว้ เช่น Planning, Coding, Testing โดยแต่ละ Role จะมี Prompt และเครื่องมือ (Tools) เฉพาะตัว"
+          },
+          {
+            "step": "Workflow Execution",
+            "detail": "Engine รันแต่ละ Node ของ LOOP ตามลำดับที่วางไว้ มีการตรวจสอบ Human-gate ก่อนที่จะปล่อยให้ Agent ทำงานในขั้นตอนที่ส่งผลต่อโค้ดจริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวน Coding Agent CLI ที่รองรับ",
+            "value": "10",
+            "context": "มีตัวอย่างเช่น CodeBuddy, Codex, Claude Code, Cursor CLI, DeepSeek Harness เป็นต้น"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Docker และ Docker Compose",
+            "Python 3.x",
+            "API Key ของ LLM ที่ต้องการใช้งาน"
+          ],
+          "try_it_steps": [
+            "Clone repo และรัน ./start.sh เพื่อเริ่มต้นระบบและจัดการ dependencies พื้นฐาน",
+            "ตั้งค่า API Keys ในหน้า Dashboard เพื่อให้ Agent สามารถเรียกใช้โมเดลได้",
+            "ลองสร้าง Requirement ง่ายๆ ใน Chatbot และสังเกตการทำงานในโหมด @ เพื่อดูการเรียกใช้ Role ต่างๆ"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง MCP (Model Context Protocol) เพื่อทำความเข้าใจการเชื่อมต่อ Tool อื่นๆ เข้ากับ Agent",
+            "ศึกษาแนวทางการเขียน Prompt สำหรับ Agent Role เพื่อให้ควบคุม Workflow ได้แม่นยำขึ้น"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครกำลังเบื่อกับการที่ AI Coding Assistant ตอบไม่เหมือนเดิม หรือสั่งให้ทำอะไรทีละสเต็ปแล้วหลุดโฟกัสบ้าง? 🤖\n\nวันนี้พามาส่อง Tencent/LoopForge เครื่องมือที่พยายามแก้ปัญหา 'การควบคุม AI' ในงาน Coding ให้กลายเป็นระบบที่ Repeatable ได้จริง! \n\nทำไมมันถึงน่าสนใจ?\n✅ เป็นระบบ Self-hosted รันบน Docker Sandbox ของเราเอง\n✅ มีระบบ 'LOOP' หรือการตั้งค่าขั้นตอนทำงาน (SOP) ชัดเจน จะให้ AI ทำงานขั้นตอนไหนก่อน-หลัง หรือต้องหยุดรอคนมา Approve ก็ทำได้\n✅ รองรับ AI CLI ดังๆ เพียบ เช่น Claude Code, Cursor CLI, หรือ DeepSeek Harness\n\nเหมาะมากสำหรับใครที่อยากเปลี่ยนการทำงานด้วย AI จาก 'แชทเล่นๆ' ให้กลายเป็น Workflow ที่มาตรฐานสูงขึ้น\n\n⚠️ ข้อควรระวัง: โปรเจกต์ยังอยู่ในช่วง Experimental มีบั๊กให้แก้เยอะพอสมควร และต้องใช้เวลาศึกษาระบบ Workspace/Docker ของเขาพอสมควรครับ\n\nลองไปดูโค้ดกันได้ที่: https://github.com/Tencent/LoopForge\n\n#LoopForge #AI #CodingAgents #SoftwareEngineering #DeveloperTools #LLM #Automation"
+    },
+    {
+      "id": "913030762",
+      "name": "pentagi",
+      "owner": "vxcontrol",
+      "url": "https://github.com/vxcontrol/pentagi",
+      "stars": 35226,
+      "stars_today": 48,
+      "language": "Go",
+      "topics": [
+        "ai-agents",
+        "ai-security-tool",
+        "anthropic",
+        "autonomous-agents",
+        "golang",
+        "gpt",
+        "graphql",
+        "multi-agent-system",
+        "offensive-security",
+        "open-source",
+        "openai",
+        "penetration-testing",
+        "penetration-testing-tools",
+        "react",
+        "security-automation",
+        "security-testing",
+        "security-tools",
+        "self-hosted"
+      ],
+      "license": "MIT",
+      "open_issues": 81,
+      "one_liner": "PentAGI คือระบบ Multi-agent ที่เป็น Open-source และ Self-hosted สำหรับทำ Penetration Testing แบบอัตโนมัติ โดยมี Sandbox แยกส่วนให้ใช้งานได้อย่างปลอดภัย",
+      "problem_solved": "นักทดสอบเจาะระบบต้องเสียเวลาจัดการเครื่องมือ Manual จำนวนมากและลำดับขั้นตอนที่ซับซ้อนด้วยตนเอง PentAGI เข้ามาแก้คอขวดนี้ด้วยการสร้าง AI Agent ที่วางแผนและเรียกใช้งานเครื่องมืออย่าง nmap หรือ sqlmap ได้โดยตรง ระบบใช้ Docker ในการทำ Sandbox เพื่อแยกการทำงานออกจาก Host ป้องกันผลกระทบระหว่างการทดสอบ ช่วยให้การทำ Automation สำหรับ Security Task เป็นมาตรฐานเดียวกันมากขึ้น",
+      "alternative_comparison": "หากเทียบกับ Metasploit หรือเครื่องมือ Manual ทั่วไป PentAGI เน้นที่การทำ Autonomous Pipeline บน AI หากเทียบกับ Framework Agent อื่นๆ เช่น AutoGPT ตัวนี้ถูกออกแบบมาเพื่อ Security Domain โดยเฉพาะ มีการเชื่อมต่อกับฐานข้อมูลอย่าง pgvector และรองรับโครงสร้าง Knowledge Graph ผ่าน Neo4j ซึ่งเหมาะกับงานที่ต้องการความสัมพันธ์ของข้อมูลสูง",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issue เปิดอยู่จำนวนมากและการพัฒนาฟีเจอร์สำคัญอย่างต่อเนื่อง (เช่น การเพิ่ม Provider และการปรับปรุง API Layer) บ่งชี้ว่าเป็นโปรเจกต์ที่อยู่ในช่วงเร่งการเติบโตและปรับจูนระบบให้เสถียร",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นเครื่องมือทำ Security Audit อัตโนมัติให้โปรเจกต์ขนาดเล็กของลูกค้า หรือใช้เป็นเครื่องมือทำ CTF (Capture The Flag) เพื่อฝึกฝนทักษะตนเอง",
+        "stack_synergy": "Go (Backend), Docker (Runtime Sandbox), PostgreSQL/pgvector (Long-term memory), Neo4j (Knowledge Graph), และ LLM API หลากหลายเจ้า"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "สถาปัตยกรรมเน้นความปลอดภัยด้วยการแยก Sandbox ผ่าน Docker",
+          "รองรับ LLM หลายค่ายและมีความยืดหยุ่นสูงในการ Config ผ่านทาง API"
+        ],
+        "gotchas_and_traps": [
+          "ความสามารถของ AI ในการตัดสินใจยังคงต้องมีการ Monitor เสมอ ไม่สามารถไว้ใจให้ทำงานแบบ 100% โดยไม่มีคนดูได้",
+          "ต้องบริหารจัดการ Infrastructure เอง (Docker, Database, Network) ซึ่งเพิ่มภาระในการดูแลระบบ"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "docker-compose up -d",
+      "updated_at": "2026-11-29T02:17:01.731Z",
+      "first_seen_at": "2026-11-29T02:17:01.731Z",
+      "deep_dive_paragraphs": [
+        "ในแวดวง Security การทำ Penetration Testing มักติดปัญหาเรื่อง 'Human Bottleneck' ที่ต้องอาศัยผู้เชี่ยวชาญมานั่งรันคำสั่งทีละขั้นตอน PentAGI เข้ามาแก้ปัญหานี้ด้วยแนวคิด Agentic Workflow โดยใช้ LLM เป็นตัววางแผน (Planner) และสั่งให้เครื่องมืออย่าง nmap หรือ Metasploit ทำงานในสภาพแวดล้อมที่จำลองไว้ ทำให้การทดสอบระบบมีความสม่ำเสมอและลด Human Error ในช่วงการทำ Reconnaissance",
+        "โครงสร้างของระบบแบ่งเป็นส่วน Backend ที่เขียนด้วย Go เพื่อจัดการงานที่หนักหน่วงและการสื่อสารกับ LLM ผ่าน GraphQL/REST API โดยมีการนำ Docker มาครอบทุก Action ของ Agent เพื่อป้องกันไม่ให้โค้ดที่รันจากเครื่องมือโจมตีหลุดออกมาทำลายเครื่อง Host นอกจากนี้ยังมีส่วนของ Memory Management ที่ใช้ pgvector ใน PostgreSQL เพื่อบันทึกผลลัพธ์และสิ่งที่เรียนรู้ ทำให้ Agent ไม่ต้องเริ่มนับหนึ่งใหม่ทุกครั้งที่รันงาน",
+        "ในแง่การใช้งานจริง ตัวโปรเจกต์นี้คุ้มค่ามากสำหรับการศึกษา 'Agentic Security Architecture' แต่สำหรับการเอาไปใช้ในงาน Production จริงจัง ยังต้องระวังเรื่อง 'Hallucination' ของ AI ที่อาจจะรันคำสั่งไม่ถูกต้องหรือเกิดผลลัพธ์ไม่พึงประสงค์กับเป้าหมาย ข้อแนะนำคือให้ศึกษาโค้ดในส่วนของ Tool Integration และวิธีการคุม Scope ใน Docker ก่อนเริ่มใช้งานจริงเสมอ"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ใช้ AI Agent ในการทำ Penetration Testing ภายใต้การควบคุมของ Docker Sandbox",
+          "prerequisite_level": "เข้าใจพื้นฐาน Docker, โครงสร้างระบบ Network, และเคยใช้งาน LLM API เบื้องต้น",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจงานด้าน AI Security และอยากเห็นการทำ Toolchain Automation จริงๆ",
+          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของเครื่องมือ Security AI ที่พัฒนาต่อยอดมาจากแนวคิด Autonomous Agent และ Offensive Security Tooling"
+        },
+        "glossary": [
+          {
+            "term": "pgvector",
+            "meaning": "ส่วนเสริมของ PostgreSQL ที่เก็บข้อมูลในรูปแบบ Vector เพื่อให้ AI ค้นหาความสัมพันธ์ของข้อมูลได้",
+            "analogy": "เหมือนสมุดจดบันทึกที่ทำให้คอมพิวเตอร์เข้าใจบริบทและเนื้อหาที่คล้ายคลึงกันได้มากกว่าแค่คำค้นหาปกติ"
+          },
+          {
+            "term": "Knowledge Graph",
+            "meaning": "การเก็บข้อมูลโดยเน้นความสัมพันธ์ระหว่าง Object เช่น โฮสต์นี้เชื่อมต่อกับพอร์ตไหน",
+            "analogy": "เหมือนแผนผังเครือข่ายความสัมพันธ์ที่บอกว่าใครเป็นเพื่อนใครและทำอะไรกันบ้าง"
+          },
+          {
+            "term": "Sandbox",
+            "meaning": "สภาพแวดล้อมที่จำลองแยกออกมาจากระบบหลัก เพื่อให้ลองรันคำสั่งอันตรายได้โดยไม่กระทบเครื่องจริง",
+            "analogy": "เหมือนห้องแล็บนิรภัยที่มีประตูกันระเบิดปิดล็อคไว้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "รับคำสั่งจากผู้ใช้",
+            "detail": "ผู้ใช้ระบุเป้าหมาย (Target) และสิ่งที่ต้องการหา (Goal) ผ่าน Web Interface"
+          },
+          {
+            "step": "Agent วางแผน",
+            "detail": "LLM วิเคราะห์และเลือกเครื่องมือจากคลัง (เช่น nmap) แล้วสร้างแผนขั้นตอนการทำงานออกมา"
+          },
+          {
+            "step": "รันใน Docker Sandbox",
+            "detail": "ระบบส่งคำสั่งไปทำงานใน Docker Container ที่จำกัดสิทธิ์ เพื่อความปลอดภัยและเก็บผลลัพธ์เข้าฐานข้อมูล"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนเครื่องมือที่รองรับในตัว",
+            "value": "20+",
+            "context": "เครื่องมือระดับมืออาชีพเช่น nmap, metasploit, sqlmap"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Docker และ Docker Compose ติดตั้งในเครื่อง",
+            "API Key สำหรับผู้ให้บริการ LLM (เช่น OpenAI, Anthropic หรือ Ollama)"
+          ],
+          "try_it_steps": [
+            "Clone repository จาก GitHub ลงเครื่องเพื่อสำรวจโครงสร้างไฟล์",
+            "ใช้ Docker Compose ที่มีมาให้เพื่อทดสอบรัน Service พื้นฐาน",
+            "ศึกษาไฟล์ในโฟลเดอร์ examples เพื่อดูรูปแบบการตั้งค่า Prompt ให้กับ Agent"
+          ],
+          "next_to_learn": [
+            "LangChain หรือ LangGraph สำหรับทำความเข้าใจการเชื่อมต่อ Workflow ของ Agent",
+            "Neo4j Query Language สำหรับจัดการข้อมูล Knowledge Graph ที่ใช้เก็บผลการทดสอบ"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สาย Security และ AI ต้องดู! PentAGI เครื่องมือ Open-source ที่เปลี่ยนงาน Penetration Testing ให้กลายเป็นระบบอัตโนมัติด้วย Multi-agent System 🛡️\n\nสิ่งที่ PentAGI ต่างจากเครื่องมืออื่นคือการออกแบบมาเพื่อ 'Autonomous' โดยใช้ LLM วางแผนและรันคำสั่งผ่านเครื่องมือมาตรฐานอย่าง nmap, Metasploit และ sqlmap ภายใน Docker Sandbox เพื่อความปลอดภัยสูงสุดของระบบเราเอง\n\nทำไมโปรเจกต์นี้ถึงน่าสนใจ?\n✅ รองรับเครื่องมือระดับ Professional มากกว่า 20 รายการ\n✅ รองรับ LLM หลากหลายเจ้า ตั้งแต่ OpenAI, Anthropic ยัน Local model ผ่าน Ollama\n✅ มี Memory System ช่วยเก็บผลลัพธ์ผ่าน pgvector และ Knowledge Graph\n✅ สถาปัตยกรรมมีความชัดเจนในการแยกส่วนรัน (Sandbox)\n\nเหมาะมากสำหรับใครที่กำลังศึกษาเรื่อง AI Agents และอยากนำไปประยุกต์ใช้ในงาน Security หรือทำ CTF ส่วนตัวครับ ใครสนใจลองเข้าไปดูโค้ดและทดสอบได้ใน GitHub เลย\n\n#PentAGI #AISecurity #Pentest #AutonomousAgents #OpenSource #GoLang #CyberSecurity"
+    }
+  ],
+  "yesterday": [
+    {
       "id": "1133141258",
       "name": "opensre",
       "owner": "Tracer-Cloud",
@@ -1410,1422 +2818,6 @@
       "facebook_post": "ใครใช้ Claude Code หรือ Cursor แล้วเจอปัญหา AI งงเวลาโปรเจกต์เริ่มใหญ่ขึ้น ลองหันมาดูตัวนี้ครับ: CodeGraph! 🚀\n\nCodeGraph คือเครื่องมือที่มาช่วยสร้าง 'แผนที่ทางความคิด' ให้กับ AI Agent โดยมันจะวิเคราะห์โค้ดเรา (ผ่าน Rust-powered kernel ที่เร็วมาก) แล้วสร้างเป็น Semantic Graph ทำให้ AI รู้ว่าไฟล์ไหนสัมพันธ์กับไฟล์ไหน ไม่ใช่แค่การอ่านไฟล์สุ่มๆ เหมือนแต่ก่อนครับ\n\nจุดเด่นที่น่าสนใจ:\n✅ ทำงานแบบ 100% Local ปลอดภัยหายห่วง\n✅ รองรับ Agent ยอดฮิตอย่าง Claude, Cursor, และอื่นๆ เพียบ\n✅ ใช้ Tree-sitter วิเคราะห์โค้ดได้แม่นยำระดับ Syntax\n\nเหมาะมากสำหรับคนทำโปรเจกต์ใหญ่ๆ แล้ว AI เริ่มมึน ลืมว่าฟังก์ชัน A เคยเรียกใช้ที่ไหน หรือถ้าใครกำลังศึกษาเรื่อง Static Analysis ตัวนี้คือ Repository ที่ควรค่าแก่การเข้าไปอ่านโค้ดข้างในครับ แม้โปรเจกต์จะยังอยู่ในสถานะ Experimental แต่ถือว่าเป็นก้าวสำคัญของ Local-first AI Tools เลย\n\nใครลองแล้วเป็นไงบ้าง มาแชร์กันได้ครับ!\n\n#CodeGraph #AI #DeveloperTools #Rust #LocalFirst #Programming"
     }
   ],
-  "yesterday": [
-    {
-      "id": "1133141258",
-      "name": "opensre",
-      "owner": "Tracer-Cloud",
-      "url": "https://github.com/Tracer-Cloud/opensre",
-      "stars": 16002,
-      "stars_today": 326,
-      "language": "Python",
-      "topics": [
-        "alerting",
-        "ci-cd",
-        "cli",
-        "datadog",
-        "devops",
-        "gitlab-ci",
-        "grafana",
-        "incident-management",
-        "llm",
-        "observability",
-        "ollama",
-        "remediation",
-        "root-cause-analysis",
-        "site-reliability-engineering",
-        "slack"
-      ],
-      "license": "Apache-2.0",
-      "open_issues": 31,
-      "one_liner": "OpenSRE คือ CLI Agent สาย Open-source ที่เข้ามาช่วยวิเคราะห์และเสนอวิธีแก้ปัญหาเมื่อ CI/CD พัง หรือเกิด Incident ในระบบ Infrastructure โดยใช้โมเดลที่คุณควบคุมเอง",
-      "problem_solved": "นักพัฒนาต้องเสียเวลาไปกับการไล่ดู log ตอน build พัง หรือต้องรอคิวให้ Senior มาวิเคราะห์ปัญหาซ้ำๆ ซึ่งเสียเวลาและบั่นทอนความเร็วในการส่งมอบงาน โปรเจกต์นี้จึงสร้าง Agent ขึ้นมาอ่าน log ทำความเข้าใจบริบท และเสนอ Fix ที่ให้มนุษย์ตัดสินใจกดรีวิวแก้ได้ทันที เปลี่ยนจากการเสียเวลา Rerun CI แบบสุ่มสี่สุ่มห้า เป็นการแก้ไขที่ต้นเหตุของปัญหา",
-      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Datadog หรือ New Relic ตรงที่เป็น Agent ที่เน้นการ 'ลงมือแก้' (Action-oriented) มากกว่าแค่แจ้งเตือน (Alert-only) และเน้นความเป็น Self-hosted ที่รันบน Infrastructure ของคุณเอง ไม่ได้ผูกติดกับ SaaS แบบปิด",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "สถานะโครงการระบุชัดเจนว่าเป็น Public Alpha และมีการเตือนว่า APIs กับ Integrations อาจมีการเปลี่ยนแปลงตลอดเวลา รวมถึงยังมี Issues ค้างอยู่พอสมควรที่บ่งบอกว่าอยู่ในช่วงเร่งพัฒนา",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือภายในทีมเพื่อลด 'Mean Time to Repair (MTTR)' ของทีม DevOps ขนาดเล็ก โดยให้ Agent ช่วยสรุป Root Cause ของ Production Incident ที่ซับซ้อนเกินกว่าจะไล่ดูเอง",
-        "stack_synergy": "เข้าคู่ได้ดีมากกับทีมที่ใช้ Python เป็นภาษาหลักในการจัดการ Automation และใช้มาตรฐานอย่าง Kubernetes (EKS/K8s) หรือ Grafana Stack ในการมอนิเตอร์ เพราะ OpenSRE รองรับการเชื่อมต่อกับเครื่องมือเหล่านี้โดยตรง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการเชื่อมต่อกับเครื่องมือ DevOps มาตรฐานสูง เช่น Prometheus/Grafana/EKS ซึ่งทำให้ไม่ต้องเปลี่ยน stack เดิม",
-          "เน้นความเป็นส่วนตัวและควบคุมข้อมูลได้เอง (Self-hosted) ต่างจาก AI Agent ทั่วไปที่ต้องส่งข้อมูลขึ้น Cloud"
-        ],
-        "gotchas_and_traps": [
-          "ยังอยู่ในระยะ Alpha API อาจจะไม่นิ่ง หากใช้ในโปรดักชั่นต้องเผื่อใจเรื่อง Breaking Changes",
-          "การตั้งค่าให้ Agent เข้าใจบริบทของ Infrastructure คุณอย่างแม่นยำอาจต้องใช้เวลาปรับจูน Prompt หรือ Context ของโมเดลพอสมควร"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "curl -fsSL https://install.opensre.com | bash -s -- -gh",
-      "updated_at": "2026-11-27T13:54:32.246Z",
-      "first_seen_at": "2026-11-27T13:54:32.246Z",
-      "deep_dive_paragraphs": [
-        "ปัญหาหลักของโปรเจกต์นี้คือ 'ความเงียบ' ของระบบ CI/CD ที่พังลงโดยไม่มีการบอกใบ้ว่าแก้ยังไง นักพัฒนามักจะติดหล่มอยู่กับการ Rerun เพื่อเช็คว่าเป็นแค่ Flaky test หรือบั๊กจริงๆ ซึ่ง OpenSRE เข้ามาเปลี่ยนเกมด้วยการเป็นตัวเชื่อมช่องว่างระหว่าง log ที่กระจัดกระจายกับโมเดลภาษาขนาดใหญ่ (LLM) เพื่อให้ได้คำตอบเชิงเทคนิคที่จับต้องได้",
-        "โครงสร้างภายในถูกออกแบบเป็น modular agent ที่มี core engine หลัก (สังเกตจาก dir core และ gateway) เพื่อรับ Input จากหลายแหล่งทั้ง CI และระบบ Monitor (Grafana, Prometheus) โดยมีการใช้แนวคิดเรื่อง 'In-flight lifecycle' เพื่อควบคุมการทำงานของ AI ในขณะที่มันกำลังวิเคราะห์หรือรันคำสั่งเชลล์ ทำให้เราสามารถสั่งหยุดหรือแก้ไขเป้าหมาย (goal) ได้ตลอดเวลา ซึ่งเป็นหัวใจสำคัญของการสร้างความเชื่อมั่นใน Agent",
-        "ในมุมของวิศวกร ผมมองว่านี่คือโปรเจกต์ที่น่าศึกษาโค้ดอย่างยิ่ง โดยเฉพาะถ้าคุณต้องการทำความเข้าใจว่าการ build 'AI-Native DevOps tool' ต้องวางโครงสร้างอย่างไรให้รองรับการเชื่อมต่อแบบกว้างขวาง (Integrations) ข้อจำกัดคือด้วยความเป็น Alpha หากจะเอาไปใช้ในงานที่สำคัญมากๆ อาจจะยังเร็วไปหน่อย แต่ถ้าจะอ่านเอาความรู้เรื่องการออกแบบ CLI ที่โต้ตอบกับ AI ได้แบบมีเสถียรภาพ นี่คือตำราเล่มดีเลยครับ"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยน error ใน log ให้กลายเป็นบทสนทนาเชิงเทคนิคและการแก้ไขปัญหาผ่าน AI Agent",
-          "prerequisite_level": "เข้าใจ Python พอสมควรและรู้จักโครงสร้าง CI/CD หรือระบบ Monitoring อย่าง Grafana/Kubernetes",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการอ่านโค้ดส่วน `core` เพื่อดูวิธีการออกแบบ CLI Agent",
-          "context_lineage": "ต่อยอดจากแนวคิด SWE-bench ที่พยายามฝึก AI ให้แก้บั๊กได้จริงผ่านการลงมือทำใน terminal"
-        },
-        "glossary": [
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "มาตรฐานการเชื่อมต่อที่ช่วยให้ AI สามารถคุยกับเครื่องมือหรือฐานข้อมูลภายนอกได้ง่ายขึ้น",
-            "analogy": "เหมือนปลั๊กไฟมาตรฐานที่เสียบเครื่องใช้ไฟฟ้าไหนก็ได้เข้ากับโครงข่าย AI"
-          },
-          {
-            "term": "Root-cause-analysis",
-            "meaning": "กระบวนการสืบหาต้นตอที่แท้จริงของปัญหาว่าเกิดจากอะไรกันแน่ ไม่ใช่แค่แก้ที่ปลายเหตุ",
-            "analogy": "เหมือนนักสืบที่ไม่ได้จับคนร้ายที่เห็นอยู่ตรงหน้า แต่ตามสืบจนเจอคนบงการ"
-          },
-          {
-            "term": "Self-hosted",
-            "meaning": "การรันซอฟต์แวร์บน Server หรือ Infrastructure ของตัวเอง แทนการใช้บริการบน Cloud ของคนอื่น",
-            "analogy": "เหมือนทำกับข้าวทานเองที่บ้าน แทนที่จะสั่งเดลิเวอรี่"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Ingestion",
-            "detail": "OpenSRE เชื่อมต่อเข้ากับ CI/CD Pipeline หรือระบบ Monitor เช่น Grafana เพื่อดึง Log และเหตุการณ์ที่ผิดปกติมาเก็บไว้"
-          },
-          {
-            "step": "Analysis",
-            "detail": "Agent จะวิเคราะห์ข้อผิดพลาดด้วย LLM โดยเทียบกับบริบทของ codebase และ stack ที่เราตั้งค่าไว้"
-          },
-          {
-            "step": "Remediation",
-            "detail": "เสนอคำสั่งหรือแนวทางการแก้ไข และเปิดโอกาสให้มนุษย์สั่งรัน (shell_run) หรือรีวิวผ่านตัว CLI"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "สถานะการพัฒนา",
-            "value": "public alpha",
-            "context": "สถานะของโครงการที่ระบุใน README เพื่อเตือนผู้ใช้"
-          },
-          {
-            "metric": "SWE-bench",
-            "value": "ต้นฉบับไม่ระบุตัวเลข",
-            "context": "อ้างอิงถึงเอกสารวิชาการที่ใช้เปรียบเทียบมาตรฐานการวัดผล AI Agents"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.10+",
-            "Git Repository ที่มีการใช้งาน CI",
-            "API Key สำหรับโมเดลที่ต้องการใช้"
-          ],
-          "try_it_steps": [
-            "รันคำสั่งติดตั้งตามคู่มือเพื่อใช้งาน opensre ใน terminal ของคุณ",
-            "ทดลองใช้คำสั่ง `opensre` ในโปรเจกต์ที่มักจะมี build ปัญหาบ่อยๆ เพื่อให้มันเริ่มอ่านค่า CI",
-            "ศึกษาไฟล์ main.py ในโฟลเดอร์หลักเพื่อดูจุดเริ่มต้นของ Process และการเชื่อมต่อต่างๆ"
-          ],
-          "next_to_learn": [
-            "Model Context Protocol (MCP) เพราะเป็นหัวใจของ Agent ในการคุยกับเครื่องมืออื่น",
-            "Shell Automation & Process Control เพื่อดูว่าโปรเจกต์นี้จัดการกับการรันคำสั่งใน terminal อย่างไรให้ปลอดภัย"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครเคยเบื่อบ้าง? CI พังทีไร ต้องมานั่งไล่ดู log ยาวเป็นกิโล พอรีรันผ่านก็จบไป ไม่ได้แก้ต้นเหตุสักที\n\nวันนี้ไปเจอโปรเจกต์ที่น่าสนใจมากชื่อ OpenSRE (https://github.com/Tracer-Cloud/opensre) มันคือ CLI Agent สำหรับชาว DevOps/SRE ที่ฉลาดพอจะ 'อ่าน' CI log ของเรา แล้ววิเคราะห์ว่าทำไมมันถึงพัง! \n\nจุดเด่นที่ผมชอบ:\n✅ มันเป็น Self-hosted: ข้อมูล Infrastructure เราไม่ต้องส่งขึ้น Cloud ใคร\n✅ มันต่อเชื่อมได้กับเครื่องมือที่ใช้อยู่: อย่าง K8s, Grafana, Datadog\n✅ เน้น Action-oriented: ไม่ใช่แค่แจ้งเตือน แต่ช่วยเสนอวิธีแก้ให้เรารีวิวด้วย\n\nตอนนี้โปรเจกต์อยู่ในช่วง Public Alpha นะครับ ใครที่ชอบอ่านโค้ดแนว Agent หรืออยากเอามาช่วยลด MTTR ในทีม ลองเข้าไปศึกษาโครงสร้างการทำงานดูได้เลย ตัวโค้ดเขียนด้วย Python และมีโครงสร้างที่ชัดเจนดีมากครับ\n\nใครลองแล้วเป็นยังไงมาแชร์กันครับ!\n\n#DevOps #OpenSRE #AI #Python #SRE #Automation"
-    },
-    {
-      "id": "519859998",
-      "name": "AFFiNE",
-      "owner": "toeverything",
-      "url": "https://github.com/toeverything/AFFiNE",
-      "stars": 79220,
-      "stars_today": 469,
-      "language": "TypeScript",
-      "topics": [
-        "app",
-        "crdt",
-        "editor",
-        "electron",
-        "knowledge-base",
-        "markdown",
-        "miro",
-        "notes",
-        "notion",
-        "notion-alternative",
-        "rust",
-        "rust-lang",
-        "rust-language",
-        "table",
-        "tableview",
-        "whiteboard",
-        "wiki",
-        "workspace"
-      ],
-      "license": "NOASSERTION",
-      "open_issues": 658,
-      "one_liner": "AFFiNE คือโปรเจกต์โอเพนซอร์สแบบ Local-first ที่รวมฟีเจอร์การจดบันทึกแบบ Notion เข้ากับ Whiteboard แบบ Miro ไว้ในแพลตฟอร์มเดียว",
-      "problem_solved": "นักพัฒนาต้องสลับไปมาระหว่างแอปจดบันทึกและแอปวาดรูปบอร์ดทำให้ความต่อเนื่องของงานเสียไป AFFiNE จึงออกแบบให้ Doc และ Canvas เป็นเนื้อเดียวกันโดยใช้แนวคิด Block-based ที่ยืดหยุ่นกว่า การทำ Local-first ช่วยแก้ปัญหาเรื่องความเป็นส่วนตัวและการพึ่งพา Cloud เจ้าใหญ่เพียงอย่างเดียว",
-      "alternative_comparison": "หากเน้นใช้เฉพาะ Notion คุณจะได้ระบบ Database ที่แข็งแกร่งกว่า แต่ถ้าต้องการความยืดหยุ่นแบบ Canvas ผสมการพิมพ์ในเครื่องเดียวกัน AFFiNE จะตอบโจทย์กว่าโดยไม่ต้องมีค่าบริการรายเดือนและได้ความเป็นเจ้าของข้อมูล (Data Ownership) สูงกว่า",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "โปรเจกต์มีการใช้งานจริงและปล่อย Realeases ต่อเนื่อง เห็นได้จากจำนวน Stars ที่สูงมากและมีโครงสร้าง Repo ที่รองรับการพัฒนาที่ซับซ้อน เช่น การใช้ Rust ในส่วนของ Core ประสิทธิภาพสูง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้ AFFiNE เป็นตัวจัดการความรู้ (Knowledge Base) สำหรับเก็บ Prompt Engineering และผลลัพธ์จาก AI เพื่อสรุปงานและวางแผนโปรเจกต์ในที่เดียว",
-        "stack_synergy": "เข้าคู่กับ Rust ในการจัดการ State ผ่าน CRDT และใช้ TypeScript/React ในการทำ Interface ที่ตอบสนองได้เร็ว"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการทำงานแบบ Local-first ข้อมูลอยู่ที่เครื่องผู้ใช้ไม่ต้องง้อ Cloud ตลอดเวลา",
-          "มีสถาปัตยกรรมที่รวม Doc และ Whiteboard เข้าด้วยกันแบบไร้รอยต่อ"
-        ],
-        "gotchas_and_traps": [
-          "ด้วยฟีเจอร์ที่เยอะมาก การตั้งค่า self-host ด้วยตัวเองมีความซับซ้อนในระดับหนึ่ง",
-          "การจัดการไฟล์ขนาดใหญ่จากภายนอกที่ import เข้ามาอาจมีปัญหากับระบบ Sync ในบางกรณี"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "yarn install && yarn dev",
-      "updated_at": "2026-11-27T13:55:08.349Z",
-      "first_seen_at": "2026-11-27T13:55:08.349Z",
-      "deep_dive_paragraphs": [
-        "AFFiNE เกิดขึ้นมาเพื่อทลายกำแพงระหว่างพื้นที่การพิมพ์ข้อความ (Docs) และพื้นที่ระดมสมอง (Whiteboard) ซึ่งเป็นจุดที่โปรดักต์ในตลาดส่วนใหญ่แยกจากกันอย่างสิ้นเชิง ปัญหานี้สร้างคอขวดให้กับนักพัฒนาที่ต้องสลับแอปไปมาเพื่อเชื่อมโยงไอเดีย AFFiNE จึงเลือกใช้สถาปัตยกรรม Block-based ที่ช่วยให้ทุกอย่างเป็นองค์ประกอบอิสระที่วางบน Canvas ได้ทันที",
-        "เบื้องหลังความแข็งแกร่งคือการใช้ Rust ในการจัดการ Core Logic ร่วมกับ Yjs เพื่อทำ Local-first data synchronization ทำให้รองรับ Real-time collaboration ได้โดยไม่ต้องพึ่งพาเซิร์ฟเวอร์ส่วนกลางตลอดเวลา โครงสร้างภายในมีการแยกส่วนชัดเจนระหว่างการจัดการ State (ผ่าน Blocksuite) และตัว Client ที่เน้น UI ประสิทธิภาพสูงด้วย TypeScript ซึ่งช่วยให้การขยายฟีเจอร์ใหม่ๆ ทำได้ง่ายและรวดเร็ว",
-        "ในแง่ของวิศวกรรม โปรเจกต์นี้ถือเป็นแหล่งเรียนรู้ที่ยอดเยี่ยมสำหรับคนชอบดูการทำ Local-first และระบบจัดการ State ที่ซับซ้อน แต่ถ้าคุณมองหาแอปที่เบาหวิวอาจจะผิดหวังเพราะฟีเจอร์ที่อัดมาแน่นส่งผลต่อขนาดของแอป การศึกษาโค้ดในส่วน Blocksuite จะทำให้คุณเข้าใจเทคนิคการสร้าง Editor แบบสมัยใหม่ที่ทรงพลังที่สุดในปัจจุบัน"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "สร้างแพลตฟอร์ม All-in-one ที่รวม Wiki, Canvas, และ Database เข้าด้วยกันในระบบ Local-first",
-          "prerequisite_level": "ต้องเข้าใจพื้นฐาน TypeScript, React และแนวคิดเรื่องระบบกระจายข้อมูลหรือ CRDT เบื้องต้น",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโครงสร้างการจัดการ State และระบบ Editor ระดับซับซ้อน",
-          "context_lineage": "เป็นทางเลือกโอเพนซอร์สของ Notion และ Miro ที่เน้นความเป็นเจ้าของข้อมูลตามแนวคิด Local-first"
-        },
-        "glossary": [
-          {
-            "term": "CRDT",
-            "meaning": "กลไกช่วยให้ข้อมูลอัปเดตตรงกันโดยไม่ต้องมีเซิร์ฟเวอร์เป็นตัวกลาง",
-            "analogy": "เหมือน Google Docs ที่ทุกคนแก้ไขพร้อมกันได้แม้จะออฟไลน์แล้วค่อยซิงค์ทีหลัง"
-          },
-          {
-            "term": "Blocksuite",
-            "meaning": "หัวใจหลักที่ใช้จัดการเนื้อหาภายใน AFFiNE ในรูปแบบบล็อก",
-            "analogy": "เหมือน Lego ที่ประกอบกันเป็นเอกสารหรือกระดานวาดรูป"
-          },
-          {
-            "term": "Local-first",
-            "meaning": "แนวคิดที่ข้อมูลต้องอยู่กับผู้ใช้งานเป็นอันดับแรก ก่อนจะเชื่อมต่อคลาวด์",
-            "analogy": "เหมือนไฟล์ในคอมพิวเตอร์ที่ใช้งานได้ทันทีไม่ต้องมีเน็ต"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Data Block Decomposition",
-            "detail": "ย่อยข้อมูลทุกอย่างในเอกสารให้เป็น Block เล็กๆ เพื่อให้จัดการได้อิสระ"
-          },
-          {
-            "step": "CRDT Synchronization",
-            "detail": "ใช้อัลกอริทึม CRDT เพื่อจัดการความขัดแย้งของข้อมูลเมื่อมีการแก้ไขพร้อมกันหลายเครื่อง"
-          },
-          {
-            "step": "Rendering Engine",
-            "detail": "แปลง Block เหล่านี้เป็น UI ผ่าน React โดยรองรับทั้งมุมมองแบบเอกสารและมุมมองแบบ Whiteboard"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "GitHub Stars",
-            "value": "79220",
-            "context": "ความนิยมในฐานะโปรเจกต์โอเพนซอร์สบน GitHub"
-          },
-          {
-            "metric": "Open Issues",
-            "value": "658",
-            "context": "จำนวนบั๊กหรือฟีเจอร์ที่รอการจัดการ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js (แนะนำเวอร์ชัน LTS), Yarn, และพื้นฐานการ build โปรเจกต์ TypeScript"
-          ],
-          "try_it_steps": [
-            "Clone โปรเจกต์ลงเครื่องเพื่อให้เห็นโครงสร้างไฟล์จริงทั้งหมด",
-            "ลองรันคำสั่ง build ตามเอกสารใน README เพื่อตรวจสอบ dependencies และความพร้อมของสภาพแวดล้อม",
-            "เข้าไปดูที่โฟลเดอร์ blocksuite เพื่อทำความเข้าใจว่าเขากำหนดโครงสร้าง Block ต่างๆ อย่างไร"
-          ],
-          "next_to_learn": [
-            "CRDT (Conflict-free Replicated Data Types) เพื่อเข้าใจการทำระบบ Sync",
-            "Block-based Editor architecture สำหรับการออกแบบ UI ที่มีความยืดหยุ่นสูง"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครกำลังเบื่อกับการต้องสลับแอปจดงานไปมา ระหว่าง Notion (ที่เก่งเรื่องข้อมูล) กับ Miro (ที่เก่งเรื่องวาดไอเดีย) ต้องมาดู AFFiNE ครับ! \n\nAFFiNE คือโปรเจกต์โอเพนซอร์สที่รวมความสามารถของทั้งสองตัวนี้เข้าด้วยกันในสถาปัตยกรรมแบบ Local-first คือเน้นเก็บข้อมูลไว้ในเครื่องเราจริงๆ ไม่ต้องพึ่งพา Cloud เจ้าใหญ่ตลอดเวลา ทำให้ทั้งความเป็นส่วนตัวและความเร็วในการเข้าถึงข้อมูลอยู่ในระดับสูง\n\nจุดเด่นที่น่าสนใจ:\n✅ ทุกอย่างเป็น Block: จะพิมพ์งานหรือวาดรูปทำได้ในหน้าเดียว\n✅ Local-first: ข้อมูลอยู่ที่เรา จะออฟไลน์ก็ยังทำงานได้\n✅ โอเพนซอร์สเต็มตัว: สามารถ self-host หรือจะ fork ไปต่อยอดเองก็ได้\n✅ มี AI Partner: ช่วยสรุปงาน จัดการ Mindmap หรือร่างโครงร่างโปรเจกต์ได้แบบมือโปร\n\nใครเป็นสายจัดการความรู้ หรือสาย Productivity ที่อยากคุม Data เอง ลองเข้าไปดู Source Code หรือทดลองใช้กันได้เลยครับ เป็นโปรเจกต์ที่น่าศึกษาเรื่องการทำระบบแบบซับซ้อนได้ดีมาก\n\nพิกัด: https://github.com/toeverything/AFFiNE\n\n#AFFiNE #OpenSource #LocalFirst #NotionAlternative #DeveloperTools"
-    },
-    {
-      "id": "679086250",
-      "name": "Ghost-Downloader-3",
-      "owner": "XiaoYouChR",
-      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
-      "stars": 19606,
-      "stars_today": 843,
-      "language": "Python",
-      "topics": [
-        "async",
-        "asyncio",
-        "bittorent",
-        "bt",
-        "cross-platform",
-        "download-manager",
-        "downloader",
-        "fluent-design",
-        "ftp",
-        "http3",
-        "magnet",
-        "pyqt",
-        "pyside6",
-        "python",
-        "qt",
-        "quic",
-        "react",
-        "software",
-        "streaming"
-      ],
-      "license": "GPL-3.0",
-      "open_issues": 120,
-      "one_liner": "โปรแกรม Download Manager โอเพนซอร์สที่รวมโปรโตคอลหลากหลายและรองรับการดึงข้อมูลจากแพลตฟอร์มวิดีโอผ่านส่วนขยายเบราว์เซอร์อย่างไร้รอยต่อ",
-      "problem_solved": "การต้องใช้โปรแกรมแยกกันหลายตัวสำหรับโปรโตคอลที่ต่างกันสร้างความรุงรังให้กับ Workflow ของผู้ใช้ แก้ไขด้วยการรวมศูนย์การจัดการทั้ง HTTP, BT, M3U8 ไว้ที่เดียว ส่วนขยายเบราว์เซอร์ช่วยลดขั้นตอนการคัดลอกลิงก์ด้วยการส่งข้อมูล Authentication state ไปยังโปรแกรมได้โดยตรง โปรแกรมรองรับการปรับแต่ง Proxy และ Header ได้แบบ Real-time แม้ในขณะที่การดาวน์โหลดกำลังดำเนินอยู่",
-      "alternative_comparison": "ต่างจาก IDM ตรงที่เป็น Open-source และข้ามแพลตฟอร์ม (Windows/macOS/Linux/Android) ในขณะที่ aria2 ให้ความเร็วที่สูงแต่ขาด UI ที่ทันสมัย ผู้ใช้ควรเลือกโปรเจกต์นี้หากต้องการความสะดวกแบบ GUI ที่รองรับฟีเจอร์สมัยใหม่ครบจบในตัวเดียว",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ยังมี Issue แจ้งเรื่องฟีเจอร์พื้นฐานอย่างปุ่ม Pause ไม่ทำงาน และการพัฒนาส่วนขยายที่ยังอยู่ในช่วงปรับปรุงโครงสร้างทดสอบ แม้จะมีการรองรับหลายแพลตฟอร์มแต่ยังพบปัญหาในการรันบนบาง Distro อย่าง Arch Linux",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือพื้นฐาน (Local Backend) สำหรับทำ Automation Pipeline ในการดึงข้อมูลจากเว็บไซต์หรือคลังข้อมูลขนาดใหญ่เพื่อส่งต่อให้ Local LLM ประมวลผลต่อ",
-        "stack_synergy": "ใช้ร่วมกับ Python (PySide6) ในการสร้าง GUI ที่ซับซ้อน และใช้ uv ในการจัดการ Dependency ที่รวดเร็ว"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับโปรโตคอลครอบคลุมตั้งแต่ HTTP, Magnet ไปจนถึง M3U8 และ MPEG-DASH",
-          "มีระบบ Browser Extension ที่ช่วยจัดการ Authentication state ให้การดึงข้อมูลจากเว็บวิดีโอสะดวกมาก"
-        ],
-        "gotchas_and_traps": [
-          "Qt 6.6+ ต้องการ CPU ที่รองรับชุดคำสั่ง AVX ซึ่งอาจรันบนเครื่องเก่าไม่ได้",
-          "การจัดการสถานะการดาวน์โหลดในบางฟีเจอร์ยังไม่เสถียร (เช่น ปุ่ม Pause มีปัญหาตามที่แจ้งใน Issue)"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "git clone https://github.com/XiaoYouChR/Ghost-Downloader-3 && cd Ghost-Downloader-3 && uv sync && python Ghost-Downloader-3.py",
-      "updated_at": "2026-11-27T13:55:19.473Z",
-      "first_seen_at": "2026-11-27T13:55:19.473Z",
-      "deep_dive_paragraphs": [
-        "โปรเจกต์นี้เกิดจากความต้องการแก้ปัญหาเรื่องความกระจัดกระจายของเครื่องมือดาวน์โหลด (Fragmented toolchain) สำหรับผู้ที่ต้องจัดการไฟล์ขนาดใหญ่จากหลายแหล่งในชีวิตประจำวัน คอขวดสำคัญที่โปรเจกต์นี้แก้คือการลดขั้นตอน 'Copy Link -> Paste -> Set Auth' ให้เหลือเพียงคลิกเดียวผ่าน Browser Extension ซึ่งเป็นจุดที่โปรแกรมจัดการดาวน์โหลดทั่วไปมักจะเข้าไม่ถึงข้อมูล Session ของเบราว์เซอร์",
-        "ในแง่ของสถาปัตยกรรม Ghost-Downloader-3 ใช้ Python เป็นแกนหลักขับเคลื่อนด้วย PySide6 สำหรับ UI ที่สวยงามตามแนวทาง Fluent Design และใช้กลไกการสื่อสารผ่าน RPC ที่เข้ากันได้กับ aria2 เบื้องหลังมีการจัดการ Chunking ข้อมูลแบบอัจฉริยะที่ช่วยเพิ่มความเร็วในการดาวน์โหลดบนเครือข่ายที่คุณภาพต่ำ และใช้เทคนิค Real-browser TLS fingerprinting เพื่อหลบเลี่ยง Anti-bot ซึ่งเป็นกลไกที่ซับซ้อนกว่าการดาวน์โหลดไฟล์ทั่วไป",
-        "ในมุมมองวิศวกร โปรเจกต์นี้เป็นตัวอย่างที่ดีของการเรียนรู้การเขียน GUI แอปพลิเคชันที่ซับซ้อนด้วย Qt ใน Python รวมถึงการจัดการกระบวนการ Asynchronous หนักๆ อย่างไรก็ตาม ด้วยสถานะที่ยังมีการแจ้ง Issue เกี่ยวกับฟังก์ชันพื้นฐาน การนำไปใช้งานระดับ Mission-critical ในตอนนี้ยังคงมีความเสี่ยงสูง ควรศึกษาก่อนใช้งานเพื่อทำความเข้าใจการเชื่อมต่อระหว่างส่วนขยายและตัวโปรแกรมหลัก"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "โปรแกรมจัดการดาวน์โหลดที่รวมทุกอย่างใน GUI เดียวพร้อม Browser Extension ช่วยอำนวยความสะดวก",
-          "prerequisite_level": "เข้าใจพื้นฐาน Python และโครงสร้างการทำงานของ GUI Framework อย่าง PySide6/Qt",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาการทำ Cross-platform Desktop App และการเขียน Plugin/Extension ระบบดาวน์โหลด",
-          "context_lineage": "เป็นวิวัฒนาการถัดไปจากเครื่องมือประเภท Downloader ยุคเก่าที่เน้นความเร็วอย่าง aria2 มาสู่ยุคสมัยที่เน้น User Experience และการเชื่อมต่อกับเว็บ"
-        },
-        "glossary": [
-          {
-            "term": "PySide6",
-            "meaning": "ชุดคำสั่ง Python สำหรับสร้างหน้าจอโปรแกรม (GUI) ที่ใช้เทคโนโลยี Qt",
-            "analogy": "เปรียบเหมือน 'บล็อกตัวต่อ' ที่ใช้สร้างหน้าต่างปุ่มกดต่างๆ บนหน้าจอ"
-          },
-          {
-            "term": "M3U8",
-            "meaning": "รูปแบบไฟล์ที่ใช้เก็บรายการวิดีโอสำหรับ Streaming แบบแบ่งส่วนย่อย",
-            "analogy": "เหมือนกับ 'เมนูอาหาร' ที่บอกว่าต้องไปหยิบชิ้นส่วนวิดีโอจากไหนบ้าง"
-          },
-          {
-            "term": "TLS Fingerprinting",
-            "meaning": "การเลียนแบบลักษณะการเชื่อมต่อของเบราว์เซอร์จริง เพื่อไม่ให้เซิร์ฟเวอร์รู้ว่าเป็นบอท",
-            "analogy": "เหมือนการปลอมตัวให้ดูเหมือนคนปกติที่สุดเพื่อให้ผ่านจุดตรวจ"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Browser Sniffing",
-            "detail": "ส่วนขยายเบราว์เซอร์ทำหน้าที่ตรวจจับลิงก์สื่อและดึงค่า Authentication state ส่งผ่าน API ไปยังโปรแกรมหลัก"
-          },
-          {
-            "step": "Protocol Routing",
-            "detail": "โปรแกรมวิเคราะห์ URL และเลือก Engine การดาวน์โหลดที่เหมาะสม (HTTP, BT, FTP) เพื่อเริ่มการทำงาน"
-          },
-          {
-            "step": "Smart Chunking",
-            "detail": "แบ่งไฟล์ออกเป็นส่วนเล็กๆ และดาวน์โหลดขนานกันผ่านการจัดการ Thread แบบ Asynchronous เพื่อเพิ่มประสิทธิภาพ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน IP สำหรับ Proxy",
-            "value": "90M+",
-            "context": "จำนวนฐานข้อมูล IP ในระบบ Proxy ที่โฆษณาใน README"
-          },
-          {
-            "metric": "Success rate ของ Proxy",
-            "value": "99.9%",
-            "context": "อัตราความสำเร็จในการเชื่อมต่อที่ระบุโดยผู้ให้บริการ IPStar"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.10+",
-            "CPU ที่มีชุดคำสั่ง AVX (สำหรับ Qt 6.6+)",
-            "ความรู้เบื้องต้นในการรันคำสั่งผ่าน Terminal"
-          ],
-          "try_it_steps": [
-            "Clone repo และติดตั้งสภาพแวดล้อมด้วย uv sync เพื่อจำลองการจัดการ Dependency ที่โปรเจกต์นี้เลือกใช้",
-            "ลองรันไฟล์ Ghost-Downloader-3.py เพื่อดูหน้า UI ว่าโหลดขึ้นบน OS ของคุณได้สมบูรณ์หรือไม่",
-            "ศึกษาส่วนโฟลเดอร์ browser_extension เพื่อดูว่ามันส่งข้อมูล Auth ผ่าน WebExtension API อย่างไร"
-          ],
-          "next_to_learn": [
-            "Qt Event Loop สำหรับจัดการ Process ดาวน์โหลดที่ทำงานค้างคืน",
-            "WebExtension API เพื่อเข้าใจวิธีการสื่อสารข้ามระหว่าง Browser กับ Desktop App"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครกำลังเบื่อกับการเปิดโปรแกรมดาวน์โหลดหลายตัวสลับไปมา? แนะนำให้รู้จักกับ Ghost-Downloader-3 เครื่องมือจัดการดาวน์โหลดสาย Open-source ที่รวมฟีเจอร์เด็ดไว้ในที่เดียว!\n\nทำไมตัวนี้ถึงน่าสนใจ?\n✅ รวมโปรโตคอลครบ: HTTP, Magnet/BT, FTP, M3U8, MPEG-DASH\n✅ ชีวิตง่ายขึ้น: มี Extension ช่วยตรวจจับวิดีโอหน้าเว็บแล้วส่งให้โปรแกรมโหลดอัตโนมัติ ไม่ต้องคอย Copy Link\n✅ ข้ามแพลตฟอร์ม: ใช้ได้ทั้ง Windows, macOS, Linux แถมมีบน Android ด้วย\n✅ ปรับแต่งได้ดั่งใจ: ปรับ Proxy หรือ Header ได้แม้ดาวน์โหลดอยู่ ไม่ต้องกดเริ่มใหม่\n\nโปรเจกต์นี้เขียนด้วย Python (PySide6) เหมาะมากสำหรับคนที่อยากแกะโค้ดดูการทำ Desktop App ที่ซับซ้อน หรือใครที่อยากลองเครื่องมือที่เน้น Workflow การโหลดข้อมูลจริงจัง\n\n⚠️ หมายเหตุ: โปรเจกต์อยู่ในช่วงพัฒนา อาจมีบั๊กเล็กน้อย และต้องใช้ CPU ที่รองรับ AVX นะครับ\n\nใครเป็นสายโหลด หรือสาย Automate ข้อมูล แนะนำให้ลองเข้าไปดูใน GitHub เลยครับ\n\n#Python #OpenSource #DownloadManager #DevLife #GhostDownloader"
-    },
-    {
-      "id": "1015815983",
-      "name": "autoclip",
-      "owner": "zhouxiaoka",
-      "url": "https://github.com/zhouxiaoka/autoclip",
-      "stars": 17386,
-      "stars_today": 733,
-      "language": "Python",
-      "topics": [
-        "ai-agent",
-        "ai-video-editor",
-        "claude-code",
-        "content-repurposing",
-        "desktop-app",
-        "douyin",
-        "instagram-reels",
-        "local-first",
-        "mcp",
-        "mcp-server",
-        "open-source",
-        "opusclip-alternative",
-        "podcast",
-        "subtitles",
-        "tiktok",
-        "video-clipping",
-        "video-editing-software",
-        "whisper",
-        "xiaohongshu",
-        "youtube-shorts"
-      ],
-      "license": "MIT",
-      "open_issues": 34,
-      "one_liner": "แอปเดสก์ท็อปโอเพนซอร์สสำหรับตัดต่อคลิปวิดีโอสั้นจากวิดีโอยาวแบบ Local-first โดยใช้ AI ช่วยคัดเลือกไฮไลท์และใส่ซับไตเติ้ลอัตโนมัติ",
-      "problem_solved": "นักสร้างคอนเทนต์เสียเวลาจำนวนมหาศาลในการนั่งดูฟุตเทจยาวเพื่อหาช่วงที่น่าสนใจและตัดต่อด้วยมือ แอปนี้เข้ามาแก้คอขวดด้วยการใช้ LLM วิเคราะห์เนื้อหาและตัดวิดีโอแบบอัตโนมัติ โดยลดต้นทุนที่ต้องจ่ายให้เครื่องมือ SaaS แบบรายเดือนและรักษาความเป็นส่วนตัวด้วยการประมวลผลบนเครื่องตัวเอง",
-      "alternative_comparison": "ต่างจาก OpusClip หรือแพลตฟอร์ม Cloud SaaS ตรงที่เป็น Local-first ทำงานบนเครื่องผู้ใช้ 100% ปราศจากค่ารายเดือนแต่ต้องพึ่งพาสเปกเครื่องตัวเอง ในขณะที่เครื่องมืออย่าง Streamcut หรือ Subclippy มักเป็นเพียง Python script เฉพาะทาง แต่ AutoClip พัฒนาเป็น Desktop App ที่ครบวงจรและจัดการไฟล์ในเครื่องได้ดีกว่า",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีฟีเจอร์ที่ดูครบเครื่องและ UI ที่สวยงาม แต่จำนวน Issues ใน GitHub ที่รายงานเกี่ยวกับความไม่เสถียรของแอปและการจัดการ Token/API ที่สิ้นเปลือง สะท้อนว่ายังอยู่ในช่วงพัฒนาที่ต้องอาศัยการปรับจูนสูง",
-      "ai_opportunity": {
-        "monetization_idea": "ทำบริการรับจ้างตัดต่อวิดีโอแบบ Automated สเกลใหญ่โดยใช้ AutoClip เป็น Engine หลังบ้านเพื่อลดต้นทุนค่าแรงมนุษย์ หรือสร้าง Service แนะนำการตั้งค่า Prompt ให้เหมาะสมกับประเภทคอนเทนต์แต่ละแนว",
-        "stack_synergy": "เข้าคู่กับ Ollama สำหรับการรัน LLM แบบ Local เพื่อเลี่ยงค่า API Cost และโปรแกรม OBS Studio สำหรับการดึง Stream มาประมวลผลต่อ"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ไม่ต้องจ่ายค่า Subscription รายเดือนเพราะเป็น Local-first",
-          "รองรับการดึงข้อมูลจากแหล่งที่หลากหลาย ทั้งไฟล์ในเครื่องและ Live Stream ผ่าน OBS WebSocket"
-        ],
-        "gotchas_and_traps": [
-          "กินทรัพยากรเครื่องสูงมาก หากสเปกไม่ถึงการประมวลผลวิดีโอยาวอาจล้มเหลวหรือค้างได้",
-          "การตั้งค่า API Model ที่ไม่เหมาะสมอาจทำให้ค่าใช้จ่ายบานปลายโดยไม่รู้ตัว"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "git clone https://github.com/zhouxiaoka/autoclip && cd autoclip && pip install -r requirements.txt",
-      "updated_at": "2026-11-27T13:55:37.724Z",
-      "first_seen_at": "2026-11-27T13:55:37.724Z",
-      "deep_dive_paragraphs": [
-        "ในฐานะวิศวกร คอขวดสำคัญที่โปรเจกต์นี้แก้คือ 'ความเร็วในการทำคอนเทนต์' สำหรับเหล่า Streamer หรือ Vlogger ที่ต้องจัดการฟุตเทจยาวๆ วิธีปกติคือต้องนำวิดีโอไปโยนบน Cloud ซึ่งเสี่ยงต่อความเป็นส่วนตัวและเสียเงินรายเดือนสูงมาก AutoClip จึงเปลี่ยนแนวคิดมาเป็นการใช้พลังประมวลผลบนเครื่อง (Local-first) ผ่านโครงสร้าง Desktop App ทำให้จบงานได้ในที่เดียว",
-        "ภายใต้ฝากระโปรงโปรเจกต์นี้ใช้ Python เป็นแกนกลางในการจัดการ Pipeline โดยมีการแบ่งส่วน Backend สำหรับจัดการงานคำนวณและวิเคราะห์วิดีโอ ส่วน Frontend ใช้ Tauri ในการแสดงผล UI ที่รวดเร็ว กลไกการทำงานหลักคือการส่ง Content เข้า LLM เพื่อวิเคราะห์ Timestamps ที่น่าสนใจ ก่อนจะใช้ FFmpeg หรือเครื่องมือจัดการวิดีโอตัดต่อตามที่ AI สั่งการ โดยมีส่วนสำคัญคือการรองรับ MCP (Model Context Protocol) เพื่อให้ AI Agent อื่นๆ เข้ามาเชื่อมต่อสั่งงานได้",
-        "ความคุ้มค่าของการศึกษาโค้ดชุดนี้คือการได้เห็นวิธีรวมเอา AI เข้ากับ Desktop Application อย่างเป็นระบบ โดยเฉพาะการจัดการไฟล์ขนาดใหญ่และการทำ Work-queue ในฝั่ง Client แต่ถ้าจะเอาไปใช้ในงาน Production จริงๆ ต้องเตือนเรื่องความเสถียรและการจัดการ Memory ที่ใน Issue ยังพบปัญหาอยู่มาก แนะนำให้ลองศึกษาสถาปัตยกรรมของมันเพื่อปรับใช้ในงานส่วนตัวมากกว่าจะฝากความหวังกับเวอร์ชันปัจจุบันทั้งหมด"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ใช้ AI วิเคราะห์เนื้อหาวิดีโอแล้วตัดคลิปสั้นไฮไลท์โดยทำทุกอย่างบนคอมเครื่องเดียว",
-          "prerequisite_level": "เข้าใจพื้นฐาน Python, ระบบไฟล์ในเครื่อง, การรันโมเดล Local (เช่น Ollama), และการใช้งาน API Key",
-          "worth_deep_dive": "คุ้มค่าหากคุณต้องการสร้างเครื่องมือ Automation ของตัวเอง แนะนำให้ศึกษาส่วนของการจัดการ Queue และการสั่งงานวิดีโอผ่านโค้ด",
-          "context_lineage": "ต่อยอดจากแนวคิด AI Video Clipping ยุคใหม่ที่เปลี่ยนจาก Cloud-based ไปสู่การรันบนเครื่องเพื่อแก้ปัญหาค่าใช้จ่าย"
-        },
-        "glossary": [
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "มาตรฐานการเชื่อมต่อที่ช่วยให้ AI Agent คุยกับเครื่องมือในเครื่องเราได้ง่ายขึ้น",
-            "analogy": "เปรียบเหมือนปลั๊กไฟมาตรฐานที่ AI เอามาเสียบเพื่อสั่งงานโปรแกรมในเครื่องเราได้"
-          },
-          {
-            "term": "Local-first",
-            "meaning": "เน้นการเก็บข้อมูลและทำงานบนเครื่องผู้ใช้เป็นหลัก ไม่พึ่งพาเซิร์ฟเวอร์ภายนอก",
-            "analogy": "เหมือนการทำอาหารกินเองที่บ้าน แทนการสั่ง Delivery มาจากร้านไกลๆ"
-          },
-          {
-            "term": "FFmpeg",
-            "meaning": "เครื่องมือหลักที่ใช้จัดการวิดีโอและเสียงผ่าน Command line",
-            "analogy": "มีดทำครัวสารพัดประโยชน์ของโปรแกรมเมอร์ที่ใช้ตัด ต่อ แปลงไฟล์วิดีโอ"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Ingestion",
-            "detail": "รับ Input จากไฟล์, Link, หรือ OBS WebSocket แล้วดึงข้อมูลวิดีโอเข้ามาใน Queue"
-          },
-          {
-            "step": "Transcription & Analysis",
-            "detail": "ใช้โมเดล Whisper/SenseVoice ถอดเสียงเป็นข้อความ แล้วส่งให้ LLM วิเคราะห์เพื่อหาจุดที่น่าสนใจ (Highlights)"
-          },
-          {
-            "step": "Clipping & Rendering",
-            "detail": "ตัดวิดีโอตาม timestamp ที่ AI เลือกมา พร้อมใส่ซับไตเติ้ลและ Export ตาม Preset ของแพลตฟอร์ม"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนแหล่งข้อมูล Live Replay ที่รองรับ",
-            "value": "6 แหล่ง",
-            "context": "รองรับ OBS Studio, Twitch, YouTube, Kick, Discord และไฟล์ในเครื่อง"
-          },
-          {
-            "metric": "เกณฑ์ความยาวของคลิปไฮไลท์",
-            "value": "8 วินาทีขึ้นไป",
-            "context": "เป็นค่าที่ระบบใช้ในการตัดสินใจตัดช่วงที่น่าสนใจ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.10+, FFmpeg ติดตั้งในเครื่อง, API Key ของ OpenAI หรือโมเดล Local เช่น Ollama"
-          ],
-          "try_it_steps": [
-            "Clone repo และติดตั้ง dependencies ตาม requirements.txt (แนะนำให้เช็ค Issue ใน GitHub เกี่ยวกับไลบรารีที่ขาดหาย)",
-            "ตั้งค่า `env.example` ให้เป็น `.env` พร้อมใส่ API Key ที่จำเป็นสำหรับการวิเคราะห์ข้อมูล",
-            "รันแอปผ่าน Python เพื่อลองดึงวิดีโอในเครื่องมาทดสอบตัดคลิปสั้นขนาดไม่เกิน 5 นาทีเพื่อดูผลลัพธ์ก่อน"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง FFmpeg command line เพื่อเข้าใจการตัดวิดีโอที่แม่นยำขึ้น",
-            "ศึกษาแนวทางการเชื่อมต่อ MCP Server เพื่อสร้าง Automation อื่นๆ ในเครื่องเพิ่ม"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่เบื่อกับการนั่งตัดคลิปสั้นลง TikTok, Reels หรือ YouTube Shorts เอง แนะนำให้ลองส่องโปรเจกต์ 'AutoClip' ครับ! \n\nโปรเจกต์นี้เป็น Open-source สาย Local-first ที่กำลังฮิตสุดๆ ใน GitHub ฟีเจอร์ที่น่าสนใจคือมันใช้ AI ช่วยเลือกไฮไลท์จากวิดีโอยาวๆ หรือดึงจาก Stream ของเราผ่าน OBS ได้เลย โดยที่ทุกอย่างทำงานบนคอมพิวเตอร์ของเรา ไม่ต้องง้อ Cloud และไม่มีค่ารายเดือนครับ\n\nจุดเด่น:\n✅ ทำงานบนเครื่องเรา 100% รักษาความเป็นส่วนตัว\n✅ ตัดคลิป, ใส่ซับไตเติ้ล, เจนหน้าปก อัตโนมัติ\n✅ รองรับ Live Stream Replays จากทั้ง Twitch, YouTube, Kick และ Discord\n\nแต่ต้องเตือนไว้ก่อนว่าเครื่องที่รันต้องสเปกแรงพอตัว เพราะการประมวลผล AI และวิดีโอพร้อมกันนั้นกินทรัพยากรสูง และตัวโปรเจกต์ยังอยู่ในช่วง Experimental ใครสาย Technical อยากลองเอาไปรันหรือศึกษาโค้ด Python เพื่อสร้าง Workflow ส่วนตัวถือว่าน่าสนใจมากครับ\n\nใครลองแล้วผลลัพธ์เป็นไงมาแชร์กันได้นะ!\n\n#AutoClip #AI #VideoEditing #OpenSource #Python #ContentCreation"
-    },
-    {
-      "id": "1301657572",
-      "name": "treg",
-      "owner": "superdesigndev",
-      "url": "https://github.com/superdesigndev/treg",
-      "stars": 9695,
-      "stars_today": 501,
-      "language": "Python",
-      "topics": [
-        "agents",
-        "api-keys",
-        "cli",
-        "credentials",
-        "developer-tools",
-        "dsh-plugin",
-        "mcp",
-        "proxy",
-        "python",
-        "registry",
-        "secrets"
-      ],
-      "license": "NOASSERTION",
-      "open_issues": 426,
-      "one_liner": "Treg คือ Proxy ศูนย์กลางสำหรับเชื่อมต่อ Agent เข้ากับเครื่องมือและ API ภายนอกนับพันรายการโดยไม่ต้องสมัครสมาชิกรายเจ้า",
-      "problem_solved": "นักพัฒนาต้องเจอกับกำแพงราคาและการสมัครสมาชิกแยกย่อยสำหรับเครื่องมือเฉพาะทางจำนวนมาก ทำให้ Agent ขาดความสามารถในการทำงานจริง Treg เข้ามาแก้ด้วยการทำหน้าที่เป็นตัวกลางจ่ายเงินต่อครั้ง (Pay-per-call) ในที่เดียว และจัดการการ Auth ให้เสร็จสรรพ ทำให้ไม่ต้องเก็บ API Key ของ Provider ไว้ที่ฝั่งตัวแทน (Agent) หรือเครื่องส่วนตัว",
-      "alternative_comparison": "ต่างจาก OpenRouter ที่โฟกัสเฉพาะ Model LLM แต่ Treg โฟกัสไปที่ Tool/API (เช่น ข้อมูล SEO, เว็บสแครปปิ้ง) และต่างจาก RapidAPI ตรงที่เน้น Workflow ของ Agent และรองรับการทำ Proxy แบบไม่ต้องผ่านเว็บ UI โดยตรงสำหรับโปรแกรมเมอร์",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีระบบ Marketplace และการรองรับที่หลากหลาย แต่ยังมีจำนวน Issue ที่สูง (426 รายการ) และสถานะ Open Source ที่ยังไม่มีการระบุไลเซนส์ชัดเจน (NOASSERTION) บ่งบอกถึงสถานะที่กำลังพัฒนาอย่างรวดเร็ว",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้สำหรับงานวิเคราะห์ข้อมูลที่ต้องใช้หลาย API เช่น โปรเจกต์ Lead Generation หรือ Market Research ที่ต้องดึงข้อมูลบริษัท/Social Media โดยให้เราจ่ายเงินตามการเรียกใช้งานจริงแทนการเหมาจ่ายรายเดือน",
-        "stack_synergy": "เข้าคู่ได้ดีมากกับ Claude Code, Cursor หรือ LangChain สำหรับการสร้าง 'Agentic Workflow' ที่ต้องการ Tooling ที่เสถียรและหลากหลายผ่าน endpoint เดียว"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ลดความซับซ้อนในการจัดการ Credential เพราะ Auth ถูกจัดการผ่าน Proxy ฝั่งเซิร์ฟเวอร์",
-          "มี Catalog เครื่องมือให้เลือกใช้เยอะมากโดยไม่ต้องสมัครสมาชิกใหม่ทีละเจ้า"
-        ],
-        "gotchas_and_traps": [
-          "เครื่องมือบางตัวมีเงื่อนไข Strict Query ที่เข้มงวด หากส่งพารามิเตอร์ผิด format จะถูกตีกลับทันที",
-          "การพึ่งพา Proxy ตัวกลางมีความเสี่ยงด้านความเป็นส่วนตัวของข้อมูลที่ส่งไปยัง Third-party API ผ่าน Treg"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "curl -fsSL https://treg.to/install.sh | sh",
-      "updated_at": "2026-11-27T13:55:50.485Z",
-      "first_seen_at": "2026-11-27T13:55:50.485Z",
-      "deep_dive_paragraphs": [
-        "Treg เกิดมาเพื่อแก้ปัญหาคอขวดที่ Agent ของนักพัฒนาส่วนใหญ่ทำได้แค่ 'พูด' แต่ 'ลงมือทำ' ได้ยากเพราะติดกำแพง subscription ของ API เฉพาะทาง เช่น เครื่องมือ SEO หรือข้อมูลธุรกิจ ซึ่งส่วนใหญ่มีราคาแพงและยุ่งยากเกินกว่าจะสมัครเพื่อใช้งานเพียงไม่กี่ครั้งต่อเดือน Treg จึงทำหน้าที่เป็น Aggregator ที่รวม API เหล่านั้นมาไว้ในพอร์ตเดียว",
-        "ภายใต้ฝากระโปรง Treg ใช้สถาปัตยกรรม Proxy ที่ทำหน้าที่ Relay คำขอและ Inject Auth/Credential ฝั่งเซิร์ฟเวอร์อย่างสมบูรณ์แบบ ข้อมูลภายในระบุถึงการจัดการ bindings ของ secrets สำหรับแต่ละ tool และรองรับทั้งรูปแบบ API endpoint และการเรียกใช้ CLI ของ Vendor โดยตรง ทำให้ code ของเราไม่ต้องยุ่งเกี่ยวกับ API key โดยตรงเลย",
-        "ในมุมมองวิศวกร ระบบนี้คุ้มค่ามากสำหรับการศึกษาเรื่องการทำ API Gateway สำหรับ Agent หรือการทำ Service abstraction แต่ข้อควรระวังคือการเป็นระบบรวมศูนย์ (Centralized) ที่เราต้องเชื่อใจผู้ให้บริการ Treg ในเรื่องการรักษาความปลอดภัยของ credential และความพร้อมของระบบเมื่อต้องพึ่งพาบริการ Third-party ผ่านตัวกลางอีกทอด"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ตัวกลาง (Proxy) ที่รวบรวม API สำหรับ Agent เพื่อตัดปัญหาเรื่องค่าสมาชิกและ API Key",
-          "prerequisite_level": "เข้าใจพื้นฐานการใช้งาน CLI, HTTP Requests/API และแนวคิดของ Agentic Workflow",
-          "worth_deep_dive": "คุ้มค่ามากหากต้องการสร้างระบบ AI ที่เชื่อมต่อกับเครื่องมือภายนอกจำนวนมาก",
-          "context_lineage": "เป็นวิวัฒนาการถัดไปของ API Gateway ที่ปรับแต่งให้เข้ากับยุค LLM Agent"
-        },
-        "glossary": [
-          {
-            "term": "Tool",
-            "meaning": "เครื่องมือหรือชุดคำสั่งที่ Agent เรียกใช้เพื่อทำงานเฉพาะเจาะจง",
-            "analogy": "เปรียบเหมือนปลั๊กอินหรือฟังก์ชันใน Toolbox ของช่าง"
-          },
-          {
-            "term": "Credential Bindings",
-            "meaning": "การเชื่อมโยงความลับ (Secret) เข้ากับ request ก่อนส่งไปยัง API ปลายทาง",
-            "analogy": "เหมือนการส่งพนักงานไปทำงานโดยใช้ตรายางของบริษัทประทับตราแทนเรา"
-          },
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "โปรโตคอลมาตรฐานที่ทำให้ AI สามารถสื่อสารกับระบบข้อมูลหรือเครื่องมือภายนอกได้",
-            "analogy": "เหมือนภาษามาตรฐานที่ทำให้คนต่างชาติคุยกันรู้เรื่องผ่านล่าม"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Registry Discovery",
-            "detail": "นักพัฒนาใช้ CLI ค้นหาเครื่องมือ (tools) ที่ต้องการใน catalog ตามฟังก์ชันที่อยากให้ Agent ทำงาน"
-          },
-          {
-            "step": "Auth Injection",
-            "detail": "เมื่อเรียกใช้ tool ผ่าน Proxy ทางเซิร์ฟเวอร์จะ Inject Credential ที่เหมาะสมเข้าไปในคำขอโดยอัตโนมัติ"
-          },
-          {
-            "step": "Relay Execution",
-            "detail": "Treg ส่งคำขอไปยัง Vendor ปลายทางโดยตรงโดยไม่ครอบหรือแปลงข้อมูล (Never models) เพื่อความถูกต้องของผลลัพธ์"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ราคาเริ่มต้นของเครื่องมือใน Catalog",
-            "value": "ราคาเศษเสี้ยวของหนึ่งเซนต์ (fractions of a cent)",
-            "context": "เทียบกับการสมัครสมาชิกรายเดือนของ Vendor เช่น Semrush ($139/mo)"
-          },
-          {
-            "metric": "เครดิตฟรีสำหรับผู้ใช้ใหม่",
-            "value": "$1.00",
-            "context": "ให้ครั้งเดียวเมื่อสร้าง Team ที่เข้าเกณฑ์"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.x",
-            "ความเข้าใจเบื้องต้นเกี่ยวกับ API Key / OAuth"
-          ],
-          "try_it_steps": [
-            "ติดตั้ง CLI โดยใช้คำสั่ง curl ที่ให้ไว้เพื่อทดสอบว่าตัวเครื่องมือตอบสนองกับ environment ของเราหรือไม่",
-            "ใช้คำสั่ง 'treg catalog search' เพื่อสำรวจเครื่องมือที่มีอยู่จริง",
-            "ทดสอบการเรียกใช้เครื่องมือผ่าน API แบบง่ายเพื่อสังเกต response ที่ได้รับกลับมา"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง MCP (Model Context Protocol) เพื่อทำความเข้าใจการเชื่อมต่อ Agent มาตรฐาน",
-            "ศึกษาเรื่องการจัดการ Proxy ในระดับ Enterprise เพื่อทำความเข้าใจความปลอดภัยของข้อมูล"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังสร้าง AI Agent แล้วปวดหัวเรื่องต้องไปสมัครสมาชิก API หลายเจ้า หรือไม่อยากเก็บ API Key ไว้ที่เครื่องบ้าง? ผมไปเจอโปรเจกต์น่าสนใจชื่อ 'Treg' (treg.to) มาครับ มันเปรียบเสมือน OpenRouter แต่สำหรับ Tool และ API\n\nจุดเด่นที่น่าสนใจ:\n✅ รวม Catalog เครื่องมือเพียบ ตั้งแต่ข้อมูล SEO, Social, ไปจนถึงการทำเว็บสแครปปิ้ง\n✅ จ่ายเงินตามจริง (Pay-per-call) ราคาหลักเซนต์ ไม่ต้องติดสัญญารายเดือน\n✅ ไม่ต้องถือ API Key ไว้เอง Proxy ของเขาจัดการให้หมด\n✅ รองรับการติดตั้งเป็น Claude Code plugin ได้เลย ใช้งานง่ายมาก\n\nโปรเจกต์นี้เหมาะกับ Dev ที่กำลังทำ Agentic Workflow แล้วต้องการดึงข้อมูลภายนอกมาประกอบการตัดสินใจแบบ real-time ถือเป็นเครื่องมือที่ช่วยลดกำแพงเรื่องต้นทุนได้ดีมาก ใครสาย Automation/Agentic แนะนำให้ลองไปศึกษาครับ\n\n#AI #AgenticWorkflow #Python #DeveloperTools #TechDeepDive"
-    },
-    {
-      "id": "975734319",
-      "name": "opencode",
-      "owner": "anomalyco",
-      "url": "https://github.com/anomalyco/opencode",
-      "stars": 229557,
-      "stars_today": 249,
-      "language": "TypeScript",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 4176,
-      "one_liner": "OpenCode คือ AI Coding Agent ที่รันบน Terminal ช่วยนักพัฒนาในการเขียน แก้ไข และสำรวจโค้ดผ่านระบบ Agent สองสถานะคือ 'build' และ 'plan'",
-      "problem_solved": "นักพัฒนามักเจอปัญหา Context Switching ระหว่าง IDE กับ Browser เพื่อค้นหาหรือแก้โค้ดที่ซับซ้อนด้วยตัวเอง OpenCode จึงเข้ามาปิดช่องว่างนี้ด้วยการเป็น Agent ที่เข้าถึงไฟล์ในระบบได้โดยตรงเพื่อทำความเข้าใจและจัดการโค้ดเบสแบบอัตโนมัติ ช่วยลดภาระในการจดจำหรือสำรวจโค้ดที่ผู้อื่นเขียนไว้",
-      "alternative_comparison": "หากเทียบกับ Cursor หรือ Windsurf ที่เน้นการบูรณาการใน IDE ตัว OpenCode เน้นการเป็น Terminal-based Agent ที่คล่องตัวกว่าสำหรับคนที่ชอบใช้ CLI เป็นหลัก ต่างจาก GitHub Copilot CLI ที่มักเน้นแค่คำแนะนำสั้นๆ แต่ OpenCode เน้นการรัน Task ที่ซับซ้อนกว่าในโปรเจกต์",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีฟีเจอร์ครบและ UI สวยงาม แต่ Issues ใน GitHub ยังมีรายงานเรื่องบั๊กการใช้งานฟรีและการเชื่อมต่อกับโมเดลต่างๆ เป็นจำนวนมาก รวมถึงการระบุว่าสถานะ Desktop App เป็นรุ่นเบต้า",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือช่วย Refactor โค้ดเลกาซี่ในโปรเจกต์ส่วนตัวที่ซับซ้อนโดยใช้โหมด 'plan' เพื่อศึกษาโครงสร้างก่อนทำการเปลี่ยนแปลงจริง",
-        "stack_synergy": "เข้าคู่กับ Node.js, TypeScript ecosystem และเครื่องมือจัดการสภาพแวดล้อมอย่าง mise หรือ Homebrew ได้เป็นอย่างดี"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการทำงานแบบ Agent ที่สลับโหมดได้ชัดเจนระหว่างการรันคำสั่ง(build) กับการอ่านเพื่อทำความเข้าใจ(plan)",
-          "การติดตั้งทำได้ง่ายผ่านหลายช่องทางทั้ง CLI, Homebrew, และ Nix"
-        ],
-        "gotchas_and_traps": [
-          "ระบบ Free Tier มักมีปัญหาเรื่องการจำกัดโควต้าการใช้งานที่เข้มงวดและบั๊กในบางโมเดล",
-          "การรองรับระบบปฏิบัติการ Windows ยังไม่สมบูรณ์และพบปัญหาบ่อยตามที่มีรายงานใน Issues"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "curl -fsSL https://opencode.ai/v2/install | bash",
-      "updated_at": "2026-11-27T13:56:15.694Z",
-      "first_seen_at": "2026-11-27T13:56:15.694Z",
-      "deep_dive_paragraphs": [
-        "OpenCode เกิดมาเพื่อแก้ปัญหาคอขวดที่นักพัฒนาต้องสลับบริบทระหว่างการค้นหาไฟล์ การอ่านเอกสาร และการเขียนโค้ดเองในเทอร์มินัล โปรเจกต์นี้จึงเปลี่ยนประสบการณ์จากการใช้ LLM ในเว็บเบราว์เซอร์ให้กลายมาเป็น Agent ที่รู้เท่าทันโครงสร้างไฟล์จริงในโปรเจกต์และสามารถออกคำสั่งปฏิบัติการได้ทันที ซึ่งตอบโจทย์การพัฒนาซอฟต์แวร์ที่ต้องยุ่งกับหลายไฟล์พร้อมกัน",
-        "กลไกข้างในขับเคลื่อนด้วยการบริหารจัดการ 'Agents' ผ่าน TypeScript โดยแบ่งแยกหน้าที่ระหว่าง 'build' ที่มีสิทธิ์แก้ไขไฟล์และรันเชลล์สคริปต์ กับ 'plan' ที่จำกัดการอ่านเท่านั้นเพื่อความปลอดภัยในการตรวจสอบโค้ด โครงสร้างโปรเจกต์มีการใช้เครื่องมืออย่าง Husky สำหรับ Git hooks และ Oxlint เพื่อคุมคุณภาพโค้ด ซึ่งสะท้อนถึงความตั้งใจในการพัฒนาเครื่องมือที่มีมาตรฐานในระยะยาว",
-        "สำหรับผู้ที่ต้องการศึกษาโค้ด โปรเจกต์นี้เป็นแหล่งเรียนรู้ที่ดีในการดูว่าการออกแบบ AI Agent ที่ต้องสื่อสารกับระบบไฟล์ (OS-level interaction) ทำงานอย่างไร อย่างไรก็ตาม ในเชิงการนำมาใช้งานจริงในงานโปรดักชั่นต้องเผื่อใจกับเรื่องโควต้าและการจัดการ API Key รวมถึงสถานะของฟีเจอร์ที่ยังมีการเปลี่ยนแปลงค่อนข้างรวดเร็ว"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "AI Coding Agent ที่ควบคุมผ่าน Terminal ช่วยทำความเข้าใจและจัดการโปรเจกต์ขนาดใหญ่",
-          "prerequisite_level": "เข้าใจพื้นฐาน Node.js/TypeScript และการทำงานของ Terminal/CLI",
-          "worth_deep_dive": "คุ้มค่าสำหรับการศึกษา Architecture ของ AI Agent ที่เชื่อมต่อกับระบบปฏิบัติการ",
-          "context_lineage": "เป็นวิวัฒนาการต่อจาก LLM-based coding assistant ที่เน้นการรันในเครื่อง (Local-first/Terminal-centric)"
-        },
-        "glossary": [
-          {
-            "term": "Agent",
-            "meaning": "ระบบ AI ที่สามารถตัดสินใจและลงมือทำตามขั้นตอนเพื่อให้งานสำเร็จลุล่วงได้โดยไม่ต้องสั่งทีละบรรทัด",
-            "analogy": "เหมือนมี Junior Developer ที่คอยอ่านไฟล์และรันคำสั่งในเทอร์มินัลให้คุณ"
-          },
-          {
-            "term": "CLI",
-            "meaning": "Command Line Interface อินเทอร์เฟซที่ใช้พิมพ์คำสั่งเพื่อโต้ตอบกับโปรแกรม",
-            "analogy": "เหมือนช่องพิมพ์ข้อความลับที่สั่งงานคอมพิวเตอร์ได้โดยตรงไม่ต้องคลิกเมาส์"
-          },
-          {
-            "term": "TypeScript",
-            "meaning": "ภาษาโปรแกรมที่ต่อยอดจาก JavaScript โดยเพิ่มระบบระบุชนิดของข้อมูล (Type)",
-            "analogy": "เหมือนการวางผังบ้านที่กำหนดชัดเจนว่าห้องไหนใช้อะไร ป้องกันการวางของผิดที่"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "รับคำสั่งจากผู้ใช้",
-            "detail": "ผู้ใช้พิมพ์คำสั่งผ่านเทอร์มินัล ซึ่งตัว CLI จะดึงบริบทของไฟล์ในไดเรกทอรีปัจจุบันส่งไปให้ AI"
-          },
-          {
-            "step": "Agent ดำเนินการ",
-            "detail": "โมเดลประมวลผลและเลือกใช้เครื่องมือที่มี (Tool use) เพื่ออ่านไฟล์หรือแก้ไขโค้ดตามโหมดที่เลือกไว้ (build/plan)"
-          },
-          {
-            "step": "สรุปและยืนยัน",
-            "detail": "Agent แสดงผลลัพธ์หรือสิ่งที่ทำลงไปให้ผู้ใช้ตรวจสอบ หรือขออนุญาตก่อนรันคำสั่งที่มีความเสี่ยง"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนสาขาภาษา README",
-            "value": "22 ภาษา",
-            "context": "สะท้อนถึงการรองรับชุมชนนักพัฒนาทั่วโลกตามที่ระบุในรายการไฟล์ README"
-          },
-          {
-            "metric": "จำนวน Issues",
-            "value": "4176",
-            "context": "เป็นจำนวนบั๊กและคำขอที่เปิดอยู่ซึ่งบ่งบอกถึงสถานะความเป็น Experimental ของโปรเจกต์"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "เครื่องที่ติดตั้ง Node.js, CLI ของระบบปฏิบัติการที่รองรับ (macOS/Linux/Arch)"
-          ],
-          "try_it_steps": [
-            "รันคำสั่งติดตั้งด้วย curl เพื่อลองใช้งาน CLI",
-            "เปิดโปรเจกต์เก่าๆ แล้วลองสลับโหมดด้วยปุ่ม Tab เพื่อดูการเปลี่ยนสถานะระหว่าง Build และ Plan",
-            "ลองสอบถามข้อมูลเกี่ยวกับโค้ดเบสในเครื่องเพื่อดูว่า Agent เข้าใจไฟล์ได้แม่นยำเพียงใด"
-          ],
-          "next_to_learn": [
-            "Tool Calling ใน AI เพื่อศึกษาว่า AI เรียกใช้คำสั่งในเครื่องได้อย่างไร",
-            "System Prompts ของ Agent เพื่อดูวิธีการกำหนดกฎระเบียบให้ AI ไม่ทำไฟล์พัง"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ลองเล่น OpenCode กันหรือยังครับ? \n\nใครเป็นสาย Terminal หรือชอบทำงานแบบ CLI ต้องรู้จักตัวนี้เลยครับ OpenCode คือ AI Coding Agent ที่รันบน Terminal ช่วยจัดการโปรเจกต์ได้แบบไม่ต้องสลับหน้าจอไปมาให้เสียเวลา สิ่งที่น่าสนใจคือเขามีระบบจัดการ Agent ที่เราเลือกได้ว่าจะให้มันเป็นแค่นักอ่าน (Plan Mode) หรือจะให้มันช่วยเขียนโค้ดและรันคำสั่ง (Build Mode) ก็เลือกได้ตามใจ\n\nจุดเด่น:\n✅ ใช้งานสะดวกผ่าน CLI \n✅ สลับโหมดการทำงานได้ตามความต้องการ\n✅ เหมาะมากสำหรับคนที่อยากให้ AI มาช่วยสำรวจไฟล์ในโปรเจกต์ใหญ่ๆ\n\nข้อควรระวัง:\n⚠️ โปรเจกต์ยังมีสถานะ Experimental ต้องระวังเรื่องการใช้โควต้า และบั๊กที่อาจจะเจอได้ในบาง OS ครับ\n\nใครสายลองของใหม่ไปจัดกันได้เลยที่ https://opencode.ai/ ลองใช้แล้วเป็นยังไงมาแชร์กันครับ\n\n#AI #CodingAgent #Terminal #OpenCode #DeveloperTools"
-    },
-    {
-      "id": "299354207",
-      "name": "rustdesk",
-      "owner": "rustdesk",
-      "url": "https://github.com/rustdesk/rustdesk",
-      "stars": 131801,
-      "stars_today": 224,
-      "language": "Rust",
-      "topics": [
-        "android",
-        "anydesk",
-        "dart",
-        "flatpak",
-        "flutter",
-        "flutter-apps",
-        "ios",
-        "linux",
-        "macos",
-        "p2p",
-        "rdp",
-        "remote-control",
-        "remote-desktop",
-        "rust",
-        "rust-lang",
-        "teamviewer",
-        "vnc",
-        "wayland",
-        "windows"
-      ],
-      "license": "AGPL-3.0",
-      "open_issues": 237,
-      "one_liner": "ซอฟต์แวร์ Remote Desktop แบบ Open Source ที่เขียนด้วย Rust โดยเน้นความปลอดภัยและการควบคุมข้อมูลด้วยตัวเองแทนที่ TeamViewer หรือ AnyDesk",
-      "problem_solved": "ซอฟต์แวร์ Remote Desktop กระแสหลักมักจำกัดการใช้งานฟรีและบังคับให้ข้อมูลต้องผ่าน Server ของบริษัทเขาเสมอ ทำให้เกิดปัญหาด้านความเป็นส่วนตัวและการใช้งานในระบบปิดที่ต้องการความเร็วสูง โปรเจกต์นี้จึงเปิดโอกาสให้เรา Self-host Rendezvous/Relay server เองได้ 100% เพื่อลด Latency และคุมความเป็นส่วนตัวได้แบบเบ็ดเสร็จ การแก้ปัญหาบน Linux เช่น Wayland ก็รองรับได้ลึกกว่าด้วยการเข้าถึง DRM/KMS โดยตรง",
-      "alternative_comparison": "หากเทียบกับ TeamViewer หรือ AnyDesk, RustDesk ให้คุณเป็นเจ้าของโครงสร้างพื้นฐานเองทั้งหมด ซึ่งเหมาะมากสำหรับทีม Dev ที่ต้องการระบบ Remote ภายในองค์กร แต่ถ้าคุณต้องการความง่ายระดับกดคลิกเดียวใช้ได้โดยไม่ต้องตั้งค่า Server เลย เครื่องมือฝั่ง SaaS เหล่านั้นจะยังมีความสะดวกในแง่ของ User Experience ที่ขัดเกลากว่า",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "มีการใช้งานที่แพร่หลายในวงกว้าง มีระบบ Build Pipeline ที่ซับซ้อนรองรับหลาย Platform (Windows, Linux, macOS, Android, iOS) และมี Community ที่ช่วยกัน Patch ฟีเจอร์ระดับต่ำอย่าง Wayland และ DRM/KMS อยู่ตลอด",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้ RustDesk เป็น Gateway ในการทำ Automation หรือจัดการเครื่อง Remote สำหรับ AI Agent ที่ต้องเข้าถึง GUI แอปพลิเคชันเดิมที่ไม่มี API รองรับ",
-        "stack_synergy": "Rust สำหรับงาน System Programming ที่ต้องการประสิทธิภาพสูง, Flutter สำหรับ Cross-platform UI ที่ Responsive, และการใช้ libvpx/libyuv สำหรับ Video Codec ประสิทธิภาพสูง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการ Self-hosting แบบสมบูรณ์ ปลอดภัยต่อความเป็นส่วนตัว",
-          "มีระบบการทำงานที่รองรับโปรโตคอลระดับลึกอย่าง Wayland และ pipewire ใน Linux"
-        ],
-        "gotchas_and_traps": [
-          "การ Build บน Linux ต้องเตรียม Dependency และ vcpkg ที่ซับซ้อนมากสำหรับมือใหม่",
-          "การจัดการ Sciter หรือ Flutter binary ต้องทำเองบางส่วนตามคำแนะนำใน README"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "git clone --recurse-submodules https://github.com/rustdesk/rustdesk && cd rustdesk && cargo run",
-      "updated_at": "2026-11-27T13:57:06.091Z",
-      "first_seen_at": "2026-11-27T13:57:06.091Z",
-      "deep_dive_paragraphs": [
-        "ในโลกที่ซอฟต์แวร์ Remote Desktop กลายเป็นโมเดลแบบ SaaS ที่ปิดกั้นการเข้าถึงข้อมูล RustDesk เข้ามาอุดช่องว่างนี้ด้วยแนวคิดที่ว่า 'คุณต้องเป็นเจ้าของข้อมูลตัวเอง' คอขวดสำคัญที่นักพัฒนาเจอบ่อยคือการถูกจำกัดสิทธิ์ในเวอร์ชันฟรี หรือการทำงานในระบบปิด (Intranet) ที่เข้าถึงอินเทอร์เน็ตไม่ได้ ทำให้ RustDesk กลายเป็นคำตอบที่ตอบโจทย์ความยืดหยุ่นในการตั้งค่า Relay server เองได้โดยไม่ต้องพึ่งพาส่วนกลาง",
-        "ในแง่สถาปัตยกรรม RustDesk เลือกใช้ภาษา Rust เพื่อรีดประสิทธิภาพในส่วนของ Network Stack และ Video Encoding ผ่านการเรียกใช้ library มาตรฐานอย่าง libvpx และ opus ทำให้ Latency ต่ำและมีความปลอดภัยสูง ในส่วนของ Frontend ใช้ Flutter สำหรับ Desktop และ Mobile ซึ่งช่วยให้โค้ดส่วน UI จัดการได้ง่ายขึ้นเมื่อเทียบกับสมัยก่อนที่ใช้ Sciter ส่วนกลไกการเชื่อมต่อใช้หลักการ Rendezvous เพื่อเจาะทะลุ NAT ทำให้สองฝั่งสามารถเชื่อมต่อกันได้แม้ไม่ได้อยู่ในวงแลนเดียวกัน",
-        "หากคุณเป็นสายลุยที่ต้องการระบบ Remote ส่วนตัวที่เชื่อถือได้ นี่คือโปรเจกต์ที่น่าศึกษาที่สุดในแง่ของ System Software ด้วยการจัดการกับ Low-level API ของ OS ต่างๆ ทั้ง Linux Wayland หรือ Windows และการออกแบบระบบ P2P ที่เสถียร ข้อควรระวังคือถ้าคุณไม่ใช่สาย System หรือไม่เคยแตะ Rust/C++ มาก่อน การ Compile ครั้งแรกอาจใช้เวลาและพลังงานในการ Setup สภาพแวดล้อมพอสมควร แต่ในเชิงความรู้ถือว่าคุ้มค่ามาก"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือ Remote Desktop แบบ P2P ที่ให้คุณเป็นเจ้าของ Server เอง เพื่อความปลอดภัยและการเชื่อมต่อที่ไม่มีข้อจำกัด",
-          "prerequisite_level": "เข้าใจพื้นฐาน Rust หรือ C++ และมีความรู้ด้าน Network (NAT/Firewall) เบื้องต้น",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจงาน System Programming และการเขียนแอปที่ต้องยุ่งกับ GPU/Video Encoding",
-          "context_lineage": "เป็นทางเลือก Open Source ที่ถูกสร้างขึ้นมาเพื่อแก้จุดอ่อนด้านราคาและการควบคุมของ TeamViewer"
-        },
-        "glossary": [
-          {
-            "term": "Rendezvous Server",
-            "meaning": "เซิร์ฟเวอร์ที่ทำหน้าที่เป็นตัวกลางในการเชื่อมต่อ (Handshake) ระหว่างเครื่องต้นทางและปลายทาง",
-            "analogy": "เปรียบเสมือนโอเปอเรเตอร์ที่ช่วยบอกว่า 'คุณอยู่ที่ไหน' และ 'ฉันอยู่ที่ไหน' เพื่อให้มาเจอกันได้"
-          },
-          {
-            "term": "libvpx",
-            "meaning": "ชุดซอฟต์แวร์สำหรับเข้ารหัสวิดีโอ (VP8/VP9) ที่มีประสิทธิภาพสูง",
-            "analogy": "เหมือนเครื่องบีบอัดวิดีโอขนาดพกพาที่ช่วยลดขนาดข้อมูลภาพให้ส่งผ่านเน็ตได้เร็วขึ้น"
-          },
-          {
-            "term": "Wayland",
-            "meaning": "โปรโตคอลระบบแสดงผลยุคใหม่บน Linux ที่มาแทนที่ X11",
-            "analogy": "เปลี่ยนระบบการวาดภาพบนหน้าจอใหม่ทั้งหมดเพื่อความเร็วและปลอดภัยกว่าเดิม"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Handshake",
-            "detail": "Client ทำการติดต่อ Rendezvous Server เพื่อแลกเปลี่ยนข้อมูล IP และ Port ของทั้งสองฝั่ง"
-          },
-          {
-            "step": "P2P Connection",
-            "detail": "เมื่อรู้ที่อยู่กันแล้ว ทั้งสองฝั่งพยายามเชื่อมต่อหากันโดยตรงเพื่อลดภาระเซิร์ฟเวอร์"
-          },
-          {
-            "step": "Stream & Control",
-            "detail": "ใช้ libvpx เข้ารหัสหน้าจอฝั่งหนึ่งส่งไปอีกฝั่ง พร้อมรับ Event เมาส์และคีย์บอร์ดกลับมา"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนดาวบน GitHub",
-            "value": "131801",
-            "context": "สะท้อนความนิยมและการใช้งานจริงของชุมชน Open Source ในปัจจุบัน"
-          },
-          {
-            "metric": "จำนวน Issues ที่เปิดอยู่",
-            "value": "237",
-            "context": "สะท้อนความ active ของโปรเจกต์ในการรับ Feedback และแก้ปัญหา"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Rust toolchain (cargo/rustup)",
-            "vcpkg (สำหรับจัดการ C++ dependencies)",
-            "Build environment (cmake, nasm, yasm, gcc)"
-          ],
-          "try_it_steps": [
-            "ติดตั้ง vcpkg และติดตั้ง libvpx, libyuv, opus ตามที่ระบุใน README เพื่อเตรียม Library จำเป็น",
-            "Clone repo พร้อม submodules: git clone --recurse-submodules https://github.com/rustdesk/rustdesk",
-            "รัน cargo run ในไดเรกทอรีโปรเจกต์ เพื่อคอมไพล์และทดสอบรันแอปพลิเคชันขึ้นมา"
-          ],
-          "next_to_learn": [
-            "NAT Traversal techniques: ศึกษาว่า P2P เชื่อมต่อผ่าน Firewall ได้อย่างไร",
-            "WebRTC: โปรโตคอลที่ใกล้เคียงกับแนวคิด P2P Video Streaming นี้มากที่สุด"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่เบื่อ TeamViewer หรือ AnyDesk ที่วันดีคืนดีก็บล็อกการใช้งานเพราะหาว่าเราใช้เชิงพาณิชย์ หรือกังวลเรื่องความเป็นส่วนตัว วันนี้อยากแนะนำให้รู้จัก RustDesk ครับ \n\nRustDesk คือซอฟต์แวร์ Remote Desktop ที่เขียนด้วยภาษา Rust แบบเน้นประสิทธิภาพสูง ตัวเครื่องมือนี้เจ๋งตรงที่เป็น Open Source (AGPL-3.0) และเราสามารถ Self-host เซิร์ฟเวอร์ของเราเองได้เลย ข้อมูลการเชื่อมต่อจะไม่ต้องผ่านบริษัทอื่นให้เสี่ยง\n\nจุดที่น่าสนใจ:\n✅ ควบคุมข้อมูลได้ 100% ตั้งเซิร์ฟเวอร์ Relay เองได้\n✅ รองรับ Linux ได้ดีมาก (รวมถึง Wayland ที่กำลังมาแรง)\n✅ ใช้ Flutter ทำ UI เลยรันได้ลื่นๆ แทบทุก Platform\n\nสำหรับสาย Dev นี่คือโปรเจกต์ที่น่าศึกษาโค้ดมาก เพราะมีการจัดการเรื่อง Network, Video Encoding และ Low-level System Interaction ที่ลึกซึ้ง ถ้าใครกำลังมองหาโปรเจกต์อ่านช่วงหยุดยาว RustDesk คือตัวเลือกอันดับต้นๆ เลยครับ\n\nใครลองเอาไป Build เองหรือติดตั้งเป็น Self-host แล้วเป็นไงบ้าง มาแชร์กันได้ครับ!\n\n#RustDesk #OpenSource #RustLang #RemoteDesktop #SystemProgramming"
-    },
-    {
-      "id": "1035029907",
-      "name": "pi",
-      "owner": "earendil-works",
-      "url": "https://github.com/earendil-works/pi",
-      "stars": 124234,
-      "stars_today": 213,
-      "language": "TypeScript",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 313,
-      "one_liner": "Pi คือ Command-line Interface (CLI) แบบ Minimal สำหรับนักพัฒนาที่ต้องการสร้างและปรับแต่ง AI Coding Agent ของตัวเองให้เข้ากับเวิร์กโฟลว์เฉพาะตัว",
-      "problem_solved": "นักพัฒนาส่วนใหญ่ติดปัญหาการใช้งาน AI Agent แบบกล่องดำที่ปรับแต่งไม่ได้ (Hard-coded flow) และต้องเปลี่ยนวิธีทำงานตามเครื่องมือ Pi จึงออกแบบมาให้เป็น Agent Harness ที่ปรับแต่งได้ผ่าน Extensions และ Skills โดยไม่มีการบังคับ Plan mode หรือ Sub-agents ที่ไม่จำเป็น ทำให้คุม Workflow เองได้ 100%",
-      "alternative_comparison": "ต่างจาก Cursor หรือ Windsurf ที่เป็น IDE จบในตัว Pi เน้นความเบาและโมดูลาร์ผ่าน CLI/SDK เหมาะกับคนที่ต้องการ 'ประกอบ' Agent เองด้วย TypeScript และรันผ่าน CLI โดยไม่ต้องพึ่งพา IDE ปิดตาย",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "Issue ใน GitHub ยังคงมีการรายงานบั๊กเกี่ยวกับการใช้งานในหลายแพลตฟอร์ม (เช่น Windows, macOS CPU Spike) และมีการเตือนว่า PR จากผู้ใช้ใหม่จะถูกปิดอัตโนมัติเพื่อรอการรีวิวจากทีมงาน",
-      "ai_opportunity": {
-        "monetization_idea": "สร้างและแจกจ่าย Pi Packages หรือ Skills เฉพาะทางสำหรับ Framework นอกกระแส หรือ Automate งานเฉพาะอย่างเช่นการทำ Unit Test Automation ใน Legacy Codebase",
-        "stack_synergy": "ใช้งานร่วมกับ Nix เพื่อทำ Environment Isolation ที่สมบูรณ์แบบ และใช้ TypeScript SDK ในการต่อยอดทำโปรเจกต์อย่าง OpenClaw"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "สถาปัตยกรรมมีความเป็น Modular สูง (แยก Package ชัดเจน เช่น ai, durable, agent-core)",
-          "รองรับการทำงานแบบ RPC และมี TypeScript SDK ให้ทำ Integration ได้ลึกกว่าแค่แชท"
-        ],
-        "gotchas_and_traps": [
-          "ยังไม่มีระบบ Permission ภายในที่รัดกุมสำหรับ File System หรือ Network (ต้องใช้ Docker/Sandbox ครอบเอง)",
-          "การใช้งานบนบาง OS ยังมีปัญหา Performance และบั๊กเกี่ยวกับ TUI (Terminal UI)"
-        ],
-        "hype_vs_reality": 6
-      },
-      "quick_start": "curl -fsSL https://pi.dev/install.sh | sh",
-      "updated_at": "2026-11-27T13:57:19.311Z",
-      "first_seen_at": "2026-11-27T13:57:19.311Z",
-      "deep_dive_paragraphs": [
-        "ในยุคที่เครื่องมือ AI Coding มักจะถูกแพ็กมาเป็น 'สำเร็จรูป' จนปรับจูนอะไรไม่ได้ ปัญหาที่นักพัฒนาเจอคือเมื่อโปรเจกต์เริ่มซับซ้อนขึ้น Agent แบบกล่องดำมักจะพยายามทำงานเกินความจำเป็น (Over-planning) หรือขัดจังหวะการทำงาน Pi เข้ามาแก้ปัญหานี้ด้วยการเป็น 'ตัวเชื่อม' (Harness) ที่ให้เรากำหนดได้ว่า Agent ของเราจะทำอะไรบ้าง ผ่านการติดตั้ง Extension หรือกำหนด Skill เอง",
-        "หัวใจสำคัญของ Pi คือการแบ่งงานผ่านแพ็กเกจย่อยๆ โดยมี @earendil-works/pi-agent-core เป็นตัวคุมสถานะและ Tool calling ขณะที่ตัว CLI พึ่งพา @earendil-works/pi-ai เพื่อสลับ Provider (OpenAI, Anthropic, Google) ได้อย่างอิสระ โครงสร้างโค้ดมีการใช้ Vite/Vitest สำหรับทดสอบ และมีไฟล์ Nix เพื่อการทำ Reproducible Build ที่แม่นยำ เหมาะกับคนที่ชอบเซตอัพ Dev environment แบบสะอาด",
-        "ถ้าคุณเป็นสาย Tinker ที่ชอบปรับจูนเครื่องมือให้เข้ามือ Pi เป็นเครื่องมือที่น่าศึกษาโค้ดมาก เพราะมันไม่ได้มี Feature บวม แต่ถ้าคุณคาดหวังความนิ่งระดับโปรดักชันที่พร้อมใช้ทันทีโดยไม่เจอบั๊กเล็กๆ น้อยๆ ใน Terminal อาจจะต้องรอเวอร์ชันที่เสถียรกว่านี้ หรือต้องพร้อมที่จะช่วย Patch โค้ดเองผ่านระบบ Extension ของมัน"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Pi คือ Platform ของ Agent ที่เน้นความโปร่งใส ปรับแต่งได้ และรันผ่าน Terminal เป็นหลัก",
-          "prerequisite_level": "เข้าใจ TypeScript/Node.js และพอเข้าใจพื้นฐานของ LLM API/Tool calling",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่อยากรู้วิธีสร้าง Agent Framework แบบ Custom ตั้งแต่ต้น",
-          "context_lineage": "ต่อยอดจากแนวคิด Agent-as-a-service ที่เน้นความยืดหยุ่นในระดับ CLI"
-        },
-        "glossary": [
-          {
-            "term": "Agent Harness",
-            "meaning": "เฟรมเวิร์กที่ทำหน้าที่เป็นโครงสร้างรองรับการรัน Agent โดยเราเสียบปลั๊ก Logic เข้าไปเพิ่มได้",
-            "analogy": "เหมือนกรอบรูปที่คุณเปลี่ยนภาพข้างในได้ตามชอบ"
-          },
-          {
-            "term": "Tool calling",
-            "meaning": "ความสามารถของ LLM ในการเลือกใช้ฟังก์ชันภายนอกเพื่อประมวลผลงาน",
-            "analogy": "เหมือนการที่ AI หยิบเครื่องคิดเลขขึ้นมาใช้แทนที่จะคิดเลขในหัว"
-          },
-          {
-            "term": "Nix",
-            "meaning": "เครื่องมือบริหารจัดการสภาพแวดล้อมที่การันตีว่าซอฟต์แวร์จะรันได้เหมือนกันทุกที่",
-            "analogy": "เหมือนการทำ Docker image ที่เบากว่าและใช้ระบบ Functional Programming"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Initialization",
-            "detail": "CLI โหลด Config และตั้งค่า Provider ผ่าน @earendil-works/pi-ai"
-          },
-          {
-            "step": "Agent Runtime",
-            "detail": "Core loop ใน pi-agent-core รับ Input, ตรวจสอบสถานะ (Durable State) และตัดสินใจเรียก Tool"
-          },
-          {
-            "step": "Execution",
-            "detail": "รันคำสั่งที่ได้รับมอบหมายผ่าน Shell หรือ SDK พร้อมแสดงผลลัพธ์ผ่าน TUI"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Node.js Requirement",
-            "value": "22.19 or newer",
-            "context": "เป็นเวอร์ชันขั้นต่ำที่ระบุใน README"
-          },
-          {
-            "metric": "Memory usage (reported issue)",
-            "value": "600-800MB",
-            "context": "จากการรายงานของผู้ใช้ใน GitHub Issues บน macOS ในเซสชันที่ยาวนาน"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js 22.19+",
-            "API Key ของ LLM Provider"
-          ],
-          "try_it_steps": [
-            "รัน curl ตาม README เพื่อติดตั้ง Pi CLI ลงในเครื่อง",
-            "ใช้คำสั่ง pi ภายในโปรเจกต์ที่ต้องการทดสอบ เพื่อดูพฤติกรรมของ TUI",
-            "ใช้ /login ภายในโปรแกรมเพื่อเชื่อมต่อ API Key และทดลองสั่งงานง่ายๆ เพื่อดูการตอบสนองของ Agent"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง Durable State (pi-durable) เพื่อเข้าใจว่าทำไม Agent ถึงจำสถานะการทำงานได้",
-            "ศึกษาการเขียน Extensions ใน packages/coding-agent เพื่อลองสร้างเครื่องมือช่วยงานตัวเอง"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สาย Dev ที่กำลังเบื่อ AI Coding Agent สำเร็จรูปที่ปรับแต่งอะไรไม่ได้เลย ต้องมาดูโปรเจกต์ 'Pi' จาก earendil-works ครับ!\n\nPi ไม่ใช่แค่แอปแชท AI แต่เป็น 'Agent Harness' สำหรับนักพัฒนาที่เน้นความ Minimal ปรับแต่งได้ตาม workflow ของเราเอง 100% ไม่ว่าจะเป็น Extension, Skill หรือ Prompt template ทำได้หมด\n\nทำไมโปรเจกต์นี้ถึงน่าสนใจ?\n✅ Modular Architecture: แยกแพ็กเกจย่อยชัดเจน อ่านโค้ดง่าย\n✅ ไม่ยัดเยียด: ไม่มีระบบ Plan mode หรือ Sub-agent ที่เกินความจำเป็น ถ้าอยากได้ค่อยเพิ่มเข้าไป\n✅ รองรับการ Custom: เหมาะกับคนที่ต้องการสร้าง Agent ของตัวเองโดยใช้ TypeScript SDK เป็นแกนหลัก\n\n⚠️ ข้อควรระวัง: ยังเป็นโปรเจกต์ Experimental นะครับ ใครจะเอาไปใช้ในงานด่วนต้องลองทดสอบก่อน และระวังเรื่อง Permission เพราะ Pi ยังไม่มีระบบจำกัดสิทธิ์ในตัว (แนะนำรันใน Sandbox/Docker)\n\nใครเป็นสาย Infrastructure หรือชอบปรับจูนเครื่องมือเอง แนะนำให้ไปลองเล่นผ่านคำสั่ง `curl -fsSL https://pi.dev/install.sh | sh` ได้เลยครับ\n\nอ่านรายละเอียดเพิ่มเติมได้ที่: https://github.com/earendil-works/pi\n\n#AI #CodingAgent #TypeScript #OpenSource #DevTools #earendil"
-    },
-    {
-      "id": "1133707766",
-      "name": "multica",
-      "owner": "multica-ai",
-      "url": "https://github.com/multica-ai/multica",
-      "stars": 58181,
-      "stars_today": 173,
-      "language": "Go",
-      "topics": [],
-      "license": "NOASSERTION",
-      "open_issues": 2148,
-      "one_liner": "Multica คือ Workspace ส่วนกลางที่รวม AI Coding Agents หลายเจ้ามาไว้บนบอร์ดเดียว เพื่อให้การมอบหมายงาน ติดตามผล และรีวิวโค้ดทำได้เหมือนมีเพื่อนร่วมงานเป็น AI",
-      "problem_solved": "นักพัฒนามักใช้ Agent หลายตัวต่าง CLI กันทำให้ Context กระจัดกระจายและสูญหายหลังปิด Session, Multica จึงเข้ามาเป็นตัวกลางรวบรวม Intent, ประวัติการรัน, และ Diff ไว้ใน Issue เดียว, ทำให้ Agent สามารถรับงานและรายงานผลต่อหน้ามนุษย์ได้อย่างเป็นระบบ",
-      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Cursor หรือ Claude Code ตรงที่ Multica เน้นการทำงานแบบ Team-oriented และการบริหารจัดการ Workflow ในขณะที่เครื่องมืออื่นเน้นการเป็น IDE ส่วนตัว, หากคุณทำงานคนเดียวแบบชิลๆ อาจไม่จำเป็น แต่ถ้าต้องคุม Agent หลายตัวข้ามหลายโปรเจกต์ Multica จะตอบโจทย์กว่า",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้มีจำนวน Stars สูงและรองรับหลาย Agent แต่มี Issue เปิดค้างอยู่จำนวนมากถึง 2148 รายการ ซึ่งบ่งชี้ว่าระบบยังอยู่ในช่วงการพัฒนาอย่างรวดเร็วและอาจมีความเสถียรไม่เท่ากับเครื่องมือระดับ Enterprise",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็น Platform สำหรับการทำ AI Audit ประจำโปรเจกต์ โดยตั้งให้ Agent ตรวจสอบความปลอดภัยของโค้ดอัตโนมัติทุกครั้งที่มีการ Merge PR",
-        "stack_synergy": "Go (ภาษาหลักที่ใช้เขียน Daemon), Docker (สำหรับ Containerized Runtime), และเครื่องมือ CLI ต่างๆ เช่น Claude Code หรือ Cursor ที่มีอยู่แล้ว"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการเชื่อมต่อ Agent หลากหลายยี่ห้อ (Claude, Cursor, Kimi, etc.) ในที่เดียว",
-          "มีระบบ Runtime ที่รันบนเครื่องตัวเอง (Self-hosted) มั่นใจได้ว่าซอร์สโค้ดไม่หลุดออกนอกเครื่อง"
-        ],
-        "gotchas_and_traps": [
-          "ถ้าคุณเป็น Solo Dev ที่ต้องการแค่ Terminal + Diff Viewer แบบง่ายๆ โปรเจกต์นี้อาจจะ Overkill เกินความจำเป็น",
-          "การตั้งค่า Self-hosting ต้องมีการจัดการ Infrastructure ของตัวเอง ไม่เหมาะกับคนที่ไม่ต้องการดูแล Server/Daemon"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "git clone https://github.com/multica-ai/multica && cd multica && make help",
-      "updated_at": "2026-11-27T13:57:33.456Z",
-      "first_seen_at": "2026-11-27T13:57:33.456Z",
-      "deep_dive_paragraphs": [
-        "ความเจ็บปวดจริงของนักพัฒนาที่ใช้ AI ช่วยเขียนโค้ดคือ 'Context Fragmentation' หรือการที่ Agent แต่ละตัวไม่รู้เรื่องราวของกันและกัน และมักจะลืมสิ่งที่เคยทำไปเมื่อเราปิดหน้าต่าง Terminal ทิ้ง โปรเจกต์นี้จึงไม่ได้ถูกสร้างมาเพื่อเป็นตัวแทนของ LLM ใหม่ แต่สร้างมาเพื่อ 'คุม' AI เหล่านั้นให้ทำงานได้เหมือนพนักงานคนหนึ่งที่มีสถานะชัดเจนว่ากำลังทำอะไร อยู่ในสเตจไหน และมีบล็อกเกอร์อะไรบ้าง",
-        "ภายใต้ฝากระโปรง Multica ใช้ Go เป็นภาษาหลักในการจัดการ Daemon ที่ทำหน้าที่เป็นตัวกลางสื่อสารกับ CLI ของ Agent ต่างๆ โดยมีแนวคิด 'Runtime you control' เป็นหัวใจสำคัญ โครงสร้างไฟล์ในโปรเจกต์เน้นไปที่การจัดการ Agents, สกิล (Skills), และ Squads ที่เชื่อมต่อกับ Issue Tracker งานที่ Agent ทำจะถูก Sync กลับมายัง Workspace กลาง ทำให้สถานะของการเขียนโค้ด (Intent) กับผลลัพธ์ (Diff) ผูกติดกับ Issue เสมอ",
-        "ในเชิงวิศวกรรม ผมมองว่านี่คือการทดลองที่น่าสนใจมากในการเปลี่ยนจาก 'Prompt-to-Code' เป็น 'Task-to-Outcome' อย่างไรก็ตาม ด้วยจำนวน Issue ที่มหาศาลและความซับซ้อนในการตั้งค่า Self-hosting หากคุณไม่ใช่ Dev ที่พร้อมจะ Debug ระบบเอง ก็อาจจะยังไม่เหมาะสำหรับงาน Production ที่ต้องการความนิ่งสนิท แต่ถ้าคุณต้องการเรียนรู้สถาปัตยกรรมของ Agent Orchestration โปรเจกต์นี้เป็นแหล่งขุมทรัพย์ชั้นดี"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยนจากการรัน AI Agents แยกส่วน มาเป็นการจัดการผ่าน Board กลางแบบมืออาชีพ",
-          "prerequisite_level": "เข้าใจการใช้งาน CLI, Docker พื้นฐาน และพอทราบหลักการทำงานของ API ที่ LLM ใช้งาน",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโครงสร้างของ Agent Workflow Manager",
-          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของเครื่องมือ Agent Management ที่ต่อยอดมาจากความนิยมของ Claude Code และ Cursor"
-        },
-        "glossary": [
-          {
-            "term": "Daemon",
-            "meaning": "โปรแกรมคอมพิวเตอร์ที่ทำงานอยู่เบื้องหลังเงียบๆ เพื่อคอยฟังคำสั่งหรือรัน Task ตามเวลา",
-            "analogy": "เหมือนพนักงานคีย์ข้อมูลที่นั่งเฝ้าโต๊ะทำงานตลอดเวลาเพื่อรอรับคำสั่งจากคุณ"
-          },
-          {
-            "term": "Runtime",
-            "meaning": "สภาพแวดล้อมที่โค้ดหรือ Agent ถูกรันจริง (ในที่นี้คือเครื่องของคุณเอง)",
-            "analogy": "เหมือนสนามแข่งที่ให้รถแข่งวิ่ง ไม่ใช่แค่ในกระดาษเขียนแบบ"
-          },
-          {
-            "term": "Autopilot",
-            "meaning": "ฟีเจอร์ที่ยอมให้ Agent ทำงานซ้ำๆ เช่น ตรวจสอบ dependency หรือสรุป Standup ได้เอง",
-            "analogy": "เหมือนการตั้งตารางเวลาอัตโนมัติให้หุ่นยนต์ทำงานแทนเราทุกเช้า"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Assign Task",
-            "detail": "ผู้ใช้สร้าง Issue ใน Board และระบุ Assignee เป็น AI Agent ที่ต้องการ"
-          },
-          {
-            "step": "Agent Execution",
-            "detail": "Daemon บนเครื่องของผู้ใช้รับงานไปรันผ่าน CLI ของ Agent นั้นๆ ภายใน Runtime ที่กำหนด"
-          },
-          {
-            "step": "Feedback Loop",
-            "detail": "Agent รายงานสถานะ บันทึก Diff และส่งคืนผลงานเพื่อให้มนุษย์ตรวจสอบบน Board อีกครั้ง"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนสถานะของ Issues (Issues Open)",
-            "value": "2148",
-            "context": "เป็นข้อมูลจาก GitHub Issue ที่สะท้อนถึงขนาดของ Community และงานที่ยังค้างอยู่ในระบบ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Docker, Go runtime (ถ้าจะรันจากซอร์ส), และเครื่องมือ AI CLI (เช่น Claude Code)"
-          ],
-          "try_it_steps": [
-            "ลองอ่าน SELF_HOSTING.md เพื่อดูว่า Daemon ต้องใช้ทรัพยากรอะไรบ้าง",
-            "ลองสร้างบอร์ดจำลองในเครื่องเพื่อทดสอบการเชื่อมต่อกับ Agent 1 ตัว",
-            "ลองทดสอบการสร้าง 'Skill' (ชุดคำสั่งที่กำหนดไว้) ให้ Agent ลองหยิบไปใช้ซ้ำ"
-          ],
-          "next_to_learn": [
-            "Event-driven architecture ใน Go (เพื่อดูว่ามันจัดการสถานะงานได้อย่างไร)",
-            "Agent Orchestration Design Patterns (เพื่อดูว่าทำไมถึงต้องมีการแบ่งงานให้ Agent)"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่ใช้ AI Coding Agent จนเริ่มคุมไม่อยู่ ต้องลองดูโปรเจกต์ 'Multica' ครับ! \n\nถ้าคุณใช้ทั้ง Claude Code, Cursor, หรือ Kimi จนเปิดหลาย Tab แล้วลืมว่าตัวไหนทำอะไรถึงไหน โปรเจกต์นี้เข้ามาแก้ปัญหาด้วยการสร้าง 'Workspace ส่วนกลาง' ให้เรา Assign งานให้ AI เหมือนสั่งงานเพื่อนร่วมงานจริงๆ \n\nจุดที่น่าสนใจ:\n- รวบรวมทุก Agent มาไว้บนบอร์ดเดียว เห็นสถานะชัดเจน\n- รันบนเครื่องตัวเอง (Self-hosted) ไม่ต้องห่วงโค้ดหลุด\n- ทำงานผ่านระบบ Daemon บนเครื่องเราเอง ทำให้ context ไม่หาย\n\nเหมาะสำหรับ: ทีมที่มี Agent หลายตัว หรือ Dev ที่อยากจัดการ Workflow การเขียนโค้ดด้วย AI ให้เป็นระบบมากขึ้น\n\n⚠️ ข้อควรระวัง: ตอนนี้ยังเป็นโปรเจกต์ที่ Active มาก (และ Issue เยอะมาก) เหมาะสำหรับคนที่ชอบทดลองของใหม่และพร้อม Debug เองครับ\n\nไปส่องได้ที่: https://github.com/multica-ai/multica\n\n#Multica #AICoding #DeveloperTools #GoLang #SelfHosted"
-    },
-    {
-      "id": "888092115",
-      "name": "markitdown",
-      "owner": "microsoft",
-      "url": "https://github.com/microsoft/markitdown",
-      "stars": 198707,
-      "stars_today": 164,
-      "language": "Python",
-      "topics": [
-        "autogen",
-        "autogen-extension",
-        "langchain",
-        "markdown",
-        "microsoft-office",
-        "openai",
-        "pdf"
-      ],
-      "license": "MIT",
-      "open_issues": 832,
-      "one_liner": "เครื่องมือ Python สำหรับแปลงไฟล์เอกสารหลากหลายฟอร์แมต (PDF, Word, PPTX, Excel) ให้เป็น Markdown เพื่อรองรับการทำ Data Ingestion ให้กับ LLM โดยเฉพาะ",
-      "problem_solved": "นักพัฒนาทั่วไปเจอปัญหา 'Data Munging' เมื่อต้องการนำไฟล์เอกสารที่มีโครงสร้างซับซ้อนไปให้ LLM อ่าน เพราะไลบรารีเดิมอย่าง textract มักไม่ได้เน้นรักษาโครงสร้าง (Heading/Table/Link) ที่ LLM ต้องการ วิธีนี้จึงเปลี่ยนทุกอย่างให้เป็น Markdown ซึ่งเป็น Token-efficient format ที่โมเดลอย่าง GPT-4o เข้าใจได้ดีที่สุด",
-      "alternative_comparison": "หากเทียบกับ textract ตัวนี้เน้น 'Structure-preservation' เพื่อ AI มากกว่า หากเทียบกับ Azure Document Intelligence ตัวนี้เป็น Local-first (ใช้ Library ภายในเครื่อง) แต่รองรับ Plugin เสริมหากต้องการคุณภาพสูงขึ้น",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "มีการจัดการ Dependency ที่ชัดเจนผ่าน PyPI รองรับไฟล์หลายประเภทอย่างเป็นระบบ และมีการใช้งานแพร่หลายใน Ecosystem ของ Microsoft อย่าง AutoGen",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็น Data Pre-processing pipeline เพื่อทำ RAG (Retrieval-Augmented Generation) บนเอกสารบริษัทที่มักจะอยู่ในรูปแบบ PDF หรือ Docx โดยแปลงเป็น Markdown ก่อนทำ Vector Indexing",
-        "stack_synergy": "เข้าคู่ได้ดีเยี่ยมกับ AutoGen สำหรับการสร้าง Agentic workflow ที่ต้องอ่านไฟล์เอกสาร หรือใช้คู่กับ LangChain เพื่อทำ Loader ในระบบ RAG pipeline"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับไฟล์ครอบคลุม ตั้งแต่ไฟล์ Office ไปจนถึง Audio transcription",
-          "มีกลไก Plugin (เช่น ocr) ที่ยืดหยุ่นโดยไม่ต้องแก้ไขโค้ดหลัก"
-        ],
-        "gotchas_and_traps": [
-          "การทำงานขึ้นอยู่กับสิทธิ์ของ Process ที่รัน ต้องระวังเรื่องความปลอดภัยในการเปิดไฟล์จากแหล่งที่ไม่น่าเชื่อถือ",
-          "คุณภาพ Output ขึ้นอยู่กับโมเดลตัวแปลงที่ใช้ บางไฟล์ซับซ้อนเกินกว่าตัว Parser พื้นฐานจะจัดการได้ดี"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "markitdown path-to-file.pdf > document.md",
-      "updated_at": "2026-11-27T13:57:44.470Z",
-      "first_seen_at": "2026-11-27T13:57:44.470Z",
-      "deep_dive_paragraphs": [
-        "ในปัจจุบัน LLM กลายเป็นมาตรฐานใหม่ของงานจัดการข้อมูล แต่คอขวดที่ใหญ่ที่สุดคือ 'การเตรียมข้อมูล' (Data Ingestion) นักพัฒนาต้องปวดหัวกับ PDF ตารางที่พัง หรือเอกสาร Word ที่มี Layout ซับซ้อน ซึ่งส่งผลโดยตรงต่อการทำ RAG เมื่อ Context ที่ได้จากเอกสารผิดเพี้ยน MarkItDown เข้ามาแก้จุดนี้ด้วยการบังคับ Output ให้อยู่ในรูป Markdown ซึ่งเป็นภาษาที่ LLM ยุคใหม่ถูกฝึกฝนมาให้เข้าใจโครงสร้างได้แม่นยำที่สุด",
-        "หัวใจสำคัญของโปรเจกต์คือความเรียบง่ายของโครงสร้างไฟล์ มันทำงานเหมือนเลเยอร์ตัวกลาง (Adapter) ที่ครอบไลบรารีต่าง ๆ เช่น pymupdf4llm สำหรับ PDF หรือตัวจัดการตารางของ Pandas สำหรับ Excel ไฮไลต์คือการจัดการ 'Plugins' ที่อนุญาตให้ Developer เสียบความสามารถพิเศษ เช่น OCR เข้าไปในขั้นตอนการอ่านไฟล์โดยใช้ LLM Vision ช่วยตีความข้อมูลที่ตัว Parser อ่านไม่ออก ทำให้ Pipeline นี้มีความยืดหยุ่นสูง",
-        "คำแนะนำในฐานะ Principal Engineer: นี่เป็นหนึ่งในเครื่องมือที่ 'ต้องมี' ติดคลังแสงหากคุณทำ AI Application หากคุณกำลังทำระบบ RAG โปรเจกต์นี้จะประหยัดเวลาการทำ Data Cleaning ไปได้มหาศาล อย่างไรก็ตามต้องระวังว่านี่ไม่ใช่เครื่องมือทำ Document Conversion เพื่อให้คนอ่านแบบสวยงาม 100% แต่เน้นให้ 'AI อ่านรู้เรื่อง' หากต้องการความแม่นยำระดับองค์กรต้องใช้ร่วมกับ Azure Document Intelligence หรือปลั๊กอิน OCR เท่านั้น"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "แปลงสารพัดไฟล์เอกสารให้เป็น Markdown มาตรฐานที่ LLM อ่านง่ายและประหยัด Token",
-          "prerequisite_level": "เข้าใจการติดตั้ง Python Virtual Environment และการใช้ CLI เบื้องต้น",
-          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะการอ่านโค้ดส่วน `packages/markitdown` เพื่อเรียนรู้การเขียน Architecture แบบ Plugin",
-          "context_lineage": "เป็นเครื่องมือในตระกูล Microsoft's AI tools ที่ต่อยอดจากงานวิจัยด้านการเชื่อมต่อเอกสารกับ LLM (LLM-based Data Ingestion)"
-        },
-        "glossary": [
-          {
-            "term": "Markdown",
-            "meaning": "ภาษาที่ใช้จัดรูปแบบข้อความแบบเบาบาง ใช้ตัวอักษรพิเศษในการกำหนดหัวข้อหรือตาราง",
-            "analogy": "เปรียบเหมือนการจดบันทึกแบบเป็นระเบียบที่คอมพิวเตอร์อ่านง่ายที่สุด"
-          },
-          {
-            "term": "RAG (Retrieval-Augmented Generation)",
-            "meaning": "เทคนิคการให้ LLM ค้นหาข้อมูลจากฐานข้อมูลส่วนตัวก่อนตอบคำถาม",
-            "analogy": "เหมือนการให้ AI เปิดหนังสืออ้างอิงอ่านก่อนจะสรุปคำตอบให้คุณ"
-          },
-          {
-            "term": "Token",
-            "meaning": "หน่วยข้อมูลที่ LLM ใช้คำนวณและประมวลผล",
-            "analogy": "เปรียบเหมือนจำนวนคำหรือส่วนประกอบของคำที่ AI รับเข้าไปประมวลผล"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "File Recognition & Routing",
-            "detail": "โปรแกรมตรวจสอบนามสกุลไฟล์และเลือก Converter ที่เหมาะสมจากรายการที่ติดตั้งไว้"
-          },
-          {
-            "step": "Parser Transformation",
-            "detail": "แปลงไฟล์ต้นฉบับผ่านไลบรารีเฉพาะทาง (เช่น pymupdf4llm) ให้กลายเป็นโครงสร้าง Data ภายใน"
-          },
-          {
-            "step": "Markdown Serialization",
-            "detail": "เขียนข้อมูลที่ได้ลงในไฟล์หรือ Stream ให้อยู่ในรูปแบบ Markdown โดยรักษาลำดับ Heading, List, Table"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Python versions support",
-            "value": "3.10 through 3.14",
-            "context": "ข้อกำหนดสภาพแวดล้อมขั้นต่ำที่ระบุใน README เพื่อรันโค้ด"
-          },
-          {
-            "metric": "Supported file formats",
-            "value": "ต้นฉบับไม่ระบุตัวเลข",
-            "context": "ระบุเป็นรายการไฟล์ที่ครอบคลุมตั้งแต่ PDF ถึง YouTube URL แต่ไม่ได้นับจำนวนเจาะจง"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.10+",
-            "Virtual Environment (venv/uv/conda)"
-          ],
-          "try_it_steps": [
-            "ติดตั้งผ่าน `pip install 'markitdown[all]'` เพื่อให้แน่ใจว่ารองรับทุกฟอร์แมต",
-            "ทดสอบแปลงไฟล์ PDF ในเครื่องด้วยคำสั่ง `markitdown doc.pdf > output.md` เพื่อดูคุณภาพการแปลง",
-            "ศึกษา `packages/markitdown-sample-plugin` เพื่อดูวิธีการสร้าง Custom Converter ของตัวเอง"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง RAG Pipeline เพื่อนำ Output ไปใช้ต่อใน Vector Database",
-            "ศึกษาการทำ Custom Plugin เพื่อปรับแต่งการดึงข้อมูลจากเอกสารเฉพาะทางของธุรกิจ"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สาย AI ห้ามพลาด! Microsoft เพิ่งปล่อย 'MarkItDown' เครื่องมือที่ช่วยเปลี่ยนไฟล์เอกสารสุดปวดหัว (PDF, Word, PPTX, Excel) ให้กลายเป็น Markdown สวยๆ ที่ LLM อ่านง่ายสุดๆ \n\nทำไมตัวนี้ถึงน่าสนใจ?\n✅ แก้ปัญหา Data Ingestion ที่เป็นคอขวดตอนทำ RAG\n✅ รักษาโครงสร้างตารางและหัวข้อ ไม่ใช่แค่เทกซ์ดิบๆ\n✅ รองรับ Plugin เสริม เช่น OCR ถ้าไฟล์เป็นรูปภาพก็จัดการได้\n✅ ใช้ร่วมกับ GPT-4o หรือ AutoGen ได้เนียนๆ\n\nตัวนี้ไม่ได้ทำมาให้คนอ่านสวยๆ แต่ทำมาให้ AI 'ย่อยง่าย' ประหยัด Token และแม่นยำขึ้นมาก ใครทำโปรเจกต์ RAG หรือ Agentic Workflow แนะนำให้ลองติดตั้งใช้งานผ่าน `pip install 'markitdown[all]'` เลยครับ คุ้มเวลาแน่นอน\n\n#AI #Python #Microsoft #Markdown #RAG #Developer"
-    },
-    {
-      "id": "1104535633",
-      "name": "Antigravity-Manager",
-      "owner": "lbjlaq",
-      "url": "https://github.com/lbjlaq/Antigravity-Manager",
-      "stars": 34326,
-      "stars_today": 158,
-      "language": "Rust",
-      "topics": [
-        "account-manager",
-        "antigravity"
-      ],
-      "license": "NOASSERTION",
-      "open_issues": 1569,
-      "one_liner": "โปรแกรม Desktop ที่ทำหน้าที่เป็นตัวกลาง (Proxy/Relay) เพื่อแปลงการใช้งานเว็บเบราว์เซอร์สำหรับ AI ค่ายต่างๆ ให้กลายเป็น API ที่ใช้งานผ่านเครื่องมือ Dev อื่นๆ ได้สะดวกขึ้น",
-      "problem_solved": "นักพัฒนามักเจอปัญหาความไม่เสถียรเมื่อใช้งาน API ตรงจากค่าย AI และการจัดการหลายบัญชีในเวิร์กโฟลว์เดียวมีความยุ่งยากสูง โปรเจกต์นี้แก้ด้วยการจำลองระบบ Proxy ให้ใช้งานง่ายเหมือน API มาตรฐาน ทำให้สลับบัญชีและคุมโควตาผ่าน GUI ได้ในตัว ไม่ต้องเขียนโค้ดต่อ API แยกเองในทุกโปรเจกต์",
-      "alternative_comparison": "หากเทียบกับ One-API หรือโครงการ Relay อื่นๆ โปรเจกต์นี้เน้นฝั่งผู้ใช้งาน Desktop (Tauri/React) มากกว่าสาย Server-side relay ทำให้เหมาะกับการใช้บนเครื่องตัวเองเพื่อจัดการบัญชีส่วนตัว มากกว่าการตั้ง Server ให้คนอื่นใช้",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีฟีเจอร์ครบ แต่มี Issue ร้องเรียนเรื่องระบบ 403 และ 429 จำนวนมากใน GitHub แสดงถึงความไม่เสถียรอย่างสูงในการเลียนแบบ Web Protocol ของ AI ค่ายใหญ่",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือจัดการ AI Agent ส่วนตัวเพื่อทำ Automate task หลายบัญชีพร้อมกัน โดยเก็บ Telemetry การใช้งานผ่าน SQLite ที่มีมาในตัวเพื่อคำนวณต้นทุนต่อโปรเจกต์",
-        "stack_synergy": "Rust สำหรับ Backend Logic (ความเร็วและความปลอดภัย), Tauri สำหรับ GUI (Native Desktop experience), และ SQLite สำหรับเก็บ Log การเรียกใช้งาน"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการทำงานแบบ Multi-account matrix ทำให้สลับใช้งานบัญชี AI ได้รวดเร็ว",
-          "ใช้ Tauri และ Rust ทำให้แอปมีขนาดเบาและตอบสนองไวกว่า Electron แอปทั่วไป"
-        ],
-        "gotchas_and_traps": [
-          "เสี่ยงต่อการถูกแบนบัญชี (Account Ban) สูงเนื่องจากเป็นการทำ Request Manipulation ที่ฝ่าฝืนข้อตกลงของค่าย AI",
-          "ความผันผวนของระบบ (429/403 Errors) เกิดขึ้นบ่อยตาม Issue ใน GitHub เพราะค่าย AI ปรับเปลี่ยน Protocol ฝั่ง Web บ่อยครั้ง"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "brew install --cask antigravity-tools",
-      "updated_at": "2026-11-27T13:57:55.614Z",
-      "first_seen_at": "2026-11-27T13:57:55.614Z",
-      "deep_dive_paragraphs": [
-        "โปรเจกต์นี้แก้ปัญหา 'ความวุ่นวายของการจัดการบัญชี AI' สำหรับ Dev ที่ต้องการใช้ AI หลายตัวพร้อมกันโดยไม่อยากจ่ายค่า API แพงๆ หรือไม่อยากสลับหน้า Browser ไปมา ปัญหาหลักคือแต่ละค่ายมี Protocol และข้อจำกัดที่ต่างกัน ซึ่ง Antigravity เข้ามาเป็นตัวกลางคอยจัดการ Proxy เพื่อทำลายกำแพงเหล่านั้นลง",
-        "ภายใต้ฝากระโปรง ระบบถูกเขียนด้วย Rust ร่วมกับ Tauri ทำให้มันทำงานเป็น Native Desktop App ที่มีความปลอดภัยสูงและจัดการ Memory ได้ดี ตัว Architecture แยกส่วนระหว่างตัวจัดการบัญชี (Account Manager) และตัว Proxy (Relay Station) ซึ่งจะคอยดักจับ Web Session แล้วแปลงออกมาเป็นรูปแบบ API มาตรฐานที่ซอฟต์แวร์อื่นใช้งานต่อได้",
-        "ในแง่ของวิศวกรซอฟต์แวร์ โปรเจกต์นี้เป็นตัวอย่างที่ดีในการศึกษาเรื่อง Protocol Proxying และการออกแบบ GUI สำหรับเครื่องมือ Dev แต่ต้องเตือนว่ามันเป็น 'Cat and Mouse game' กับผู้ให้บริการ AI การใช้งานจริงในระยะยาวมีความเสี่ยงเรื่องบัญชีถูกระงับสูงมาก เหมาะสำหรับศึกษาโค้ดหรือใช้แบบระมัดระวังมากกว่าการนำไปรันในระบบ Production จริงจัง"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "แปลง Web-based AI Session ให้กลายเป็น API มาตรฐานด้วยเครื่องมือ Desktop",
-          "prerequisite_level": "เข้าใจพื้นฐาน HTTP Proxy, การทำ Reverse Engineering เบื้องต้น และมีความเข้าใจใน Rust/Tauri Architecture",
-          "worth_deep_dive": "คุ้มค่ามากหากต้องการเรียนรู้การทำ Desktop App ที่คุยกับ Network Layer",
-          "context_lineage": "เป็นหนึ่งในเครื่องมือตระกูล AI Relay Station ที่เปลี่ยนจากฝั่ง Server มาเป็น Desktop-first approach"
-        },
-        "glossary": [
-          {
-            "term": "Tauri",
-            "meaning": "เฟรมเวิร์กสร้างแอปเดสก์ท็อปที่ใช้ Web Frontend ร่วมกับ Rust Backend",
-            "analogy": "เหมือน Electron แต่เบากว่าและปลอดภัยกว่าเพราะใช้ Rust คุมทุกอย่าง"
-          },
-          {
-            "term": "Protocol Proxy",
-            "meaning": "ตัวกลางที่คอยรับส่งข้อมูลแทนผู้ใช้งาน เพื่อแปลงรูปแบบข้อมูลให้ตรงตามความต้องการ",
-            "analogy": "เหมือนล่ามแปลภาษาที่นั่งอยู่ตรงกลางระหว่างคนพูดกับคนฟัง"
-          },
-          {
-            "term": "Web Session",
-            "meaning": "ข้อมูลสถานะการ Login ของผู้ใช้ในบราวเซอร์",
-            "analogy": "เหมือนบัตรผ่านเข้าอาคารที่พกติดตัวไว้ตลอดเวลา"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Authentication Catching",
-            "detail": "แอปดึง Session ของผู้ใช้จาก Browser เพื่อยืนยันตัวตนกับ AI Provider"
-          },
-          {
-            "step": "Request Transformation",
-            "detail": "แปลง Request ที่ส่งจากโค้ดของผู้ใช้ ให้กลายเป็นรูปแบบที่ AI Provider ยอมรับเหมือนใช้งานผ่านหน้าเว็บ"
-          },
-          {
-            "step": "Relay Dispatching",
-            "detail": "ส่งต่อคำสั่งไปยัง AI ปลายทางและรับ Response กลับมาเพื่อส่งให้ผู้ใช้ในรูปแบบมาตรฐาน"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Version",
-            "value": "5.0.4",
-            "context": "เวอร์ชันปัจจุบันตามที่ระบุใน README"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Rust toolchain ติดตั้งในเครื่อง",
-            "Node.js สำหรับการจัดการ Frontend",
-            "มีความรู้เรื่องการตั้งค่า Local Proxy"
-          ],
-          "try_it_steps": [
-            "Clone repo ลงมาและติดตั้ง dependencies ด้วย npm install เพื่อดูโครงสร้างโปรเจกต์",
-            "รันคำสั่ง npm run tauri dev เพื่อทดลอง build ตัวแอปในโหมดนักพัฒนา",
-            "ลองเชื่อมต่อ API ของตัวเองผ่าน Proxy พอร์ตที่แอปเปิดไว้และสังเกต log ใน Network tab"
-          ],
-          "next_to_learn": [
-            "การทำ Request Interception ใน Rust",
-            "ความปลอดภัยของ Session Storage ใน Desktop App"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่เบื่อการสลับ Browser ไปมาเพื่อใช้งาน AI หลายๆ ค่ายต้องดูตัวนี้ครับ! 🚀\n\nAntigravity Tools เป็นเครื่องมือ Desktop แบบ Open-source (เขียนด้วย Rust/Tauri) ที่ทำตัวเป็น 'Local AI Relay Station' มันช่วยเปลี่ยนบัญชี AI ที่เราใช้ผ่าน Web Browser ทั่วไป ให้กลายเป็น API มาตรฐานได้\n\nจุดเด่น:\n✅ บริหารจัดการหลายบัญชีได้ในที่เดียว (Matrix dispatch)\n✅ มี Dashboard สวยงามดูโควตาการใช้งานได้แบบ Real-time\n✅ ใช้ Rust ทำให้แอปเบาและกินทรัพยากรน้อยกว่า Electron\n\nข้อควรระวัง:\n⚠️ การทำแบบนี้เป็นการดึง Session จากเบราว์เซอร์ไปใช้นอกช่องทางปกติ ซึ่งมีความเสี่ยงสูงที่จะถูกค่าย AI แบนบัญชีได้ (เช็ค Issue ใน GitHub จะเห็นว่ามีคนเจอ 403/429 บ่อยมาก)\n⚠️ เป็นโปรเจกต์เชิงทดลอง (Experimental) เหมาะกับสาย Dev ที่อยากศึกษา Codebase หรือทำโปรเจกต์ส่วนตัวมากกว่างาน Production\n\nสรุป: เป็นเครื่องมือที่น่าสนใจมากในแง่ Architecture สำหรับสาย Tooling ที่ต้องการทำ AI Relay ไว้ใช้ในเครื่องตัวเองครับ\n\n#Antigravity #AITools #RustLang #Tauri #DeveloperTools #TechDeepDive"
-    },
-    {
-      "id": "1061041576",
-      "name": "heretic",
-      "owner": "p-e-w",
-      "url": "https://github.com/p-e-w/heretic",
-      "stars": 43411,
-      "stars_today": 134,
-      "language": "Python",
-      "topics": [
-        "abliteration",
-        "anti-censorship",
-        "anticensorship",
-        "censorship",
-        "censorship-resistance",
-        "llm",
-        "transformer"
-      ],
-      "license": "AGPL-3.0",
-      "open_issues": 77,
-      "one_liner": "เครื่องมือแก้ไขพฤติกรรม LLM ในระดับโครงสร้างโดยไม่ต้อง Train ใหม่ ช่วยให้ปรับจูนโมเดลให้เลิกปฏิเสธคำสั่งหรือลดความเยิ่นเย้อได้บนคอมพิวเตอร์ส่วนตัว",
-      "problem_solved": "การลบข้อจำกัดหรือปรับจูนพฤติกรรม LLM แบบดั้งเดิมต้องใช้การ Fine-tuning ที่กินทรัพยากรมหาศาลและซับซ้อนเกินไปสำหรับนักพัฒนาทั่วไป Heretic เข้ามาแก้ปัญหานี้ด้วยการใช้เทคนิคทางคณิตศาสตร์สเตียร์พฤติกรรม (steering) โดยตรงกับ weights ของโมเดล ทำให้ปรับแต่งได้โดยไม่ต้องอาศัย Compute ระดับ Data Center",
-      "alternative_comparison": "หากเทียบกับ LoRA หรือ QLoRA ที่เน้นการสอนโมเดลใหม่ Heretic จะเน้นการปรับทิศทางของโมเดลเดิม (Abliteration) ให้แสดงพฤติกรรมที่ต้องการโดยรักษาความสามารถเดิมไว้ ซึ่งประหยัดเวลากว่ามากและเป็นงานแบบ Inference-time optimization",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "มีการเคลื่อนไหวของ Issue อย่างต่อเนื่องและการปรับปรุงโครงสร้างจาก v1 เป็น v2 ที่มี Breaking changes ตลอดเวลา สะท้อนว่าเป็นซอฟต์แวร์ที่ยังอยู่ในระยะพัฒนาอย่างรวดเร็วและพร้อมสำหรับการทดลองใช้งานจริงมากกว่าการนำไปใช้ใน Production ระบบใหญ่",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือสร้าง Custom Model ที่มีความเฉพาะตัวสูง (เช่น โมเดลที่กวนประสาทน้อยลงหรือตอบสั้นลง) เพื่อแจกจ่ายเป็น Open Weights บน Hugging Face หรือรับจ้างปรับแต่งโมเดลให้เฉพาะเจาะจงกับ Workflow ขององค์กร",
-        "stack_synergy": "เข้าคู่ได้ดีเยี่ยมกับ PyTorch, Hugging Face `transformers`, และ `bitsandbytes` สำหรับการโหลดโมเดลแบบ 4-bit เพื่อประหยัด VRAM ในเครื่อง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ไม่ต้องอาศัยเครื่องมือระดับ Data Center สามารถรันบน Gaming PC ได้เลย",
-          "มีระบบ Scorer ที่ยืดหยุ่นมาก นักพัฒนาสามารถเขียนปลั๊กอินด้วย Python เพื่อปรับแต่งพฤติกรรมอะไรก็ได้ตามใจชอบ"
-        ],
-        "gotchas_and_traps": [
-          "Configuration ของ v1 ใช้ร่วมกับ v2 ไม่ได้ ต้องศึกษาคู่มือการย้ายเวอร์ชันให้ดี",
-          "การปรับแต่งโมเดลด้วยวิธีนี้อาจส่งผลต่อความแม่นยำ (Accuracy) ของงานบางประเภท จึงจำเป็นต้องทำ Benchmark เทียบเสมอ"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "pip install -U heretic-llm && heretic Qwen/Qwen3-4B-Instruct-2507",
-      "updated_at": "2026-11-27T13:58:13.335Z",
-      "first_seen_at": "2026-11-27T13:58:13.335Z",
-      "deep_dive_paragraphs": [
-        "ในโลกของ Generative AI คอขวดที่นักพัฒนาเจอไม่ใช่แค่เรื่อง API ที่แพง แต่เป็น 'Alignment' ที่ค่ายโมเดลยัดเยียดมาให้จนโมเดลปฏิเสธการทำงาน (Refusal) หรือตอบแบบซ้ำซาก (Slop) Heretic เข้ามาทำหน้าที่เป็น 'ศัลยแพทย์' ให้กับไฟล์น้ำหนัก (weights) ของโมเดล โดยใช้วิธีทางคณิตศาสตร์เพื่อตัดหรือลดอิทธิพลของเลเยอร์ที่คอยควบคุมพฤติกรรมเหล่านั้นออกไป โดยที่คุณไม่ต้อง Train โมเดลใหม่จากศูนย์",
-        "ข้างใน Heretic ทำงานผ่านการปรับจูน Weights โดยใช้ Scoring System ที่เชื่อมโยงเข้ากับระบบ `Scorer` interface ใน `src/heretic/scorer.py` กลไกนี้จะคำนวณ 'ทิศทาง' ของพฤติกรรมผ่าน KL Divergence หรือ Keyword Rate จากนั้นใช้การคำนวณเชิงเส้น (Linear Algebra) เพื่อบีบให้โมเดลมีพฤติกรรมตามที่ตั้งค่าไว้ในไฟล์ `.toml` เช่น `config.noslop.toml` หรือ `config.terse.toml` ซึ่งทุกอย่างถูกรันบน local machine ผ่านไลบรารีอย่าง PyTorch และ bitsandbytes",
-        "ในแง่การใช้งาน Heretic ถือเป็นโปรเจกต์ที่ทรงพลังมากสำหรับนักพัฒนาที่อยากเข้าใจ Deep Dive ภายในของ Transformer Architecture ผ่านการปรับจูนจริง ไม่ใช่แค่การอ่านทฤษฎี ถึงแม้ว่าตัวซอฟต์แวร์จะยังอยู่ในช่วง Experimental และมี Issue เปิดอยู่จำนวนมาก แต่โครงสร้างโค้ดนั้นสะอาดและ Modular สูง เหมาะแก่การ Fork ไปศึกษาหรือเขียน Scorer ของตัวเองเพื่อสร้างพฤติกรรม AI ที่ตอบโจทย์เฉพาะทางครับ"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การแก้ไขพฤติกรรมของ LLM ด้วยการปรับจูน Weights โดยตรงผ่านเทคนิคทางคณิตศาสตร์โดยไม่ต้องอาศัยการ Train ใหม่",
-          "prerequisite_level": "เข้าใจ Python เบื้องต้น และรู้ว่า LLM มี Weights และทำงานอย่างไร (Transformer Architecture)",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่อยากเข้าใจว่าเราจะ 'ควบคุม' พฤติกรรม AI ได้ลึกกว่าแค่ระบบ Prompt Engineering อย่างไร",
-          "context_lineage": "ต่อยอดจากแนวคิดด้าน 'Abliteration' และ 'Model Steering' ในวงการ Open-source AI"
-        },
-        "glossary": [
-          {
-            "term": "Abliteration",
-            "meaning": "เทคนิคการลบอิทธิพลของชุดข้อมูลหรือเงื่อนไขการปฏิเสธที่ถูกสอนมาในโมเดลด้วยการปรับทิศทางของ weights",
-            "analogy": "เหมือนการลบ 'สวิตช์' ในวงจรที่สั่งให้โมเดลหยุดตอบคำถามบางอย่างออกไป"
-          },
-          {
-            "term": "KL Divergence",
-            "meaning": "ตัวชี้วัดความแตกต่างของการกระจายตัวของข้อมูลสองชุดว่าต่างกันแค่ไหน",
-            "analogy": "เปรียบเหมือนการวัดว่าโมเดลหลังโดนแก้แล้ว พฤติกรรมเปลี่ยนไปจากเดิมแค่ไหนเมื่อเทียบกับโมเดลต้นฉบับ"
-          },
-          {
-            "term": "Slop",
-            "meaning": "คำเรียกภาษาแสลงสำหรับภาษาที่เยิ่นเย้อหรือเป็นแพทเทิร์นแบบ AI ที่เราต้องการกำจัดออก",
-            "analogy": "เปรียบเหมือน 'น้ำขยะ' หรือคำฟุ่มเฟือยที่ AI มักชอบใส่มาท้ายประโยคโดยไม่จำเป็น"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การประเมินสภาวะ (System Benchmarking)",
-            "detail": "โปรแกรมจะรันการทดสอบ Hardware ของคุณเพื่อกำหนด Batch size ที่เหมาะสมที่สุดสำหรับ VRAM ที่มีอยู่"
-          },
-          {
-            "step": "การคำนวณทิศทางพฤติกรรม (Scoring)",
-            "detail": "โมเดลจะถูกประเมินโดย Scorers (เช่น keyword_rate) เพื่อหาจุดที่ต้องแก้ไขพฤติกรรมตามที่ระบุในไฟล์ TOML"
-          },
-          {
-            "step": "การปรับจูนด้วยวิธีทางคณิตศาสตร์ (Abliteration)",
-            "detail": "ทำการปรับปรุงน้ำหนัก (weights) ผ่านเทคนิคทางคณิตศาสตร์ที่สอดคล้องกับ scoring function จนกว่าจะบรรลุผลลัพธ์ที่ต้องการ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "เวลาในการประมวลผล (Processing time)",
-            "value": "30-40 นาที",
-            "context": "บนการ์ดจอ RTX 3090 เมื่อปรับจูนโมเดล Qwen3-4B-Instruct-2507"
-          },
-          {
-            "metric": "เทคนิคการโหลดโมเดล (Load Optimization)",
-            "value": "4-bit quantization",
-            "context": "ใช้ไลบรารี bitsandbytes ช่วยประหยัด VRAM ทำให้รันบน GPU ทั่วไปได้"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.10+",
-            "PyTorch 2.6+",
-            "GPU ที่รองรับ (แนะนำ VRAM 16GB ขึ้นไป)"
-          ],
-          "try_it_steps": [
-            "ติดตั้งผ่าน pip โดยใช้คำสั่ง `pip install -U heretic-llm` เพื่อเตรียมสภาพแวดล้อม",
-            "เตรียมไฟล์ config โดยอ้างอิงจาก `config.default.toml` เพื่อกำหนดสิ่งที่จะแก้ไขในโมเดล",
-            "สั่งรันคำสั่ง `heretic <MODEL_ID>` เพื่อทดลองปรับพฤติกรรมโมเดลด้วยตัวเอง"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง 'Projected Abliteration' เพื่อเข้าใจว่าทำไมวิธีนี้ถึงรักษาความฉลาดของโมเดลไว้ได้",
-            "ลองเขียน `Scorer` ปลั๊กอินของตัวเองใน `src/heretic/scorers` เพื่อปรับแต่งพฤติกรรมในรูปแบบใหม่ๆ"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สายขุดโค้ด AI ต้องดู! โปรเจกต์ 'Heretic' กำลังมาแรงมากสำหรับคนที่อยากคุมโมเดล LLM ให้อยู่หมัด\n\nปกติเวลาเราใช้โมเดล Open Weights อย่าง Qwen หรือ Llama บางทีมันชอบปฏิเสธคำสั่ง (Refusal) หรือตอบแบบ AI แพทเทิร์นจ๋าๆ (Slop) จนขัดใจ แต่จะไป Fine-tune เองก็กินสเปกโหดเกินไป\n\nHeretic มาแก้ Pain point นี้ด้วยเทคนิคที่เรียกว่า 'Abliteration' ครับ:\n✅ ไม่ต้อง Train ใหม่ ไม่ต้องใช้ Compute ฟาร์ม\n✅ ปรับจูนพฤติกรรม (Steer) ได้โดยตรงบนคอมฯ เราเอง\n✅ มีระบบ Scorer ให้เขียนปลั๊กอินปรับแต่งเองได้ เช่น อยากให้ AI ตอบสั้นลง หรือเลิกเล่นมุกแป้ก\n✅ รองรับ 4-bit Quantization รันบนการ์ดจอ Gaming ทั่วไปได้เลย\n\nใครอยากรู้ว่า Weights ของ LLM มันทำงานยังไง หรืออยากทำโมเดลเฉพาะทางของตัวเอง ลองไปขุดโค้ด Python ใน Repo นี้ได้เลยครับ เข้าใจกลไกการปรับพฤติกรรม AI ได้ลึกกว่าอ่านเอกสารแน่นอน\n\n🔗 https://github.com/p-e-w/heretic\n\n#AI #LLM #Abliteration #OpenSource #Heretic #Python #DeveloperLife"
-    }
-  ],
   "seen_history": {
     "elementalsouls/claude-bughunter": {
       "first_seen_date": "2026-11-18",
@@ -2949,18 +2941,18 @@
     },
     "github/spec-kit": {
       "first_seen_date": "2026-11-28",
-      "last_seen_date": "2026-11-28",
-      "appearances": 1
+      "last_seen_date": "2026-11-29",
+      "appearances": 2
     },
     "nyllon-software/signudoc": {
       "first_seen_date": "2026-11-28",
-      "last_seen_date": "2026-11-28",
-      "appearances": 1
+      "last_seen_date": "2026-11-29",
+      "appearances": 2
     },
     "phone-harness/phone-harness": {
       "first_seen_date": "2026-11-28",
-      "last_seen_date": "2026-11-28",
-      "appearances": 1
+      "last_seen_date": "2026-11-29",
+      "appearances": 2
     },
     "t8y2/dbx": {
       "first_seen_date": "2026-11-28",
@@ -2990,6 +2982,51 @@
     "colbymchenry/codegraph": {
       "first_seen_date": "2026-11-28",
       "last_seen_date": "2026-11-28",
+      "appearances": 1
+    },
+    "google-research/paper-orchestra": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "malisper/pgrust": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "flashml-org/freevideo": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "tianma-if/edgeever": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "hieunc229/mailflare": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "fission-ai/openspec": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "twentyhq/twenty": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "tencent/loopforge": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
+      "appearances": 1
+    },
+    "vxcontrol/pentagi": {
+      "first_seen_date": "2026-11-29",
+      "last_seen_date": "2026-11-29",
       "appearances": 1
     }
   }
