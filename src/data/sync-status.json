@@ -1,37 +1,42 @@
 {
-  "last_sync_at": "2026-11-29T02:18:22.055Z",
-  "last_sync_date_ict": "2026-11-29",
+  "last_sync_at": "2026-11-30T02:51:24.651Z",
+  "last_sync_date_ict": "2026-11-30",
   "new_counts": {
     "repos": 9,
-    "papers": 0,
+    "papers": 4,
     "news": 0,
-    "total": 9
+    "total": 13
   },
   "total_counts": {
     "repos_today": 12,
-    "papers_today": 22,
+    "papers_today": 4,
     "news_total": 45
   },
   "new_ids": {
     "repos": [
-      "1226691771",
-      "1215569807",
-      "1368913638",
-      "1281033762",
-      "1249703818",
-      "1032459340",
-      "572984571",
-      "1314510108",
-      "913030762"
+      "1025856648",
+      "742244656",
+      "968905557",
+      "180190854",
+      "1074561042",
+      "685877018",
+      "839037098",
+      "684776900",
+      "679506386"
     ],
-    "papers": [],
+    "papers": [
+      "2611.35690",
+      "2611.35375",
+      "2611.31740",
+      "2611.29912"
+    ],
     "news": []
   },
   "highlights": {
-    "top_paper": "แก้ปัญหาคอขวดหน่วยความจำในโมเดล Linear Attention ด้วยเทคนิค Stable Gated DeltaNet-2",
-    "top_repo": "google-research/paper-orchestra: PaperOrchestra คือ Framework แบบ Multi-Agent ที่ช่วยแปลงไอเดียและบันทึกการทดลองดิบๆ ให้กลายเป็นบทความวิจัยที่เขียนด้วย LaTeX พร้อมสำหรับการตีพิมพ์",
+    "top_paper": "แก้ปัญหาหุ่นยนต์ความจำสั้นด้วย EM-WAM: จำเหตุการณ์สำคัญได้แม่นยำแม้ผ่านไปแล้ว",
+    "top_repo": "wshobson/agents: คลังรวม Plugins และ Skills สำหรับ AI Coding Tools ที่ใช้วิธีเขียนครั้งเดียวในรูปแบบ Markdown แล้วแปลงให้รองรับหลาย Harness พร้อมกัน",
     "top_news": "Google DeepMind เปิดตัว Humanity’s First Exam (HFE) เกณฑ์วัด LLM ใหม่ที่เน้นความน่าเชื่อถือในงานทั่วไป"
   },
-  "telegram_sent_at": "2026-11-29T02:18:23.312Z",
+  "telegram_sent_at": "2026-11-30T02:51:25.812Z",
   "run_source": "github-actions"
 }
