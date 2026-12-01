@@ -1,6 +1,137 @@
 {
-  "updated_at": "2026-11-30T02:51:24.386Z",
+  "updated_at": "2026-12-01T10:18:56.936Z",
   "articles": [
+    {
+      "id": "developers-tools-google-antigravity-varun-mohan-8aca65",
+      "title": "How agents are reshaping software engineering",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+      "source": "Google DeepMind",
+      "published_date": "2026-11-30",
+      "published_at": "2026-11-30T17:00:00.000Z",
+      "updated_at": "2026-12-01T10:18:56.928Z",
+      "first_seen_at": "2026-12-01T10:18:56.928Z",
+      "authors": [
+        "Lindsay Schneider"
+      ],
+      "rss_categories": [
+        "Gemini models",
+        "Google DeepMind",
+        "Developer tools",
+        "AI"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Varun_Antigravity_Hero_2784x156.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "เปิดตัว Google Antigravity: ยกระดับจาก AI Coding Assistant สู่ Autonomous Agent เต็มรูปแบบ",
+      "short_teaser": "Google DeepMind อัปเดต Antigravity ด้วยโมเดล Gemini 4 (Neon, Hydrogen, Carbon) พร้อมฟีเจอร์ Orchestrator สำหรับบริหารจัดการงานเขียนโค้ดที่ซับซ้อนแบบ Multi-step",
+      "tldr_takeaways": [
+        "เปิดตัว Gemini 4 สามรุ่นย่อย: Neon (เน้นงานทั่วไป), Hydrogen (เน้นความเร็ว/มี 4 Thinking Levels), และ Carbon (เน้น Reasoning สูงสุด)",
+        "ฟีเจอร์ใหม่ Orchestrator: สลับการใช้งานระหว่างโมเดลอัตโนมัติใน Task เดียว ช่วยให้ทำงานเร็วขึ้น 19% และประหยัด Quota 24% เมื่อเทียบกับการใช้โมเดลเดียวตลอดกาล",
+        "ระบบ /swarm และ Remote Agents: รองรับการทำงานแบบขนาน (Parallel agents) ในงาน Migration ใหญ่ๆ และรันงานเบื้องหลังบน Cloud VM"
+      ],
+      "layman_story": [
+        "ในฐานะ Developer ปัญหาของ AI coding assistant รุ่นก่อนคือการทำงานแบบ 'Single-turn' หรือถาม-ตอบสั้นๆ ซึ่งไม่ตอบโจทย์งานแก้ไขโครงสร้างซอฟต์แวร์ขนาดใหญ่ Antigravity จึงเข้ามาแก้ปัญหาด้วยการเปลี่ยนจาก Chatbot มาเป็น 'Agent' ที่มีระบบ Orchestrator คอยวางแผนการทำงาน",
+        "หัวใจสำคัญคือการเลือกใช้โมเดลให้เหมาะสมกับงาน (Model Routing) โดย Orchestrator จะดึง Carbon มาวางโครงสร้างสถาปัตยกรรม และสลับไป Hydrogen เพื่อเขียนโค้ดหรือรัน Test ซึ่งเป็นการแก้ปัญหาคอขวดที่โมเดลเดียวมักจะล้มเหลวในงานที่ซับซ้อน mid-flight",
+        "สถาปัตยกรรมใหม่นี้ออกแบบมาให้ 'Test-Driven' คือต้องมี Feedback loop ที่ดีเพื่อให้ Agent ตรวจสอบตนเองได้ ก่อนหน้านี้เราต้องคอยจดจ่อทีละบรรทัด แต่ตอนนี้เราสามารถสั่งงานระดับ Task แล้วปล่อยให้ Agent ทำงานเบื้องหลังผ่าน Remote Agents ได้"
+      ],
+      "impact_comparison": {
+        "before": "การใช้เครื่องมือ AI แบบเดิมที่จำกัดอยู่แค่ Auto-complete หรือแชทสั้นๆ ในไฟล์เดียว",
+        "after": "รองรับงานระดับ Multi-repository, การทำ Migration ข้ามหลายไฟล์, และการทำงานแบบ Async บน Cloud VM",
+        "why_it_matters": "นี่คือจุดเปลี่ยนที่เปลี่ยนบทบาท Dev จากคนเขียนโค้ดไปเป็น 'System Architect' ที่คอยควบคุม Agent ให้ทำงานตามเป้าหมาย"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดลองใช้ Orchestrator",
+          "role": "วิศวกรซอฟต์แวร์",
+          "description": "ทดสอบฟีเจอร์การสลับโมเดลอัตโนมัติในงานแก้ไขบั๊กที่ต้องแก้หลายไฟล์",
+          "example": "ลองสั่งงาน refactor โค้ดข้ามโมดูลผ่าน CLI แล้วดูว่า Antigravity เลือกสลับระหว่าง Hydrogen และ Carbon อย่างไร"
+        },
+        {
+          "title": "ปรับแต่ง Test Suite",
+          "role": "Lead Developer",
+          "description": "เตรียม Test suite ให้รันได้เร็วและเป็น Deterministic เพื่อให้ Agent ทำงานได้มีประสิทธิภาพ",
+          "example": "ตรวจสอบว่า Unit Test รันจบภายในเวลาที่เหมาะสมเพื่อให้ Agent ตรวจสอบตัวเองได้จริง"
+        },
+        {
+          "title": "ศึกษาแนวคิด Multi-agent",
+          "role": "นักพัฒนา",
+          "description": "ศึกษาการออกแบบซอฟต์แวร์ให้รองรับ 'Agent-Friendly' คือการแบ่งงานเป็นส่วนๆ ที่ Agent สามารถทำได้โดยไม่เกิด Conflict",
+          "example": "ทดลองใช้ /swarm ในการแยก task ย่อยๆ ของการทำ migration"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini 4 Neon, Hydrogen, Carbon Models",
+          "Orchestrator และ /swarm สำหรับงาน Multi-step"
+        ],
+        "watchouts": [
+          "ประสิทธิภาพของ Agent ขึ้นอยู่กับความสะอาดของ Codebase และ Test suite ของคุณเอง",
+          "ต้นฉบับไม่ระบุรายละเอียดราคาและการใช้งานในโควตาแบบละเอียด (ต้องดูใน App)"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "การเปลี่ยนผ่านสู่ยุค AI Coding Agents ที่จัดการงานซับซ้อนแทนมนุษย์ได้เกือบครบวงจร",
+          "prerequisite_level": "เข้าใจแนวคิด CI/CD, Unit Testing และการใช้ CLI/IDE extensions พื้นฐาน",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับสายโปรดักชันที่ต้องการลดเวลา Manual labor ในงานน่าเบื่อ",
+          "context_lineage": "ต่อยอดจากเครื่องมือเขียนโค้ดเดิมๆ ของ Google และก้าวข้ามขีดจำกัดของ LLM ตัวเดียว"
+        },
+        "glossary": [
+          {
+            "term": "Orchestrator",
+            "meaning": "ระบบสมองกลางที่เลือกใช้โมเดล AI ให้เหมาะกับความยากของงานในแต่ละขั้นตอน",
+            "analogy": "เหมือน Project Manager ที่เลือกจ้าง Senior Engineer มาวางแผนและ Junior มาทำโค้ดทั่วไป"
+          },
+          {
+            "term": "Terminal-Bench 4.0",
+            "meaning": "ชุด Benchmark วัดความสามารถในการจัดการงานผ่าน Terminal",
+            "analogy": "ข้อสอบวัดทักษะเฉพาะทางสำหรับ AI ที่ต้องทำงานผ่าน command line"
+          },
+          {
+            "term": "Remote Agents",
+            "meaning": "ตัวช่วย AI ที่รันบน Virtual Machine แยกต่างหาก ทำให้เราไม่ต้องค้างไว้ที่เครื่อง",
+            "analogy": "เหมือนการจ้าง Outsourcing ทำงานให้ แล้วเราค่อยมาเช็กผลลัพธ์ผ่านเว็บ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Planning & Architecture",
+            "detail": "โมเดล Carbon วิเคราะห์โครงสร้างโปรเจกต์และวางแผนงานล่วงหน้า"
+          },
+          {
+            "step": "Dynamic Routing",
+            "detail": "Orchestrator สลับไปใช้โมเดลที่เหมาะสมที่สุดตามความยากของขั้นตอนงาน"
+          },
+          {
+            "step": "Execution & Self-Correction",
+            "detail": "Agent เขียนโค้ด, รัน Test, และแก้ไขตัวเองตาม Feedback จากระบบ Build"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Terminal-Bench 4.0 success rate",
+            "value": "ใกล้เคียงกับระดับ Carbon แต่เร็วขึ้น 19% ใช้โควตาประหยัดลง 24%",
+            "context": "เทียบกับการใช้โมเดลเดียวรวดเดียวจบ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "เข้าถึง Google Antigravity ผ่านเว็บ, CLI หรือ IDE extensions"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดหรืออัปเดต Antigravity CLI",
+            "ลองใช้คำสั่งเพื่อรัน Task ยาวๆ อย่างการเปลี่ยนโครงสร้างโปรเจกต์",
+            "สังเกตการทำงานผ่าน Swarm UI เพื่อดูว่า Agent สลับโมเดลกันอย่างไร"
+          ],
+          "next_to_learn": [
+            "MCP Servers (Model Context Protocol) เพื่อเชื่อมต่อ Agent กับฐานข้อมูลอื่น",
+            "เทคนิคการเขียน 'Living Specs' ให้โค้ดมีเอกสารที่ AI อ่านเข้าใจง่าย"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google DeepMind เปิดตัว 'Antigravity' เวอร์ชั่นใหม่! ใครเป็นสาย Dev ต้องดูครับ รอบนี้ไม่ใช่แค่ AI แชทบอทช่วยเขียนโค้ด แต่มาเป็น 'Autonomous Agents' ที่ช่วยจัดการงานซับซ้อนแบบครบวงจร\n\nไฮไลท์เด็ด:\n- ใช้พลังของ Gemini 4 (Neon, Hydrogen, Carbon) มาสลับกันทำงานอัตโนมัติด้วย 'Orchestrator'\n- มี /swarm สำหรับงาน Multi-step ช่วยรันงานขนานกันได้โดยไม่ตีกัน\n- รัน Remote Agents บน Cloud VM ได้เลย สั่งงานแล้วไปชงกาแฟกลับมาดู PR ได้เลย\n- ประสิทธิภาพดีขึ้น เร็วขึ้น 19% แถมใช้โควตาน้อยลง 24% (เทียบกับการใช้โมเดลเดียวตลอด)\n\nสรุปคือ Google พยายามเปลี่ยนให้ Dev ยุคใหม่ทำงานเหมือนสถาปนิกคุมระบบมากกว่าต้องมานั่งแก้โค้ดเองบรรทัดต่อบรรทัด\n\nใครอยากลองไปที่เว็บไซต์ Google Antigravity ได้เลยครับ\n\n#GoogleAntigravity #Gemini4 #AISoftwareEngineering #CodingAgents #GoogleDeepMind"
+    },
     {
       "id": "google-deepmind-humanitys-first-exam-18e10c",
       "title": "We’re launching Humanity’s First Exam and a Kaggle hackathon to test LLM reliability.",
@@ -8,7 +139,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-25T04:32:37.134Z",
       "authors": [
         "Oran Kelly"
@@ -136,7 +267,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [],
       "rss_categories": [
@@ -264,7 +395,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Zahra Thompson"
@@ -392,7 +523,7 @@
       "source": "Google Labs",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T14:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Prashant Paulose"
@@ -510,7 +641,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-24T05:28:25.868Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -635,7 +766,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-24T05:28:25.873Z",
       "authors": [],
       "rss_categories": [
@@ -752,7 +883,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Robby Stein"
@@ -874,7 +1005,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [],
       "rss_categories": [
@@ -995,7 +1126,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T16:12:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Rohan Doshi",
@@ -1119,7 +1250,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-20",
       "published_at": "2026-11-20T18:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-21T02:36:09.755Z",
       "authors": [],
       "rss_categories": [
@@ -1237,7 +1368,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T20:30:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T04:27:43.483Z",
       "authors": [],
       "rss_categories": [
@@ -1358,7 +1489,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T19:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T04:27:43.488Z",
       "authors": [],
       "rss_categories": [
@@ -1485,7 +1616,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T18:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Lucia Loher",
@@ -1621,7 +1752,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Yulie Kwon Kim"
@@ -1742,7 +1873,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [],
       "rss_categories": [
@@ -1999,7 +2130,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T07:22:30.577Z",
       "authors": [],
       "rss_categories": [
@@ -2488,7 +2619,7 @@
       "source": "Google Research",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T13:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-20T04:27:43.490Z",
       "authors": [
         "Travis Beals"
@@ -2611,7 +2742,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T21:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-19T04:37:36.106Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -2744,7 +2875,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T18:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Diego Rivas",
@@ -2944,7 +3075,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Angus Logan"
@@ -3136,7 +3267,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T22:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.444Z",
       "authors": [
         "Lindsey Lanquist"
@@ -3337,7 +3468,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "The EmbeddingGemma 2 team"
@@ -3461,7 +3592,7 @@
       "source": "Google Labs",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "Josh Woodward"
@@ -3723,7 +3854,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [],
       "rss_categories": [
@@ -3906,7 +4037,7 @@
       "source": "Google Cloud",
       "published_date": "2026-11-16",
       "published_at": "2026-11-16T18:30:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "Google Threat Intelligence Group (GTIG)"
@@ -4096,7 +4227,7 @@
       "source": "Google Cloud",
       "published_date": "2026-11-16",
       "published_at": "2026-11-16T16:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [],
       "rss_categories": [
@@ -4288,7 +4419,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-16",
       "published_at": "2026-11-16T14:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "Maz Khorasani"
@@ -4542,7 +4673,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-13",
       "published_at": "2026-11-13T20:30:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
+      "updated_at": "2026-12-01T10:18:56.934Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "Bala Muthukrishnan",
@@ -4795,136 +4926,6 @@
           "ควรตรวจสอบสิทธิ์การใช้งานเชิงพาณิชย์ของสื่อที่สร้างในแต่ละแพ็กเกจ"
         ]
       }
-    },
-    {
-      "id": "search-gemini-4-hydrogen-search-upgrade-459a57",
-      "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
-      "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-12",
-      "published_at": "2026-11-12T18:00:00.000Z",
-      "updated_at": "2026-11-30T02:51:24.381Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Robby Stein"
-      ],
-      "rss_categories": [
-        "Search",
-        "Gemini models",
-        "AI"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/HydrogenUI_socialshare.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google Search อัปเกรดใหญ่ด้วย Gemini 4 Hydrogen: ตอบคำถามซับซ้อนได้แม่นยำขึ้น",
-      "short_teaser": "Google นำโมเดล Gemini 4 Hydrogen มาใช้ใน Search เพิ่มประสิทธิภาพการเข้าใจ Intent และการแสดงผลข้อมูลแบบตารางและภาพ",
-      "tldr_takeaways": [
-        "รองรับคำถามที่ซับซ้อน (Multi-part) ได้ดีขึ้น พร้อมเข้าใจ Typo ของผู้ใช้งาน",
-        "เพิ่มการแสดงผลในรูปแบบ Visual (ตารางเปรียบเทียบ, รูปภาพ, Custom tools)",
-        "ขยายการเชื่อมต่อข้อมูลผ่าน Query fan-out ที่ชาญฉลาดขึ้นเพื่อค้นหาแหล่งข้อมูลที่หลากหลาย"
-      ],
-      "layman_story": [
-        "นี่คือการเปลี่ยนผ่านครั้งสำคัญของ Search Engine จากการคัดเลือก Link มาเป็นการ 'สรุปความ' ด้วยโมเดล Gemini 4 Hydrogen ที่เน้นความฉลาดในการตีความเจตนาของผู้ใช้ (Intent)",
-        "ความน่าสนใจอยู่ที่กลไก Query fan-out ที่ถูกปรับปรุงให้แตกคำถามซับซ้อนออกเป็น sub-queries ย่อยๆ เพื่อดึงคำตอบจากแหล่งข้อมูลที่เฉพาะเจาะจงมากขึ้น ทำให้ได้คำตอบที่เป็นตารางเปรียบเทียบหรือข้อมูลโครงสร้าง",
-        "ข้อดีสำหรับผู้ใช้คือการประหยัดเวลาอ่าน เพราะระบบจะแสดงข้อมูลที่สรุปมาให้แล้วแทนที่จะให้เราคลิกเข้าไปอ่านทุก Link เอง"
-      ],
-      "impact_comparison": {
-        "before": "Search จะแสดงรายการลิงก์และ Snippets สั้นๆ ผู้ใช้ต้องกรองข้อมูลเอง",
-        "after": "Search แสดงคำตอบสรุปแบบโครงสร้าง ตารางเปรียบเทียบ และเครื่องมือเฉพาะทาง",
-        "why_it_matters": "เป็นการเปลี่ยนมาตรฐานการตอบคำถามให้มีความเป็น 'Context-aware' มากขึ้น"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบถามคำถามซับซ้อน",
-          "role": "ทดสอบ Intent understanding",
-          "description": "ลองถามคำถามที่มีหลายเงื่อนไขในประโยคเดียว",
-          "example": "ลองถาม: 'What are the best hiking spots in [City] for beginners, and where can I find affordable gear nearby?'"
-        },
-        {
-          "title": "เปรียบเทียบข้อมูล",
-          "role": "ใช้ประโยชน์จาก Structured output",
-          "description": "ขอให้ Search สร้างตารางเปรียบเทียบสินค้าหรือบริการ",
-          "example": "ถามว่า: 'Create a comparison table for the best noise-canceling headphones in 2026.'"
-        },
-        {
-          "title": "สังเกต Query Fan-out",
-          "role": "วิเคราะห์แหล่งข้อมูล",
-          "description": "สังเกตความหลากหลายของแหล่งข้อมูลที่ปรากฏในคำตอบ",
-          "example": "ดูว่าโมเดลรวบรวมข้อมูลจากกี่แหล่งในสรุปเดียว"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Gemini 4 Hydrogen (Model Upgrade)",
-          "Improved Query fan-out technique"
-        ],
-        "watchouts": [
-          "ต้นฉบับไม่ระบุตัวเลข Benchmark ความเร็วหรือ Latency",
-          "ความแม่นยำขึ้นอยู่กับ Intent ของคำถาม"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ยกระดับ Google Search ให้เป็น Search ที่เข้าใจภาษาธรรมชาติระดับซับซ้อนและให้ผลลัพธ์เป็นโครงสร้างด้วยโมเดล Gemini 4 Hydrogen",
-          "prerequisite_level": "ผู้ใช้ทั่วไปหรือนักพัฒนาที่ต้องการความเข้าใจในพฤติกรรมของ Search Engine",
-          "worth_deep_dive": "ควรลองใช้เพื่อปรับตัวให้เข้ากับวิธีการ Search แบบใหม่",
-          "context_lineage": "ต่อยอดจากโมเดลตระกูล Gemini ใน Search Generative Experience (SGE)"
-        },
-        "glossary": [
-          {
-            "term": "Query fan-out",
-            "meaning": "เทคนิคการแตกคำถามเดียวออกเป็นคำถามย่อยหลายประเด็นเพื่อหาคำตอบจากแหล่งข้อมูลที่ต่างกัน",
-            "analogy": "การมอบหมายงานให้ทีมงานหลายฝ่ายไปหาข้อมูลแล้วกลับมารวมกันเป็นไฟล์เดียว"
-          },
-          {
-            "term": "Gemini 4 Hydrogen",
-            "meaning": "โมเดล AI รุ่นใหม่ที่ Google นำมาใช้ขับเคลื่อน Search Engine",
-            "analogy": "สมองส่วนกลางใหม่ที่ทำงานได้เร็วและเข้าใจภาษาดีขึ้น"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Intent Recognition",
-            "detail": "วิเคราะห์เจตนาของผู้ใช้แม้คำถามจะสั้น, มี Typo หรือซับซ้อน"
-          },
-          {
-            "step": "Parallel Querying",
-            "detail": "แตกประเด็นในคำถามเพื่อสืบค้นข้อมูลจากหลาย Source พร้อมกัน"
-          },
-          {
-            "step": "Structured Synthesis",
-            "detail": "เรียบเรียงคำตอบเป็นตาราง, ภาพ และข้อความสรุป"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Model Name",
-            "value": "Gemini 4 Hydrogen",
-            "context": "เป็นหัวใจหลักของอัปเกรดนี้"
-          },
-          {
-            "metric": "ความพร้อมใช้งาน",
-            "value": "Global launch",
-            "context": "รองรับทุกภาษาที่ AI รุ่นปัจจุบันรองรับ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google Search (Web หรือ Mobile App)"
-          ],
-          "try_it_steps": [
-            "ลองพิมพ์คำถามที่ยากและมีหลายประเด็นรวมกัน",
-            "เปรียบเทียบผลลัพธ์ที่ได้กับแบบเดิมว่ามีความ Structured ขึ้นไหม",
-            "คลิกดูแหล่งข้อมูลเพื่อประเมินความฉลาดของ Query fan-out"
-          ],
-          "next_to_learn": [
-            "Prompting for Search",
-            "วิธีการจัดการข้อมูลที่เป็นตารางในโมเดล LLM"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google Search ครั้งใหญ่! อัปเกรดเป็น Gemini 4 Hydrogen แล้ว\n\nการค้นหาแบบเดิมอาจจะหลบไป เพราะรอบนี้ Google เอาโมเดล Gemini 4 Hydrogen มาคุมเครื่อง ยกระดับการตอบคำถามแบบก้าวกระโดด:\n\n✅ เข้าใจคำถามซับซ้อน: ถามยาวๆ, พิมพ์ผิด, หรือคำถามหลายประเด็น โมเดลนี้เอาอยู่\n✅ ตอบเป็นตารางและภาพ: ไม่ต้องนั่งอ่าน Link เอง ระบบสรุปมาให้เป็นตารางเปรียบเทียบให้เลย\n✅ สืบค้นฉลาดขึ้น: ใช้เทคนิค Query fan-out ช่วยแตกประเด็นหาข้อมูลจากหลายแหล่งให้ครบถ้วน\n\nใครอยากรู้ว่าฉลาดแค่ไหน ลองถามคำถามยากๆ ใน Google Search ดูได้เลยครับ เริ่มทยอยใช้ได้ทั่วโลกแล้ว!\n\n#GoogleSearch #Gemini4Hydrogen #AI #SearchUpgrade #TechUpdate"
     }
   ]
 }
