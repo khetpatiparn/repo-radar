@@ -1,6 +1,779 @@
 {
-  "updated_at": "2026-12-02T22:02:42.735Z",
+  "updated_at": "2026-12-03T22:06:12.785Z",
   "articles": [
+    {
+      "id": "google-labs-try-pillowfort-f66e56",
+      "title": "Try Pillowfort, an experimental game creation tool built with game creators",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+      "source": "Google Labs",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-03T18:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.774Z",
+      "first_seen_at": "2026-12-03T22:06:12.774Z",
+      "authors": [
+        "Elliott Breece"
+      ],
+      "rss_categories": [
+        "Google Labs"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_pillowfort_still.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Google เปิดตัว Pillowfort เครื่องมือสร้างเกมบนเว็บด้วย AI ที่เน้นการ Remix",
+      "short_teaser": "Pillowfort เป็นเครื่องมือ Canvas ใหม่จาก Google Labs ที่ช่วยสร้างและแก้ไขเกม 2D/3D ด้วย Gemini 4 โดยเน้นการทำงานร่วมกับ AI แทนการเขียนโค้ดทั้งหมดเอง",
+      "tldr_takeaways": [
+        "ใช้ Gemini 4 model family เป็นขุมพลังเบื้องหลังในการจัดการ Setup และ Code generation",
+        "สามารถอัปโหลดภาพวาด (Sketch) หรือนำเกมของผู้อื่นมา Remix ได้ทันที",
+        "สถานะเป็นช่วงทดลอง เริ่มใช้งานได้แล้วใน 7 ประเทศ (US, India, Japan, Mexico, Nigeria, Pakistan, Philippines) สำหรับผู้ใช้งาน 18 ปีขึ้นไป"
+      ],
+      "layman_story": [
+        "Pillowfort ออกมาเพื่อแก้ปัญหาคอขวดของมือใหม่ที่อยากทำเกมแต่ติดขัดเรื่องความซับซ้อนในการตั้งค่า (Setup) และการเขียนโค้ดเบื้องต้น โดยเปลี่ยนกระบวนการทำเกมให้กลายเป็นการสนทนาและการปรับแต่งหน้าจอโดยตรง",
+        "ตัวระบบใช้สถาปัตยกรรมที่ผสานการสร้าง Asset และ Code เข้าด้วยกัน ผู้ใช้สามารถ Pause เกมแล้วใช้วิธี วง (Circle) หรือปักหมุดคอมเมนต์ (Pin) ลงบนหน้าจอเพื่อบอก AI ว่าต้องการแก้ตรงจุดไหน แทนที่จะต้องพิมพ์อธิบายเพียงอย่างเดียว",
+        "แม้จะมีเครื่องมือช่วยเยอะ แต่ Pillowfort ยังคงเน้นการให้ผู้ใช้อยู่ใน Driver's seat โดยสามารถ export งานออกมาเป็นไฟล์ ZIP ได้ ซึ่งต่างจากแพลตฟอร์มปิดทั่วไปที่มักจะล็อกงานไว้บนระบบของตัวเองเท่านั้น"
+      ],
+      "impact_comparison": {
+        "before": "การทำเกมต้นแบบต้องพึ่งพางานเขียนโค้ดจำนวนมากและเครื่องมือ Engine ที่ค่อนข้างมีความซับซ้อนสูง",
+        "after": "ใช้ Prompt-based design และ Visual feedback ในการควบคุมทิศทางของเกมได้แบบ Real-time",
+        "why_it_matters": "เป็นก้าวสำคัญของ AI-assisted game development ที่เชื่อมช่องว่างระหว่างไอเดียกับ Prototype ที่เล่นได้จริง"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน Labs Web Interface",
+          "role": "ทดลองสร้างเกมต้นแบบ",
+          "description": "เข้าไปที่ labs.google/pillowfort เพื่อลองเล่นเกม Showcase และกด Remix",
+          "example": "เลือกเกมอย่าง Bedtime Bounce แล้วกด Remix เพื่อดูว่า AI สร้าง Object ขึ้นมาอย่างไร"
+        },
+        {
+          "title": "ศึกษาการนำเข้า Sketch",
+          "role": "Custom Assets workflow",
+          "description": "ลองวาดสเกตช์หยาบๆ ด้วยมือแล้วอัปโหลดให้ระบบสร้างเป็นวัตถุในเกม",
+          "example": "ใช้ภาพวาดจากกระดาษลองอัปโหลดเป็นตัวละครหลักของเกม"
+        },
+        {
+          "title": "ร่วมชุมชนนักพัฒนา",
+          "role": "ให้ฟีดแบค",
+          "description": "เข้าร่วม Discord ของ Google Labs เพื่อดูว่านักพัฒนาคนอื่นทำอะไรบ้าง",
+          "example": "แชร์งานที่ได้จากการ export เป็น ZIP ไปทดสอบต่อในเครื่อง"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "เครื่องมือ Visual editing ที่สามารถเขียน, วงกลม, หรือคอมเมนต์บนหน้าจอได้โดยตรง",
+          "ความสามารถในการ Remix โปรเจกต์ของผู้อื่นจาก Showcase"
+        ],
+        "watchouts": [
+          "จำกัดพื้นที่ให้บริการในกลุ่มประเทศที่กำหนด",
+          "ยังอยู่ในขั้นทดลอง (Experimental) ประสิทธิภาพและความเสถียรอาจยังไม่เท่า Engine มาตรฐาน"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือสร้างเกมแบบ Low-code ที่ให้ AI ช่วยจัดการงานซ้ำซากและเปิดโอกาสให้คนสร้างเน้นไปที่ Mechanics",
+          "prerequisite_level": "ไม่มีข้อบังคับทางเทคนิคสูง แต่ต้องมีทักษะในการวางโครงสร้างเกม (Game design)",
+          "worth_deep_dive": "เหมาะสำหรับสาย Experimental Game Designer ที่ต้องการ Prototype ไอเดียอย่างรวดเร็ว",
+          "context_lineage": "ต่อยอดจากแนวคิด AI-generated game canvas ของ Google Labs"
+        },
+        "glossary": [
+          {
+            "term": "Remix",
+            "meaning": "การนำงานคนอื่นมาต่อยอดหรือดัดแปลงเป็นของตนเองโดยเริ่มจากโครงสร้างเดิม",
+            "analogy": "เหมือนการ Fork Repository ใน GitHub แล้วนำมาทำโปรเจกต์ใหม่"
+          },
+          {
+            "term": "Canvas",
+            "meaning": "พื้นที่ทำงานที่รองรับการแก้ไขข้อมูลแบบโต้ตอบได้ทันที",
+            "analogy": "เหมือนบอร์ดวาดรูปที่เชื่อมกับหลังบ้านเป็น Compiler"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Ideation",
+            "detail": "ตอบคำถามนำเกี่ยวกับแนวคิด เกมเพลย์ และสไตล์ภาพ หรืออัปโหลดภาพวาด"
+          },
+          {
+            "step": "Co-creation",
+            "detail": "AI ช่วยเขียนโค้ดและสร้าง Asset โดยเราเป็นคนคอยควบคุมผ่านการสนทนาและคลิกแก้ไขบนหน้าจอ"
+          },
+          {
+            "step": "Export/Publish",
+            "detail": "Export งานเป็น ZIP ไฟล์เพื่อเอาไปทำต่อใน Environment ส่วนตัว"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "อัตราเฟรมเรตและประเภทเกม",
+            "value": "รองรับ 2D และ 3D",
+            "context": "สร้างขึ้นจาก Gemini 4 model family"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google Account",
+            "อายุ 18 ปีขึ้นไป",
+            "เบราว์เซอร์ที่รองรับ WebGL"
+          ],
+          "try_it_steps": [
+            "เข้าเว็บไซต์ labs.google/pillowfort เพื่อลงทะเบียนรอคิวหรือใช้งาน",
+            "เลือกเกมจาก Showcase ที่มีอยู่แล้วกดปุ่ม Remix",
+            "ทดลองใช้เครื่องมือวาดหรือพิมพ์คุยกับ AI เพื่อเปลี่ยนองค์ประกอบในเกม"
+          ],
+          "next_to_learn": [
+            "AI-Assisted Asset Generation เทคนิคการสร้างภาพและโมเดล 3D จาก AI",
+            "Prompt Engineering สำหรับการสร้าง Mechanic เกม"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สายทำเกมมาทางนี้! Google Labs ปล่อย Pillowfort เครื่องมือใหม่ที่เปลี่ยนการทำเกมให้เป็นเรื่องของการสนทนาและการปรับแต่งบนหน้าจอโดยตรง \n\nทำไมถึงน่าสนใจ:\n✅ ขับเคลื่อนด้วย Gemini 4: ไม่ต้องนั่งเขียน Code ตั้งแต่บรรทัดแรก\n✅ Visual Editing: จะแก้ตรงไหน ไม่ต้องพิมพ์อธิบายเยอะ แค่ลาก วง หรือจิ้มบนจอ AI ก็เข้าใจ!\n✅ Remix ได้: นำเกม Showcase ของ Google มา Fork เป็นไอเดียใหม่ได้เลย\n\nใครอยากลอง ไปที่ labs.google/pillowfort (เริ่มเปิดให้ใช้ในบางประเทศแล้ว) ใครได้ลองเล่นแล้วเอามาแชร์กันหน่อยว่าสร้างอะไรออกมาได้บ้าง! \n\n#GoogleLabs #AI #Pillowfort #GameDev #GenerativeAI"
+    },
+    {
+      "id": "developers-tools-gemini-api-mid-conversation-upd-cc1f90",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "source": "Google Developers",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-03T18:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.781Z",
+      "first_seen_at": "2026-12-03T22:06:12.781Z",
+      "authors": [
+        "Trey Nguyen",
+        "Daniel Kyme"
+      ],
+      "rss_categories": [
+        "Developer tools",
+        "AI"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Gemini API อัปเดตใหม่: ปรับ System Instruction ได้กลางคันโดยไม่เสีย Prompt Cache",
+      "short_teaser": "การใช้ Interactions API แบบใหม่ช่วยให้นักพัฒนาเปลี่ยนคำสั่งและ Tool ได้ทันทีกลาง Session โดยไม่ต้องเริ่มคำนวณ Prompt Cache ใหม่ ประหยัดทั้งเงินและเวลา",
+      "tldr_takeaways": [
+        "ใช้ `system_input` ใน Interactions API เพื่อเปลี่ยนกฎได้โดยไม่ต้องรีเซ็ตประวัติการสนทนา",
+        "ระบบรองรับการใช้ `added_tools` และ `removed_tools` เปลี่ยนเครื่องมือกลาง Session ได้",
+        "ช่วยลด Latency และค่าใช้จ่าย (Cost) เนื่องจากการเก็บ Cache เดิมไว้ได้"
+      ],
+      "layman_story": [
+        "ในอดีต การเปลี่ยนกฎของ AI กลางคันมักบังคับให้เราต้องส่งประวัติทั้งหมดใหม่ ซึ่งทำให้เสีย Prompt Cache และเปลืองค่า Token แต่วิธีใหม่นี้แยก Layer ของ System Instruction ออกมา ทำให้เราใส่กฎใหม่เข้าไปได้เรื่อยๆ โดยที่ Token ของประวัติเก่าถูกเก็บไว้ที่เดิม",
+        "นักพัฒนาสามารถใช้ `previous_interaction_id` เพื่อเชื่อมต่อ Context และใช้ `system_input` เพื่อแทรกคำสั่งที่มีความสำคัญสูงสุด (Override กฎเก่าในกรณีที่ขัดแย้งกัน) โดยที่ตัว Prompt ยังคงความเสถียรของ Cache ไว้ได้",
+        "การปรับจูนเครื่องมือ (Tool Updates) ทำได้ง่ายขึ้นด้วยการใช้ `added_tools` และ `removed_tools` ซึ่งรองรับการเปลี่ยน Function Calling ภายใน Session เดียว ทำให้ AI มีความยืดหยุ่นสูงเหมือนมนุษย์ที่ค่อยๆ เรียนรู้กฎใหม่ระหว่างทำงาน"
+      ],
+      "impact_comparison": {
+        "before": "การเปลี่ยน System Prompt ต้องส่ง History ใหม่ทั้งหมด ส่งผลให้ Latency สูงและค่า Cost พุ่งเพราะต้อง Re-process ประวัติทั้งหมด",
+        "after": "สามารถปรับปรุงกฎและเครื่องมือได้ตลอดเวลาโดยที่ Prompt Cache ของประวัติเดิมยังคงอยู่",
+        "why_it_matters": "ช่วยให้ Agent ใช้งานในระยะยาว (Long-running) ได้มีประสิทธิภาพมากขึ้นโดยเฉพาะแอปพลิเคชันที่ต้องเปลี่ยน Context บ่อย"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดลองใช้ Interactions API",
+          "role": "อัปเดตระบบ",
+          "description": "เปลี่ยนมาใช้ `client.interactions.create` แทนการส่ง List ของ History แบบเดิม",
+          "example": "ใช้ `previous_interaction_id` ในการส่งคำสั่งต่อจาก Turn เดิม"
+        },
+        {
+          "title": "จัดการ Tool Lifecycle",
+          "role": "ปรับแต่ง Function Call",
+          "description": "ใช้ `added_tools` / `removed_tools` เพื่อจัดการ Function ให้เหมาะสมกับ Context ปัจจุบัน",
+          "example": "ลบ Tool `issue_refund` เมื่อบัญชีถูกระงับ และเพิ่ม `create_escalation_ticket` เข้าไปแทน"
+        },
+        {
+          "title": "ตรวจสอบโครงสร้าง API",
+          "role": "Audit",
+          "description": "ตรวจสอบความถูกต้องของ Trace โดยเรียกดู `client.interactions.get`",
+          "example": "ดูประวัติว่า `system_input` ถูกแทรกเข้าไปในจุดที่ต้องการจริงหรือไม่"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "การเพิ่ม `system_input` step ที่สามารถเปลี่ยนกฎการทำงานกลาง Session",
+          "รองรับการปรับแต่ง Tool List ผ่าน `added_tools` และ `removed_tools`"
+        ],
+        "watchouts": [
+          "ปัจจุบันรองรับแค่ Function Tools ยังไม่รองรับ MCP server tools",
+          "การเปลี่ยนกฎที่ขัดแย้งกัน ระบบจะให้ความสำคัญกับคำสั่งล่าสุดเป็นหลัก"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "อัปเดตประสิทธิภาพสำหรับ Agent ที่ต้องรันนานๆ ให้สามารถปรับเปลี่ยนทิศทางได้โดยไม่ต้องเริ่มนับหนึ่งใหม่",
+          "prerequisite_level": "เข้าใจการใช้งาน Google GenAI SDK (Python) และแนวคิด Prompt Cache/API State",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev ที่ทำ Agent/Chatbot ที่มีความซับซ้อนและต้องเปลี่ยนกฎบ่อยๆ",
+          "context_lineage": "ต่อยอดจากการจัดการ Prompt Cache ของ Gemini API"
+        },
+        "glossary": [
+          {
+            "term": "Prompt Cache",
+            "meaning": "การเก็บข้อมูลประวัติที่ผ่านการคำนวณแล้วไว้ใน Memory เพื่อใช้ซ้ำ",
+            "analogy": "เหมือนการทำ 'Save Game' ในจุดที่ไม่ต้องคำนวณใหม่"
+          },
+          {
+            "term": "Interactions API",
+            "meaning": "รูปแบบการเรียก API ใหม่ที่จัดการลำดับของการสนทนาเป็น Turn-based",
+            "analogy": "เหมือนบันทึกการสนทนาที่จัดเก็บเป็นจุดๆ (Checkpoint)"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Initialize Session",
+            "detail": "เริ่มการสนทนาด้วยค่ามาตรฐานผ่าน client.interactions.create"
+          },
+          {
+            "step": "Insert system_input",
+            "detail": "แทรกคำสั่งใหม่ใน Turn ถัดไปโดยส่ง previous_interaction_id และ system_input"
+          },
+          {
+            "step": "Update Tools",
+            "detail": "ใช้ added_tools/removed_tools เพื่ออัปเดตความสามารถของ AI ใน Turn นั้น"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "API Version",
+            "value": "v1beta",
+            "context": "ฟีเจอร์นี้อยู่ในสถานะ preview ผ่าน Interaction API"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google GenAI SDK (v1beta)",
+            "API Key สำหรับ Gemini"
+          ],
+          "try_it_steps": [
+            "เขียนโค้ดเริ่มต้น Turn 1 ด้วยคำสั่งงานทั่วไป",
+            "สร้าง Turn 2 โดยใส่ `system_input` เพื่อสั่งห้ามทำบางอย่าง (เช่น ห้ามออกคำสั่ง Deploy)",
+            "เช็กผลลัพธ์ว่า AI ตอบสนองตามคำสั่งใหม่หรือไม่"
+          ],
+          "next_to_learn": [
+            "Long-running Agents, วิธีจัดการ Context ให้คงอยู่ยาวนานที่สุดโดยไม่เสีย Cache",
+            "Function Calling Best Practices สำหรับการบริหารเครื่องมือ"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Developer ที่ทำ AI Agent ห้ามพลาด! ล่าสุด Gemini API เปิดตัวฟีเจอร์ใหม่ 'Mid-conversation instructions' ช่วยให้ปรับกฎการทำงานและ Tool ได้กลางคันโดยไม่เสีย Prompt Cache!\n\nทำไมมันถึงเจ๋ง?\n⚡️ ประหยัดค่า Token: ไม่ต้องส่ง History เดิมซ้ำๆ ทุกครั้งที่เปลี่ยนกฎ\n⚡️ Latency ต่ำลง: AI ตอบสนองกฎใหม่ได้ไวขึ้น เพราะ Cache ยังอยู่ครบ\n⚡️ ยืดหยุ่นสูง: เพิ่ม/ลบ Function (Tool) ได้ตามจังหวะของบทสนทนา\n\nใครที่ต้องทำบอทสาย Long-horizon หรือ Agent ที่ต้องเปลี่ยน Permissions บ่อยๆ เข้าไปเช็กวิธีใช้งานใน Docs ได้เลยครับ\n\n#GeminiAPI #GoogleAI #DevTips #GenerativeAI #Coding"
+    },
+    {
+      "id": "ai-google-ai-updates-november-2026-37e2b0",
+      "title": "The latest AI news we announced in November 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-03T17:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.782Z",
+      "first_seen_at": "2026-12-03T22:06:12.782Z",
+      "authors": [
+        "News from Google Team"
+      ],
+      "rss_categories": [
+        "AI",
+        "Google DeepMind",
+        "Gemini models",
+        "Gemini App",
+        "Global Network",
+        "Google Labs"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_Recap_November_hero.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "Google เปิดตัว Gemini 4 ซีรีส์ใหม่ Neon, Carbon และ Hydrogen พร้อมยกระดับงาน Agentic",
+      "short_teaser": "การอัปเดตโมเดล Gemini 4 นำเสนอ 3 รุ่นย่อยเพื่อตอบโจทย์ที่แตกต่าง พร้อม Genie 4 สำหรับการสร้างโลกเสมือน และ Gemini Omni 1.2 Flash ที่สร้างวิดีโอได้ดีขึ้น",
+      "tldr_takeaways": [
+        "Gemini 4 Neon: เน้นความสมดุลและความเร็ว มาพร้อม 1M Context Window สำหรับงานวิเคราะห์ไฟล์หนาๆ",
+        "Gemini 4 Carbon: รุ่นท็อปสุด เน้นงานวิจัยและการวิเคราะห์เชิงลึกระยะยาว",
+        "Gemini 4 Hydrogen: รุ่นเน้นความคุ้มค่าและความเร็วสำหรับงานเขียนโปรแกรมและงาน Agent ทั่วไป"
+      ],
+      "layman_story": [
+        "การเปิดตัว Gemini 4 ครั้งนี้แบ่งโมเดลออกเป็น 3 เฉดสี เพื่อเจาะกลุ่มงานที่ต่างกันอย่างชัดเจน: Neon สำหรับคนทำงานทั่วไปที่ต้องการความเร็วแต่ยังต้องการ Context ยาว, Carbon สำหรับงานโหดหินที่ต้องการ Reasoning สูง และ Hydrogen สำหรับงาน Agent/Coding ที่ต้องการความไว",
+        "นอกจากตัวโมเดลหลัก ยังมีการอัปเดต Genie 4 ที่สามารถสร้างสภาพแวดล้อม 2D/3D (World Generation) ได้แบบ Real-time 24 FPS และ Gemini Omni 1.2 Flash ที่ลดค่าใช้จ่ายลง 30% พร้อมความสามารถสร้างวิดีโอ 15 วินาที",
+        "ความสามารถของโมเดลถูกผนวกเข้ากับ Ecosystem ของ Google เต็มตัว ตั้งแต่การค้นหา (Search), งาน Workspace, ไปจนถึงการใช้งานบนอุปกรณ์อัจฉริยะ แต่ก็ยังมีข้อควรระวังเรื่องการกระจายตัวของฟีเจอร์ที่บางอย่างอาจจำกัดแค่ภูมิภาค U.S. เท่านั้น"
+      ],
+      "impact_comparison": {
+        "before": "ความสับสนในการเลือกโมเดลรุ่น Flash vs Pro และข้อจำกัดของ Context ในบางสถานการณ์",
+        "after": "โมเดลถูกออกแบบมาเฉพาะทางมากขึ้น (Reasoning, Speed, Deep Research) ตอบโจทย์ Developer ที่ต้องการความคุ้มค่า",
+        "why_it_matters": "สร้างมาตรฐานใหม่สำหรับ AI-driven Development ที่ให้ความสำคัญกับการเลือก Tool ให้เหมาะกับความยากของงาน"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดลองใช้ใน AI Studio",
+          "role": "Developer/Tester",
+          "description": "ใช้ Gemini AI Studio ทดสอบโมเดลทั้ง 3 รุ่น (Neon, Carbon, Hydrogen) กับโจทย์ที่ต่างกัน",
+          "example": "ใช้ Carbon วิเคราะห์เอกสารวิจัยยาวๆ เทียบกับ Neon"
+        },
+        {
+          "title": "เปรียบเทียบประสิทธิภาพ",
+          "role": "Benchmarking",
+          "description": "ทดสอบ Latency ของงาน Coding ระหว่าง Hydrogen กับโมเดลอื่นๆ",
+          "example": "วัดเวลาตอบกลับของโมเดลเมื่อต้องเขียน Function ซับซ้อน"
+        },
+        {
+          "title": "อัปเกรดระบบวิดีโอ",
+          "role": "Integrator",
+          "description": "ใช้งาน Gemini Omni 1.2 Flash ในโปรเจกต์งานวิดีโอเพื่อลด Cost 30%",
+          "example": "เปลี่ยน Endpoint มาใช้ Omni 1.2 Flash"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini 4 Series (Neon, Carbon, Hydrogen)",
+          "Genie 4 สำหรับการสร้างโลกจำลอง Real-time",
+          "Gemini Omni 1.2 Flash ลดค่าใช้จ่าย 30%"
+        ],
+        "watchouts": [
+          "ฟีเจอร์บางอย่างเช่น Tasks in Gemini จำกัดประเทศที่เปิดให้บริการ",
+          "ต้นฉบับไม่ระบุตัวเลข Benchmark เป๊ะๆ ของแต่ละรุ่น"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "การปรับไลน์อัปโมเดล Gemini 4 ให้ตรงตามความต้องการของ User และ Dev ในปี 2026",
+          "prerequisite_level": "พื้นฐาน LLM ทั่วไป",
+          "worth_deep_dive": "เหมาะมากสำหรับคนที่กำลังวางแผน Scale งาน AI ในโปรเจกต์ปีหน้า",
+          "context_lineage": "ต่อยอดจากซีรีส์ Gemini 1.5 และ Gemini 3"
+        },
+        "glossary": [
+          {
+            "term": "Agentic workflows",
+            "meaning": "ระบบที่ AI ทำงานต่อเนื่องเป็นขั้นตอนจนจบงานด้วยตัวเอง",
+            "analogy": "เหมือนจ้างพนักงานที่จัดการงานเองได้ตั้งแต่ต้นจนจบ"
+          },
+          {
+            "term": "World Generation",
+            "meaning": "ความสามารถในการสร้างสภาพแวดล้อมหรือโลก 3D จากข้อความ",
+            "analogy": "เหมือน Engine เกมที่สร้างฉากให้เราได้ทันทีโดยไม่ต้องเขียนแบบ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Model Selection",
+            "detail": "เลือกโมเดลรุ่นที่เหมาะสมกับงาน (Neon=Balanced, Carbon=Frontier, Hydrogen=Fast/Agent)"
+          },
+          {
+            "step": "Context Processing",
+            "detail": "โมเดลรับข้อมูลผ่าน 1M Context Window เพื่อวิเคราะห์เอกสารขนาดใหญ่"
+          },
+          {
+            "step": "Real-time generation",
+            "detail": "Genie 4 เจนสภาพแวดล้อมที่ 24 FPS จาก Text prompt"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Gemini Omni 1.2 Flash Cost",
+            "value": "30% Lower Cost",
+            "context": "เทียบกับเวอร์ชันก่อนหน้า"
+          },
+          {
+            "metric": "Genie 4 Generation",
+            "value": "720p at 24 frames per second",
+            "context": "จากการทดสอบใน Google AI Studio"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google AI Studio account",
+            "เครือข่ายที่รองรับ Google Cloud AI API"
+          ],
+          "try_it_steps": [
+            "เข้าใช้งาน AI Studio เพื่อเลือก model ID ของซีรีส์ Gemini 4",
+            "อัปโหลดไฟล์ PDF หรือ Spreadsheet เพื่อทดสอบความแม่นยำของ Neon/Carbon",
+            "ทดสอบสร้างโลกผ่าน Genie 4 ในโปรเจกต์ทดลอง"
+          ],
+          "next_to_learn": [
+            "Agent Swarm concept, การทำงานของ Agent หลายตัวร่วมกัน",
+            "Advanced Video Synthesis ด้วย Omni 1.2 Flash"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google อัปเดตครั้งใหญ่พฤศจิกายน 2026! เปิดตัว Gemini 4 ซีรีส์ใหม่ที่ออกแบบมาเฉพาะตัว:\n\n🔥 Neon: เร็ว แรง สมดุล พร้อม Context 1M\n💎 Carbon: ตัวท็อปสุด สำหรับงานวิจัยยากๆ\n⚡️ Hydrogen: ตัวเน้นความเร็ว สำหรับงาน Coding และ Agent\n\nไฮไลต์เด็ด:\n- Genie 4: สร้างโลก 2D/3D ได้แบบ Real-time (24 FPS) โหดจัด\n- Omni 1.2 Flash: งานวิดีโอถูกลง 30% \n\nใครเป็นสาย Dev ที่ต้องการโมเดลที่ตอบโจทย์งานเฉพาะทางมากกว่าเดิม ต้องรีบไปลองใน AI Studio แล้วครับ\n\n#Gemini4 #GoogleAI #Developer #AIResearch #TechUpdate"
+    },
+    {
+      "id": "health-medgemma-2-bebb00",
+      "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-03T17:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.782Z",
+      "first_seen_at": "2026-12-03T22:06:12.782Z",
+      "authors": [
+        "Gaurav Mohta",
+        "Daniel Golden"
+      ],
+      "rss_categories": [
+        "Health"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/V3_Hero_Image.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "Google เปิดตัว MedGemma 2 โมเดล Open สำหรับสาย Health เน้นรัน Offline และงานคลินิก",
+      "short_teaser": "MedGemma 2 คือโมเดลโอเพนซอร์สสายการแพทย์รุ่นใหม่ที่ปรับแต่งให้รันบนเซิร์ฟเวอร์หรืออุปกรณ์พกพาได้โดยไม่ต้องต่อเน็ต พร้อมความสามารถในการดึงข้อมูลจาก EHR และอ้างอิงแนวทางการรักษา.",
+      "tldr_takeaways": [
+        "มี 2 ขนาดหลัก: รุ่น 26B (MoE) ใช้งาน 4B parameters ต่อ Inference และรุ่น E4B สำหรับงาน On-device บนมือถือหรือแท็บเล็ต",
+        "รองรับการทำงานกับ FHIR (มาตรฐานข้อมูลสุขภาพ) และการดึงข้อมูลจากฐานความรู้เช่น PubMed มาใช้ตอบคำถามทางการแพทย์พร้อมแหล่งอ้างอิง",
+        "เปิดให้ดาวน์โหลดแล้วบน Hugging Face, Ollama, และ Unsloth พร้อมรองรับการทำ Quantization ผ่าน LiteRT-LM"
+      ],
+      "layman_story": [
+        "MedGemma 2 ถูกออกแบบมาแก้ปัญหาคอขวดของการนำ AI มาใช้ในงานการแพทย์จริง คือข้อจำกัดเรื่องความเป็นส่วนตัวของข้อมูลผู้ป่วยและ Latency ของการเชื่อมต่ออินเทอร์เน็ตในโรงพยาบาล ทำให้มันรันแบบ Local 100% ได้",
+        "สถาปัตยกรรมใช้เทคนิค Mixture-of-Experts (MoE) ในรุ่น 26B ที่ประหยัดทรัพยากรมาก โดยใช้ Parameter จริงเพียง 4B ในขณะที่รุ่น E4B ถูกบีบขนาดให้เล็กพอจะรันบนมือถือ ช่วยให้แพทย์ใช้งานในจุดที่ไม่มีเครือข่ายได้ทันที",
+        "แม้จะมีศักยภาพสูง แต่หัวใจสำคัญคือ 'Clinician Oversight' หรือต้องมีแพทย์คอยตรวจสอบผลลัพธ์เสมอ รวมถึงต้องระวังเรื่องข้อกำหนดด้าน Privacy ตามกฎหมายท้องถิ่นที่แต่ละประเทศไม่เหมือนกัน"
+      ],
+      "impact_comparison": {
+        "before": "โมเดลการแพทย์ส่วนใหญ่เป็น Closed-source บนคลาวด์ ไม่เหมาะกับการรันในจุดที่เน็ตช้าหรือต้องการ Privacy สูง",
+        "after": "นักพัฒนาสามารถเลือกใช้โมเดลที่มีขนาดเหมาะสมกับ Hardware ตั้งแต่ระดับ Server จนถึงมือถือ โดยไม่ต้องส่งข้อมูลผู้ป่วยออกไปข้างนอก",
+        "why_it_matters": "เป็นทางเลือกสำคัญสำหรับแอปพลิเคชันที่ต้องทำงานในสถานการณ์ฉุกเฉินหรือพื้นที่ห่างไกลที่ระบบคลาวด์เข้าไม่ถึง"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน Ollama / Hugging Face",
+          "role": "ทดสอบ Performance",
+          "description": "ลองโหลดโมเดลตัวเล็ก E4B ไปรันในเครื่องเพื่อดู Latency ในการตอบคำถามทางการแพทย์เบื้องต้น",
+          "example": "ใช้ ollama run medgemma2-e4b แล้วลองป้อนคำถามเชิง Clinical Scenarios"
+        },
+        {
+          "title": "ทดลองต่อเชื่อมกับ FHIR Data",
+          "role": "ทดสอบ Tool-use",
+          "description": "ศึกษาการทำ Function Calling ของโมเดลให้ดึงข้อมูลจากฐานข้อมูลจำลองที่เป็นรูปแบบ FHIR",
+          "example": "เขียน Python script เพื่อให้โมเดลประมวลผล Patient Record ที่อยู่ในรูปแบบ JSON มาตรฐาน"
+        },
+        {
+          "title": "อ่านงานวิจัยต้นฉบับ",
+          "role": "ทำความเข้าใจ Architecture",
+          "description": "ศึกษาผลลัพธ์จากงานวิจัยที่ตีพิมพ์ใน Nature Medicine ที่อ้างถึงในบทความ",
+          "example": "เจาะลึกวิธีการ Fine-tuning ข้อมูลการแพทย์ของ Google ในงาน Nature Medicine"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "เปิดตัว MedGemma 2 ทั้งรุ่น 26B (MoE) และ E4B (On-device)",
+          "รองรับการใช้งานผ่าน Framework โอเพนซอร์สยอดนิยมเช่น Llama.cpp, Unsloth, และ MLX"
+        ],
+        "watchouts": [
+          "จำเป็นต้องมีการตรวจสอบโดยบุคลากรทางการแพทย์ (Clinician Oversight) เสมอ",
+          "ต้นฉบับไม่ระบุตัวเลขความแม่นยำ (Accuracy) หรือ Benchmark คะแนนแบบเจาะจงเทียบกับโมเดลอื่น"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือระดับโปรสำหรับการสร้างแอปการแพทย์ที่รันแบบ Offline ได้อย่างปลอดภัยและมีประสิทธิภาพ",
+          "prerequisite_level": "เข้าใจพื้นฐาน LLM Inference, การทำ Fine-tuning, และมาตรฐานข้อมูลสุขภาพเบื้องต้น",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev สาย HealthTech ที่ต้องจัดการเรื่อง Privacy ของข้อมูลคนไข้",
+          "context_lineage": "เป็นภาคต่อของโปรเจกต์ MedGemma ปี 2025 โดยอัปเกรดมาบนฐานของ Gemma 4"
+        },
+        "glossary": [
+          {
+            "term": "FHIR",
+            "meaning": "มาตรฐานการแลกเปลี่ยนข้อมูลสุขภาพระดับสากลที่เป็นภาษาหลักของโรงพยาบาล",
+            "analogy": "เปรียบเสมือน SQL Query แต่สำหรับข้อมูลคนไข้โดยเฉพาะ"
+          },
+          {
+            "term": "MoE (Mixture of Experts)",
+            "meaning": "สถาปัตยกรรมโมเดลที่แยกส่วนการทำงานเป็นกลุ่มย่อย ทำให้รันเร็วแต่ฉลาดเทียบเท่าโมเดลใหญ่",
+            "analogy": "เหมือนบริษัทที่มีแผนกเฉพาะทางหลายแผนก แต่ละครั้งงานจะถูกส่งไปให้ผู้เชี่ยวชาญที่เกี่ยวข้องทำเท่านั้น"
+          },
+          {
+            "term": "LiteRT-LM",
+            "meaning": "เครื่องมือรันโมเดลบนอุปกรณ์พกพาของ Google ที่รองรับการทำ Quantization",
+            "analogy": "เหมือนการบีบอัดไฟล์ ZIP เพื่อให้แอปมือถือรับข้อมูลได้ไวขึ้น"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Input & Requirement Analysis",
+            "detail": "โมเดลประมวลผลข้อมูลคนไข้จาก EHR และตรวจจับว่าต้องการข้อมูลเพิ่มจากฐานความรู้ทางการแพทย์หรือไม่"
+          },
+          {
+            "step": "Tool Integration & Reasoning",
+            "detail": "โมเดลเรียกใช้ Tool ที่กำหนดเพื่อดึงข้อมูลจาก FHIR หรือ PubMed เพื่อมาประกอบการตัดสินใจ"
+          },
+          {
+            "step": "Output Generation with Citation",
+            "detail": "โมเดลตอบกลับพร้อมระบุแหล่งที่มาของแนวทางการรักษาเพื่อให้แพทย์ตรวจสอบความถูกต้องได้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "MedGemma 2 26B (MoE) Inference",
+            "value": "4B Active Parameters",
+            "context": "เป็นสัดส่วนที่ลดการใช้ทรัพยากรลงมากเมื่อเทียบกับโมเดลขนาด 26B ปกติ"
+          },
+          {
+            "metric": "Community Adoption",
+            "value": "10 ล้านดาวน์โหลด",
+            "context": "ยอดดาวน์โหลดสะสมของ MedGemma รุ่นแรกในช่วง 18 เดือนที่ผ่านมา"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.x, Hugging Face Hub library, และ GPU ที่มี VRAM อย่างน้อย 6-8GB สำหรับรุ่น 4B"
+          ],
+          "try_it_steps": [
+            "เข้า Hugging Face ค้นหา medgemma-2 เพื่อดูรายการ Weights ล่าสุด",
+            "ดาวน์โหลดตัวโมเดลและรันผ่าน Ollama เพื่อประหยัดเวลา Setup",
+            "ทดสอบ Prompt สั้นๆ ในเชิงการให้เหตุผลทางการแพทย์ (Clinical Reasoning) เพื่อประเมินความแม่นยำ"
+          ],
+          "next_to_learn": [
+            "FHIR API Development เพื่อให้เข้าใจโครงสร้างข้อมูลที่โมเดลต้องดึงไปใช้",
+            "Quantization techniques (GGUF, AWQ) เพื่อช่วยให้โมเดลที่ใหญ่ขึ้นรันบน GPU ของเราได้"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สาย HealthTech ห้ามพลาด! Google ปล่อย MedGemma 2 โมเดล Open source ตัวใหม่ล่าสุดสำหรับงานทางการแพทย์โดยเฉพาะครับ 🏥🤖\n\nจุดเด่นคือออกแบบมาให้ใช้งาน 'Offline' ได้เต็มรูปแบบ เหมาะมากสำหรับหน้างานที่ต้องการ Privacy สูง หรือพื้นที่ที่การเชื่อมต่อไม่เสถียร โดยมีให้เลือก 2 รุ่น:\n✅ รุ่น 26B (MoE): ใช้ความสามารถแค่ 4B พารามิเตอร์ต่อครั้ง ทำให้รันเร็วและประหยัดงบ\n✅ รุ่น E4B: ไซส์มินิ ออกแบบมาให้รันบนมือถือ/แท็บเล็ตโดยตรง\n\nความเจ๋งคือมันเข้าใจมาตรฐานข้อมูลสุขภาพอย่าง FHIR และสามารถอ้างอิงแหล่งที่มาของคำตอบได้ (Cite guidelines) ช่วยให้แพทย์ตรวจเช็กข้อมูลได้แม่นยำขึ้น\n\nถ้าใครทำโปรเจกต์เกี่ยวกับการวิเคราะห์อาการ หรือคัดกรองเบื้องต้น ลองเข้าไปดูโมเดลได้ที่ Hugging Face หรือจะลองเล่นผ่าน Ollama ก็ได้ครับ งานนี้ Google สนับสนุนให้เราเอาไป Fine-tune ตามเงื่อนไขของโรงพยาบาลหรือพื้นที่นั้นๆ ได้เลย\n\n#GoogleAI #MedGemma2 #HealthTech #LLM #OpenSource"
+    },
+    {
+      "id": "gemini-app-holiday-trends-tips-prompts-2026-726923",
+      "title": "3 Gemini holiday trends — and prompts to try",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-03T14:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.782Z",
+      "first_seen_at": "2026-12-03T22:06:12.782Z",
+      "authors": [
+        "News from Google Team"
+      ],
+      "rss_categories": [
+        "Gemini App",
+        "Gemini",
+        "AI"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_Holiday_Trends.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "สรุปพฤติกรรมผู้ใช้ Gemini ช่วงเทศกาลปี 2026 พร้อมเทคนิคเขียน Prompt ให้แม่นขึ้น",
+      "short_teaser": "Google เปิดเผย Data การใช้งาน Gemini ช่วงเทศกาล เน้นเรื่องของขวัญ การวางแผนท่องเที่ยว และการแก้ปัญหาในครัวแบบเร่งด่วน.",
+      "tldr_takeaways": [
+        "คนส่วนใหญ่ถามเรื่องงบของขวัญมากที่สุด โดยงบ 50 ดอลลาร์เป็นตัวเลขยอดฮิตสำหรับครอบครัว",
+        "การวางแผนท่องเที่ยวมีการถามละเอียดถึง Route Stops และกิจกรรมสำหรับครอบครัวหลายช่วงวัย",
+        "ช่วงวันหยุดเทศกาลมีการถามเรื่อง 'การแทนที่วัตถุดิบ (Ingredient Swaps)' พุ่งสูงขึ้น 4 เท่าในช่วงพีค"
+      ],
+      "layman_story": [
+        "ข้อมูลจาก Gemini App ช่วงเทศกาลเผยให้เห็นว่า ผู้ใช้ไม่ได้แค่ถามคำถามทั่วไป แต่ใช้ AI เป็น 'ผู้ช่วยส่วนตัว' ในการแก้ปัญหาเฉพาะหน้าและวางแผนชีวิตจริง",
+        "สถาปัตยกรรมของ Gemini ที่สามารถเชื่อมโยงข้อมูลหลายด้าน ทั้งการคำนวณงบประมาณ การจัดลำดับความสำคัญ และการคิดวิเคราะห์สูตรอาหาร ช่วยลดภาระทางสมอง (Cognitive load) ในช่วงที่วุ่นวายที่สุดของปี",
+        "ข้อสังเกตสำหรับนักพัฒนาคือ ผู้ใช้งานคาดหวังคำตอบที่ 'เฉพาะเจาะจง' (Context-rich) มากขึ้นเรื่อยๆ เช่น การขอสูตรอาหารจากของที่เหลือในตู้เย็น หรือแผนเที่ยวที่ประหยัดงบแต่ดูน่าสนใจ"
+      ],
+      "impact_comparison": {
+        "before": "การค้นหาข้อมูลแบบเดิม (Search) มักได้รายการลิงก์ยาวๆ ที่ต้องคัดเลือกเอง",
+        "after": "การใช้ Gemini ช่วยสังเคราะห์ข้อมูลพร้อมวางแผนให้เสร็จสรรพตามเงื่อนไขที่กำหนด",
+        "why_it_matters": "สะท้อนพฤติกรรมผู้ใช้ AI ในโลกจริงที่มอง AI เป็นเครื่องมือช่วยตัดสินใจมากกว่าแค่ค้นหาข้อมูล"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ลองเขียน Prompt แบบ Multi-constraint",
+          "role": "ทดสอบประสิทธิภาพ",
+          "description": "ฝึกเขียน Prompt ที่มีเงื่อนไขซ้อนกัน (เช่น งบ + ประเภทบุคคล + ความสนใจ)",
+          "example": "Give me 5 gift ideas under $50 for a person who loves gardening and is dairy-free."
+        },
+        {
+          "title": "ทดสอบการแก้ปัญหาเชิงตรรกะในสถานการณ์บีบคั้น",
+          "role": "ทดสอบ Creativity",
+          "description": "ลองจำลองเหตุการณ์ที่มีทรัพยากรจำกัดเพื่อดูว่า AI จัดการอย่างไร",
+          "example": "I have only eggs, flour, and sugar. Give me 3 recipes under 20 mins."
+        },
+        {
+          "title": "ติดตามเทรนด์การ Prompt",
+          "role": "การตลาด / UX Research",
+          "description": "ศึกษาแนวทางการเขียน Prompt ที่ได้ผลลัพธ์ดีเพื่อนำมาใช้ในโปรดักต์ตัวเอง",
+          "example": "สังเกตว่า Prompt ที่ระบุ 'งบ' และ 'ข้อจำกัด' ชัดเจน จะได้ผลลัพธ์ที่ตรงใจมากกว่า"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ข้อมูล Insight พฤติกรรมผู้ใช้จริงช่วงเทศกาลปลายปี 2026",
+          "ตัวอย่าง Prompt Template ที่ Google แนะนำให้ลองใช้"
+        ],
+        "watchouts": [
+          "ข้อมูลที่นำเสนอเป็น Aggregate data ไม่สามารถนำไปอ้างอิงเชิงลึกรายบุคคลได้",
+          "ตัวอย่าง Prompt อิงจากสถานการณ์ในสหรัฐอเมริกาเป็นหลัก อาจต้องปรับ Context ให้เข้ากับบริบทไทย"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "วิเคราะห์พฤติกรรมผู้ใช้ Gemini ช่วงเทศกาลเพื่อปรับปรุงเทคนิคการใช้งาน AI",
+          "prerequisite_level": "ทั่วไป ไม่จำเป็นต้องมีทักษะเทคนิคเชิงลึก",
+          "worth_deep_dive": "เหมาะสำหรับคนทำ Product หรือ UX ที่ต้องการเข้าใจวิธีคนทั่วไปใช้ AI",
+          "context_lineage": "ต่อยอดมาจากโครงการ Gemini Trends ที่ Google เผยแพร่เป็นระยะ"
+        },
+        "glossary": [
+          {
+            "term": "Aggregate Data",
+            "meaning": "ข้อมูลที่นำมารวมกันและทำให้เป็นนิรนาม ไม่สามารถระบุตัวตนบุคคลได้",
+            "analogy": "เหมือนการนับผลโหวตโดยไม่สนใจว่าใครโหวตบ้าง"
+          },
+          {
+            "term": "Prompt Engineering",
+            "meaning": "ศิลปะและการเขียนคำสั่งเพื่อให้ AI แสดงผลลัพธ์ได้ตามต้องการ",
+            "analogy": "เหมือนการสั่งงานพนักงานให้ทำเอกสารให้เป๊ะตามที่เราคิด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Context Injection",
+            "detail": "ผู้ใช้ใส่เงื่อนไขเฉพาะเจาะจง (เช่น งบ, วัตถุดิบในบ้าน, สถานที่) ลงไปใน Prompt"
+          },
+          {
+            "step": "Reasoning Engine",
+            "detail": "Gemini ดึงข้อมูล Knowledge Graph และฐานความรู้มาคำนวณจัดลำดับความสำคัญให้ตรงตามเงื่อนไข"
+          },
+          {
+            "step": "Personalized Output",
+            "detail": "AI สังเคราะห์ผลลัพธ์ที่เหมาะสมกับสถานการณ์เฉพาะหน้าและตอบกลับอย่างเป็นธรรมชาติ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "อัตราการถามเรื่องการแทนที่วัตถุดิบ (Ingredient Swaps)",
+            "value": "เพิ่มขึ้น 4 เท่าในวัน Thanksgiving",
+            "context": "เทียบกับปริมาณการถามในวันปกติ"
+          },
+          {
+            "metric": "งบประมาณยอดนิยมสำหรับของขวัญ",
+            "value": "$25 - $100",
+            "context": "จัดกลุ่มตามประเภทผู้รับของขวัญที่ได้รับความนิยม"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Gemini App หรือ Web interface"
+          ],
+          "try_it_steps": [
+            "ลองคัดลอก Prompt จากบทความมาวางใน Gemini",
+            "ปรับแก้ตัวแปร เช่น เปลี่ยนจากสถานที่ท่องเที่ยวใน US เป็นสถานที่ในไทยเพื่อดูว่า AI ตอบอย่างไร",
+            "สังเกตวิธีที่ AI ลำดับความสำคัญของเหตุผล"
+          ],
+          "next_to_learn": [
+            "Prompt Frameworks (เช่น Chain-of-Thought) เพื่อเพิ่มความซับซ้อนให้ผลลัพธ์",
+            "Custom Instructions ใน Gemini เพื่อเก็บค่า Default (เช่น งบประจำ หรืออาหารที่แพ้)"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "ช่วงเทศกาลที่ผ่านมาคนทั่วโลกใช้ Gemini ทำอะไรกันบ้าง? Google เผยข้อมูลน่าสนใจครับ!\n\n1️⃣ เรื่องช้อปปิ้ง: คนถามหาสเปกของขวัญเยอะมาก โดยเฉพาะงบช่วง $25-$50\n2️⃣ การเดินทาง: แทนที่จะหาแค่ที่เที่ยว คนใช้ Gemini ช่วยวางแผน Route แบบระบุงบรายวัน (Budget-per-day)\n3️⃣ งานครัว: อันนี้พีคสุดคือคนใช้ AI ช่วยแก้ขัดตอนของขาดในตู้เย็น! การถามว่า 'ถ้าไม่มีไข่ ต้องใช้อะไรแทน' พุ่งสูงขึ้นถึง 4 เท่า\n\nสิ่งที่ Dev หรือคนที่ใช้ AI ได้ประโยชน์คือการเรียนรู้ว่า 'Prompt ที่ดี' คือการให้ Context ที่ชัดเจนครับ ใครจะวางแผนทริปหรือจัดปาร์ตี้ครั้งหน้า ลองใส่เงื่อนไขให้ละเอียด Gemini จะช่วยทุ่นแรงเราไปได้เยอะเลย\n\nใครลองเอา Prompt พวกนี้ไปปรับใช้กับสถานการณ์ในไทยแล้วได้ผลยังไง มาแชร์กันได้ครับ!\n\n#GeminiApp #AIInsights #PromptEngineering #HolidayTrends"
+    },
+    {
+      "id": "safety-security-post-quantum-cryptography-statem-e0a05f",
+      "title": "Supporting the U.S. government's guidance on post-quantum cryptography",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-03T12:54:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.782Z",
+      "first_seen_at": "2026-12-03T22:06:12.782Z",
+      "authors": [
+        "Heather Adkins"
+      ],
+      "rss_categories": [
+        "Safety & Security"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": null,
+      "reading_time_minutes": 2,
+      "hook_headline": "ยักษ์ใหญ่ Tech รวมพลังหนุนการเปลี่ยนผ่านสู่ Post-Quantum Cryptography ตามคำแนะนำสหรัฐฯ",
+      "short_teaser": "Google ร่วมกับพันธมิตรในอุตสาหกรรมเทคโนโลยีสนับสนุนการใช้มาตรฐานการเข้ารหัสแบบใหม่ เพื่อรับมือกับภัยคุกคามจากคอมพิวเตอร์ควอนตัม.",
+      "tldr_takeaways": [
+        "เป็นการขานรับแนวทางจาก NIST (National Institute of Standards and Technology) ในการย้ายไปใช้มาตรฐาน PQC",
+        "กลุ่มพันธมิตรประกอบด้วย Google, Amazon, Anthropic, Apple, Cloudflare, Microsoft, OpenAI และ Oracle",
+        "Google ยืนยันเป้าหมายในการทำ Transition ให้สำเร็จภายในปี 2029"
+      ],
+      "layman_story": [
+        "คอมพิวเตอร์ควอนตัมในอนาคตมีศักยภาพในการถอดรหัสความปลอดภัยที่เราใช้ในปัจจุบันได้ทั้งหมด (เช่น RSA, ECC) จึงต้องมีการเปลี่ยนไปใช้การเข้ารหัสแบบใหม่ที่เรียกว่า Post-Quantum Cryptography (PQC)",
+        "นี่คือความร่วมมือระดับโครงสร้างพื้นฐานของอินเทอร์เน็ต เพื่อให้แน่ใจว่าทั้งบริษัท Tech ยักษ์ใหญ่และรัฐบาลจะเดินหน้าไปในทิศทางเดียวกันเพื่อความปลอดภัยในระยะยาว",
+        "สำหรับนักพัฒนาทั่วไป การเปลี่ยนแปลงนี้สำคัญมาก เพราะมาตรฐานใหม่จะเริ่มถูกนำมาใช้ในไลบรารีความปลอดภัย (Security Libraries) และโปรโตคอลการสื่อสารต่างๆ ในเร็วๆ นี้"
+      ],
+      "impact_comparison": {
+        "before": "ใช้อัลกอริทึมเข้ารหัสเดิมที่เสี่ยงต่อการถูกเจาะในอนาคตเมื่อ Quantum Computer ทรงพลังถึงจุดที่ถอดรหัสได้",
+        "after": "มีมาตรฐาน PQC ที่ผ่านการรับรองจาก NIST มาช่วยอุดช่องโหว่ความมั่นคงในระดับคณิตศาสตร์",
+        "why_it_matters": "เป็นเรื่องของความอยู่รอดของข้อมูลความลับระดับชาติและระดับโลก"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ศึกษามาตรฐาน PQC ของ NIST",
+          "role": "เรียนรู้เชิงเทคนิค",
+          "description": "อ่านเอกสารพื้นฐานเกี่ยวกับอัลกอริทึม PQC ที่ NIST แนะนำ",
+          "example": "ไปที่เว็บไซต์ csrc.nist.gov เพื่อดูเอกสาร NIST PQC Standards"
+        },
+        {
+          "title": "สำรวจ Library ความปลอดภัยในโปรเจกต์",
+          "role": "ตรวจสอบความพร้อม",
+          "description": "เช็กว่า Library ที่ใช้ในโปรเจกต์รองรับมาตรฐาน PQC หรือมี Roadmap อัปเดตหรือไม่",
+          "example": "ตรวจสอบเอกสารของ OpenSSL หรือ BoringSSL สำหรับการรองรับ PQC"
+        },
+        {
+          "title": "วางแผนเปลี่ยนผ่านใน Infrastructure",
+          "role": "วางกลยุทธ์",
+          "description": "สำหรับคนทำระบบ ต้องเริ่มวางแผนว่าการเปลี่ยนอัลกอริทึมจะกระทบต่อ Latency หรือความเข้ากันได้ (Compatibility) อย่างไร",
+          "example": "ทดสอบการเชื่อมต่อแบบ Hybrid (Classic + PQC) ในสภาพแวดล้อมจำลอง"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ประกาศความร่วมมือเชิงนโยบายของกลุ่มบริษัทเทคโนโลยีระดับโลก",
+          "เน้นย้ำกำหนดการเปลี่ยนผ่านภายในปี 2029 ของ Google"
+        ],
+        "watchouts": [
+          "การเปลี่ยนแปลงนี้เป็นเรื่องเทคนิคเชิงลึกระดับโปรโตคอล ไม่ใช่ซอฟต์แวร์แอปทั่วไป",
+          "ยังไม่มีการระบุรายละเอียดทางเทคนิคในการนำไปปฏิบัติ (Implementation) ในระดับนักพัฒนาทั่วไป"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "การเตรียมตัวรับมือกับการถูกถอดรหัสโดยคอมพิวเตอร์ควอนตัมด้วยมาตรฐาน PQC ใหม่",
+          "prerequisite_level": "เข้าใจพื้นฐาน Security และ Cryptography เบื้องต้น",
+          "worth_deep_dive": "รู้ไว้ประดับความรู้สำคัญ เพราะเป็นมาตรฐานใหม่ของโลก",
+          "context_lineage": "เป็นงานที่ต่อเนื่องจากการทำวิจัยเรื่อง Post-Quantum ของ Google ตั้งแต่ปี 2015"
+        },
+        "glossary": [
+          {
+            "term": "Post-Quantum Cryptography (PQC)",
+            "meaning": "อัลกอริทึมการเข้ารหัสที่ออกแบบมาให้ทนทานต่อการถอดรหัสด้วยคอมพิวเตอร์ควอนตัม",
+            "analogy": "เหมือนการสร้างแม่กุญแจที่ทำด้วยวัสดุชนิดพิเศษที่เครื่องมือตัดเหล็กธรรมดาทำลายไม่ได้"
+          },
+          {
+            "term": "NIST",
+            "meaning": "สถาบันมาตรฐานและเทคโนโลยีแห่งชาติของสหรัฐฯ ผู้กำหนดมาตรฐานความปลอดภัยไซเบอร์ระดับโลก",
+            "analogy": "คือ 'กรมมาตรฐาน' ที่เป็นคนตัดสินว่าเทคโนโลยีไหนใช้งานได้จริงและปลอดภัย"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Vulnerability Assessment",
+            "detail": "ประเมินว่าระบบสื่อสารในปัจจุบันมีความเสี่ยงเมื่อเจอกับ Quantum Computing หรือไม่"
+          },
+          {
+            "step": "Algorithmic Migration",
+            "detail": "ทยอยแทนที่อัลกอริทึมเข้ารหัสแบบดั้งเดิม (RSA/ECC) ด้วยมาตรฐาน PQC ที่ NIST รับรอง"
+          },
+          {
+            "step": "Global Standards Adoption",
+            "detail": "ทำงานร่วมกันผ่านโปรโตคอลกลางเพื่อให้แน่ใจว่าระบบทั่วโลกสื่อสารกันได้โดยปลอดภัย"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "เป้าหมายการเปลี่ยนผ่านของ Google",
+            "value": "2029",
+            "context": "เป็นกำหนดเวลาเร่งด่วนที่บริษัทประกาศไว้เพื่อรับมือภัยคุกคาม"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "พื้นฐานความเข้าใจเรื่อง Public Key Infrastructure (PKI)"
+          ],
+          "try_it_steps": [
+            "ลองใช้ไลบรารีจำลอง PQC เช่น liboqs เพื่อทดสอบการสร้างคีย์คู่",
+            "ตรวจสอบการตั้งค่า SSL/TLS ในเว็บเซิร์ฟเวอร์ว่ารองรับ PQC algorithms ในอนาคตหรือไม่",
+            "ติดตามความคืบหน้าของ BoringSSL เกี่ยวกับ NIST PQC standards"
+          ],
+          "next_to_learn": [
+            "Lattice-based cryptography (พื้นฐานของ PQC)",
+            "ความปลอดภัยของข้อมูลในยุค Quantum Computing"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "อีกหนึ่งก้าวสำคัญของวงการ Cybersecurity ครับ! 🛡️ Google ร่วมมือกับยักษ์ใหญ่เทคโนโลยีอย่าง Apple, Microsoft, OpenAI, และอีกหลายเจ้า หนุนการย้ายมาตรฐานการเข้ารหัสข้อมูลไปสู่ 'Post-Quantum Cryptography (PQC)' ตามคำแนะนำของ NIST\n\nทำไมต้องเปลี่ยน? เพราะคอมพิวเตอร์ควอนตัมในอนาคตอันใกล้มีพลังมากพอที่จะถอดรหัสการสื่อสารที่เราใช้ในปัจจุบันได้ทั้งหมด\n\nGoogle วางเป้าหมายการเปลี่ยนผ่านเรื่องนี้ไว้ในปี 2029 ครับ สำหรับใครที่ทำระบบ Backend หรือ Security นี่คือสิ่งที่ต้องติดตามอย่างใกล้ชิด เพราะมันจะเป็นมาตรฐานใหม่ของอินเทอร์เน็ตในอีกไม่กี่ปีข้างหน้า\n\nเริ่มศึกษากันไว้ได้ตั้งแต่วันนี้ที่ NIST ปล่อยเอกสารออกมาแล้วครับ!\n\n#CyberSecurity #QuantumComputing #PQC #GoogleSecurity #TechNews"
+    },
     {
       "id": "gemini-models-gemini-4-live-gemini-4-live-transl-aaac71",
       "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
@@ -8,7 +781,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.724Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
       "first_seen_at": "2026-12-02T22:02:42.724Z",
       "authors": [
         "Bo Li",
@@ -139,13 +912,272 @@
       "facebook_post": "สาย Voice AI ห้ามพลาด! Google ปล่อย Gemini 4 Live แล้วครับ รอบนี้เน้นแก้จุดตายเรื่อง Latency ที่ลดลงเหลือเพียง 0.39 วินาที (เร็วกว่ารุ่นเดิม 3 เท่า!)\n\nไฮไลท์เด็ด:\n- Gemini 4 Live: ปรับ Thinking Level ได้ เลือกได้ว่าจะเอาเร็วหรือเอาฉลาด\n- Gemini 4 Live Translate: รองรับ 70+ ภาษา แปลสดได้เนียนขึ้น ลดเวลารอเหลือต่ำกว่า 2 วินาที\n- API รองรับการใช้ Voice Preset ใหม่กว่า 2,000 เสียง\n\nใครทำโปรเจกต์ Voice Assistant หรือระบบแปลภาษาอยู่ ลองเข้าไปเช็กใน Google AI Studio ได้เลยครับ รอบนี้เขาวัดผลจาก 1,500 speech segments มาให้เลย\n\n#Gemini4 #GoogleAI #VoiceAI #Developer #RealTimeAI"
     },
     {
+      "id": "gemini-models-gemini-4-builders-projects-e370f3",
+      "title": "See what 14 builders are making with Gemini 4 models",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-builders-projects/",
+      "source": "Google Developers",
+      "published_date": "2026-12-02",
+      "published_at": "2026-12-02T17:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
+      "first_seen_at": "2026-12-03T22:06:12.783Z",
+      "authors": [
+        "Lindsay Schneider"
+      ],
+      "rss_categories": [
+        "Gemini models",
+        "Developer tools"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/14_builders_hero.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google เปิดตัวโมเดลตระกูล Gemini 4: Carbon, Hydrogen, และ Neon เจาะลึกความสามารถสาย Agentic และประสิทธิภาพการ Coding",
+      "short_teaser": "Google ปล่อยโมเดลตระกูล Gemini 4 สามรุ่นใหม่ที่ปรับจูนมาเพื่อวัตถุประสงค์ต่างกัน ตั้งแต่เน้นเหตุผลระดับสูงไปจนถึงการทำงานแบบด่วน พร้อมความสามารถในการทำ /swarm เพื่อจัดการ Multi-agent",
+      "tldr_takeaways": [
+        "Gemini 4 Carbon: โฟกัสที่ advanced reasoning และ long-horizon agentic workflows",
+        "Gemini 4 Hydrogen: ออกแบบมาเพื่อ rapid execution และ everyday coding",
+        "Gemini 4 Neon: บาลานซ์ระหว่าง intelligence ระดับ frontier กับประสิทธิภาพแบบ fast end-to-end"
+      ],
+      "layman_story": [
+        "ประกาศนี้คือการเปิดตัวโมเดล Gemini 4 สามรุ่นย่อยที่วิศวกรของ Google ปรับจูน (Optimize) มาให้เหมาะกับ Workload ที่ต่างกัน โดยเน้นไปที่การแก้ปัญหาคอขวดด้านประสิทธิภาพการรัน Agentic Workflow และงาน Coding ที่ต้องใช้ความเร็ว",
+        "ในเชิงสถาปัตยกรรม แต่ละโมเดลมีจุดแข็งต่างกัน เช่น Hydrogen ที่เน้นความเร็วในการ execution หรือ Carbon ที่ออกแบบมาสำหรับโจทย์ที่ซับซ้อนขึ้น นอกจากนี้ยังมีฟีเจอร์ /swarm ใน Antigravity ที่ช่วยให้นักพัฒนาสามารถรันทีม Agent หลายตัวทำงานขนานกันเพื่อแก้โจทย์เดียวได้",
+        "เมื่อเทียบกับตระกูล 3.8 Flash, รุ่น 4 ให้ความสามารถในการประมวลผลที่หลากหลายขึ้น นักพัฒนาควรระวังเรื่อง Tier ของการใช้งาน เพราะรุ่น 4 มีข้อกำหนดเรื่องสิทธิ์เข้าถึงที่ต่างกันในแต่ละแพลตฟอร์ม (AI Studio, Antigravity, Business)"
+      ],
+      "impact_comparison": {
+        "before": "การทำ Agentic Workflow ที่ซับซ้อนมักติดข้อจำกัดด้าน Context length หรือการจัดสรรงานของ Multi-agent",
+        "after": "มีโมเดลเฉพาะทางอย่าง Carbon/Hydrogen และฟีเจอร์ /swarm ที่ช่วยแบ่งงานให้ Agent หลายตัวจัดการภารกิจพร้อมกันได้",
+        "why_it_matters": "นี่คือเครื่องมือใหม่สำหรับสาย Dev ที่ต้องการสร้าง 3D Simulation, งาน Shader, หรือระบบ Automation ที่ซับซ้อนโดยใช้ LLM ช่วยเขียนโค้ดและรันงาน"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน AI Studio / API",
+          "role": "ทดลองใช้งานจริง",
+          "description": "ลองเปลี่ยน Model ID ใน API Call ของคุณไปเป็นรุ่นที่เหมาะสมกับงาน (Carbon สำหรับงานยาก, Hydrogen สำหรับงานโค้ดด่วน)",
+          "example": "ทดสอบ Prompt เดียวกันใน AI Studio เทียบกันระหว่าง Hydrogen และ Carbon เพื่อวัด Latency"
+        },
+        {
+          "title": "ประเมินความคุ้มค่า",
+          "role": "เลือกใช้ตามสเปก",
+          "description": "วัดประสิทธิภาพการ Generate โค้ดของ Hydrogen เทียบกับโปรเจกต์เดิมที่เคยใช้รุ่นเก่า",
+          "example": "ทดสอบสร้าง Web Shader ด้วย /swarm ใน Antigravity"
+        },
+        {
+          "title": "ศึกษาการทำ Agentic Workflow",
+          "role": "ต่อยอดความรู้",
+          "description": "ศึกษาการใช้ Multi-agent system เพื่อกระจายภารกิจ (Divide and Conquer)",
+          "example": "ศึกษาแนวคิด /swarm ในการแบ่ง Task ย่อยให้ Agent แต่ละตัวจัดการ"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "โมเดลใหม่ 3 ตัว: Carbon (Reasoning), Hydrogen (Coding), Neon (Balanced)",
+          "ฟีเจอร์ /swarm ใน Antigravity สำหรับจัดการ Multi-agent"
+        ],
+        "watchouts": [
+          "การเข้าถึง (Availability) ของแต่ละรุ่นขึ้นอยู่กับ Tier ของบัญชีและแพลตฟอร์ม (Google AI Pro, Ultra, Business)",
+          "ต้นฉบับไม่ระบุตัวเลข Benchmark เฉพาะเจาะจงหรือราคาต่อหน่วยที่ชัดเจน"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "แนะนำ Gemini 4 ตระกูลใหม่ 3 รุ่นที่แยกตามลักษณะงานที่เหมาะสม",
+          "prerequisite_level": "เข้าใจพื้นฐาน LLM API และโครงสร้างการทำ Agentic Workflow",
+          "worth_deep_dive": "คุ้มค่าสำหรับคนที่ทำสาย Agent, Coding Assistant หรือ Interactive 3D/Web Tool",
+          "context_lineage": "ต่อยอดจากตระกูล Gemini 3.8 และเน้นการเข้าสู่ยุคของ Agentic AI"
+        },
+        "glossary": [
+          {
+            "term": "Agentic Workflows",
+            "meaning": "ระบบที่ให้ AI ไม่ใช่แค่ตอบคำถาม แต่สามารถวางแผนและลงมือทำภารกิจเป็นลำดับขั้นได้เอง",
+            "analogy": "เปรียบเหมือนจ้างผู้ช่วยที่มีทักษะคิด วิเคราะห์ และสั่งงานต่อให้เสร็จ"
+          },
+          {
+            "term": "/swarm",
+            "meaning": "คำสั่งหรือฟีเจอร์ที่ช่วยสั่งการ Agent หลายตัวให้ทำงานขนานกัน",
+            "analogy": "เหมือนสั่งการทีมงานหลายคนให้แยกกันไปทำ Task ย่อยแล้วเอามารวมกัน"
+          },
+          {
+            "term": "Three.js",
+            "meaning": "Library ยอดนิยมสำหรับการทำกราฟิก 3D บนเว็บ",
+            "analogy": "เครื่องมือวาดรูป 3 มิติในเบราว์เซอร์"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Model Selection",
+            "detail": "วิศวกรเลือกใช้โมเดลตามภารกิจ เช่น Hydrogen สำหรับงานโค้ดด่วน หรือ Carbon สำหรับตรรกะที่ซับซ้อน"
+          },
+          {
+            "step": "Task Decomposition",
+            "detail": "ใช้ฟีเจอร์ /swarm เพื่อสั่งให้ Agent แตกภารกิจใหญ่ให้เป็น Task เล็กๆ ที่จัดการได้พร้อมกัน"
+          },
+          {
+            "step": "Execution & Feedback",
+            "detail": "Agent แต่ละตัวรันงานและตรวจสอบ (Testing) ผลลัพธ์ในระหว่างกระบวนการทำงานแบบ real-time"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ประสิทธิภาพงาน Coding (Hydrogen)",
+            "value": "สร้างซีน 3D หรือ Shader ได้ในเวลาไม่ถึง 5 นาที",
+            "context": "จากการทดสอบของผู้ใช้ในการสร้าง Interactive Shader"
+          },
+          {
+            "metric": "ความหลากหลายของโมเดล",
+            "value": "3 รุ่น (Carbon, Hydrogen, Neon)",
+            "context": "เปิดตัวเพื่อแยก Workflow ให้เหมาะสมตามลักษณะงาน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google AI Studio account หรือสิทธิ์เข้าถึง Antigravity (ตามประเภท Subscription)"
+          ],
+          "try_it_steps": [
+            "1. ลงทะเบียนหรือล็อกอินเข้า Google AI Studio / Antigravity",
+            "2. ลองเรียกใช้โมเดลแต่ละรุ่นกับ Prompt เดียวกัน เพื่อเปรียบเทียบ Latency และผลลัพธ์",
+            "3. ทดลองใช้คำสั่ง /swarm หากมีสิทธิ์ในเครื่องมือ Antigravity เพื่อดูการแบ่งงานของ Agent"
+          ],
+          "next_to_learn": [
+            "Agentic Workflow Design: ศึกษาว่าการทำระบบ Multi-agent มีความท้าทายอย่างไรบ้าง",
+            "Prompt Engineering for Agents: เทคนิคการเขียน Prompt ให้โมเดลรันงานที่เป็นลำดับขั้นตอน (Sequential Tasks)"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สาย Dev สาย Agent ห้ามพลาด! Google ปล่อยตระกูลใหม่ Gemini 4 มาพร้อมกัน 3 รุ่นเน้นๆ:\n\n🚀 Gemini 4 Carbon: ตัวท็อป เน้นใช้เหตุผลซับซ้อนและงาน Long-horizon agents\n⚡ Gemini 4 Hydrogen: ตัวเน้นเร็ว งาน Coding จบไว Everyday task เอาอยู่\n🔮 Gemini 4 Neon: ทางสายกลาง บาลานซ์ความฉลาดกับความไว\n\nทีเด็ดที่น่าสนใจคือฟีเจอร์ /swarm ใน Antigravity ที่ช่วยให้นักพัฒนาสามารถรันหลาย Agent ทำงานขนานกันได้แบบ 'แบ่งกันทำ แล้วค่อยเอามารวม' ช่วยให้การสร้างโปรเจกต์ซับซ้อนอย่างงาน 3D หรือ Interactive Data Tool ทำได้เร็วขึ้นมาก\n\nใครลองแล้วผลเป็นไง มาแชร์กันในคอมเมนต์ได้เลย!\n\n#Gemini4 #GoogleAI #AIagent #DevCommunity #LLM"
+    },
+    {
+      "id": "global-network-columbia-county-georgia-a699e1",
+      "title": "We’re announcing new energy, infrastructure, and community investments in Columbia County, Georgia.",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-02",
+      "published_at": "2026-12-02T16:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
+      "first_seen_at": "2026-12-03T22:06:12.783Z",
+      "authors": [],
+      "rss_categories": [
+        "Global Network"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/691A1676.max-600x600.format-webp.webp",
+      "reading_time_minutes": 2,
+      "hook_headline": "Google ทุ่ม 1.7 หมื่นล้านเหรียญสร้าง Data Center แห่งใหม่ในรัฐจอร์เจีย",
+      "short_teaser": "Google ประกาศแผนลงทุน 1.7 หมื่นล้านดอลลาร์ใน Columbia County รัฐจอร์เจีย เพื่อขยายโครงสร้างพื้นฐาน Data Center พร้อมสนับสนุนงบพัฒนาทักษะช่างไฟฟ้าในท้องถิ่น",
+      "tldr_takeaways": [
+        "งบลงทุน 1.7 หมื่นล้านดอลลาร์สำหรับการสร้าง Data Center Campus แห่งใหม่",
+        "สร้างงานก่อสร้างหลายพันตำแหน่ง และงานประจำ 450 ตำแหน่ง",
+        "อัดฉีดงบ 16 ล้านดอลลาร์เพื่อโครงการพลังงานสะอาดและฝึกอบรมช่างไฟฟ้า"
+      ],
+      "layman_story": [
+        "นี่คือการลงทุนครั้งใหญ่ของ Google เพื่อขยายโครงสร้างพื้นฐานระดับ Data Center เพื่อรองรับภาระงานทางด้าน AI และ Cloud ที่เพิ่มสูงขึ้นอย่างต่อเนื่องในปัจจุบัน โดยเลือกทำเลที่ตั้งในรัฐจอร์เจียซึ่ง Google มีฐานปฏิบัติงานอยู่เดิม",
+        "สเปกการลงทุนประกอบด้วยการสร้าง Campus ใหม่มูลค่าสูงถึง 1.7 หมื่นล้านดอลลาร์ ซึ่งจะส่งผลโดยตรงต่อศักยภาพการประมวลผลของ Google Cloud ในระยะยาว นอกจากนี้ยังเน้นไปที่ความยั่งยืนด้วยการลงทุนในระบบพลังงานสะอาดและโครงการพัฒนาช่างเทคนิคท้องถิ่น",
+        "สิ่งที่นักพัฒนาควรทราบคือนี่เป็นสัญญาณของการเพิ่ม Capacity ของ Cloud Region โดยรวม ซึ่งมักนำไปสู่ Latency ที่ลดลงหรือมีทรัพยากรให้เช่าใช้งานมากขึ้นในอนาคตอันใกล้สำหรับภูมิภาคที่เกี่ยวข้อง"
+      ],
+      "impact_comparison": {
+        "before": "ความต้องการทรัพยากรประมวลผล (Compute power) สูงขึ้นอย่างต่อเนื่องตามการเติบโตของ AI",
+        "after": "มีการเตรียมการขยายโครงสร้างพื้นฐานขนานใหญ่เพื่อรองรับการเติบโตนี้",
+        "why_it_matters": "บอกถึงความมั่นคงและทิศทางการขยายตัวของ Cloud Platform ในเชิงกายภาพ"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ติดตามข่าวสาร Cloud Region",
+          "role": "วางแผน Infrastructure",
+          "description": "ติดตามว่าจอร์เจียจะมีผลกับ Region ใดในการเช่าใช้ Cloud ในอนาคต",
+          "example": "ตรวจสอบเอกสาร Google Cloud Region roadmap"
+        },
+        {
+          "title": "ประเมินต้นทุนความยั่งยืน",
+          "role": "นโยบายองค์กร",
+          "description": "ดูแนวทางการใช้พลังงานสะอาดของ Google ที่อาจส่งผลต่อ Sustainability report ของคุณ",
+          "example": "ตรวจสอบรายงาน Google Sustainability"
+        },
+        {
+          "title": "การเข้าถึงทรัพยากร",
+          "role": "ต่อยอด",
+          "description": "ไม่มีสำหรับนักพัฒนาทั่วไป แต่เป็นการเพิ่มภาพรวมของ Capacity ระบบ",
+          "example": "ศึกษาแนวทางการสร้าง Data Center และการบริหารจัดการไฟฟ้า"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "โครงการ Data Center ใหม่ที่ Columbia County, Georgia",
+          "เป้าหมายฝึกช่างไฟฟ้าใหม่กว่า 2,700 คนภายในปี 2030"
+        ],
+        "watchouts": [
+          "ไม่มีข้อกำหนดทางเทคนิคสำหรับนักพัฒนาในระยะสั้น",
+          "ผลกระทบต่อ Latency ของผู้ใช้ในไทยยังไม่ระบุชัดเจนจากประกาศนี้"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google ลงทุน 1.7 หมื่นล้านเหรียญ ขยาย Data Center เพิ่มที่จอร์เจีย",
+          "prerequisite_level": "ไม่มี",
+          "worth_deep_dive": "เหมาะสำหรับผู้ที่ติดตามภาพรวมของโครงสร้างพื้นฐาน Cloud",
+          "context_lineage": "เป็นส่วนหนึ่งของการขยาย Global Network ของ Google"
+        },
+        "glossary": [
+          {
+            "term": "Data Center Campus",
+            "meaning": "พื้นที่ขนาดใหญ่ที่รวบรวมเซิร์ฟเวอร์และอุปกรณ์โครงสร้างพื้นฐานคอมพิวเตอร์ไว้ด้วยกัน",
+            "analogy": "เปรียบเหมือนคลังสมองและหัวใจหลักของบริการ Google"
+          },
+          {
+            "term": "Infrastructure Investment",
+            "meaning": "การนำเงินทุนไปสร้างสิ่งที่เป็นฐานรากให้ธุรกิจทำงานได้",
+            "analogy": "เหมือนการลงทุนสร้างถนนและไฟฟ้าเพื่อรองรับการขยายตัวของเมือง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Site Selection",
+            "detail": "เลือกทำเลที่มีความพร้อมด้านพลังงานและแรงงานฝีมือ"
+          },
+          {
+            "step": "Capital Injection",
+            "detail": "ลงทุนในอุปกรณ์เซิร์ฟเวอร์, ระบบความเย็น และโครงสร้างทางกายภาพ"
+          },
+          {
+            "step": "Capacity Provisioning",
+            "detail": "เพิ่มขีดความสามารถในการประมวลผลให้เพียงพอต่อความต้องการของลูกค้าทั่วโลก"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "งบลงทุน",
+            "value": "17,000,000,000 ดอลลาร์",
+            "context": "การลงทุนใน Data Center แห่งใหม่"
+          },
+          {
+            "metric": "ตำแหน่งงาน",
+            "value": "450 ตำแหน่งประจำ",
+            "context": "พนักงานปฏิบัติการระยะยาว"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ไม่มี"
+          ],
+          "try_it_steps": [
+            "1. อ่านภาพรวม Infrastructure ของ Google Cloud",
+            "2. ดูการอัปเดต Region ใหม่ๆ ผ่านทางหน้าประกาศของ Google Cloud Console"
+          ],
+          "next_to_learn": [
+            "Cloud Computing Infrastructure: การบริหารจัดการ Data Center ระดับ Enterprise",
+            "Green IT: เทคโนโลยีที่เป็นมิตรต่อสิ่งแวดล้อมในศูนย์ข้อมูล"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google ทุ่มสุดตัว! ประกาศลงทุน 17,000 ล้านดอลลาร์ (หรือราวๆ 6 แสนล้านบาท) สร้าง Data Center Campus แห่งใหม่ที่รัฐจอร์เจีย\n\nการลงทุนนี้ไม่ใช่แค่สร้างตึก แต่เป็นการขยายฐานการประมวลผลครั้งใหญ่เพื่อรองรับงานด้าน AI และ Cloud ในอนาคต พร้อมสนับสนุนงบพัฒนาทักษะช่างไฟฟ้าในท้องถิ่นอีก 16 ล้านดอลลาร์ เพื่อสร้างความยั่งยืนให้โครงสร้างพื้นฐานระดับประเทศ\n\nสำหรับนักพัฒนา นี่คือสัญญาณว่า Google กำลังเตรียม Capacity ไว้รองรับการเติบโตของงาน AI มหาศาลครับ!\n\n#GoogleCloud #DataCenter #AIInfrastructure #GoogleInvestment #TechNews"
+    },
+    {
       "id": "android-android-17-december-2026-release-02841c",
       "title": "4 new updates in the Android 17 December release",
       "url": "https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/",
       "source": "Google Developers",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Bjørn Kilburn"
@@ -263,13 +1295,146 @@
       "facebook_post": "Android 17 อัปเดตธันวาคมมาแล้ว! รอบนี้เน้น 3 เรื่องหลักที่น่าสนใจ: 1. ปรับแต่งสีหน้าจอได้ละเอียดขึ้น (Hue/Intensity) 2. ระบบ Auracast Voice Broadcast ให้คุณส่งเสียงจากไมค์ไปที่หูฟังรอบข้างได้ในที่สาธารณะ (Preview) 3. ฟีเจอร์ความปลอดภัย USB Protection และกัน Wi-Fi auto-reconnect ปลอมๆ แถมยังสั่งงาน Hearing Aid ผ่าน Gemini ได้เลย ใครใช้ Android 17 อยู่เช็ก Setting กันได้เลยครับ #Android17 #GoogleAndroid #TechUpdate #Developer"
     },
     {
+      "id": "android-android-drop-december-2026-96b3c4",
+      "title": "December Android Drop: Share moments with tap to share, video maker, and more",
+      "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-01",
+      "published_at": "2026-12-01T19:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
+      "first_seen_at": "2026-12-03T22:06:12.783Z",
+      "authors": [
+        "Bjørn Kilburn"
+      ],
+      "rss_categories": [
+        "Android"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_VideoThumbnail_2096x1182.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Android Drop ธันวาคม 2026: อัปเดต Gemini ในรถยนต์, แชร์รูปด้วยการแตะ, และ AI ตัดต่อวิดีโอ",
+      "short_teaser": "อัปเดตฟีเจอร์ใหม่สำหรับ Android ที่เพิ่มความสะดวกในการใช้งาน ทั้ง Gemini ใน Android Auto, การแชร์ไฟล์ผ่านการแตะ (Tap to share) และเครื่องมือสร้างวิดีโออัตโนมัติใน Photos",
+      "tldr_takeaways": [
+        "แชร์รูป/ไฟล์: Tap to share ระหว่างมือถือ Android สองเครื่อง",
+        "Gemini on Android Auto: สรุปอีเมลและจัดการปฏิทินด้วยเสียงขณะขับรถ",
+        "Video Maker: สร้างวิดีโออัตโนมัติใน Google Photos พร้อม Sync จังหวะเพลง"
+      ],
+      "layman_story": [
+        "Android Drop รอบนี้เน้นไปที่การลด Friction ในชีวิตประจำวันและการใช้ AI มาช่วยเหลือในสถานการณ์ที่มือไม่ว่าง เช่น ขณะขับรถหรือการแต่งรูป",
+        "ฟีเจอร์ที่น่าสนใจคือการผสาน Gemini เข้ากับ Android Auto เพื่อช่วยสรุปอีเมลและจัดการตารางงานแบบไม่ต้องละสายตาจากถนน และฟีเจอร์ Video Maker ที่ใช้ AI เข้ามาจัดการตัดต่อวิดีโอให้ลงจังหวะเพลงอัตโนมัติ",
+        "สำหรับผู้ใช้เครื่องรุ่นรองรับ (ต้องตรวจสอบรุ่นที่รองรับ Android 17 หรือบางรุ่นที่ระบุ) การอัปเดตนี้มาพร้อมกับ Gboard ที่เพิ่มความสามารถในการ transcribe ภาษามือ (ASL) ด้วยกล้อง ซึ่งเป็นก้าวสำคัญของการเข้าถึงเทคโนโลยีสำหรับผู้พิการ"
+      ],
+      "impact_comparison": {
+        "before": "การแชร์ไฟล์ระหว่างเครื่องต้องผ่านเมนูหรือแอปภายนอก การสรุปอีเมลในรถทำได้ยาก",
+        "after": "แตะเครื่องเพื่อแชร์ได้ทันที และมี Gemini สรุปอีเมลให้ฟังได้ระหว่างขับรถ",
+        "why_it_matters": "แสดงให้เห็นการขยายตัวของเทคโนโลยี AI บน Edge device (มือถือ)"
+      },
+      "actionable_playbook": [
+        {
+          "title": "อัปเดตเฟิร์มแวร์และแอป",
+          "role": "ผู้ใช้งาน",
+          "description": "ตรวจสอบสถานะการอัปเดต Android ในการตั้งค่าเครื่อง",
+          "example": "ไปที่ System Update เพื่อดูว่ามีการอัปเดต December Drop หรือยัง"
+        },
+        {
+          "title": "ทดสอบ Gemini ในรถ",
+          "role": "ทดลองใช้งาน",
+          "description": "ลองเชื่อมต่อ Android Auto แล้วเรียก Gemini เพื่อสั่งสรุปอีเมล",
+          "example": "ลองพูดว่า 'Summarize my emails' ขณะใช้งาน Android Auto"
+        },
+        {
+          "title": "ลองใช้งาน Video Maker",
+          "role": "สร้างคอนเทนต์",
+          "description": "เปิด Google Photos เลือกรูป/คลิป แล้วสร้าง Video อัตโนมัติ",
+          "example": "เลือกรูปใน Photos และกดสร้าง Video ตาม Template"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini บน Android Auto (สรุปเมล, จัดการตารางงาน)",
+          "Tap to Share (แชร์รูปผ่านการแตะเครื่อง)"
+        ],
+        "watchouts": [
+          "ฟีเจอร์บางอย่างจำกัดรุ่นโทรศัพท์ (Xiaomi 17/18 Pro, Oppo Find X10, Motorola 27)",
+          "Gemini บน Android Auto ต้องอยู่ในประเทศที่รองรับ"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "อัปเดตฟีเจอร์ปลายปี 2026 สำหรับ Android",
+          "prerequisite_level": "ผู้ใช้งาน Android ทั่วไป",
+          "worth_deep_dive": "เหมาะสำหรับผู้ใช้ Android ที่ต้องการฟีเจอร์ AI ช่วยทำงาน",
+          "context_lineage": "เป็นส่วนหนึ่งของรอบ Android Drop ประจำเดือนธันวาคม"
+        },
+        "glossary": [
+          {
+            "term": "Tap to share",
+            "meaning": "การส่งข้อมูลผ่านฟีเจอร์ NFC หรือการแตะเครื่องเข้าหากัน",
+            "analogy": "เหมือนการส่งของขวัญด้วยการเอาตลับมาแตะกัน"
+          },
+          {
+            "term": "Android Auto",
+            "meaning": "ระบบเชื่อมต่อมือถือกับหน้าจอรถยนต์",
+            "analogy": "ระบบปฏิบัติการที่ออกแบบมาให้ใช้ในรถโดยเฉพาะ"
+          },
+          {
+            "term": "ASL (American Sign Language)",
+            "meaning": "ภาษามืออเมริกัน",
+            "analogy": "ภาษาที่ใช้ท่าทางในการสื่อสารแทนคำพูด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Hardware Trigger",
+            "detail": "การแตะ (Tap) ระหว่างโทรศัพท์เพื่อส่งคำสั่งผ่าน NFC/Bluetooth"
+          },
+          {
+            "step": "AI Inference",
+            "detail": "โมเดล Gemini ทำการสรุปเนื้อหาจาก Inbox และส่งเป็น Audio Output บนรถ"
+          },
+          {
+            "step": "Media Processing",
+            "detail": "Google Photos ใช้โมเดล AI ในการวิเคราะห์จังหวะเพลงและเลือก Cut point ของคลิปวิดีโอ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนฟีเจอร์ใหม่",
+            "value": "7 ฟีเจอร์",
+            "context": "ในการอัปเดต December Android Drop"
+          },
+          {
+            "metric": "ความพร้อมของฟีเจอร์",
+            "value": "เริ่มต้นวันนี้",
+            "context": "การ rollout เริ่มต้นในสหรัฐฯ และบางประเทศที่รองรับ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "เครื่องที่รองรับ Android 17 หรือรุ่นที่ระบุในรายการสนับสนุน"
+          ],
+          "try_it_steps": [
+            "1. เข้าไปที่การตั้งค่าและอัปเดตระบบให้เป็นเวอร์ชันล่าสุด",
+            "2. เชื่อมต่อ Android Auto แล้วทดสอบเรียก Gemini",
+            "3. ลองใช้ฟีเจอร์ Video Maker ใน Google Photos บนมือถือ"
+          ],
+          "next_to_learn": [
+            "Android 17 Features: ศึกษาความสามารถใหม่ๆ เพิ่มเติมใน OS หลัก",
+            "Gemini Mobile Integration: วิธีการเชื่อมต่อ AI เข้ากับแอปฯ บนมือถือ"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "จัดไป! Android Drop รอบเดือนธันวาคม 2026 มาแล้ว ของใหม่เพียบ:\n\n📱 Tap to Share: แค่เอาเครื่องมาแตะกันก็แชร์รูปหรือไฟล์ได้เลย ไม่ต้องกดส่งให้ยุ่งยาก\n🚗 Gemini on Android Auto: ขับรถอยู่ก็สั่ง Gemini ให้สรุปเมลหรือจัดตารางนัดหมายได้โดยไม่ต้องปล่อยมือจากพวงมาลัย\n🎞️ Video Maker ใน Google Photos: ใช้ AI ตัดต่อวิดีโอให้ลงจังหวะเพลงได้อัตโนมัติ ไม่ต้องมีความรู้ด้านการตัดต่อเลย\n\nนอกจากนี้ยังมีฟีเจอร์ดีๆ อย่างการแปลภาษามือ (ASL) เป็นข้อความใน Gboard และ Emoji แบบ 3D รุ่นใหม่ที่ดูมีมิติขึ้นมาก ใครใช้รุ่นที่รองรับอย่าลืมกดอัปเดตนะครับ!\n\n#AndroidDrop #GoogleAI #Gemini #AndroidAuto #TechUpdate"
+    },
+    {
       "id": "google-deepmind-cellgemma-1f3470",
       "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
       "source": "Google DeepMind",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Shekoofeh Azizi",
@@ -396,6 +1561,131 @@
         "source_depth": "full_article"
       },
       "facebook_post": "สาย Biotech และ AI Researcher ห้ามพลาด! DeepMind เปิดตัว 'CellGemma' โมเดลที่จะเปลี่ยนวิธีที่เราทำนายการตอบสนองของเซลล์ต่อยารักษาโรค\n\nหัวใจสำคัญคือ CellGemma ไม่ต้องใช้ซุปเปอร์คอมพิวเตอร์ แต่ถูกออกแบบมาให้รันบน Workstation GPU ได้เลย! \n\nทำไมมันถึงเจ๋ง?\n✅ ใช้สถาปัตยกรรม Gemma 4 E4B ขนาดเล็กแต่ฉลาด\n✅ ให้ Token เฉพาะกับยีนแต่ละตัว ทำให้แม่นยำกว่าโมเดลทั่วไปถึง 50%\n✅ ลดการลองผิดลองถูกในแล็บด้วยการทำ Virtual Screening ที่ทำได้รวดเร็ว\n\nงานนี้พิสูจน์แล้วว่าโมเดลเล็กก็ทำงานใหญ่ได้ หากเข้าใจ Domain Knowledge อย่างถ่องแท้\n\n#GoogleDeepMind #CellGemma #AIforScience #Gemma4 #BiotechAI"
+    },
+    {
+      "id": "families-ask-family-link-parental-controls-3029b1",
+      "title": "Ask Family Link makes managing parental controls easier",
+      "url": "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-01",
+      "published_at": "2026-12-01T17:00:00.000Z",
+      "updated_at": "2026-12-03T22:06:12.783Z",
+      "first_seen_at": "2026-12-03T22:06:12.783Z",
+      "authors": [
+        "Mindy Brooks"
+      ],
+      "rss_categories": [
+        "Families",
+        "Gemini",
+        "Android"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AskFamilyLink_thumbnail.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Google เปิดตัว Ask Family Link ใช้ Gemini ช่วยคุมพฤติกรรมดิจิทัลของเด็กผ่าน Chat",
+      "short_teaser": "เครื่องมือใหม่ใน Family Link ที่ให้พ่อแม่คุยกับ AI เพื่อขอข้อมูลหน้าจอหรือสั่งล็อกเครื่องได้ทันที เน้นความเป็นส่วนตัวโดยไม่ใช้ข้อมูลลูกฝึกโมเดล",
+      "tldr_takeaways": [
+        "เปลี่ยนจากการกดตั้งค่า UI ยุ่งยาก เป็นการพิมพ์สั่งผ่าน Gemini เช่น 'ล็อกเครื่องสำหรับมื้อเย็น'",
+        "สรุปข้อมูล Screen Time ให้เห็นภาพชัดเจน ช่วยให้การตั้งค่าขอบเขตเวลาใช้งานมีความเป็นธรรมชาติมากขึ้น",
+        "การันตีความเป็นส่วนตัว: ข้อมูลการใช้งานของเด็กและข้อมูลพ่อแม่จะไม่ถูกนำไปใช้เทรน AI"
+      ],
+      "layman_story": [
+        "Ask Family Link คือผู้ช่วยอัจฉริยะที่ผนวกเข้าในแอป Family Link โดยใช้ Gemini มาเป็นตัวกลางในการสื่อสารและสั่งการแทน UI แบบเดิม ช่วยลดภาระพ่อแม่ที่ต้องคอยไล่กดเมนูตั้งค่าเอง",
+        "สถาปัตยกรรมทำงานโดยดึงข้อมูล Status อุปกรณ์และประวัติ Screen Time ของเด็กมาวิเคราะห์ร่วมกับความรู้ทั่วไปจากเว็บ เพื่อให้คำแนะนำที่เหมาะกับบริบทของลูกแต่ละคน โดยมีระบบ Privacy Guardrails คอยคุม",
+        "เมื่อเทียบกับระบบ Manual เดิม นี่คือการยกระดับสู่ Conversational Interface เต็มตัว ข้อจำกัดที่ควรรู้คือตอนนี้ยังจำกัดแค่ภาษาอังกฤษและในสหรัฐฯ เท่านั้น"
+      ],
+      "impact_comparison": {
+        "before": "ต้องเข้าเมนูย่อยรายหัวข้อ ตั้งค่าขีดจำกัดรายแอป หรือไล่ดูตารางเวลาเอง",
+        "after": "ใช้คำสั่งภาษาธรรมชาติผ่านแชท เช่น 'Grant 30 minutes of bonus screen time' เพื่อเปลี่ยนค่าได้ทันที",
+        "why_it_matters": "เป็นการนำ AI มาประยุกต์ใช้กับ Home Automation/Parental Control ที่ทำให้ชีวิตผู้ปกครองลด Friction ในการบริหารจัดการลง"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ตรวจสอบการตั้งค่า Data Privacy",
+          "role": "Governance",
+          "description": "เข้าไปดูการตั้งค่าความเป็นส่วนตัวในแอป เพื่อเช็กประวัติแชทที่ถูกเก็บไว้",
+          "example": "ทดลองลบ Chat History เพื่อดูความโปร่งใสของระบบ"
+        },
+        {
+          "title": "ทดลองตั้งกฎผ่าน Natural Language",
+          "role": "User Experience",
+          "description": "ลองพิมพ์คำสั่งที่ซับซ้อน เช่น การตั้ง Downtime ร่วมกับการอนุญาตแอปพิเศษ",
+          "example": "พิมพ์ 'Adjust downtime to 8 p.m.' เพื่อดูว่าระบบตอบสนองอย่างไร"
+        },
+        {
+          "title": "ศึกษาแนวทางการประยุกต์ใช้ AI",
+          "role": "Developer Perspective",
+          "description": "สังเกตวิธีที่ Google ออกแบบระบบที่ต้องมีการดึงข้อมูลผู้ใช้มา Process โดยยังรักษาความเป็นส่วนตัว",
+          "example": "ดูแนวทางการแยก Data Layer ระหว่าง App Control กับ Generative AI Training"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Conversational Assistant ภายในแอป Family Link",
+          "ความสามารถในการสั่งการอุปกรณ์และรับคำแนะนำเชิงรุกผ่าน Chat"
+        ],
+        "watchouts": [
+          "จำกัดการใช้งานเฉพาะสหรัฐฯ (ภาษาอังกฤษ)",
+          "ไม่มีตัวเลขสถิติประสิทธิภาพการประมวลผล (ต้นฉบับไม่ระบุตัวเลข)"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ใช้ LLM เป็นอินเตอร์เฟซหลักในการจัดการ Parental Control บน Android",
+          "prerequisite_level": "เข้าใจการทำงานของ Mobile App Permission เบื้องต้น",
+          "worth_deep_dive": "เหมาะสำหรับคนทำ Product AI ที่ต้องการดู Use Case การใช้ Gemini ทำงานร่วมกับ Data ส่วนบุคคล",
+          "context_lineage": "ต่อยอดจาก Family Link เดิม เพิ่ม Layer ความฉลาดด้วย Generative AI"
+        },
+        "glossary": [
+          {
+            "term": "Privacy Guardrails",
+            "meaning": "มาตรการรักษาความปลอดภัยที่ป้องกันไม่ให้ AI เข้าถึงหรือนำข้อมูลไปใช้ในทางที่ผิด",
+            "analogy": "เหมือนแนวรั้วกั้นที่ห้ามหุ่นยนต์เก็บข้อมูลส่วนตัวไปใส่ในถังขยะส่วนกลาง"
+          },
+          {
+            "term": "Conversational Assistant",
+            "meaning": "ระบบโต้ตอบที่สามารถเข้าใจบริบทและทำงานตามคำสั่งผ่านบทสนทนาได้",
+            "analogy": "เหมือนมีเลขาส่วนตัวที่จดจำค่า Config ของอุปกรณ์เราได้ทั้งหมด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Ingestion",
+            "detail": "ระบบรวบรวมข้อมูลสถานะอุปกรณ์และเวลาหน้าจอของเด็กมาไว้ใน Pipeline"
+          },
+          {
+            "step": "Context Processing",
+            "detail": "Gemini รับข้อมูลดิบประกอบกับคำสั่งจากพ่อแม่เพื่อประมวลผลความต้องการ"
+          },
+          {
+            "step": "Action & Guidance",
+            "detail": "ระบบส่งคำสั่งไปปรับค่า Config ในอุปกรณ์พร้อมให้คำแนะนำเพิ่มเติมบนแชท"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ข้อมูลส่วนตัวใช้เทรนโมเดลหรือไม่",
+            "value": "ไม่มีการนำข้อมูลไปใช้เทรน generative AI",
+            "context": "ข้อบังคับด้าน Privacy"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "มือถือ Android ที่ลงแอป Family Link เวอร์ชั่นล่าสุด"
+          ],
+          "try_it_steps": [
+            "เปิดแอป Family Link หากอยู่ในภูมิภาคที่รองรับ",
+            "ลองพิมพ์คำถามเกี่ยวกับ Screen Time ของเด็กในหน้าแชท",
+            "สั่งปรับเปลี่ยนเวลา Downtime ผ่านคำสั่งแชทและสังเกตการอัปเดตของเครื่องเด็ก"
+          ],
+          "next_to_learn": [
+            "Privacy-Preserving AI: เรียนรู้เทคนิคการทำ AI โดยไม่หลุดข้อมูลส่วนตัว",
+            "AI Orchestration: การทำ Agent ที่สามารถควบคุม Hardware/OS ผ่าน API"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google อัปเกรดแอป Family Link! ใส่ AI 'Ask Family Link' ให้พ่อแม่จัดการหน้าจอของลูกได้ง่ายขึ้นผ่านแชท อยากรู้ว่าลูกใช้แอปไหนเยอะ? พิมพ์ถามได้เลย หรือจะสั่งล็อกเครื่องตอนมื้อเย็นก็ทำผ่าน Gemini ได้ทันที\n\nจุดเด่นคือ Privacy: Google ย้ำชัดว่าข้อมูลการใช้งานของเด็กไม่ถูกนำไปเทรน AI แน่นอน เริ่มปล่อยให้ใช้แล้วที่สหรัฐฯ ใครสนใจลองศึกษาเป็นเคสตัวอย่างของการนำ AI มาจัดการ Hardware/OS ได้ครับ\n\n#Google #Gemini #FamilyLink #AI #Android #TechUpdate"
     },
     {
       "id": "shopping-black-friday-trends-2026-915d40",
@@ -534,7 +1824,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-12-01T10:18:56.928Z",
       "authors": [
         "Lindsay Schneider"
@@ -665,7 +1955,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T15:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [],
       "rss_categories": [
@@ -787,7 +2077,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-25T04:32:37.134Z",
       "authors": [
         "Oran Kelly"
@@ -915,7 +2205,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [],
       "rss_categories": [
@@ -1043,7 +2333,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Zahra Thompson"
@@ -1289,7 +2579,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.732Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-24T05:28:25.868Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -1531,7 +2821,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Robby Stein"
@@ -1774,7 +3064,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T16:12:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Rohan Doshi",
@@ -2264,7 +3554,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T18:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Lucia Loher",
@@ -2400,7 +3690,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Yulie Kwon Kim"
@@ -2521,7 +3811,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [],
       "rss_categories": [
@@ -2778,7 +4068,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-20T07:22:30.577Z",
       "authors": [],
       "rss_categories": [
@@ -3267,7 +4557,7 @@
       "source": "Google Research",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T13:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-20T04:27:43.490Z",
       "authors": [
         "Travis Beals"
@@ -3390,7 +4680,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T21:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-19T04:37:36.106Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -3523,7 +4813,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T18:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Diego Rivas",
@@ -3723,7 +5013,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Angus Logan"
@@ -3915,7 +5205,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T22:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-18T04:52:36.444Z",
       "authors": [
         "Lindsey Lanquist"
@@ -4116,7 +5406,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
+      "updated_at": "2026-12-03T22:06:12.784Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "The EmbeddingGemma 2 team"
@@ -4232,959 +5522,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "สาย RAG ห้ามพลาด! Google ปล่อย 'EmbeddingGemma 2' ที่ขยับขยายจากโมเดลข้อความธรรมดา สู่พลังมัลติโมดอลเต็มตัว\n\nสิ่งที่น่าสนใจ:\n✅ รองรับทั้งข้อความ, ภาพ, เสียง และวิดีโอ ภายใน Vector Space เดียวกัน\n✅ พัฒนาต่อยอดจากเทคโนโลยีของ Gemma 4 และ Gemini Embedding 2\n✅ ออกแบบมาให้มีขนาดกะทัดรัด (Compact Profile) เหมาะกับการนำไปใช้งานจริง\n\nใครทำระบบ Search หรือ AI ที่ต้องจัดการข้อมูลหลายรูปแบบ นี่คือตัวเลือกที่น่าสนใจมาก ลองไปอ่าน Technical Report กันครับ\n\n#GoogleAI #Gemma2 #Embedding #AI #DataEngineering"
-    },
-    {
-      "id": "gemini-app-tasks-in-gemini-free-new-features-357d08",
-      "title": "Put Gemini to work for you",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/",
-      "source": "Google Labs",
-      "published_date": "2026-11-17",
-      "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Josh Woodward"
-      ],
-      "rss_categories": [
-        "Gemini App",
-        "Google Labs",
-        "Google Pay",
-        "AI"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Hero_2784_x_1566.max-600x600.format-webp.webp",
-      "reading_time_minutes": 6,
-      "hook_headline": "Gemini อัปเกรดเป็น Personal Assistant: ช่วยจองคิว จ่ายบิล และซื้อของได้ฟรีแล้ว",
-      "short_teaser": "Gemini เพิ่มโหมด Tasks ช่วยจัดการตารางชีวิต การเงิน และการสั่งซื้อ โดยใช้ Gemini 4 Hydrogen เปิดให้ใช้ฟรีใน 6 ประเทศ พร้อมระบบรักษาความปลอดภัยแบบแยกส่วน",
-      "tldr_takeaways": [
-        "Gemini 4 Hydrogen โมเดลใหม่ถูกนำมาใช้ในโหมด Tasks เพื่อช่วยงานบริหารจัดการส่วนตัว",
-        "สามารถเชื่อมต่อกับ Gmail, Calendar, และ Google Pay เพื่อจองคิวร้านค้าหรือวิเคราะห์บิลค่าไฟ",
-        "มีระบบความปลอดภัยแยกส่วน (Isolated environments) และ Agent Payments Protocol (AP2) สำหรับการชำระเงินที่ปลอดภัย"
-      ],
-      "layman_story": [
-        "ปัญหาเรื่องงานจุกจิกที่กองท่วมตัวถูกแก้ด้วยโหมด Tasks ของ Gemini ที่ขยับจากการเป็นแค่ Chatbot มาเป็น Personal Assistant ที่ทำธุระให้จริง เช่น การโทรนัดร้านซ่อมรถ การวิเคราะห์บิลค่าไฟที่พุ่งสูง หรือแม้แต่การสั่งของชำผ่าน Instacart",
-        "เบื้องหลังใช้โมเดล Gemini 4 Hydrogen ที่เก่งเรื่องการทำงานประสานกับ Google Ecosystem อย่างลึกซึ้ง โดยมีมาตรฐาน AP2 (Agent Payments Protocol) เข้ามาดูแลเรื่องความปลอดภัยในการชำระเงิน และเก็บข้อมูลทุกอย่างใน Virtual Machine แบบแยกส่วนเพื่อให้ความเป็นส่วนตัวสูงสุด",
-        "ปัจจุบันเปิดให้ใช้งานฟรีใน 6 ประเทศ (สหรัฐ, ญี่ปุ่น, เกาหลี, แคนาดา, ออสเตรเลีย, อินเดีย) โดยผู้ใช้สามารถสลับโหมดจาก Chat เป็น Task ได้ทันทีในแอป Gemini สิ่งที่ต้องระวังคือการอนุญาตเข้าถึงข้อมูลส่วนบุคคลที่ละเอียดอ่อนควรทำอย่างมีสติ"
-      ],
-      "impact_comparison": {
-        "before": "Gemini เป็นเพียงผู้ช่วยตอบคำถามหรือสรุปข้อมูล",
-        "after": "กลายเป็น Agent ที่สามารถทำธุระ (Task-oriented) เช่น จองคิว หรือจ่ายบิลได้เอง",
-        "why_it_matters": "จุดเปลี่ยนสำคัญที่ AI จะกลายเป็นสิ่งที่เข้ามาอยู่ในชีวิตประจำวันแบบช่วยลงมือทำ (Execution)"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบฟีเจอร์ Tasks",
-          "role": "ทดลองใช้เครื่องมือ",
-          "description": "สลับโหมดใน Gemini App จาก Chat เป็น Task เพื่อเริ่มทดสอบการสั่งงาน",
-          "example": "ลองสั่งให้ Gemini ช่วยเช็กอีเมลใบแจ้งหนี้ล่าสุดและสรุปยอดค่าใช้จ่าย"
-        },
-        {
-          "title": "ศึกษาแนวทางการเชื่อมต่อ App",
-          "role": "พัฒนาต่อยอด",
-          "description": "สำหรับ Dev ที่สนใจ ให้ศึกษาแพลตฟอร์ม Connected Apps ของ Gemini",
-          "example": "สมัครเข้าร่วม Connected Apps Platform เพื่อพัฒนา Integration ใหม่ๆ"
-        },
-        {
-          "title": "ประเมินความปลอดภัยของข้อมูล",
-          "role": "วิเคราะห์ความปลอดภัย",
-          "description": "ศึกษารายละเอียดของ AP2 Protocol เพื่อความเข้าใจในมาตรฐานความปลอดภัยของธุรกรรม",
-          "example": "อ่าน Docs เกี่ยวกับวิธีที่ Gemini จัดเก็บข้อมูลใน Virtual Machine"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "โหมด Tasks สำหรับจัดการตารางและธุรกรรม",
-          "ใช้โมเดล Gemini 4 Hydrogen"
-        ],
-        "watchouts": [
-          "จำกัดพื้นที่ให้บริการเพียง 6 ประเทศ (U.S., Japan, Korea, Canada, Australia, India)",
-          "ความแม่นยำในการทำธุรกรรมยังต้องอาศัยการตรวจสอบจากผู้ใช้อยู่"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยน Gemini ให้เป็นผู้ช่วยส่วนตัวที่ทำธุระให้จริงผ่านโมเดล Gemini 4 Hydrogen",
-          "prerequisite_level": "ต้องเข้าใจเรื่องการเชื่อมต่อ API และหลักการ Security ของข้อมูลส่วนบุคคล",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับผู้ที่สนใจการสร้าง AI Agent",
-          "context_lineage": "เป็นการต่อยอดจาก Gemini App เดิมสู่การเป็น Action-oriented Agent"
-        },
-        "glossary": [
-          {
-            "term": "Agent Payments Protocol (AP2)",
-            "meaning": "มาตรฐานความปลอดภัยสำหรับการชำระเงินที่ทำโดย AI Agent",
-            "analogy": "เหมือนบัตรเครดิตที่มีระบบความปลอดภัยพิเศษสำหรับ AI"
-          },
-          {
-            "term": "Gemini 4 Hydrogen",
-            "meaning": "รุ่นของโมเดลที่เน้นการทำงานเชิงตรรกะและการประสานงาน (Agent tasks)",
-            "analogy": "เหมือนสมองส่วนที่เก่งเรื่องการจัดการงานบริหารจัดการ"
-          },
-          {
-            "term": "Isolated Environments",
-            "meaning": "สภาพแวดล้อมเสมือนที่แยกข้อมูลออกมาเพื่อป้องกันการรั่วไหล",
-            "analogy": "เหมือนตู้เซฟดิจิทัลที่เข้าถึงได้เฉพาะโมเดลที่ได้รับอนุญาตเท่านั้น"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Task Context Gathering",
-            "detail": "Gemini ดึงข้อมูลจาก Calendar, Email และ Google Pay มาเป็น Context"
-          },
-          {
-            "step": "Execution Loop",
-            "detail": "Agent ตัดสินใจดำเนินการโทรหรือทำธุรกรรมผ่าน Protocol ที่ปลอดภัย"
-          },
-          {
-            "step": "Validation & Receipt",
-            "detail": "บันทึกผลการดำเนินการและแจ้งเตือนผู้ใช้ใน Wallet หรือ Calendar"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ประเทศที่เปิดให้บริการ",
-            "value": "6 ประเทศ (U.S., Japan, Korea, Canada, Australia, India)",
-            "context": "เปิดให้ใช้งานฟรีสำหรับผู้ใช้ทั่วไป"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "ใช้งานในพื้นที่ที่กำหนด",
-            "อัปเดตแอป Gemini เป็นเวอร์ชันล่าสุด"
-          ],
-          "try_it_steps": [
-            "สลับโหมดในแอปจาก Chat ไปเป็น Task",
-            "ทดลองใช้คำสั่ง 'ช่วยนัดหมายร้าน...' ใน Calendar",
-            "ลองใช้การวิเคราะห์บิลจาก PDF ที่ได้รับผ่าน Email"
-          ],
-          "next_to_learn": [
-            "Google Connected Apps Platform เพื่อดูวิธีเชื่อมต่อ App ภายนอก",
-            "Agent-based system design เพื่อศึกษาการทำงานของ AI Agent ที่ทำธุรกรรมได้"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Gemini โฉมใหม่! ไม่ใช่แค่แชทแต่เป็นผู้ช่วยส่วนตัวที่ทำธุระให้คุณได้แล้ว 🚀\n\nใครอยู่นอกไทย (ที่รองรับ) เตรียมตัวใช้งานโหมด 'Tasks' ใน Gemini ได้เลยครับ เป็นการอัปเกรดให้ Gemini เป็น AI Agent เต็มตัว\n\nสิ่งที่ทำได้:\n✅ จองคิว/นัดหมายร้านค้าในปฏิทิน\n✅ วิเคราะห์บิลค่าใช้จ่าย (เช่น ค่าไฟ) จากอีเมล\n✅ สั่งของชำและชำระเงินอย่างปลอดภัยด้วย AP2 Protocol\n✅ ทำงานภายใต้ระบบความปลอดภัยขั้นสูงแบบแยกส่วน\n\nขับเคลื่อนด้วยโมเดลใหม่ 'Gemini 4 Hydrogen' ที่ออกแบบมาเพื่อจัดการงานโดยเฉพาะ ใครที่ใช้ Google Workspace อยู่บอกเลยว่านี่คือ Game Changer ครับ!\n\n#GeminiAI #Google #AI #PersonalAssistant #Productivity #TechUpdate"
-    },
-    {
-      "id": "search-temporary-threads-ai-mode-aac2f4",
-      "title": "Temporary threads are now available in AI Mode in Search.",
-      "url": "https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-17",
-      "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-11-19T04:37:36.109Z",
-      "authors": [],
-      "rss_categories": [
-        "Search"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AIM_Temporary_Thread_Stills_278.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "ค้นหาแบบไร้ร่องรอย! Google เปิดตัวฟีเจอร์ Temporary Threads ใน AI Mode",
-      "short_teaser": "ตอบโจทย์ความเป็นส่วนตัวขั้นสุด Google เพิ่มฟีเจอร์ Temporary Threads ใน Search AI Mode ให้คุณถาม-ตอบเรื่องสำคัญได้โดยไม่ทิ้งประวัติการค้นหาและไม่ถูกนำไปประมวลผลเพื่อปรับแต่งเนื้อหาเฉพาะบุคคล",
-      "tldr_takeaways": [
-        "ใช้งาน AI Mode ได้โดยไม่เก็บประวัติการค้นหา (History)",
-        "ป้องกันการเก็บข้อมูลเพื่อนำไปทำ Personalization",
-        "เน้นความปลอดภัยและความเป็นส่วนตัวสำหรับคำถามที่ละเอียดอ่อน"
-      ],
-      "layman_story": [
-        "เดิมที AI ในเครื่องมือค้นหามักจะเรียนรู้พฤติกรรมจากประวัติการค้นหาของผู้ใช้เพื่อแสดงผลลัพธ์ที่ตรงใจที่สุด (Personalized) แต่ในบางสถานการณ์ ผู้ใช้ต้องการความเป็นส่วนตัวสูงหรือไม่ต้องการให้ประวัติเหล่านั้นถูกบันทึกไว้ใน Account ของตน",
-        "ด้วยฟีเจอร์ Temporary Threads เมื่อเปิดโหมดนี้ ระบบจะทำการประมวลผลคำถามและให้คำตอบทันที แต่จะไม่บันทึกข้อมูลดังกล่าวลงใน History และที่สำคัญคือจะไม่นำข้อมูลชุดนี้ไปใช้เทรนหรือปรับแต่งการแสดงผลในอนาคต ทำให้ประสบการณ์การใช้งานเป็นแบบ 'จบในครั้งเดียว'",
-        "ฟีเจอร์นี้ตอกย้ำให้เห็นว่า Google ให้ความสำคัญกับความไว้วางใจของผู้ใช้งาน (User Trust) มากขึ้น ท่ามกลางความกังวลเรื่องความเป็นส่วนตัวในยุคที่ AI รู้จักเราดีเกินไป นี่คือทางเลือกใหม่สำหรับคนที่ต้องการใช้ AI เป็นตัวช่วยอัจฉริยะแต่ยังต้องการ 'พื้นที่ส่วนตัว' อยู่"
-      ],
-      "impact_comparison": {
-        "before": "การใช้ AI Search มักมีการบันทึกประวัติเสมอ ทำให้การค้นหาเรื่องเฉพาะตัวถูกจดจำไว้ตลอดเวลา",
-        "after": "ผู้ใช้เลือกได้ว่าจะให้เก็บประวัติหรือไม่ ทำให้การค้นหาเรื่องเซนซิทีฟทำได้สบายใจขึ้น",
-        "why_it_matters": "เป็นการสร้างสมดุลระหว่างความสะดวกของ AI กับสิทธิความเป็นส่วนตัวของผู้ใช้งาน"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ค้นหาข้อมูลงานวิจัยที่ต้องเก็บเป็นความลับ",
-          "role": "สำหรับนักพัฒนา / AI Builder",
-          "description": "ใช้ Temporary Threads ในการรันคำถามเกี่ยวกับสถาปัตยกรรมระบบหรือ Code ที่เป็นความลับบริษัท",
-          "example": "สอบถาม Debug code ที่มีความสำคัญสูงโดยมั่นใจว่าข้อมูลจะไม่รั่วไหลเข้าสู่โมเดลเทรนนิ่ง"
-        },
-        {
-          "title": "สำรวจตลาดโดยไม่ถูกบิดเบือนด้วยประวัติเดิม",
-          "role": "สำหรับทีม Product / ธุรกิจ",
-          "description": "ใช้โหมดนี้ในการทดสอบผลลัพธ์การค้นหาที่เป็นกลาง (Neutral) เพื่อดูภาพรวมตลาด",
-          "example": "ค้นหาเทรนด์คู่แข่งโดยไม่ให้ AI อิงตามสิ่งที่ระบบเคยคาดเดาว่าเราสนใจ"
-        },
-        {
-          "title": "ใช้เป็นเครื่องมือค้นหาข้อมูลส่วนตัวอย่างปลอดภัย",
-          "role": "สำหรับผู้ใช้งานทั่วไป / องค์กร",
-          "description": "ใช้ค้นหาเรื่องสุขภาพ การเงิน หรือข้อมูลส่วนตัวที่ไม่อยากให้ประวัติไปโผล่ในเครื่องคนอื่นหรือแอปอื่น",
-          "example": "ค้นหาข้อมูลอาการป่วยเบื้องต้นโดยมั่นใจว่าประวัติจะไม่ไปกระทบโฆษณาที่แสดงในเว็บอื่น"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "โหมดล่องหน (Incognito-like) สำหรับการสนทนากับ AI",
-          "ตัดการเชื่อมโยงข้อมูลกับประวัติผู้ใช้งานอย่างเด็ดขาด"
-        ],
-        "watchouts": [
-          "ไม่สามารถกลับมาดูผลลัพธ์ย้อนหลังได้หลังจากปิดแท็บ",
-          "ผลลัพธ์อาจไม่ตรงใจเท่ากับโหมดปกติที่ใช้ข้อมูลประวัติ"
-        ]
-      },
-      "first_seen_at": "2026-11-18T04:52:36.449Z"
-    },
-    {
-      "id": "google-nest-google-home-updates-november-2026-79db75",
-      "title": "From easier entry to smarter savings, here’s what’s new in Google Home.",
-      "url": "https://blog.google/products-and-platforms/devices/google-nest/google-home-updates-november-2026/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-17",
-      "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-11-19T04:37:36.109Z",
-      "authors": [
-        "Mark Alexander"
-      ],
-      "rss_categories": [
-        "Google Nest"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/resized_S0_Hero_-_Desktop_copy.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google Home อัปเดตใหญ่! ฉลาดขึ้นด้วย Gemini และฟีเจอร์บ้านอัจฉริยะยุคใหม่",
-      "short_teaser": "Google ยกระดับประสบการณ์บ้านอัจฉริยะด้วยการรวมขุมพลัง Gemini ที่เร็วขึ้น พร้อมฟีเจอร์ใหม่ที่เน้นความปลอดภัยและการจัดการเข้า-ออกบ้านที่ราบรื่นกว่าเดิม. การอัปเดตเดือนพฤศจิกายน 2026 นี้ทำให้ชีวิตในบ้าน Smart Home ดูเป็นธรรมชาติยิ่งขึ้น",
-      "tldr_takeaways": [
-        "Gemini ประมวลผลใน Google Home เร็วและฉลาดขึ้น",
-        "เปิดตัวระบบกุญแจดิจิทัล (Keyless entry) ที่ปลอดภัย",
-        "เพิ่มความสามารถ Audio Alerts ให้แม่นยำและฉลาดขึ้น"
-      ],
-      "layman_story": [
-        "ปัญหาของ Smart Home ในอดีตคือความล่าช้า (Latency) ในการประมวลผลคำสั่งเสียง และความซับซ้อนในการจัดการอุปกรณ์ความปลอดภัยหลายแบรนด์ ทำให้ผู้ใช้รู้สึกว่าระบบยังไม่เป็น 'อัจฉริยะ' อย่างแท้จริง",
-        "การอัปเดตครั้งนี้ Google ได้นำ Gemini โมเดลที่ทรงพลังมาเร่งความเร็วในการตอบสนองคำสั่งในบ้าน ทำให้ผู้ใช้คุยกับ Google Home ได้ลื่นไหลเหมือนคุยกับผู้ช่วยส่วนตัวจริง พร้อมเปิดตัวระบบ Keyless entry ที่ช่วยให้จัดการการเข้าออกบ้านผ่านสมาร์ทโฟนได้ง่ายขึ้นด้วยการเข้ารหัสที่แน่นหนา",
-        "การเปลี่ยนแปลงนี้ทำให้ Smart Home เปลี่ยนจากสถานะ 'อุปกรณ์สั่งงานระยะไกล' กลายเป็น 'ผู้ช่วยดูแลบ้านที่เข้าใจบริบท' ผลกระทบโดยตรงคือความสะดวกสบายของผู้อยู่อาศัยที่เพิ่มขึ้น และทิศทางถัดไปคือการผสาน AI เข้ากับ IoT เพื่อให้บ้านดูแลตัวเองได้อัตโนมัติ"
-      ],
-      "impact_comparison": {
-        "before": "การสั่งงานผ่าน Google Home อาจมีอาการหน่วงและแยกขาดจากระบบความปลอดภัยหลัก",
-        "after": "การประมวลผลด้วย Gemini ทำให้การตอบโต้เร็วและฉลาดขึ้น รวมถึงรวมระบบความปลอดภัยมาไว้ในจุดเดียว",
-        "why_it_matters": "เป็นการยกระดับมาตรฐานความเร็วและความแม่นยำให้กับตลาด Home Automation"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบคำสั่งเสียงที่ซับซ้อน",
-          "role": "สำหรับนักพัฒนา / AI Builder",
-          "description": "ลองใช้คำสั่งแบบ Multi-intent เพื่อดูว่า Gemini ใน Google Home จัดการคำสั่งที่ซ้อนกันได้ดีแค่ไหน",
-          "example": "สั่งว่า 'ปลดล็อกประตูหน้าบ้าน เปิดไฟโถง และเตรียมกาแฟ' ในประโยคเดียว"
-        },
-        {
-          "title": "บูรณาการระบบความปลอดภัยเข้ากับแอปบริษัท",
-          "role": "สำหรับทีม Product / ธุรกิจ",
-          "description": "ศึกษาการเชื่อมต่อผ่าน API ใหม่ของ Google Home เพื่อเพิ่มฟีเจอร์การควบคุมเข้า-ออกสำหรับออฟฟิศขนาดเล็ก",
-          "example": "ใช้ Keyless entry ในการอนุญาตให้พนักงานเข้า-ออกโซนเฉพาะผ่านระบบความปลอดภัยของ Google"
-        },
-        {
-          "title": "ตั้งค่าการแจ้งเตือนเสียงอัจฉริยะ",
-          "role": "สำหรับผู้ใช้งานทั่วไป / องค์กร",
-          "description": "อัปเดตซอฟต์แวร์และลองปรับแต่ง Audio Alerts ให้แจ้งเตือนเฉพาะสิ่งที่สำคัญ",
-          "example": "ให้ Google Home แจ้งเตือนเมื่อตรวจพบเสียงกระจกแตก หรือเสียงร้องเตือนจากเครื่องใช้ไฟฟ้า"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Gemini รันในเครื่อง Google Home ได้เร็วกว่าเดิม",
-          "ฟีเจอร์ Keyless entry ที่ใช้งานง่ายและปลอดภัย"
-        ],
-        "watchouts": [
-          "จำเป็นต้องมีอุปกรณ์รุ่นที่รองรับการอัปเดตเท่านั้น",
-          "ความเป็นส่วนตัวของข้อมูลเสียงยังคงเป็นประเด็นที่ต้องตรวจสอบการตั้งค่า"
-        ]
-      },
-      "first_seen_at": "2026-11-18T04:52:36.449Z"
-    },
-    {
-      "id": "workspace-vids-personal-avatars-no-cost-994dd5",
-      "title": "Anyone can create a personal avatar of themselves in Google Vids, at no cost.",
-      "url": "https://blog.google/products-and-platforms/products/workspace/vids-personal-avatars-no-cost/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-17",
-      "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [],
-      "rss_categories": [
-        "Google Workspace"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Vids_Personal_Avatars_Freemium_.max-600x600.format-webp_Z6WC258.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "Google Vids ปล่อยฟีเจอร์สร้าง Personal Avatar ฟรี ให้ผู้ใช้ทั่วไปใช้งานได้แล้ว",
-      "short_teaser": "ผู้ใช้บัญชีส่วนบุคคลสามารถสร้าง Avatar ดิจิทัลของตัวเองเพื่อใช้บรรยายในวิดีโอได้แล้วที่ vids.new โดยไม่ต้องมีสตูดิโอถ่ายทำ",
-      "tldr_takeaways": [
-        "รองรับการใช้งานผ่านบัญชี Google ส่วนบุคคล (Personal Account) โดยไม่มีค่าใช้จ่าย",
-        "กระบวนการสร้างทำผ่านการสแกน QR Code เพื่อเก็บข้อมูลใบหน้าและเสียง",
-        "Avatar ที่สร้างจะถูกบันทึกไว้ในโปรเจกต์ Vids และสามารถนำกลับมาใช้ซ้ำได้ในทุกซีน"
-      ],
-      "layman_story": [
-        "Google Vids เปิดตัวฟีเจอร์สร้าง Personal Avatar เพื่อลดกำแพงเรื่องการถ่ายทำวิดีโอ ช่วยให้ผู้ใช้สามารถสร้างตัวละครจำลองดิจิทัลของตัวเองมาทำหน้าที่เล่าเรื่องในวิดีโอได้โดยอัตโนมัติ",
-        "ระบบทำงานผ่านการสแกนใบหน้าและเสียงผ่านอุปกรณ์มือถือ จากนั้นผู้ใช้เพียงแค่พิมพ์ข้อความ (Prompt) ว่าต้องการให้ Avatar พูดอะไร ตัวละครจะปรากฏในวิดีโอและทำหน้าที่บรรยายแทนเรา",
-        "ข้อจำกัดที่สำคัญคือฟีเจอร์นี้จำกัดการใช้งานไว้เฉพาะกับตัวตนของผู้ถือบัญชี Google นั้นๆ เท่านั้น ไม่สามารถนำภาพบุคคลอื่นมาสร้างได้ เพื่อความปลอดภัยและจริยธรรมของข้อมูล"
-      ],
-      "impact_comparison": {
-        "before": "ต้องใช้อุปกรณ์ถ่ายทำวิดีโอจริง หรือใช้โมเดล Avatar แบบสำเร็จรูปที่ไม่มีเอกลักษณ์เฉพาะตัว",
-        "after": "ใช้เพียงการสแกนจากมือถือ ก็ได้ Avatar ที่เป็นตัวเราเองมาใช้ในงานสื่อสารได้ทันที",
-        "why_it_matters": "เป็นการลดต้นทุนการผลิตสื่อ (Video Content) สำหรับนักพัฒนาหรือ Creator ที่ต้องการทำ Presentation หรือสื่อสอนงานโดยไม่สะดวกตั้งกล้อง"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ลองใช้งานที่ vids.new",
-          "role": "ทดสอบฟีเจอร์",
-          "description": "เข้าผ่าน Desktop Browser เพื่อเริ่มโปรเจกต์ใหม่",
-          "example": "ไปที่ vids.new และมองหาเมนูสร้าง Avatar"
-        },
-        {
-          "title": "เตรียมสคริปต์สั้นๆ",
-          "role": "ทดสอบความแม่นยำ",
-          "description": "ลองพิมพ์ข้อความบรรยายโปรเจกต์สั้นๆ",
-          "example": "ลองเขียนสคริปต์แนะนำฟีเจอร์ของซอฟต์แวร์ที่คุณกำลังทำอยู่"
-        },
-        {
-          "title": "ตรวจสอบนโยบายการใช้งาน",
-          "role": "Compliance",
-          "description": "อ่านข้อกำหนดเรื่องความเป็นส่วนตัว",
-          "example": "ตรวจสอบว่า Avatar ของคุณถูกจัดเก็บในโปรเจกต์อย่างไร"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Personal Avatar สร้างจากใบหน้าและเสียงจริงของผู้ใช้",
-          "สามารถนำมาใช้ซ้ำในหลายซีนของโปรเจกต์วิดีโอได้"
-        ],
-        "watchouts": [
-          "จำกัดเฉพาะบัญชีส่วนบุคคล (Personal Account)",
-          "ต้นฉบับไม่ระบุความละเอียดของภาพหรือเฟรมเรตที่รองรับ"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือสร้าง Digital Avatar ส่วนบุคคลที่เข้าถึงง่ายผ่านเบราว์เซอร์สำหรับงานวิดีโอ",
-          "prerequisite_level": "ทั่วไป สามารถใช้งานเว็บเบราว์เซอร์ได้",
-          "worth_deep_dive": "เหมาะสำหรับผู้ที่ต้องการทำสื่อ แต่ไม่ต้องลงลึกเชิงเทคนิค",
-          "context_lineage": "ต่อยอดจากเครื่องมือสร้างสรรค์วิดีโอของ Google Workspace"
-        },
-        "glossary": [
-          {
-            "term": "Personal Avatar",
-            "meaning": "ตัวละครจำลองดิจิทัลที่ถอดแบบมาจากใบหน้าและเสียงของผู้ใช้งานจริง",
-            "analogy": "เหมือนสร้างมาสคอตของตัวเองที่พูดได้"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "สแกนด้วย QR Code",
-            "detail": "ผู้ใช้สแกน QR Code จากคอมพิวเตอร์ด้วยมือถือเพื่อเริ่มบันทึกใบหน้าและเสียง"
-          },
-          {
-            "step": "สร้าง Digital Likeness",
-            "detail": "ระบบแปลงข้อมูลที่สแกนเป็น Avatar ดิจิทัล"
-          },
-          {
-            "step": "Prompt-to-Speech",
-            "detail": "พิมพ์บทสนทนาเพื่อให้ Avatar นำไปพูดในวิดีโอ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ราคา",
-            "value": "ไม่มีค่าใช้จ่าย",
-            "context": "สำหรับผู้ใช้บัญชี Google ส่วนบุคคล"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Google ส่วนบุคคล",
-            "สมาร์ทโฟนสำหรับการสแกน",
-            "Desktop Browser"
-          ],
-          "try_it_steps": [
-            "เข้า vids.new บนเดสก์ท็อป",
-            "เลือกสร้างโปรเจกต์ใหม่และทดสอบการเพิ่ม Avatar",
-            "ทำตามขั้นตอน QR Code เพื่อสร้างรูปลักษณ์ของตัวเอง"
-          ],
-          "next_to_learn": [
-            "การจัดการสื่อดิจิทัลใน Google Workspace",
-            "เครื่องมือ Generative AI สำหรับงาน Video Presentation"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ไม่ต้องตั้งกล้อง ไม่ต้องจ้างสตูดิโอ! Google Vids เปิดตัวฟีเจอร์สร้าง Personal Avatar ให้ทุกคนใช้งานได้ฟรี! \n\nใครที่ต้องทำวิดีโอ Presentation หรือสอนงานบ่อยๆ ตอนนี้สามารถสร้างร่างดิจิทัลของตัวเองไว้พูดแทนได้ง่ายๆ:\n- แค่สแกน QR Code ด้วยมือถือเพื่อสร้างภาพและเสียงของตัวเอง\n- พิมพ์สคริปต์ แล้วให้ Avatar พูดตามได้เลย\n- บันทึกไว้ใช้ซ้ำได้ตลอดในโปรเจกต์ Vids\n\nฟีเจอร์นี้เปิดให้บัญชีส่วนบุคคลใช้งานได้แล้วที่ vids.new ลองไปเล่นกันดูครับ! \n\n#GoogleVids #AI #ContentCreation #GoogleWorkspace #DigitalAvatar"
-    },
-    {
-      "id": "gemini-app-regional-voices-c7c844",
-      "title": "Regional voices are rolling out in the Gemini app.",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/regional-voices/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-16",
-      "published_at": "2026-11-16T18:45:00.000Z",
-      "updated_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Neel Joshi"
-      ],
-      "rss_categories": [
-        "Gemini App"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/super-g_1.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Gemini แอปพลิเคชันอัปเดตเสียงใหม่กว่า 66 แบบ สร้างประสบการณ์ AI ที่เป็นธรรมชาติและเป็นกันเองยิ่งขึ้น",
-      "short_teaser": "Google ยกระดับความเป็นส่วนตัวและการโต้ตอบให้ลึกซึ้งขึ้นด้วยการเพิ่มเสียงตอบรับระดับภูมิภาคสำหรับผู้ใช้ Android และ iOS ทั่วโลก คุณสามารถเลือกเสียงที่คุ้นเคยเพื่อสร้างปฏิสัมพันธ์กับ AI ได้อย่างเป็นธรรมชาติมากกว่าที่เคย",
-      "tldr_takeaways": [
-        "Gemini แอปพลิเคชันเพิ่มตัวเลือกเสียงใหม่มากถึง 66 รูปแบบ",
-        "รองรับการใช้งานผ่านอุปกรณ์ Android และ iOS ครอบคลุมผู้ใช้ทั่วโลก",
-        "ช่วยสร้างความเป็นกันเองและการสื่อสารที่เข้าถึงบริบทท้องถิ่นได้มากขึ้น"
-      ],
-      "layman_story": [
-        "ที่ผ่านมาการใช้งาน AI มักจะจำกัดอยู่เพียงเสียงมาตรฐานเพียงไม่กี่แบบ ซึ่งในบางครั้งอาจดูแข็งกระด้างหรือไม่ได้อารมณ์ร่วมกับบริบททางภาษาหรือวัฒนธรรมของผู้ใช้แต่ละกลุ่ม ทำให้การสนทนาโต้ตอบดูเหมือนการคุยกับเครื่องจักรมากกว่าผู้ช่วยส่วนตัว",
-        "การอัปเดตครั้งนี้ Google ได้นำโมเดลเสียงขั้นสูงมาปรับแต่งเพื่อให้มีจังหวะ น้ำเสียง และสำเนียงที่แตกต่างกันถึง 66 แบบ เพื่อให้ผู้ใช้งานสามารถเลือกเสียงที่รู้สึก 'คลิก' หรือเข้าถึงอารมณ์ความรู้สึกได้ดีที่สุด ทำให้ประสบการณ์การใช้งาน Gemini ไม่ใช่แค่การอ่านข้อความ แต่เป็นการสนทนาที่ไหลลื่น",
-        "การเปลี่ยนแปลงนี้ถือเป็นก้าวสำคัญของการทำ Human-AI Interaction ที่เน้นความเป็นส่วนตัวและการปรับแต่งให้เข้ากับแต่ละบุคคล นักพัฒนาควรคำนึงถึงเรื่องของเสียงและโทนในการสร้างแอปพลิเคชันยุคใหม่ เพราะความรู้สึกเป็นกันเองคือปัจจัยหลักที่จะทำให้ผู้ใช้เลือกใช้งานแอปพลิเคชันอย่างต่อเนื่อง"
-      ],
-      "impact_comparison": {
-        "before": "ผู้ใช้ต้องทนฟังเสียงสังเคราะห์รูปแบบเดียวที่อาจไม่เข้ากับสำเนียงหรือระดับภาษาท้องถิ่นของตนเอง",
-        "after": "ผู้ใช้สามารถเลือกเสียงที่หลากหลายสะท้อนความเป็นตัวเองและมีความเป็นธรรมชาติสูงขึ้นอย่างเห็นได้ชัด",
-        "why_it_matters": "เสียงคือองค์ประกอบสำคัญในการสร้างความเชื่อมั่นและการเชื่อมต่อทางอารมณ์ระหว่าง AI กับมนุษย์"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ปรับแต่งเสียง Gemini",
-          "role": "สำหรับนักพัฒนา / AI Builder",
-          "description": "ลองเปลี่ยนเสียงผ่านเมนูการตั้งค่าในแอป Gemini เพื่อทำความเข้าใจถึงจังหวะการเว้นวรรคและสำเนียงที่แตกต่างกัน",
-          "example": "ทดลองตั้งค่าเสียงใหม่เพื่อให้ AI ช่วยฝึกภาษาหรืออ่านบทความภาษาต่างประเทศ"
-        },
-        {
-          "title": "ศึกษาแนวทางการออกแบบ UX เสียง",
-          "role": "สำหรับทีม Product / ธุรกิจ",
-          "description": "วิเคราะห์ว่าทางเลือกเสียงที่หลากหลายช่วยเพิ่ม Engagement ให้กับผลิตภัณฑ์ของคุณได้อย่างไร",
-          "example": "การทำวิจัยว่าผู้ใช้รู้สึกเข้าถึงแบรนด์ได้มากขึ้นเมื่อแอปใช้เสียงที่เป็นมิตรมากกว่าเสียงแบบทางการ"
-        },
-        {
-          "title": "ปรับแต่งเพื่อการใช้งานที่ผ่อนคลาย",
-          "role": "สำหรับผู้ใช้งานทั่วไป / องค์กร",
-          "description": "เลือกเสียงที่ช่วยให้คุณไม่รู้สึกล้าจากการฟัง AI เป็นเวลานาน",
-          "example": "เปลี่ยนเป็นเสียงที่นุ่มนวลขึ้นสำหรับการใช้ Gemini สรุปพอดแคสต์หรือรายงานในระหว่างเดินทาง"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "เพิ่มตัวเลือกเสียงใหม่ทั้งหมด 66 รูปแบบ",
-          "ใช้งานได้ทันทีบน Android และ iOS"
-        ],
-        "watchouts": [
-          "ความพร้อมใช้งานของสำเนียงเฉพาะภาษาอาจแตกต่างกันในแต่ละประเทศ",
-          "ควรตรวจสอบการรองรับอุปกรณ์ OS เวอร์ชันล่าสุดเพื่อให้ได้คุณภาพเสียงที่ดีที่สุด"
-        ]
-      }
-    },
-    {
-      "id": "google-cloud-gtig-ai-threat-tracker-q4-2026-0bb15d",
-      "title": "Outpace automated cyber threats with security built for nonstop defense.",
-      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gtig-ai-threat-tracker-q4-2026/",
-      "source": "Google Cloud",
-      "published_date": "2026-11-16",
-      "published_at": "2026-11-16T18:30:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Google Threat Intelligence Group (GTIG)"
-      ],
-      "rss_categories": [
-        "Google Cloud"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Threat_Tracker.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google เตือน: แฮกเกอร์ใช้ Autonomous LLM สแกนช่องโหว่ซอฟต์แวร์ด้วยความเร็วเครื่องจักร",
-      "short_teaser": "รายงาน GTIG Q4 2026 เผยแฮกเกอร์หันมาใช้ระบบ LLM อัตโนมัติเพื่อค้นหาช่องโหว่ทันทีหลังแพตช์ออก Google จึงเปิดตัว AI Threat Defense มาแก้เกม",
-      "tldr_takeaways": [
-        "แฮกเกอร์ใช้ Autonomous LLM สแกนหาช่องโหว่จากซอฟต์แวร์อัปเดตแบบอัตโนมัติ",
-        "การป้องกันด้วยคนไม่ทันการณ์ Google จึงใช้ Gemini ผสานความร่วมมือในระบบใหม่",
-        "Google AI Threat Defense รวบรวมเทคโนโลยีจาก Gemini, Wiz, CodeMender และ Mandiant"
-      ],
-      "layman_story": [
-        "โลกความปลอดภัยไซเบอร์เข้าสู่ยุค 'Agentic Era' อย่างเต็มตัว เมื่อแฮกเกอร์ไม่ได้ใช้คนนั่งเฝ้า แต่ใช้ AI ทำงานแทนตลอด 24 ชั่วโมงเพื่อหาจุดอ่อนใน Code ที่เราเพิ่ง Patch ไป",
-        "Google Threat Intelligence Group (GTIG) รายงานว่ากระบวนการนี้ทำได้รวดเร็วระดับที่มนุษย์ป้องกันไม่ทัน ดังนั้นทางออกคือต้องใช้ AI สู้กับ AI โดยการนำ Gemini เข้ามาช่วยวิเคราะห์และตอบโต้ในความเร็วระดับเครื่องจักร",
-        "ระบบ AI Threat Defense ไม่ได้มาตัวเดียว แต่รวมพลังทั้ง Wiz (การจัดลำดับความสำคัญ), CodeMender (การ Patch อัตโนมัติ) และ Mandiant (ข้อมูลเจาะลึกภัยคุกคาม) เพื่อสร้างเกราะป้องกันแบบ nonstop"
-      ],
-      "impact_comparison": {
-        "before": "การตรวจสอบช่องโหว่และความปลอดภัยขึ้นอยู่กับความเร็วในการวิเคราะห์และลงมือของมนุษย์",
-        "after": "เปลี่ยนเป็นระบบอัตโนมัติที่ผสาน AI ของ Google ในการตรวจจับและแก้ไขทันที",
-        "why_it_matters": "เพราะแฮกเกอร์ใช้ AI สแกนเราทุกวินาที เราจึงจำเป็นต้องมีระบบที่อัปเกรดความเร็วในการป้องกันขึ้นมาสู้"
-      },
-      "actionable_playbook": [
-        {
-          "title": "อ่านรายงาน AI Threat Tracker",
-          "role": "Security Engineer",
-          "description": "ทำความเข้าใจพฤติกรรมแฮกเกอร์ในปัจจุบัน",
-          "example": "ไปที่ Google Cloud Threat Intelligence blog"
-        },
-        {
-          "title": "ประเมินความเสี่ยงโปรเจกต์",
-          "role": "Lead Dev",
-          "description": "เช็กว่าระบบที่คุณคุมอยู่มีกลไกรับมือการสแกนอัตโนมัติไหม",
-          "example": "ลองตรวจสอบช่องโหว่หลังจาก Deploy ซอฟต์แวร์อัปเดต"
-        },
-        {
-          "title": "ศึกษาเครื่องมือ AI Defense",
-          "role": "Cloud Architect",
-          "description": "ทำความรู้จัก Wiz, CodeMender และ Mandiant เพื่อเตรียมพร้อมใช้งาน",
-          "example": "อ่านรายละเอียด Google AI Threat Defense บน Cloud"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Google AI Threat Defense (ระบบป้องกันแบบผสานหลายเทคโนโลยี)",
-          "การตรวจจับภัยคุกคามระดับ Autonomous LLM"
-        ],
-        "watchouts": [
-          "ภัยคุกคามมาในรูปแบบ Automation ทำให้ต้องป้องกัน 24/7",
-          "ต้นฉบับไม่ระบุราคาหรือแผนการใช้งานสำหรับบุคคลทั่วไป"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "แฮกเกอร์ใช้ AI สแกนหาช่องโหว่โดยอัตโนมัติ Google จึงเปิดตัว AI Threat Defense มาสู้กลับ",
-          "prerequisite_level": "มีความเข้าใจพื้นฐานด้าน Cybersecurity และ Software Development Lifecycle (SDLC)",
-          "worth_deep_dive": "เหมาะมากสำหรับทีม Infra และ Security ที่ต้องการรู้ทิศทางภัยคุกคาม",
-          "context_lineage": "เป็นการนำ Gemini มาต่อยอดในเชิง Defensive AI ของ Google Cloud"
-        },
-        "glossary": [
-          {
-            "term": "Autonomous LLM frameworks",
-            "meaning": "ระบบ AI ที่ทำงานเองได้โดยไม่ต้องให้มนุษย์สั่งการตลอดเวลา",
-            "analogy": "เหมือนหุ่นยนต์ที่เดินสำรวจบ้านเพื่อหาประตูที่ลืมล็อกเองตลอดเวลา"
-          },
-          {
-            "term": "Agentic era",
-            "meaning": "ยุคที่ซอฟต์แวร์หรือ AI สามารถตัดสินใจและปฏิบัติการแทนมนุษย์ได้ในระดับที่ซับซ้อน",
-            "analogy": "จากเดิมที่เหมือนเป็น 'เครื่องพิมพ์ดีดอัจฉริยะ' เปลี่ยนมาเป็น 'พนักงานที่ตัดสินใจได้เอง'"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Threat Monitoring",
-            "detail": "แฮกเกอร์ใช้ระบบ AI สแกนอัปเดตซอฟต์แวร์เพื่อหาช่องโหว่ทันที"
-          },
-          {
-            "step": "AI Defensive Response",
-            "detail": "Google ใช้ Gemini ร่วมกับ Wiz/CodeMender เพื่อตรวจจับและวิเคราะห์ความเสี่ยงที่เกิดขึ้น"
-          },
-          {
-            "step": "Automated Remediation",
-            "detail": "ระบบใช้ CodeMender ปิดช่องโหว่แบบอัตโนมัติก่อนที่แฮกเกอร์จะโจมตีสำเร็จ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "สถานะการโจมตี",
-            "value": "แฮกเกอร์เริ่มใช้ Autonomous LLM สแกนซอฟต์แวร์โดยไม่มีมนุษย์คอยสั่ง",
-            "context": "อ้างอิงจากรายงาน AI Threat Tracker Q4 2026"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "ความเข้าใจใน Google Cloud Security",
-            "ความรู้เกี่ยวกับช่องโหว่ทั่วไป (CVE)"
-          ],
-          "try_it_steps": [
-            "สรุปความเสี่ยงที่ระบบของคุณอาจถูกสแกนด้วย AI",
-            "ทดลองใช้โซลูชันด้านความปลอดภัยของ Google ที่มีให้ในคอนโซล",
-            "ติดตามรายงานจาก Mandiant เพื่ออัปเดตเทคนิคการโจมตีใหม่ๆ"
-          ],
-          "next_to_learn": [
-            "Automated Patching Strategies (การแพตช์ระบบอัตโนมัติ)",
-            "AI-driven Cyber Threat Detection"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ยุคนี้แค่ตั้งรับไม่พอ! รายงานจาก GTIG Q4 2026 เผยแฮกเกอร์เริ่มใช้ AI สแกนหาช่องโหว่แบบอัตโนมัติ (Autonomous LLM) โดยไม่ต้องใช้คนเฝ้าตลอด 24 ชั่วโมง 🤖\n\nGoogle จึงต้องเปิดตัว 'AI Threat Defense' มาแก้เกมด้วยการ:\n🛡️ ใช้ Gemini วิเคราะห์ภัยคุกคามแบบ Real-time\n🛡️ ผสานพลัง Wiz, CodeMender และ Mandiant\n🛡️ ปิดช่องโหว่แบบอัตโนมัติก่อนโดนโจมตี\n\nใครที่เป็น Dev หรือดูแล Infra อย่าลืมไปเช็กรายงาน AI Threat Tracker กันนะครับ ปลอดภัยไว้ก่อนดีที่สุด!\n\n#GoogleCloud #CyberSecurity #AI #Gemini #GTIG"
-    },
-    {
-      "id": "publisher-connections-new-google-admob-tools-0c0137",
-      "title": "New Google AdMob AI tools help app creators build, fix, and grow faster",
-      "url": "https://blog.google/products/publisher-connections/new-google-admob-tools/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-16",
-      "published_at": "2026-11-16T17:00:00.000Z",
-      "updated_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Naomi Ben-Ayoun"
-      ],
-      "rss_categories": [
-        "Publisher Connections",
-        "AdMob"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_z7aWuaD.max-600x600.format-webp.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "AdMob อัปเกรดเครื่องมือ AI ช่วยนักพัฒนาแอปแก้ปัญหาตั้งค่าและสร้างรายได้อัตโนมัติแบบครบวงจร",
-      "short_teaser": "Google AdMob เปิดตัวเครื่องมือ AI ตัวช่วยสำคัญที่จะลดภาระนักพัฒนาในการแก้ไขคอนฟิกแอป ปกป้องแบรนด์ และเพิ่มประสิทธิภาพการสร้างรายได้ด้วยระบบอัตโนมัติ",
-      "tldr_takeaways": [
-        "เครื่องมือ AI ใหม่ช่วยให้ตรวจจับและแก้ไขปัญหาการตั้งค่า AdMob ได้รวดเร็วขึ้น",
-        "เพิ่มระบบรักษาความปลอดภัยของแบรนด์ด้วยการตรวจสอบเนื้อหาอัตโนมัติ",
-        "ช่วยให้นักพัฒนาโฟกัสกับการสร้างโค้ดได้มากขึ้นแทนที่จะเสียเวลากับการปรับแต่งโฆษณา"
-      ],
-      "layman_story": [
-        "นักพัฒนาแอปจำนวนมากมักเจอปัญหาในการตั้งค่าโฆษณาที่ยุ่งยาก ซับซ้อน และมักพบปัญหาที่แก้ไขได้ยากในภายหลัง เช่น การแสดงโฆษณาไม่เหมาะสมกับกลุ่มเป้าหมายหรือปัญหาด้านเทคนิคที่ทำรายได้ลดลง ซึ่งเป็นอุปสรรคสำคัญในการขยายตัวของธุรกิจ",
-        "Google จึงได้นำ AI เข้ามาช่วยวิเคราะห์และระบุจุดผิดพลาด (Debugging) ของ AdMob โดยอัตโนมัติ พร้อมแนะนำแนวทางแก้ไขโค้ด รวมถึงระบบช่วยคัดกรองโฆษณาเพื่อป้องกันปัญหา Brand Safety ทำให้มั่นใจได้ว่าแอปของคุณจะมีรายได้ที่มั่นคงและดูเป็นมืออาชีพอยู่เสมอ",
-        "อัปเดตนี้คือ Game Changer สำหรับนักพัฒนาแอปรายย่อยและสตาร์ทอัพที่ไม่มีทีมสนับสนุนขนาดใหญ่ ช่วยให้การเพิ่ม Monetization ไม่ใช่ภาระทางเทคนิค แต่เป็นระบบที่ทำงานได้เองอย่างชาญฉลาด เปิดโอกาสให้คุณไปโฟกัสกับการเพิ่มฟีเจอร์หลักของแอปแทน"
-      ],
-      "impact_comparison": {
-        "before": "การแก้ไขปัญหาการตั้งค่าโฆษณาต้องใช้เวลาหาจุดบกพร่องด้วยตัวเองหรือผ่านเอกสารคู่มือจำนวนมาก",
-        "after": "AI ช่วยระบุจุดที่ผิดพลาดและเสนอทางแก้ให้โดยตรง ทำให้ประหยัดเวลาการทำงานได้อย่างมหาศาล",
-        "why_it_matters": "ช่วยลดอุปสรรคในการทำกำไรสำหรับนักพัฒนา และทำให้แอปมีคุณภาพดีขึ้นตามมาตรฐานโฆษณาของโลก"
-      },
-      "actionable_playbook": [
-        {
-          "title": "เริ่มใช้งาน AI Troubleshooting",
-          "role": "สำหรับนักพัฒนา / AI Builder",
-          "description": "เข้าหน้า AdMob Console เพื่อทดลองใช้เครื่องมือวินิจฉัยปัญหาอัตโนมัติเมื่อพบรายได้ผิดปกติ",
-          "example": "ใช้ AI ตรวจสอบการตั้งค่า Ad Unit ID ว่าถูกต้องตามข้อกำหนดใหม่หรือไม่"
-        },
-        {
-          "title": "บริหารจัดการ Brand Safety",
-          "role": "สำหรับทีม Product / ธุรกิจ",
-          "description": "ตั้งค่าการกรองโฆษณาผ่านเครื่องมือใหม่ เพื่อให้โฆษณาที่แสดงในแอปมีความเหมาะสมกับผู้ใช้งาน",
-          "example": "ตั้งค่าการปิดกั้นโฆษณาบางประเภทสำหรับแอปที่เหมาะกับครอบครัว"
-        },
-        {
-          "title": "เพิ่มประสิทธิภาพรายได้",
-          "role": "สำหรับผู้ใช้งานทั่วไป / องค์กร",
-          "description": "ใช้คำแนะนำจาก AI ในการจัดวางตำแหน่งโฆษณาเพื่อให้ได้ยอด Conversion สูงสุด",
-          "example": "ลองทำตามคำแนะนำจาก AI ในการเลือก Format โฆษณาที่เหมาะสมที่สุดสำหรับหน้าจอแต่ละส่วน"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ระบบแก้ไขปัญหาการตั้งค่าด้วย AI อัตโนมัติ",
-          "ฟีเจอร์ป้องกัน Brand Safety อัจฉริยะ"
-        ],
-        "watchouts": [
-          "ควรตรวจสอบผลลัพธ์ที่ AI แนะนำเสมอเพื่อความแม่นยำตามตรรกะเฉพาะของแอปคุณ",
-          "การเปลี่ยนการตั้งค่าด้วย AI อาจส่งผลต่อรายได้ในระยะสั้น ต้องคอยดูสถิติให้ดี"
-        ]
-      }
-    },
-    {
-      "id": "google-cloud-training-performance-benchmarks-tpu-418b71",
-      "title": "New AI training performance benchmarks for Google TPUs and NVIDIA GPUs on Google Cloud",
-      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/training-performance-benchmarks-tpus/",
-      "source": "Google Cloud",
-      "published_date": "2026-11-16",
-      "published_at": "2026-11-16T16:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [],
-      "rss_categories": [
-        "Google Cloud"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Ironwood_board.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "Google โชว์ประสิทธิภาพ TPU v7 และ NVIDIA Blackwell ใน MLPerf Training v6.1: อัปเกรดงาน Pre-training และ Agentic RL",
-      "short_teaser": "Google Cloud เผยผล Benchmark รอบล่าสุดกับชิป Ironwood TPUs และ NVIDIA Blackwell ซึ่งทำผลงานเด่นในงาน Pre-training และการเรียนรู้แบบ Agentic Reinforcement Learning",
-      "tldr_takeaways": [
-        "ใช้ชิป Ironwood TPUs (Generation 7) ทำงาน Pre-training ได้ใน 1.70 นาที ด้วย 8,192 ชิป",
-        "NVIDIA Blackwell Ultra GPUs (256 ชิป) ทำงาน Pre-training ได้ใน 31.96 นาที",
-        "มีผล Benchmark ของ Agentic RL (Reinforcement Learning) ครั้งแรกใน MLPerf"
-      ],
-      "layman_story": [
-        "การแข่งขันวัดความเร็วฝึกโมเดล AI (MLPerf) ครั้งล่าสุดพิสูจน์ให้เห็นว่า Google Cloud ไม่ได้มีแค่ชิปตัวเอง (TPU Ironwood) ที่แรงมาก แต่ยังรองรับ NVIDIA Blackwell รุ่นใหม่ล่าสุดเพื่อตอบโจทย์ลูกค้าที่ต้องการสเกลงานขนาดใหญ่",
-        "จุดที่น่าสนใจคือความเร็วในการ Pre-training ของชิป Ironwood ที่ใช้ 8,192 ชิปทำงานเสร็จในเวลาเพียง 1.7 นาที นอกจากนี้ยังมีการทำ Benchmark งาน Agentic Reinforcement Learning (RL) ซึ่งเป็นการฝึกให้ AI รู้จักเขียนโค้ดและเรียนรู้ไปพร้อมกัน",
-        "ประสิทธิภาพเหล่านี้เกิดจากการออกแบบระบบ AI Hypercomputer ที่เชื่อมโยง Hardware และ Software เข้าด้วยกัน ทำให้การเทรนขนาดใหญ่มีประสิทธิภาพสูงสุดโดยแทบไม่มีช่วงที่ชิปต้องรอคอยงาน (Idle time)"
-      ],
-      "impact_comparison": {
-        "before": "การเทรนโมเดลขนาดใหญ่ใช้เวลานานและมักพบปัญหาคอขวดที่การสื่อสารระหว่างชิป (Networking)",
-        "after": "ด้วย Ironwood และ Blackwell บนสถาปัตยกรรม AI Hypercomputer การเทรนทำได้เร็วขึ้นและรองรับการ Scale ได้มากกว่า 4,000 ชิปด้วยประสิทธิภาพสูงถึง 96%",
-        "why_it_matters": "ช่วยให้บริษัทที่ต้องการเทรนโมเดลระดับ Frontier ประหยัดเวลาและทรัพยากรไปได้มหาศาล"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ศึกษาผล Benchmark",
-          "role": "ML Engineer",
-          "description": "ดูความต่างระหว่างชิปแต่ละรุ่นเพื่อเลือกใช้ตามงาน",
-          "example": "เปรียบเทียบเลข 1.70 นาที (TPU) กับ 31.96 นาที (NVIDIA)"
-        },
-        {
-          "title": "เตรียมโครงสร้างพื้นฐาน",
-          "role": "Cloud Architect",
-          "description": "มองหาการใช้ AI Hypercomputer บน Google Cloud",
-          "example": "สำรวจ Availability ของ A4X Max Instances"
-        },
-        {
-          "title": "ติดตามมาตรฐาน MLPerf",
-          "role": "AI Researcher",
-          "description": "ใช้ MLPerf เป็นเกณฑ์วัดมาตรฐานงานวิจัย AI",
-          "example": "อ่านรายละเอียดของเวอร์ชัน 6.1"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ผล Benchmark ของ Ironwood TPUs (Gen 7) และ NVIDIA Blackwell Ultra GPUs",
-          "การทดสอบ Agentic Reinforcement Learning ครั้งแรกใน MLPerf"
-        ],
-        "watchouts": [
-          "ตัวเลขเป็น Benchmark ภายใต้เงื่อนไขเฉพาะของ Google Cloud",
-          "การเลือกใช้ชิปควรพิจารณาถึงความเข้ากันได้ของ Framework ที่ใช้"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "รายงานความเร็วในการเทรน AI บน Google Cloud โดยใช้ชิปแรงที่สุดในตลาดปัจจุบัน",
-          "prerequisite_level": "เข้าใจเรื่อง High-Performance Computing (HPC) และระบบกระจายงาน (Distributed Training)",
-          "worth_deep_dive": "เหมาะมากสำหรับทีมที่ต้องการ Scale งาน AI ให้เร็วและคุ้มค่าที่สุด",
-          "context_lineage": "ต่อยอดจาก AI Hypercomputer ของ Google และการร่วมมือกับ NVIDIA"
-        },
-        "glossary": [
-          {
-            "term": "MLPerf",
-            "meaning": "มาตรฐานกลางที่ใช้วัดประสิทธิภาพความเร็วในการเทรนโมเดล AI ของค่ายต่างๆ",
-            "analogy": "สนามแข่งรถที่กำหนดระยะทางไว้ ทุกคนต้องมาแข่งในเงื่อนไขเดียวกัน"
-          },
-          {
-            "term": "Agentic RL",
-            "meaning": "การฝึก AI ให้เป็น 'Agent' ที่ตัดสินใจและเรียนรู้จากการทำภารกิจ (เช่น การเขียนโค้ด) ด้วยตัวเอง",
-            "analogy": "ให้หุ่นยนต์ลองเขียนโปรแกรมผิดๆ ถูกๆ จนสุดท้ายมันจะเริ่มเขียนได้เอง"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Infrastructure Orchestration",
-            "detail": "เชื่อมชิป 8,192 ตัวเข้าด้วยกันผ่านระบบ AI Hypercomputer ที่ลด Idle time ของชิป"
-          },
-          {
-            "step": "Concurrent Training",
-            "detail": "รันงานโค้ดเจนเนอเรชันควบคู่ไปกับการเรียนรู้ (Learning) ในงาน RL"
-          },
-          {
-            "step": "Optimized Benchmarking",
-            "detail": "ใช้ซอฟต์แวร์ที่ปรับจูนร่วมกับ Hardware เพื่อบรรลุเป้าหมายคุณภาพของโมเดลอย่างรวดเร็ว"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Ironwood TPU Training",
-            "value": "1.70 นาที (ด้วยชิป 8,192 ตัว)",
-            "context": "งาน Pre-training ตามมาตรฐาน MLPerf"
-          },
-          {
-            "metric": "NVIDIA Blackwell Training",
-            "value": "31.96 นาที (ด้วยชิป 256 ตัว)",
-            "context": "งาน Pre-training ตามมาตรฐาน MLPerf"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google Cloud Access",
-            "ความเข้าใจพื้นฐาน Distributed Training"
-          ],
-          "try_it_steps": [
-            "ศึกษาความแตกต่างระหว่าง TPU และ GPU สำหรับงานเทรน",
-            "วางแผนการจัดสเปกเครื่องใน Google Cloud ให้เหมาะสมกับขนาดโมเดล",
-            "ลองทำความเข้าใจผลลัพธ์ของ Agentic RL ในเอกสาร MLPerf v6.1"
-          ],
-          "next_to_learn": [
-            "AI Hypercomputer Architecture",
-            "Distributed Training ใน PyTorch/JAX"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ความเร็วคือทุกอย่าง! Google Cloud เผยผล Benchmark งานเทรน AI ล่าสุดใน MLPerf v6.1:\n\n🔥 Ironwood TPUs (Gen 7) ใช้ 8,192 ชิป ทำ Pre-training เสร็จใน 1.7 นาที!\n🚀 NVIDIA Blackwell Ultra ก็ไม่น้อยหน้า ทำงานเสร็จใน 31.96 นาที\n✅ ครั้งแรกกับผลทดสอบ Agentic RL บน MLPerf\n\nทั้งหมดนี้รันบนสถาปัตยกรรม AI Hypercomputer ที่ลดช่วง Idle time ของชิปจนต่ำกว่า 3% ใครที่เทรนโมเดลใหญ่ๆ ต้องดูตัวเลขพวกนี้ประกอบการตัดสินใจเรื่อง Infra เลยครับ!\n\n#GoogleCloud #AI #MachineLearning #TPU #NVIDIA #MLPerf"
-    },
-    {
-      "id": "gemini-notebook-interactive-sites-6987a1",
-      "title": "Transform notes, research, and sources into interactive sites with Gemini Notebook.",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-16",
-      "published_at": "2026-11-16T16:00:00.000Z",
-      "updated_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Maria Ines Aranguren"
-      ],
-      "rss_categories": [
-        "Gemini Notebook"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog_hero_periodic_table3_2784x.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "จบปัญหาข้อมูลล้นมือ! Gemini Notebook เปลี่ยนงานวิจัยให้เป็นเว็บไซต์ได้ในพริบตา",
-      "short_teaser": "Google ยกระดับ Gemini Notebook ให้คุณสร้างเว็บไซต์แบบ Interactive ได้ทันทีจากแหล่งข้อมูลเดิมที่กระจัดกระจาย เปลี่ยนงานวิจัยน่าเบื่อให้กลายเป็น Dashboard ที่ดูง่ายและแชร์ต่อได้ทันที",
-      "tldr_takeaways": [
-        "เปลี่ยนบันทึกข้อมูลและงานวิจัยที่กระจัดกระจายให้เป็นเว็บไซต์ Interactive",
-        "รองรับการสร้างเครื่องมือจัดการโปรเจกต์และ Dashboard ข้อมูลแบบอัตโนมัติ",
-        "ลดขั้นตอนการทำเอกสารให้น่าดึงดูดและใช้งานได้จริงแบบเรียลไทม์"
-      ],
-      "layman_story": [
-        "บ่อยครั้งที่นักวิจัยหรือคนทำงานโปรเจกต์ต้องเจอกับปัญหามีข้อมูลมหาศาลอยู่ในหลายที่ ทั้งบันทึก ลิงก์ และไฟล์ต่างๆ ทำให้การนำข้อมูลไปใช้งานต่อหรือนำเสนอให้คนในทีมเข้าใจทำได้ยาก เพราะเสียเวลาไปกับการจัดฟอร์แมตข้อมูล",
-        "ด้วยฟีเจอร์ใหม่ใน Gemini Notebook ระบบจะเข้ามาทำหน้าที่ 'Architect' ข้อมูลให้คุณ โดย AI จะวิเคราะห์เนื้อหาในสมุดจดและแปลงสภาพข้อมูลเหล่านั้นให้กลายเป็นเว็บไซต์แบบโต้ตอบได้ ไม่ว่าจะเป็นระบบติดตามสถานะงาน (Project Tracker) หรือ Visual Dashboard ที่ปรับแต่งได้ตามความเหมาะสม",
-        "การเปลี่ยนแปลงนี้ส่งผลโดยตรงต่อ Productivity ของทีมงาน เพราะไม่ต้องคอยสลับแอปไปมาเพื่อทำรายงาน ทิศทางต่อไปคือการที่ AI จะเข้ามาช่วยปรับแต่ง UI ให้เหมาะสมกับบริบทของข้อมูลโดยอัตโนมัติ ช่วยให้การเปลี่ยนไอเดียจากสมุดจดเป็นหน้าเว็บที่ใช้งานได้จริงทำได้รวดเร็วกว่าเดิมหลายเท่า"
-      ],
-      "impact_comparison": {
-        "before": "ต้อง Copy ข้อมูลไปใส่ Google Sites หรือทำ Dashboard เองในแอปอื่น ซึ่งเสียเวลาจัดวางข้อมูลใหม่ทั้งหมด",
-        "after": "เปลี่ยนจากเนื้อหาดิบใน Notebook เป็นเว็บไซต์พร้อมใช้งานได้ในขั้นตอนเดียวผ่านพลังของ AI",
-        "why_it_matters": "เป็นการทลายกำแพงระหว่าง 'การจดบันทึก' และ 'การสร้างแอปพลิเคชัน' ทำให้ใครๆ ก็เป็น Creator ได้"
-      },
-      "actionable_playbook": [
-        {
-          "title": "สร้าง Knowledge Hub ส่วนตัว",
-          "role": "สำหรับนักพัฒนา / AI Builder",
-          "description": "ใช้ Gemini Notebook รวบรวมงานวิจัยเทคโนโลยีแล้วกดสร้างเป็นเว็บเพื่อสรุปความรู้ให้ทีม",
-          "example": "สรุปเปรียบเทียบโมเดล LLM หลายตัวให้ทีมดูผ่าน Dashboard เดียว"
-        },
-        {
-          "title": "สร้างหน้า Landing Page สำหรับโปรเจกต์",
-          "role": "สำหรับทีม Product / ธุรกิจ",
-          "description": "นำข้อมูลโปรเจกต์มาเปลี่ยนเป็นหน้าเว็บไซต์เพื่อนำเสนอไอเดียให้กับ Stakeholders ทันที",
-          "example": "แปลงแผนการตลาดที่จดไว้เป็นเว็บไซต์แสดง Timeline และเป้าหมายของทีม"
-        },
-        {
-          "title": "จัดการงานอดิเรกและข้อมูลส่วนตัว",
-          "role": "สำหรับผู้ใช้งานทั่วไป / องค์กร",
-          "description": "จัดระเบียบตารางท่องเที่ยวหรือข้อมูลของสะสมให้ดูสวยงามแบบมืออาชีพ",
-          "example": "สร้างเว็บไซต์สรุปทริปเที่ยวที่รวมแผนที่และรายการสิ่งที่ต้องซื้อไว้ในที่เดียว"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์แปลงข้อมูลอัตโนมัติเป็นเว็บไซต์ Interactive",
-          "เครื่องมือสำหรับจัดการโปรเจกต์และแสดงผลข้อมูลเชิงภาพ"
-        ],
-        "watchouts": [
-          "การปรับแต่งดีไซน์ที่ซับซ้อนอาจมีข้อจำกัดในระยะแรก",
-          "การรักษาความปลอดภัยของข้อมูลที่นำมาสร้างเว็บเป็นสิ่งที่ต้องตรวจสอบก่อนเผยแพร่"
-        ]
-      }
-    },
-    {
-      "id": "maps-ask-maps-holiday-travel-features-2026-717626",
-      "title": "New Ask Maps features to help with holiday travel and prep",
-      "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-16",
-      "published_at": "2026-11-16T14:00:00.000Z",
-      "updated_at": "2026-12-02T22:02:42.733Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "Maz Khorasani"
-      ],
-      "rss_categories": [
-        "Travel",
-        "Maps",
-        "AI"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Ask_Maps_November_herosocial.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Ask Maps อัปเดตใหม่: เพิ่มขีดความสามารถ Agentic จัดทริปและจองคิวบริการ",
-      "short_teaser": "Google Maps เปิดตัวฟีเจอร์ช่วยวางแผนทริปและจองคิวด้วย AI ในกว่า 200 ประเทศ รองรับการจัดการตารางเที่ยวรายวันและค้นหาที่ว่างแบบ Real-time",
-      "tldr_takeaways": [
-        "สามารถสร้างแผนการเดินทางรายวัน (Itinerary) พร้อมปักหมุดกิจกรรม Shopping และ Dining",
-        "มีฟีเจอร์ Agentic ช่วยติดต่อธุรกิจเพื่อจองคิว Beauty, Pet care, Home repair (ใช้ได้ใน U.S. ก่อน)",
-        "ขยายการใช้งาน Ask Maps ไปยัง 30 ประเทศในยุโรป ครอบคลุมผู้ใช้ทั่วโลกมากกว่า 200 ประเทศ"
-      ],
-      "layman_story": [
-        "ประกาศนี้คือการอัปเกรด Google Maps ให้กลายเป็น AI Planning Agent ที่ไม่ได้แค่บอกทาง แต่ช่วยจัดการ Logistics ตลอดทริป แก้ปัญหาความยุ่งยากในการไล่หาข้อมูลทีละจุดและการจองคิวในช่วงเทศกาล",
-        "เบื้องหลังสถาปัตยกรรมคือการเชื่อมต่อโมเดล Generative AI เข้ากับฐานข้อมูล Real-time ของ Maps (Traffic, Business Hours, Availability) ทำให้ AI สามารถจัดตารางพร้อมแนะนำจุดแวะพักตามความเหมาะสมของเวลา",
-        "ข้อจำกัดหลักคือฟีเจอร์ 'Know before you go' และการจองคิวอัตโนมัติ (Agentic booking) จะเริ่มให้บริการใน U.S. เป็นที่แรก ส่วนฟีเจอร์จัดตารางทริปเปิดให้ใช้งานทั่วโลกแล้ว"
-      ],
-      "impact_comparison": {
-        "before": "ต้องค้นหาด้วยตัวเองทีละที่แล้วนำมาวางแผนในสมุดโน้ตหรือแอปจดบันทึก",
-        "after": "AI ช่วยจัดตารางรายวันให้พร้อม Export ไปยัง Google Docs และเช็กความพร้อมของสถานที่ได้ทันที",
-        "why_it_matters": "สะท้อนแนวทางการทำ AI ที่เน้นการ 'ลงมือทำ' (Agentic) มากกว่าแค่การ 'แนะนำ' (Conversational)"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบฟีเจอร์ Itinerary",
-          "role": "วางแผนทริปด้วยตัวเอง",
-          "description": "ลองให้ Ask Maps ช่วยสร้างตารางการเดินทาง 3 วันในเมืองท่องเที่ยว",
-          "example": "ใช้คำสั่ง: 'Plan a 3-day road trip in [City] with stops for scenic views and dining'"
-        },
-        {
-          "title": "ค้นหา Availability",
-          "role": "ทดลองใช้ List search",
-          "description": "ใช้คำสั่งถามหาที่ว่างใน List สถานที่ที่คุณเซฟไว้",
-          "example": "ถามว่า: 'Which spots in my saved lists have availability for 5 people in the next 30 minutes?'"
-        },
-        {
-          "title": "Export ผลลัพธ์",
-          "role": "จัดการข้อมูล",
-          "description": "ทดลอง Export ข้อมูลแผนการเดินทางไปยังเครื่องมืออื่น",
-          "example": "ใช้ปุ่ม Share หรือ Export to Google Docs จากในหน้า Chat ของ Ask Maps"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์สร้างแผนการเดินทางแบบ Step-by-step พร้อมข้อมูลจราจร Real-time",
-          "Agentic capabilities สำหรับช่วยจองบริการซ่อมบ้านและดูแลสัตว์เลี้ยง"
-        ],
-        "watchouts": [
-          "ฟีเจอร์จองคิวอัตโนมัติและ Know before you go จำกัดเฉพาะ U.S. ในเฟสแรก",
-          "ความแม่นยำขึ้นอยู่กับข้อมูล Real-time ของธุรกิจในพื้นที่นั้นๆ"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยน Google Maps ให้เป็นผู้ช่วยวางแผนทริปและจัดการนัดหมายแบบครบวงจรผ่าน Generative AI",
-          "prerequisite_level": "ผู้ใช้ทั่วไปที่มีสมาร์ทโฟน Android หรือ iOS",
-          "worth_deep_dive": "คุ้มค่าสำหรับคนที่สนใจการประยุกต์ใช้ Agentic AI ในชีวิตประจำวัน",
-          "context_lineage": "ต่อยอดจากโมเดล Generative AI ใน Search และระบบฐานข้อมูลพิกัดสถานที่ของ Google"
-        },
-        "glossary": [
-          {
-            "term": "Agentic capabilities",
-            "meaning": "ความสามารถของ AI ที่ไม่ได้แค่คุยโต้ตอบ แต่สามารถทำภารกิจหรือสั่งการแทนผู้ใช้ได้ เช่น การโทรไปจองคิว",
-            "analogy": "เหมือนมีเลขาส่วนตัวที่โทรนัดหมอให้เราแทน"
-          },
-          {
-            "term": "Itinerary",
-            "meaning": "แผนการเดินทางเชิงตรรกะที่เรียงลำดับเวลาและสถานที่เข้าด้วยกัน",
-            "analogy": "ตารางเรียนที่รวมการเดินทางเข้าไปด้วย"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Intent Parsing",
-            "detail": "AI วิเคราะห์คำถามเพื่อเข้าใจเป้าหมายทริปและความสนใจของผู้ใช้"
-          },
-          {
-            "step": "Data Correlation",
-            "detail": "ดึงข้อมูล Real-time จาก Maps (Traffic, Availability, Operating Hours) มาประมวลผลร่วมกัน"
-          },
-          {
-            "step": "Action Execution",
-            "detail": "ในกรณีจองคิว AI จะทำหน้าที่ติดต่อบริการปลายทางเพื่อเช็กและลงนัดหมายตามคำขอ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ขอบเขตการใช้งาน",
-            "value": "มากกว่า 200 ประเทศและดินแดนทั่วโลก",
-            "context": "เป็นการขยายบริการผ่านการอัปเดตฟีเจอร์ใน Maps บน iOS และ Android"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google Maps App (เวอร์ชันล่าสุดที่รองรับ AI)",
-            "เข้าถึงฟีเจอร์ Ask Maps ในเขตที่เปิดให้บริการ"
-          ],
-          "try_it_steps": [
-            "เปิด Google Maps และแตะที่ปุ่ม Ask Maps",
-            "ลองพิมพ์คำสั่งวางแผนทริปยาวๆ เพื่อดูการจัดลำดับเวลา",
-            "ตรวจสอบป้าย 'Itinerary' ใน Chat History เพื่อดูข้อมูลการเดินทาง"
-          ],
-          "next_to_learn": [
-            "Prompt Engineering สำหรับ Agentic workflow",
-            "ขอบเขตของ Local Data ใน Google Maps"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google Maps อัปเดตใหญ่! เพิ่มฟีเจอร์ 'Ask Maps' ให้กลายเป็นเลขาส่วนตัว ช่วยวางแผนทริปและจองคิวบริการแบบมือโปร\n\nสิ่งที่ทำได้:\n📍 สร้างตารางเที่ยวรายวัน (Itinerary) พร้อมปักหมุดที่กินที่เที่ยว\n🕒 เช็กคิวว่างแบบ Real-time ของร้านค้าและบริการใน List ที่เซฟไว้\n📞 ฟีเจอร์ Agentic ช่วยจองคิว (เช่น ทำผม, ซ่อมบ้าน) เริ่มใช้งานใน U.S. แล้ว\n\nตอนนี้อัปเดตกระจายไปกว่า 200 ประเทศทั่วโลก (รวมถึงหลายประเทศในยุโรปที่เพิ่งเปิดเพิ่ม) ใครวางแผนเที่ยวช่วงวันหยุดยาว ลองเข้าไปถามได้เลยครับ\n\n#GoogleMaps #AskMaps #AI #TravelTech #GenerativeAI"
     }
   ]
 }
