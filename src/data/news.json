@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T22:06:12.785Z",
+  "updated_at": "2026-12-05T03:13:06.744Z",
   "articles": [
     {
       "id": "google-labs-try-pillowfort-f66e56",
@@ -8,7 +8,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.774Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.774Z",
       "authors": [
         "Elliott Breece"
@@ -133,7 +133,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.781Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.781Z",
       "authors": [
         "Trey Nguyen",
@@ -259,7 +259,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.782Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -394,7 +394,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.782Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "Gaurav Mohta",
@@ -528,7 +528,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T14:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.782Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -658,7 +658,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T12:54:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.782Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "Heather Adkins"
@@ -781,7 +781,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-02T22:02:42.724Z",
       "authors": [
         "Bo Li",
@@ -918,7 +918,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Lindsay Schneider"
@@ -1052,7 +1052,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T16:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [],
       "rss_categories": [
@@ -1177,7 +1177,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Bjørn Kilburn"
@@ -1301,7 +1301,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Bjørn Kilburn"
@@ -1434,7 +1434,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Shekoofeh Azizi",
@@ -1569,7 +1569,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.783Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Mindy Brooks"
@@ -1824,7 +1824,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-01T10:18:56.928Z",
       "authors": [
         "Lindsay Schneider"
@@ -1955,7 +1955,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T15:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [],
       "rss_categories": [
@@ -2077,7 +2077,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-25T04:32:37.134Z",
       "authors": [
         "Oran Kelly"
@@ -2205,7 +2205,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [],
       "rss_categories": [
@@ -2333,7 +2333,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Zahra Thompson"
@@ -2579,7 +2579,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-24T05:28:25.868Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -2821,7 +2821,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Robby Stein"
@@ -3064,7 +3064,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T16:12:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Rohan Doshi",
@@ -3554,7 +3554,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T18:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Lucia Loher",
@@ -3690,7 +3690,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Yulie Kwon Kim"
@@ -3811,7 +3811,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [],
       "rss_categories": [
@@ -4068,7 +4068,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-20T07:22:30.577Z",
       "authors": [],
       "rss_categories": [
@@ -4557,7 +4557,7 @@
       "source": "Google Research",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T13:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-20T04:27:43.490Z",
       "authors": [
         "Travis Beals"
@@ -4680,7 +4680,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T21:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-19T04:37:36.106Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -4813,7 +4813,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T18:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Diego Rivas",
@@ -5013,7 +5013,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Angus Logan"
@@ -5205,7 +5205,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T22:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.734Z",
       "first_seen_at": "2026-11-18T04:52:36.444Z",
       "authors": [
         "Lindsey Lanquist"
@@ -5406,7 +5406,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-12-03T22:06:12.784Z",
+      "updated_at": "2026-12-05T03:13:06.742Z",
       "first_seen_at": "2026-11-18T04:52:36.449Z",
       "authors": [
         "The EmbeddingGemma 2 team"
