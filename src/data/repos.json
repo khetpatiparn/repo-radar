@@ -1,6 +1,1408 @@
 {
   "today": [
     {
+      "id": "1385946301",
+      "name": "Strata",
+      "owner": "Niko1221",
+      "url": "https://github.com/Niko1221/Strata",
+      "stars": 54162,
+      "stars_today": 1170,
+      "language": "C++",
+      "topics": [],
+      "license": "MIT",
+      "open_issues": 2410,
+      "one_liner": "Strata คือ Engine สำหรับรัน AI Model และ Agent บนคอมพิวเตอร์ส่วนตัวที่เน้นประสิทธิภาพสูงผ่าน C++ และรองรับการจัดการ Memory ที่ปรับแต่งได้ตาม Hardware",
+      "problem_solved": "นักพัฒนาส่วนใหญ่มักประสบปัญหาการรันโมเดลขนาดใหญ่บนเครื่องตัวเองไม่ได้เพราะข้อจำกัดด้าน VRAM และแรมระบบ โปรเจกต์นี้แก้ด้วยการใช้ Engine ที่ปรับแต่ง Kernel เฉพาะทางเพื่อบีบอัดและจัดการโมเดลให้เข้ากับ GPU ได้หลายระดับ อีกทั้งยังแก้ปัญหาเรื่องความหน่วงในการตอบสนองของ Agent ที่ต้องคอยโหลด Context ใหม่ทุกครั้งด้วยกลไก Disk-based conversation persistence",
+      "alternative_comparison": "หากเทียบกับ Ollama ที่เน้นความง่ายแต่ปรับจูน Kernel ลึกๆ ได้ยาก Strata ให้ทางเลือกที่ละเอียดกว่าในการเลือก Pack ของโมเดลตามขนาด RAM ที่เรามีจริง เหมาะกับคนที่ต้องการรีดประสิทธิภาพจาก GPU ระดับกลางถึงสูง (เช่น RTX 20/30/40) มากกว่าการเน้นใช้งานทั่วไป",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issues ค้างอยู่จำนวนมากถึง 2,200+ รายการ และมีการแตก Branch ของ Engine ออกมาบ่อยครั้งเพื่อรองรับ Hardware ใหม่ๆ ซึ่งบ่งบอกถึงสถานะการพัฒนาที่ยังไม่นิ่ง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นฐานรากในการสร้าง Local Agent ส่วนตัวเพื่อทำ Automations บนเครื่องที่ต้องการความเป็นส่วนตัวสูง เช่น การรัน Code Review ภายในเครื่องตัวเองโดยไม่ต้องส่งโค้ดออกไปข้างนอก",
+        "stack_synergy": "เข้าคู่ได้ดีกับเครื่องมือจำพวก Llama.cpp (GGUF format), Unsloth สำหรับการ Finetune โมเดลก่อนนำมาใช้จริง และระบบจัดการ Tooling ผ่าน MCP (Model Context Protocol)"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการปรับแต่ง Kernel เฉพาะทางตามระดับชิปประมวลผล (เช่น Turing sm_75)",
+          "มีตัวเลือกโมเดลที่หลากหลายและแบ่งตามสเปก Hardware อย่างชัดเจน"
+        ],
+        "gotchas_and_traps": [
+          "การติดตั้งบน Windows ที่มีความซับซ้อนเรื่อง Intel Arc SYCL และการแยก repo ระหว่าง App กับ Engine",
+          "การจัดการหน่วยความจำที่ถ้าไม่เข้าใจเรื่องการทำ Quantization ของโมเดลอาจเจอปัญหา Crash ได้ง่าย"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "strata launch",
+      "updated_at": "2026-12-07T02:40:35.710Z",
+      "first_seen_at": "2026-12-06T02:27:07.525Z",
+      "deep_dive_paragraphs": [
+        "Strata เกิดขึ้นมาเพื่อตอบโจทย์ Developer ที่ต้องการรัน LLM บนเครื่องตัวเองโดยไม่พึ่งพา Cloud APIs ปัญหาคอขวดเดิมคือ 'VRAM ไม่พอ' และ 'โมเดลใหญ่เกินไป' ทำให้การใช้งานช้าจนใช้งานจริงไม่ได้ หรือคุณภาพโมเดลต่ำเกินไปจนไม่ได้ประโยชน์ Strata เข้ามาแก้เกมด้วยการสร้าง Engine ที่จัดการเรื่อง Memory Budget ได้แบบละเอียด เพื่อให้นักพัฒนาที่มี GPU ตั้งแต่ 6GB ถึง 32GB เลือกใช้โมเดลระดับ 35B ได้อย่างราบรื่น",
+        "เบื้องหลังโครงสร้างโปรเจกต์นี้ถูกออกแบบให้ Engine แยกส่วนออกจากตัว Application (GUI) โดยใช้ C++ เป็นแกนหลักเพื่อให้ได้ประสิทธิภาพสูงสุดในการสื่อสารกับ GPU (โดยเฉพาะการใช้ SYCL และ CUDA Kernels) ระบบมีการใช้ 'Pack' ซึ่งเป็นการทำ Quantization โมเดลไว้ล่วงหน้าเพื่อให้เข้ากับ VRAM ปริมาณต่างๆ นอกจากนี้ยังมีระบบ Conversation Persistance ที่กำลังพัฒนาเพื่อแก้ปัญหาการลืม Context ของ Agent เมื่อ RAM เต็ม",
+        "ในแง่ของวิศวกรรม Strata เหมาะมากสำหรับคนที่อยากศึกษาวิธีการทำ Model Inference ที่ใกล้ชิดกับ Hardware มากกว่าการใช้ Framework สำเร็จรูป อย่างไรก็ตาม ข้อควรระวังคือโปรเจกต์นี้ยังมีความเป็น 'งานทดลอง' สูงมาก การที่ต้องคอยติดตาม Issues และความเข้ากันได้ของ Driver ทำให้เหมาะกับคนที่อยากเจาะลึกระบบมากกว่าคนที่ต้องการแค่เครื่องมือทำงานแบบ 'ติดตั้งแล้วจบ'"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือรันโมเดล AI ท้องถิ่นที่ปรับจูน Kernel มาเพื่อดึงประสิทธิภาพ VRAM สูงสุด",
+          "prerequisite_level": "เข้าใจเรื่อง GGUF, Quantization และพื้นฐาน GPU Memory Management",
+          "worth_deep_dive": "คุ้มค่ามากหากต้องการเรียนรู้เรื่องการทำ AI Engine บน C++",
+          "context_lineage": "ต่อยอดมาจากแนวคิดการทำ Local Inference ของกลุ่ม Llama.cpp แต่เพิ่มส่วนของ Agent-native tooling"
+        },
+        "glossary": [
+          {
+            "term": "GGUF",
+            "meaning": "ไฟล์ฟอร์แมตสำหรับโมเดล AI ที่ปรับให้รันบน Hardware ทั่วไปได้ง่ายขึ้น",
+            "analogy": "เหมือนไฟล์ zip ที่บีบอัดโมเดลมาให้เครื่องธรรมดาอ่านได้"
+          },
+          {
+            "term": "VRAM",
+            "meaning": "หน่วยความจำบนการ์ดจอที่ใช้เก็บข้อมูลโมเดลระหว่างการประมวลผล",
+            "analogy": "เหมือนโต๊ะทำงาน ถ้าโต๊ะกว้าง (VRAM เยอะ) ก็วางโมเดลใหญ่ได้"
+          },
+          {
+            "term": "Kernel",
+            "meaning": "โค้ดระดับล่างที่คอยสั่งการ GPU ให้คำนวณคณิตศาสตร์ของ AI",
+            "analogy": "เหมือนเครื่องยนต์ที่คอยเร่งสปีดให้รถวิ่งได้เร็วขึ้นตามสภาพถนน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Engine Loading",
+            "detail": "Engine ตรวจสอบสเปก GPU และโหลด Kernel ที่เหมาะสมกับ Arch นั้นๆ ขึ้นมา"
+          },
+          {
+            "step": "Model Quantization Pack",
+            "detail": "เลือกโหลดไฟล์ที่บีบอัดมาแล้วให้พอดีกับ VRAM ที่ว่างอยู่"
+          },
+          {
+            "step": "Conversation Persistance",
+            "detail": "บันทึก Session ลง Disk เมื่อ Memory Cache เต็ม เพื่อไม่ให้ Agent ลืมข้อมูลในแชท"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "VRAM Requirements (Inkling 2 Mini SQ-10)",
+            "value": "10.47 GB",
+            "context": "ขนาดของโมเดลที่แนะนำสำหรับ GPU 12 GiB"
+          },
+          {
+            "metric": "Minimum Graphics Card for Strata packs",
+            "value": "6 GiB",
+            "context": "สเปกขั้นต่ำที่สุดที่ทางโปรเจกต์ระบุว่ารันได้"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "GPU ที่มี VRAM อย่างน้อย 6GB (แนะนำ 12GB+)",
+            "Windows (พร้อม PowerShell) หรือ Linux/macOS"
+          ],
+          "try_it_steps": [
+            "รันคำสั่งติดตั้งผ่าน Terminal ตาม README เพื่อเตรียมสภาพแวดล้อม",
+            "ใช้คำสั่ง strata launch เพื่อโหลดตัว Engine หลัก",
+            "ลองโหลด Model Pack ขนาดเล็ก (เช่น SQ-10) เพื่อทดสอบความเร็วในการตอบสนองกับ Hardware ของเรา"
+          ],
+          "next_to_learn": [
+            "SYCL programming: เพื่อทำความเข้าใจการเชื่อมต่อ AI Engine กับ GPU ค่ายอื่นๆ นอกเหนือจาก NVIDIA",
+            "Quantization math: ศึกษาว่าทำไม Q4_K_M ถึงใช้ RAM น้อยลงแต่ความฉลาดลดลงเพียงเล็กน้อย"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังเจอปัญหา 'อยากรัน AI Model ใหญ่ๆ บนเครื่องตัวเองแต่ติดขัด VRAM ไม่พอ' วันนี้ขอแนะนำโปรเจกต์ที่น่าสนใจชื่อว่า Strata ครับ! 🚀\n\nStrata ไม่ได้มาเป็นแค่ UI สวยๆ แต่เป็น Engine ที่เขียนด้วย C++ เพื่อรีดประสิทธิภาพการประมวลผลจาก GPU โดยตรง โดยเขาทำสิ่งนี้ได้น่าสนใจ:\n\n✅ ปรับจูน Kernels ตามระดับ GPU: รองรับ Hardware ตั้งแต่ระดับเริ่มต้นจนถึงตัวท็อป\n✅จัดการ Model Packs: แบ่งขนาดโมเดลมาให้พอดีกับ VRAM ของเรา ทำให้ไม่ต้องสุ่มมั่วว่าเครื่องเราจะไหวไหม\n✅Disk Persistance: แก้ปัญหาการลืม Context ของ Agent เวลา RAM เต็มด้วยการเขียนลง Disk\n\nโปรเจกต์นี้ยังอยู่ในสถานะ Experimental นะครับ เหมาะมากสำหรับสาย Dev ที่อยากลองของหรือใครที่อยากทำ Local Agent ไว้ใช้งานส่วนตัวโดยไม่ต้องเสียเงิน API\n\nลองเข้าไปดูโค้ดและทดสอบได้ที่: https://github.com/Niko1221/Strata\n\n#AI #LocalLLM #StrataEngine #Developer #CPlusPlus #LocalAI"
+    },
+    {
+      "id": "1157171418",
+      "name": "omlx",
+      "owner": "jundot",
+      "url": "https://github.com/jundot/omlx",
+      "stars": 24782,
+      "stars_today": 306,
+      "language": "Python",
+      "topics": [
+        "apple-silicon",
+        "inference-server",
+        "llm",
+        "macos",
+        "mlx",
+        "openai-api"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 511,
+      "one_liner": "oMLX คือ LLM Inference Server บน macOS ที่ดึงศักยภาพ Apple Silicon ด้วยการทำ Tiered KV Caching และการจัดการหน่วยความจำระดับลึกผ่าน UI เมนูบาร์",
+      "problem_solved": "นักพัฒนาที่ใช้ LLM รันในเครื่องมักเจอปัญหาบริบทหายหรือโหลดโมเดลใหม่ช้าเกินไปเมื่อสลับงานกัน oMLX เข้ามาแก้ด้วยการทำ Persistent KV Cache ทั้งบน RAM และ SSD เพื่อให้ Context ไม่หายแม้สลับโมเดล และจัดการผ่าน CLI/Menu Bar ได้เลยโดยไม่ต้องเสียเวลาคอนฟิกซับซ้อน",
+      "alternative_comparison": "ต่างจาก Ollama ตรงที่ oMLX ออกแบบมาเพื่อ Power User บน Mac ที่ต้องการการปรับแต่งเชิงลึก (เช่น การใช้ Custom Kernel) และการจัดการหน่วยความจำที่ฉลาดกว่าในงาน Agentic workflow; ควรเลือก oMLX หากต้องการความเร็วระดับ Native และการจัดการ Context ที่ทนทานกว่า",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issue รายงานเรื่อง Kernel Panic และ Infinite Loop ของโมเดลในบางกรณี รวมถึงมีการปรับปรุง API และ CI Workflow อยู่ตลอด แสดงถึงสถานะการพัฒนาที่ยังไม่นิ่งพอสำหรับโปรดักชันที่ต้องการความเสถียรสูง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็น Local Inference Engine สำหรับสร้าง Tooling เฉพาะทางสำหรับนักพัฒนาสาย Mac เช่น การทำ IDE Plugin ที่ต่อกับโมเดลขนาดใหญ่โดยยังคงความเร็วในการตอบสนองผ่าน Local Cache",
+        "stack_synergy": "เข้าคู่กับ Python 3.11-3.13, MLX Framework, และ MCP (Model Context Protocol) เพื่อสร้าง Pipeline การทำงานอัตโนมัติบนเครื่อง Mac"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ประสิทธิภาพระดับ Native บน Apple Silicon โดยเฉพาะการใช้ Custom Kernel",
+          "ระบบจัดการ KV Cache ที่แยก Tier ระหว่าง RAM และ SSD ทำให้ประหยัด Memory และคงบริบทได้ดี"
+        ],
+        "gotchas_and_traps": [
+          "การรันโมเดลหนักๆ อาจนำไปสู่ Kernel Panic หรือเครื่องรีบูตได้ในบางสภาวะ",
+          "การติดตั้งฟีเจอร์เต็มรูปแบบต้องการ Full Xcode เพื่อ compile Metal Toolchain ซึ่งซับซ้อนกว่าการใช้คำสั่งติดตั้งทั่วไป"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "omlx serve --model-dir ~/models",
+      "updated_at": "2026-12-07T02:40:35.710Z",
+      "first_seen_at": "2026-12-06T02:26:44.196Z",
+      "deep_dive_paragraphs": [
+        "oMLX เกิดขึ้นเพื่อแก้ Pain point ของนักพัฒนาที่ต้องใช้งาน Coding Agents อย่างต่อเนื่อง แต่เจอปัญหาการโหลดโมเดลใหม่หรือบริบทหาย (Context Loss) ทำให้ Workflow สะดุดบ่อยครั้ง โดยผู้สร้างเน้นการทำ Local Server ที่จัดการทุกอย่างจบในที่เดียวผ่านแถบเมนูบาร์บน Mac เพื่อลด friction ระหว่างการทำงานจริง",
+        "หัวใจสำคัญอยู่ที่การออกแบบ Tiered KV Caching ที่ยอมให้ข้อมูลบริบทค้างอยู่ใน SSD แทนที่จะลบออกทั้งหมดเมื่อสลับโมเดล ทำให้ Agent กลับมาทำงานต่อได้โดยไม่ต้องเสียเวลา Prefill ใหม่ทั้งหมด โครงสร้างโค้ดส่วนใหญ่ใช้ Python เชื่อมต่อกับ Apple MLX ซึ่งเป็นหัวใจสำคัญในการทำ Inference บน Apple Silicon โดยมีเลเยอร์จัดการ Custom Kernels ที่ถูกเขียนขึ้นเพื่อรีดประสิทธิภาพให้ถึงขีดสุด",
+        "ในเชิงวิศวกรรม โปรเจกต์นี้มีความทะเยอทะยานสูงมากในการปรับจูนฮาร์ดแวร์ระดับต่ำ แต่ก็มาพร้อมกับความเสี่ยงเรื่องเสถียรภาพ ดังที่เห็นจาก Issue เรื่อง Kernel Panic หากคุณต้องการใช้เพื่อศึกษาหรือทดลองทำ Local Agent ถือว่าน่าสนใจและคุ้มค่าที่จะเรียนรู้กลไกการจัดการ Memory ของมัน แต่หากจะใช้ในงานที่ Critical มากๆ ในตอนนี้ยังต้องระมัดระวังเรื่องความเสถียรเป็นพิเศษ"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็น Inference Server สำหรับ Apple Silicon ที่เน้นความเร็วและการทำ Persistent Cache เพื่อการทำงานที่ต่อเนื่อง",
+          "prerequisite_level": "ต้องเข้าใจพื้นฐาน Python และโครงสร้างการรันโมเดล LLM ในเครื่อง (Local Inference)",
+          "worth_deep_dive": "คุ้มค่าหากต้องการเรียนรู้วิธีการทำ KV Caching ในระดับต่ำบนเครื่อง Mac",
+          "context_lineage": "เป็นหนึ่งในเครื่องมือในระบบนิเวศ MLX ของ Apple ที่เน้นการนำโมเดลมาใช้จริงบนอุปกรณ์ Apple"
+        },
+        "glossary": [
+          {
+            "term": "KV Cache",
+            "meaning": "การเก็บผลการคำนวณ Attention ของโทเค็นก่อนหน้าไว้ เพื่อไม่ต้องคำนวณใหม่เมื่อเจนเนอเรทโทเค็นถัดไป",
+            "analogy": "เหมือนการจดบันทึกหน้าเก่าๆ ไว้แทนที่จะอ่านหนังสือใหม่ตั้งแต่ต้นทุกครั้งที่เปิดหน้าถัดไป"
+          },
+          {
+            "term": "Continuous Batching",
+            "meaning": "เทคนิคการรันหลายคำขอไปพร้อมกันโดยไม่ต้องรอให้คำขอแรกจบก่อน",
+            "analogy": "เหมือนเชฟที่ทำอาหารหลายจานพร้อมกันบนกระทะใบเดียว แทนที่จะทำทีละจาน"
+          },
+          {
+            "term": "Custom Kernels",
+            "meaning": "โค้ดระดับต่ำที่ถูกปรับแต่งมาให้ทำงานเฉพาะเจาะจงกับ Hardware สถาปัตยกรรมนั้นๆ",
+            "analogy": "เหมือนการเขียนภาษา Assembly เฉพาะเพื่อสั่งงานชิปประมวลผลให้ทำงานเร็วกว่าใช้ภาษาทั่วไป"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Model Detection",
+            "detail": "เซิร์ฟเวอร์สแกนไดเรกทอรีที่กำหนดเพื่อระบุโมเดลที่รองรับและโหลดเข้าสู่ Memory ตามลำดับ"
+          },
+          {
+            "step": "Tiered Caching",
+            "detail": "ใช้หน่วยความจำ RAM สำหรับคำขอปัจจุบัน และใช้ SSD เป็นหน่วยเก็บสำรองสำหรับ Context ของงานเก่า"
+          },
+          {
+            "step": "Inference Execution",
+            "detail": "ประมวลผลผ่าน Apple MLX โดยใช้ Custom Kernels ที่เตรียมไว้เพื่อเร่งความเร็วในการ Prefill และ Decoding"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "GLM-5.2 Fused DSA prefill speed (M3 Ultra)",
+            "value": "845 tok/s (เทียบกับ fallback ~29 tok/s)",
+            "context": "การรันบน native kernels เทียบกับ generic paths ปกติ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "macOS 15.0+ (Sequoia)",
+            "Python 3.11–3.13",
+            "Apple Silicon (M1/M2/M3/M4/M5)"
+          ],
+          "try_it_steps": [
+            "รัน 'omlx serve --model-dir ~/models' ใน Terminal เพื่อตรวจสอบว่าระบบสามารถค้นพบโมเดลได้ตามปกติหรือไม่",
+            "ใช้คำสั่ง 'python -c \"from omlx.custom_kernels import native_kernel_status; print(native_kernel_status())\"' เพื่อตรวจสอบว่า Native Kernels โหลดได้สำเร็จหรือไม่",
+            "เชื่อมต่อ Client เช่น Claude Code เข้ากับ localhost:8000 เพื่อทดสอบการใช้งานจริง"
+          ],
+          "next_to_learn": [
+            "MLX Framework (เพื่อเข้าใจว่า oMLX ทำ Inference บน Apple Hardware อย่างไร)",
+            "Metal Performance Shaders (เพื่อเข้าใจที่มาของการปรับแต่ง Kernel สำหรับงาน ML)"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่ใช้เครื่อง Mac แล้วรำคาญเวลาสั่ง LLM รันงานในเครื่องแล้วช้า หรือบริบทหายบ่อยๆ ต้องรู้จัก 'oMLX' ครับ\n\nตัวนี้เป็น Local LLM Server ที่ออกแบบมาเพื่อ Apple Silicon โดยเฉพาะ จุดเด่นที่ผมว่าเจ๋งคือ:\n✅ Persistent KV Cache: ช่วยให้ Context ของงานเดิมไม่หายแม้จะสลับไปมา ทำให้งานต่อได้ยาวๆ\n✅ รองรับ Tiered Cache: ย้ายบริบทที่ไม่ใช้ไปเก็บที่ SSD ทำให้ประหยัด RAM ในเครื่องได้ดี\n✅ ปรับแต่งมาเพื่อ Mac: มี Custom Kernels ที่รีดประสิทธิภาพได้สูงกว่าปกติ (เช่น GLM-5.2 เร็วขึ้นเป็น 30 เท่า!)\n✅ จัดการง่าย: มีเมนูบาร์ให้กดเปิด-ปิด เหมือนแอปทั่วไป\n\nเหมาะมากสำหรับคนสาย Coding Agent ที่รันโมเดลหนักๆ บนเครื่องตัวเองแล้วอยากได้ความเร็วที่นิ่งขึ้น แต่ก็มีข้อควรระวังคือตัวนี้ยังอยู่ในช่วง Experimental ถ้าจะใช้จริงจังอาจต้องรอให้เสถียรกว่านี้ หรือต้องหมั่นเช็ก Issue ใน GitHub ดีๆ ครับ\n\nลองไปดูต่อที่: https://github.com/jundot/omlx\n\n#LocalLLM #AppleSilicon #MLX #MacDeveloper #TechReview"
+    },
+    {
+      "id": "1407972121",
+      "name": "basalt",
+      "owner": "jesdga95",
+      "url": "https://github.com/jesdga95/basalt",
+      "stars": 3478,
+      "stars_today": 304,
+      "language": "C++",
+      "topics": [],
+      "license": "MIT",
+      "open_issues": 312,
+      "one_liner": "Basalt คือ Inference Engine ประสิทธิภาพสูงเขียนด้วย C++ สำหรับรัน LLM ระดับเรือธง (SOTA) บนฮาร์ดแวร์ NVIDIA Blackwell และสถาปัตยกรรมกลุ่ม GB10",
+      "problem_solved": "เครื่องมือ Inference ทั่วไปมักมีคอขวดเมื่อเจอกับโมเดลขนาดใหญ่ที่มี Mixture-of-Experts (MoE) ซึ่งต้องการ VRAM มหาศาลเกินกว่า GPU ตัวเดียวจะรับไหว Basalt เข้ามาแก้ด้วยการจัดการ Offloading โมเดลระหว่าง VRAM และ System RAM อย่างชาญฉลาด อีกทั้งยังรองรับการทำงานข้าม GPU หลายตัวเพื่อลด Latency ในการประมวลผล",
+      "alternative_comparison": "หากเทียบกับ llama.cpp ตัว Basalt จะเน้นไปที่ Hardware-specific optimization ของ Blackwell GPU โดยเฉพาะ หากงานของคุณต้องการประสิทธิภาพระดับ Production บนฮาร์ดแวร์ใหม่ล่าสุด Basalt จะได้เปรียบกว่า แต่ถ้าต้องการความยืดหยุ่นใน Hardware ที่หลากหลาย (CPU/GPU เก่า) llama.cpp ยังคงเป็นตัวเลือกที่กว้างขวางกว่า",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "มีการระบุว่าต้องการการทดสอบจากผู้ใช้ที่มี Blackwell GPU และมีการอัปเดตโครงสร้างจากโมเดลเดี่ยวเป็นแบบ Multi-model ในช่วงนี้ ซึ่งบ่งบอกว่าโค้ดเบสยังคงอยู่ในระหว่างการพัฒนาฟีเจอร์หลัก (Active Development).",
+      "ai_opportunity": {
+        "monetization_idea": "สร้าง Local Private AI Server ที่รองรับการประมวลผลโมเดลขนาดใหญ่โดยไม่พึ่งพา Cloud API ช่วยประหยัดค่า Token cost ในระยะยาวสำหรับบริษัทที่มีความลับทางธุรกิจสูง",
+        "stack_synergy": "เข้าคู่กับ NVIDIA Blackwell/GB10, CUDA 13, CMake, และการรันผ่าน Docker เพื่อทำ Containerization สำหรับ Deploy ใน Data center หรือ Workstation ส่วนตัว"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการทำงานร่วมกับโมเดลตระกูล Flash-Next และ DeepSeek-V4.1 ได้โดยตรง",
+          "รองรับการทำ Offloading ส่วนประกอบของ MoE ไปไว้ใน System RAM กรณี VRAM เต็ม"
+        ],
+        "gotchas_and_traps": [
+          "ฮาร์ดแวร์เฉพาะทางสูงมาก (ต้องใช้ NVIDIA Blackwell ที่มี Compute Capability 12.0+ เท่านั้น)",
+          "ไม่รองรับระบบปฏิบัติการ Linux รุ่นเก่าบางตัว (เช่น Ubuntu 22.04 เนื่องจากข้อจำกัดเรื่อง Glibc version)"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=all && cmake --build build -j",
+      "updated_at": "2026-12-07T02:40:47.258Z",
+      "first_seen_at": "2026-12-07T02:40:47.258Z",
+      "deep_dive_paragraphs": [
+        "ในโลกที่โมเดล LLM มีขนาดใหญ่ขึ้นเรื่อยๆ การรันโมเดลเหล่านั้นในเครื่อง local กลายเป็นความท้าทายที่ VRAM มักจะเป็นคอขวดเสมอ Basalt เกิดมาเพื่อแก้ปัญหานี้สำหรับกลุ่มผู้ใช้ระดับ Pro ที่มีฮาร์ดแวร์ระดับ Blackwell อยู่ในมือ มันไม่ได้พยายามจะเป็น SaaS สำหรับทุกคน แต่เป็น Engine ที่รีดประสิทธิภาพของ Hardware รุ่นใหม่มาใช้ให้ได้มากที่สุดโดยเฉพาะการจัดการ Expert offloading ของโมเดล MoE",
+        "ภายใต้โครงสร้างโปรเจกต์ที่เป็น C++ ล้วนๆ Basalt ใช้สถาปัตยกรรมแบบ Server ที่แยก Layer ของการรับ Request ผ่าน OpenAI/Anthropic API และส่วนของการประมวลผล (Inference) ที่ถูกเขียนขึ้นใหม่เพื่อรองรับการทำ Peer GPU communication ผ่าน configuration file (`basalt_config.json`) โดยผู้ใช้สามารถกำหนดค่า GPU, KV Cache Precision และการจัดการหน่วยความจำได้อย่างละเอียด",
+        "คำแนะนำสำหรับคนจะลองคือ 'ถ้าไม่มีฮาร์ดแวร์ที่ตรงตาม Spec ก็อาจจะเสียเวลา' แต่ถ้าคุณมีเครื่องที่พร้อมหรือกำลังศึกษาการทำโมเดล Inference ระดับ Hardware-level นี่คือหนึ่งใน Repository ที่น่าสนใจที่สุดในตอนนี้ เพราะมันแสดงให้เห็นวิธีการจัดการ Memory แบบขั้นสูงและการเขียน Engine ที่ไม่ได้ใช้แค่ Lib มาครอบ แต่เป็นการจัดการ Tensor flow ด้วยตัวเอง"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Engine ประสิทธิภาพสูงสำหรับการรันโมเดล LLM รุ่นใหม่บน NVIDIA Blackwell โดยจัดการ VRAM/RAM แบบ Tiered memory",
+          "prerequisite_level": "เข้าใจภาษา C++, การคอมไพล์ด้วย CMake, และการจัดการ Driver/CUDA 13",
+          "worth_deep_dive": "คุ้มค่ามากหากต้องการศึกษาการเขียน Inference Engine ระดับ Low-level",
+          "context_lineage": "เป็นทางเลือกใหม่ที่เน้น Hardware ใหม่ล่าสุด (Blackwell/GB10) ต่างจากเครื่องมือตลาดที่เน้นความแมส"
+        },
+        "glossary": [
+          {
+            "term": "Mixture-of-Experts (MoE)",
+            "meaning": "สถาปัตยกรรมโมเดลที่ไม่ได้ใช้ Parameter ทั้งหมดในทุกครั้งที่ตอบคำถาม แต่จะเลือกใช้เฉพาะกลุ่ม Expert ที่เกี่ยวข้อง",
+            "analogy": "เหมือนทีมผู้เชี่ยวชาญที่มีหลายคน เราจะเลือกถามเฉพาะคนที่เก่งเรื่องนั้นๆ ไม่ใช่ถามทุกคนพร้อมกัน"
+          },
+          {
+            "term": "Blackwell",
+            "meaning": "สถาปัตยกรรม GPU รุ่นล่าสุดจาก NVIDIA ที่มีเทคโนโลยี Core สำหรับประมวลผล AI โดยเฉพาะ",
+            "analogy": "เหมือนกับเครื่องยนต์รถรุ่นใหม่ที่ปรับจูนมาเพื่อวิ่งบนทางด่วน AI โดยเฉพาะ"
+          },
+          {
+            "term": "KV Cache",
+            "meaning": "หน่วยความจำที่เก็บสถานะการสนทนาของ LLM เพื่อให้ไม่ต้องประมวลผลคำตอบใหม่ทั้งหมดทุกครั้ง",
+            "analogy": "เหมือนสมุดจดบันทึกของโมเดลที่จะช่วยให้คุยต่อได้เร็วขึ้นโดยไม่ต้องเริ่มนับหนึ่งใหม่"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Model Loading & Allocation",
+            "detail": "Engine อ่าน Weight ไฟล์ `.basalt` แล้วจัดสรรโหลดของ Experts ลงใน VRAM และ System RAM ตามที่กำหนดใน config"
+          },
+          {
+            "step": "Inference Request Processing",
+            "detail": "Server รับ Request ผ่านมาตรฐาน API (OpenAI/Anthropic) และส่งต่องานไปยัง Engine ที่รันอยู่บน CUDA"
+          },
+          {
+            "step": "Dynamic Offloading",
+            "detail": "ระหว่างการรัน Engine จะทำการสลับข้อมูล Expert ระหว่าง RAM/VRAM แบบเรียลไทม์เพื่อให้ Latency ต่ำที่สุด"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "NVIDIA Blackwell Compute Capability",
+            "value": "12.0",
+            "context": "ข้อกำหนดขั้นต่ำที่ฮาร์ดแวร์ต้องรองรับในการรัน Engine นี้"
+          },
+          {
+            "metric": "Context Window (DeepSeek-V4.1-Flash)",
+            "value": "1M",
+            "context": "ขนาด Context สูงสุดที่รองรับโดยโมเดลนี้"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "NVIDIA Blackwell GPU, CUDA 13, CMake 3.24+, GCC 13+"
+          ],
+          "try_it_steps": [
+            "รัน git clone และ build ด้วย cmake เพื่อเตรียม Binary",
+            "สร้างไฟล์ basalt_config.json โดยระบุพารามิเตอร์การใช้ GPU และ Memory ตาม RAM ในเครื่อง",
+            "รันด้วยคำสั่ง `bin/basalt serve --config basalt_config.json` เพื่อเปิด HTTP API สำหรับทดสอบ"
+          ],
+          "next_to_learn": [
+            "การเขียน CUDA Kernel เบื้องต้น เพื่อเข้าใจว่า Engine ทำงานกับ GPU อย่างไร",
+            "การทำ Quantization ของโมเดล LLM เพื่อให้เข้าใจว่าไฟล์ .basalt ถูกสร้างมาอย่างไร"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังทำโปรเจกต์รัน LLM บนฮาร์ดแวร์ NVIDIA รุ่นใหม่ (Blackwell/GB10) ต้องรู้จัก repo นี้ครับ: 'Basalt'\n\nBasalt ไม่ใช่แค่ UI แต่เป็น Local Inference Engine ที่เขียนด้วย C++ เพื่อรีดประสิทธิภาพการทำงานของโมเดลระดับ SOTA อย่าง Qwen3.8-Flash-Next และ DeepSeek-V4.1-Flash โดยเฉพาะ\n\nทำไมมันถึงน่าสนใจสำหรับสาย Engineering:\n- จัดการ memory แบบ Tiered: ถ้าโมเดลใหญ่เกิน VRAM มันจะเกลี่ยข้อมูลไปที่ System RAM ให้อัตโนมัติ (แก้คอขวดเรื่อง VRAM)\n- รองรับมาตรฐาน API: คุยผ่าน OpenAI/Anthropic format ได้ทันที\n- Native Hardware Acceleration: ใช้ความแรงของ Blackwell ได้เต็มสูบ\n\nข้อควรระวัง: นี่ไม่ใช่ของสำหรับคอมพิวเตอร์ทั่วไป ตัว Engine ต้องการสถาปัตยกรรมระดับ NVIDIA Compute Capability 12.0+ เท่านั้น และถ้าใช้ Linux ต้องเช็ค Glibc version ให้ดีครับ\n\nใครที่มี Workstation/Server แรงๆ แล้วอยากลองรันโมเดลใหญ่ๆ แบบไม่ต้องง้อคลาวด์ แนะนำให้ไปส่องโค้ดเบสใน repo นี้เลยครับ เขียนดีและตรงไปตรงมามาก\n\n#AI #LLM #Cplusplus #DeepLearning #NVIDIA #Engineering"
+    },
+    {
+      "id": "1304957651",
+      "name": "icm-architect",
+      "owner": "RinDig",
+      "url": "https://github.com/RinDig/icm-architect",
+      "stars": 7419,
+      "stars_today": 2723,
+      "language": "Python",
+      "topics": [],
+      "license": "MIT",
+      "open_issues": 17,
+      "one_liner": "เครื่องมือจัดระเบียบไฟล์โปรเจกต์ให้เป็น 'ICM Workspace' เพื่อให้ AI Agent ทำงานข้ามบริบทและเข้าใจโครงสร้างโปรเจกต์ได้แม่นยำขึ้นโดยไม่ต้องพึ่ง Orchestration code",
+      "problem_solved": "นักพัฒนาส่วนใหญ่มักเก็บไฟล์กระจัดกระจายทำให้ Agent งงกับบริบทของโปรเจกต์, โค้ดที่กระจัดกระจายทำให้ Agent สับสนว่าไฟล์ไหนคือสัญญาหรือผลลัพธ์, และ ICM เข้ามาแก้ด้วยการบังคับใช้โครงสร้างโฟลเดอร์ที่เป็นมาตรฐานเพื่อให้ Agent เข้าใจสถานะของระบบได้โดยตรงจาก Hierarchy",
+      "alternative_comparison": "ต่างจากโปรเจกต์อย่าง AutoGPT หรือ LangGraph ที่พึ่งพาโค้ดในการกำกับ Agent, ICM Architect ใช้โครงสร้างระบบไฟล์ (File-system structure) เป็นสถาปัตยกรรมแทน ทำให้ย้ายข้าม Agent ได้ง่ายและไม่ติด Vendor Lock-in",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้มีแนวคิดที่แข็งแรงและมีการถกเถียงใน Issues เรื่องการตรวจสอบความถูกต้องของไฟล์ แต่โค้ดและกระบวนการยังอยู่ในช่วงเริ่มต้นของการวางมาตรฐานโครงสร้างที่เข้มงวด",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้สำหรับจัดระเบียบโปรเจกต์เก่าที่ซับซ้อนให้กลายเป็น Workspace ที่ Agent สามารถเข้ามาทำความเข้าใจและบำรุงรักษาได้ทันทีโดยไม่ต้องใช้เวลา Setup นาน",
+        "stack_synergy": "ใช้ร่วมกับ LLM ที่รองรับ Context Window ใหญ่ๆ เช่น Claude 3.5 Sonnet หรือ Gemini 1.5 Pro ที่สามารถอ่านโครงสร้าง Directory ทั้งหมดแล้วสรุปผลผ่าน `AGENTS.md` ได้"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ลดภาระของ Agent ในการไล่หาความสัมพันธ์ของไฟล์เพราะใช้ระบบโฟลเดอร์บอกความหมายโดยตรง",
+          "มีความเป็น Platform Agnostic สูงมาก ใช้กับเครื่องมือตัวไหนก็ได้ที่อ่านไฟล์ Markdown ได้"
+        ],
+        "gotchas_and_traps": [
+          "ความเสี่ยงเรื่องไฟล์ทับกันถ้าไม่ระวังเรื่อง case-insensitive destination (ตามที่ระบุใน Issues)",
+          "ต้องมีการเรียนรู้ Syntax ของ 'ICM primitives' (Sequence, Shelf, Catalog) ซึ่งอาจเป็น Overhead สำหรับโปรเจกต์ขนาดเล็ก"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "gemini skills install https://github.com/RinDig/icm-architect",
+      "updated_at": "2026-12-07T02:40:59.556Z",
+      "first_seen_at": "2026-12-07T02:40:59.556Z",
+      "deep_dive_paragraphs": [
+        "ICM Architect เกิดขึ้นจากคอขวดที่ว่า Agent ในปัจจุบันมักจะหลงทางในโปรเจกต์ที่มีความซับซ้อนสูง เพราะขาดโครงสร้างพื้นฐานที่บอกว่าไฟล์ไหนมีความสัมพันธ์กันยังไง การต้องเขียน Prompt กำกับหรือสร้าง Orchestration layer ให้ Agent ทุกครั้งเป็นสิ่งที่กินแรงมาก โปรเจกต์นี้จึงเปลี่ยนวิธีคิดจากการใช้ Code นำทาง มาเป็นการใช้ 'โครงสร้างของโฟลเดอร์' เป็นสถาปัตยกรรมหลักแทน",
+        "กลไกการทำงานของมันคือการเปลี่ยน Repo ให้เป็น Workspace ที่มีเลขลำดับกำกับโฟลเดอร์ (Sequence) เพื่อระบุลำดับงาน, มีโฟลเดอร์รวมไฟล์รูปแบบเดียวกัน (Shelf), และมีไฟล์ Catalog ที่บอกความเชื่อมโยง โดยทุกอย่างจะมาจบที่การตรวจสอบ (Check) ในทุก Step เพื่อไม่ให้ความผิดพลาดขยายตัว โค้ดในส่วนของ `scripts/` จะช่วยทำหน้าที่ตรวจสอบ Link และสร้างแผนผังการทำงานของ Workspace ให้อัตโนมัติ",
+        "ในแง่ของวิศวกรรม ถือว่าเป็นโปรเจกต์ที่น่าศึกษาในแง่ของ 'System Design' มากกว่าที่จะมองหา Library มาติดตั้ง การเอาไปใช้จริงเหมาะสำหรับคนที่ทำงานกับ Agent เป็นหลักและต้องการความเป็นระเบียบระดับโครงสร้าง ข้อควรระวังคือมันเป็นแนวคิดที่ค่อนข้าง 'Opinionated' สูง หากทีมไม่ยอมรับวิธีการจัดโฟลเดอร์แบบนี้ การเอามาใช้จะกลายเป็นภาระมากกว่าความสะดวก"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยนโฟลเดอร์โปรเจกต์ให้เป็นโครงสร้างที่ Agent อ่านแล้วเข้าใจสถานะระบบได้ทันทีตามหลักการ Interpretable Context Methodology",
+          "prerequisite_level": "เข้าใจการใช้ CLI พื้นฐานและการอ่านโครงสร้าง Directory ของ Linux/macOS",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจวิธีออกแบบโครงสร้างสำหรับ Agent-driven development",
+          "context_lineage": "ต่อยอดจากงานวิจัย ICM ของ Van Clief & McDermott (อ้างอิงจาก arXiv 2603.16021)"
+        },
+        "glossary": [
+          {
+            "term": "ICM (Interpretable Context Methodology)",
+            "meaning": "หลักการจัดระเบียบข้อมูลให้คนและ AI อ่านแล้วเข้าใจลำดับความสำคัญและบริบทได้ทันที",
+            "analogy": "เหมือนการเก็บเอกสารในตู้ที่จัดหมวดหมู่และลำดับมาอย่างดีจนคนใหม่เดินมาก็รู้ว่าหยิบใบไหนก่อน"
+          },
+          {
+            "term": "Walk Test",
+            "meaning": "การทดสอบว่า Agent ที่ไม่มีความจำระยะยาวสามารถทำงานได้สำเร็จหรือไม่โดยดูจากโครงสร้างไฟล์อย่างเดียว",
+            "analogy": "เหมือนการโยนคนไปกลางป่าพร้อมแผนที่แล้วดูว่าจะเดินกลับบ้านถูกไหม"
+          },
+          {
+            "term": "Shelf",
+            "meaning": "กลุ่มโฟลเดอร์หรือไฟล์ที่มีโครงสร้างเหมือนกันเพื่อจัดระเบียบข้อมูลชนิดเดียวกัน",
+            "analogy": "เหมือนชั้นวางหนังสือในห้องสมุดที่แยกหมวดหมู่ตามประเภท"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Classification",
+            "detail": "Agent ทำการสำรวจโฟลเดอร์ที่มีอยู่และจัดกลุ่มไฟล์เป็น Catalog, Contract, Factory, หรือ Product ตามเนื้อหาของไฟล์นั้นๆ"
+          },
+          {
+            "step": "Migration Mapping",
+            "detail": "เสนอแผนผังการย้ายไฟล์ไปสู่โครงสร้างใหม่แบบ ICM เพื่อให้ได้ตามเงื่อนไขของ primitives"
+          },
+          {
+            "step": "Walk Test Validation",
+            "detail": "การตรวจสอบขั้นสุดท้ายด้วย Agent ที่ไม่มี memory เพื่อยืนยันว่าการจัดโครงสร้างใหม่ทำให้มันเข้าใจลำดับงานได้ถูกต้อง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวน Repo ที่ใช้ทดสอบใน field report",
+            "value": "15 repos",
+            "context": "เป็นผลทดสอบการรัน restructure ในสภาพแวดล้อมการทำงานจริง"
+          },
+          {
+            "metric": "การเปลี่ยนแปลงในโปรเจกต์",
+            "value": "6 changed lines, +0 net",
+            "context": "จำนวนการแก้ไขโค้ดจากการ Reconcile กฎใน SKILL.md กับ Templates"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.x",
+            "เครื่องมือ Agent ที่รองรับการอ่านไฟล์ในเครื่อง เช่น Claude Code หรือ Gemini CLI"
+          ],
+          "try_it_steps": [
+            "Clone โปรเจกต์ลงในเครื่องและวางไว้ในโฟลเดอร์ที่เป็นมาตรฐานของ Agent",
+            "ลองรันคำสั่งโครงสร้างไฟล์ในโปรเจกต์ขนาดเล็กที่มีอยู่ด้วยโหมด 'Restructure' เพื่อดูวิธีที่มัน classify ไฟล์",
+            "ตรวจสอบ `AGENTS.md` ที่เครื่องมือสร้างขึ้นว่ามันสามารถอธิบายสิ่งที่เกิดขึ้นในโฟลเดอร์ได้จริงไหม"
+          ],
+          "next_to_learn": [
+            "arXiv 2603.16021 เพื่อทำความเข้าใจเบื้องหลังของ ICM",
+            "หลักการ Agent-centric file systems เพื่อต่อยอดความเข้าใจเรื่องการทำงานร่วมกับ LLM"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครใช้ Agent ทำงานบ่อยๆ แล้วเจอปัญหา 'Agent หลงทาง' หรือ 'หา context ไม่เจอ' ในโปรเจกต์บ้าง? วันนี้ขอแนะนำ icm-architect ครับ\n\nเครื่องมือนี้ไม่ใช่แค่โครงสร้างโฟลเดอร์ธรรมดา แต่มันคือโปรโตคอลการจัดโครงสร้างไฟล์เพื่อให้ AI Agent ทำงานข้ามบริบทได้แม่นยำขึ้น โดยใช้หลักการที่เรียกว่า 'Interpretable Context Methodology' (ICM)\n\nจุดที่น่าสนใจ:\n- ไม่ต้องพึ่ง Orchestration code: ใช้โครงสร้างไฟล์เป็นสถาปัตยกรรม (เลขลำดับโฟลเดอร์คือ Sequence)\n- Platform Agnostic: ใช้กับ Claude Code, Gemini CLI, หรือแม้แต่ Copilot ได้หมด\n- เน้นความโปร่งใส: มี Walk Test เพื่อเช็กว่า AI ที่ไม่มี Memory ก็ยังทำงานได้ถ้ามีระบบนี้\n\nโปรเจกต์นี้ไม่ได้แก้แค่เรื่องความสะอาด แต่แก้เรื่อง 'ความเข้าใจบริบท' ของ AI ที่กำลังโตมากในตอนนี้ ใครกำลังทำสาย Agentic Workflow ต้องลองเข้าไปอ่านดูครับ โดยเฉพาะในส่วน SKILL.md ที่เขาแจกแจงไว้ละเอียดมาก\n\n#AI #AgenticWorkflow #Python #DevOps #SoftwareEngineering"
+    },
+    {
+      "id": "725205304",
+      "name": "unsloth",
+      "owner": "unslothai",
+      "url": "https://github.com/unslothai/unsloth",
+      "stars": 81702,
+      "stars_today": 476,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama",
+        "llm",
+        "llms",
+        "openai",
+        "python",
+        "qwen",
+        "reinforcement-learning",
+        "self-hosted",
+        "stable-diffusion",
+        "text-to-speech",
+        "tts",
+        "ui",
+        "unsloth"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 805,
+      "one_liner": "Unsloth คือแพลตฟอร์มแบบครบวงจรสำหรับนักพัฒนาในการรัน, ฝึกฝน (Fine-tuning) และเชื่อมต่อ LLMs เข้ากับ Agent ภายในเครื่องด้วยประสิทธิภาพที่สูงขึ้น",
+      "problem_solved": "ปัญหาหลักของนักพัฒนาคือการรัน LLM ขนาดใหญ่ต้องใช้ VRAM มหาศาลและเครื่องมือที่กระจัดกระจายในการทำ Fine-tuning หรือเชื่อมต่อ Agent ทำให้ยากต่อการทดลอง Unsloth แก้ไขด้วยการปรับจูนอัลกอริทึมให้ประหยัด VRAM มากขึ้นสูงสุด 70% และทำลายกำแพงการตั้งค่าซับซ้อนด้วย Desktop App ที่จัดการทุกอย่างให้จบในตัว",
+      "alternative_comparison": "ต่างจาก Ollama ตรงที่ Unsloth เน้นหนักที่การทำ Fine-tuning ประสิทธิภาพสูงร่วมกับการรัน Agent และต่างจาก Hugging Face CLI ตรงที่มี UI สำเร็จรูปและเน้นการทำ Localized Sandboxing สำหรับ Agent ให้ปลอดภัยกว่าเดิม",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "ได้รับความนิยมสูงมากในชุมชน Open Source พร้อมรองรับการใช้งานผ่านไฟล์ติดตั้งมาตรฐานสำหรับทุก OS และมี Issue tracker ที่มีการแก้ไขปัญหาเชิงลึกอย่างต่อเนื่อง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็น Local AI Agent Platform เพื่อสร้างระบบ Automation ภายในองค์กรที่ต้องการความเป็นส่วนตัวของข้อมูลสูง (Data Privacy) โดยรันโมเดลหลังบ้านผ่านเครื่องของลูกค้าเอง",
+        "stack_synergy": "ใช้งานคู่กับ Python, PyTorch และ Hugging Face Ecosystem ได้เป็นอย่างดี โดยเฉพาะการทำ Data Recipes เพื่อทำ Fine-tuning บนชุดข้อมูลเฉพาะทาง"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ประสิทธิภาพสูง: ฝึกฝนโมเดลเร็วขึ้น 2 เท่าและใช้ VRAM น้อยลง 70% โดยไม่เสียความแม่นยำ",
+          "ครบจบในที่เดียว: ตั้งแต่การรันโมเดล, Fine-tuning ไปจนถึงการทำ RAG และเชื่อมต่อกับ Tool ต่างๆ ผ่าน Desktop App"
+        ],
+        "gotchas_and_traps": [
+          "การตั้งค่า Sandbox สำหรับ Agent ยังอยู่ในช่วงพัฒนา (ยังมีการปรับปรุงเรื่อง Taint gate อยู่บ่อยครั้ง)",
+          "แม้จะมี Desktop App ช่วย แต่อาจต้องมีความเข้าใจเรื่อง GPU Memory Management พื้นฐานหากต้องการ Fine-tune โมเดลขนาดใหญ่มาก"
+        ],
+        "hype_vs_reality": 8
+      },
+      "quick_start": "curl -fsSL https://unsloth.ai/install.sh | sh",
+      "updated_at": "2026-12-07T02:40:59.557Z",
+      "first_seen_at": "2026-12-06T02:26:55.862Z",
+      "deep_dive_paragraphs": [
+        "Unsloth เกิดมาเพื่อทลายกำแพงของนักพัฒนาที่ต้องการใช้ LLM ในเครื่องตัวเองแต่ติดปัญหาเรื่องสเปก Hardware และความซับซ้อนในการ Setup หลายคนมักจะยอมแพ้ไปใช้ API ราคาแพงบน Cloud เพราะการ Fine-tuning โมเดลให้ได้ประสิทธิภาพนั้นยาก แต่ Unsloth เข้ามาแก้ Pain point นี้โดยการปรับจูน Kernel ระดับลึกเพื่อลด Overhead ของการคำนวณ",
+        "ภายใต้เครื่องยนต์ของ Unsloth มีการออกแบบโครงสร้างไฟล์ที่แยกส่วนชัดเจนระหว่างตัวรัน (Studio) และ Library หลักสำหรับการเทรน กลไกสำคัญคือการทำ Optimize Memory ผ่านการลดการสำรองข้อมูลชั่วคราวระหว่าง Forward/Backward pass ในเลเยอร์ของ Transformer ทำให้ประหยัดทรัพยากรได้มหาศาล และยังมีการเพิ่มกลไก Security 'Taint gate' ในส่วนของ Python tool sandbox เพื่อให้การรัน Agent สั่งงานผ่าน CLI หรือ UI มีความปลอดภัยมากขึ้น",
+        "สำหรับ Developer ที่ต้องการศึกษาโค้ด โปรเจกต์นี้คุ้มค่ามาก เพราะเป็นตัวอย่างการทำ 'Performance-oriented Engineering' ที่เห็นได้ชัดจากการใช้ Python ร่วมกับ C++ optimizations ถ้าคุณต้องการสร้างแอปฯ ที่รัน LLM บนเครื่องลูกค้าหรือทำ Fine-tuning เอง Unsloth คือจุดเริ่มต้นที่ดีที่สุด แต่ควรระวังเรื่องการอัปเดตเวอร์ชันที่รวดเร็วมากจนบางครั้งอาจเกิด Dependency Conflict ในสภาพแวดล้อมที่ซับซ้อน"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือที่ทำให้การรันและเทรน LLM บน GPU ทั่วไปทำได้เร็วและกินทรัพยากรน้อยลงอย่างเห็นได้ชัด",
+          "prerequisite_level": "เข้าใจ Python เบื้องต้น และมีความรู้เรื่องการทำงานของโมเดลกลุ่ม Transformer/LLM",
+          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะส่วนของ Engine และการจัดการ Tool calling ของ Agent",
+          "context_lineage": "ต่อยอดจากแนวคิดการทำ Quantization และ Memory-efficient Training ในสายงานวิจัย LLM"
+        },
+        "glossary": [
+          {
+            "term": "VRAM",
+            "meaning": "หน่วยความจำที่อยู่บนการ์ดจอ สำหรับใช้เก็บ Weight ของโมเดลขณะทำงาน",
+            "analogy": "เปรียบเหมือนพื้นที่โต๊ะทำงาน ยิ่งมีพื้นที่กว้าง ยิ่งวางหนังสือเล่มใหญ่ๆ (โมเดล) ได้หลายเล่มพร้อมกัน"
+          },
+          {
+            "term": "Fine-tuning",
+            "meaning": "การนำโมเดลที่ฝึกมาแล้วมาเทรนต่อด้วยชุดข้อมูลเฉพาะทางเพื่อให้ทำงานเฉพาะอย่างได้ดีขึ้น",
+            "analogy": "เปรียบเหมือนการส่งเด็กที่เรียนจบพื้นฐานมาแล้ว ไปติวเข้มวิชาเฉพาะทางเพิ่มเติม"
+          },
+          {
+            "term": "GGUF",
+            "meaning": "รูปแบบไฟล์ของโมเดลที่ปรับจูนมาเพื่อรันบน Hardware ทั่วไปได้ดีและรวดเร็ว",
+            "analogy": "เปรียบเหมือนไฟล์บีบอัดที่ออกแบบมาให้เปิดดูได้ในทุกอุปกรณ์โดยไม่เสียรายละเอียด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Model Loading & Optimization",
+            "detail": "โหลดโมเดลผ่าน Library ของ Unsloth ที่ทำหน้าที่ Optimize Memory ตั้งแต่ขั้นตอน Load เข้าสู่ VRAM"
+          },
+          {
+            "step": "Compute Engine Execution",
+            "detail": "รันการคำนวณผ่าน Kernel ที่เขียนมาเฉพาะเพื่อลดขั้นตอนที่ไม่จำเป็นในขั้นตอน Forward/Backward pass"
+          },
+          {
+            "step": "Agent Sandbox & Tool Call",
+            "detail": "เมื่อ Agent ต้องการสั่งงานผ่าน Tool ระบบจะผ่าน 'Taint gate' เพื่อตรวจสอบความปลอดภัยของ Code ก่อนรันจริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ประสิทธิภาพการฝึกฝนโมเดล",
+            "value": "2× เร็วขึ้น และใช้ VRAM น้อยลง 70%",
+            "context": "เทียบกับการฝึกฝนมาตรฐาน (Baseline) ในขณะที่รักษาความแม่นยำเอาไว้ได้"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.10+",
+            "NVIDIA GPU (แนะนำให้มี VRAM 8GB ขึ้นไปสำหรับการเทรนเบื้องต้น)"
+          ],
+          "try_it_steps": [
+            "ติดตั้งผ่าน Homebrew หรือคำสั่งติดตั้งที่ให้ไว้เพื่อทดลองใช้ Unsloth Desktop",
+            "ลองเปิดโปรแกรมและเลือกโหลดโมเดลที่แนะนำจาก UI เช่น Qwen4 เพื่อทดสอบ Inference เบื้องต้น",
+            "ลองใช้คำสั่ง CLI ผ่านเทอร์มินัลเพื่อเชื่อมต่อ Agent เช่น `unsloth start claude` ตามที่คู่มือแนะนำ"
+          ],
+          "next_to_learn": [
+            "การศึกษาโครงสร้างของ `lint_exec_literals.py` เพื่อทำความเข้าใจการทำ Sandboxing ของ Python Code",
+            "ศึกษาเรื่อง Memory Mapping สำหรับการโหลด GGUF ใน `unsloth/` เพื่อเข้าใจการจัดการไฟล์โมเดลขนาดใหญ่"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังทำโปรเจกต์ AI แล้วเจอปัญหา 'เครื่องค้าง', 'VRAM ไม่พอ' หรือ 'เทรนโมเดลไม่ไปไหน' ต้องมาดู Unsloth ครับ! 🚀\n\nโปรเจกต์นี้คือพระเอกใหม่ในสาย Local AI ที่รวมทั้งที่รัน, ที่เทรน (Fine-tuning) และที่คุม Agent ไว้ในตัวเดียวแบบจบๆ\n\nจุดเด่นที่น่าสนใจ:\n✅ เทรนโมเดลเร็วขึ้น 2 เท่า แต่ใช้ VRAM ลดลงไปถึง 70%!\n✅ รองรับทุกค่าย GPU ทั้ง NVIDIA, AMD, Intel หรือจะรันบน Mac ก็ได้\n✅ มี Desktop App ที่ช่วยให้การเชื่อมต่อกับ Agent ต่างๆ อย่าง Claude Code หรือ Codex ทำได้ผ่านคำสั่งเดียว\n✅ มีระบบ Sandboxing ที่ปลอดภัยให้ตัว AI รันโค้ดในเครื่องได้อย่างมั่นใจ\n\nใครเป็นสาย Python แล้วอยากลองเล่น LLM แบบ Private ในเครื่อง ไม่ต้องง้อ Cloud API ราคาแพง ตัวนี้คือเครื่องมือที่ต้องมีติดเครื่องไว้เลยครับ\n\nไปลองเล่นกันได้ที่: https://github.com/unslothai/unsloth\n\n#Unsloth #LocalAI #LLM #FineTuning #DeveloperLife #OpenSource"
+    },
+    {
+      "id": "1382782510",
+      "name": "Editkin",
+      "owner": "Hao0321",
+      "url": "https://github.com/Hao0321/Editkin",
+      "stars": 1247,
+      "stars_today": 269,
+      "language": "TypeScript",
+      "topics": [
+        "ai-video-editing",
+        "local-first",
+        "open-source",
+        "tauri",
+        "typescript",
+        "video-editor"
+      ],
+      "license": "GPL-3.0",
+      "open_issues": 61,
+      "one_liner": "Editkin คือ Local-first Video Editor ที่เน้นการทำงานร่วมกับ AI Agents ผ่านระบบ EditGraph และโครงสร้างคำสั่งแบบ MCP",
+      "problem_solved": "นักพัฒนาส่วนใหญ่ไม่สามารถใช้ AI มาแก้ไข Timeline ของวิดีโอได้โดยตรงเพราะขาดมาตรฐานกลาง Editkin จึงเข้ามาแก้ปัญหานี้ด้วยการสร้าง Schema มาตรฐาน (EditGraph) ที่ให้ Agent อ่านและสั่งการได้แม่นยำ ต่างจากเครื่องมือทั่วไปที่ทำได้แค่สั่งให้ AI เจนวิดีโอให้ใหม่ทั้งคลิป",
+      "alternative_comparison": "ต่างจาก Adobe Premiere หรือ DaVinci Resolve ที่เป็นระบบปิดและต้องทำผ่าน GUI เท่านั้น Editkin เน้นความเป็น Open-source, Local-first และมี API/Agent-first workflow สำหรับสาย Dev ที่ต้องการทำ Video Automation แบบโปรแกรมได้จริง",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ปัจจุบันโปรเจกต์หยุดการอัปเดต Source code ตั้งแต่เวอร์ชัน 0.15.0-preview และเปลี่ยนสถานะเป็น Free proprietary software ในรุ่นถัดไป รวมถึงมี Open Issues ถึง 61 รายการที่ยังค้างอยู่",
+      "ai_opportunity": {
+        "monetization_idea": "สร้าง Workflow อัตโนมัติสำหรับ Content Creator เช่น ทำระบบตัดต่อคลิปสั้นจาก Streaming ยาวๆ โดยใช้ Agent คัดเลือกไฮไลท์ตาม Script ที่เรากำหนดไว้ล่วงหน้าผ่าน EditGraph",
+        "stack_synergy": "ใช้งานคู่กับ Claude Code หรือ MCP-compatible agents เพื่อสั่งการผ่านคำสั่งภาษาธรรมชาติให้ AI เข้ามาจัดการ Timeline ของ Editkin ได้โดยตรงโดยไม่ต้องสลับหน้าจอไปมา"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการทำงานแบบ Local-first ปลอดภัยต่อข้อมูลวิดีโอส่วนตัว",
+          "มีสถาปัตยกรรม EditGraph ที่ชัดเจน เหมาะสำหรับการทำ Automation pipeline"
+        ],
+        "gotchas_and_traps": [
+          "Source code หยุดพัฒนาแล้ว ต้องระวังเรื่องการหา Support หรือ Patch อัปเดตในอนาคต",
+          "การทำ Desktop build ต้องพึ่งพาทักษะ Rust และ Native media runtimes ที่ซับซ้อนสำหรับมือใหม่"
+        ],
+        "hype_vs_reality": 6
+      },
+      "quick_start": "npm ci && npm run build && npm run dev",
+      "updated_at": "2026-12-07T02:41:11.997Z",
+      "first_seen_at": "2026-12-07T02:41:11.997Z",
+      "deep_dive_paragraphs": [
+        "ในโลกของการตัดต่อวิดีโอ คอขวดที่ใหญ่ที่สุดไม่ใช่พลังของ AI ที่จะเจนวิดีโอ แต่คือการที่ AI ไม่สามารถ 'แก้ไข' หรือ 'ปรับแต่ง' Timeline ที่ซับซ้อนได้อย่างแม่นยำ Editkin พยายามทะลายกำแพงนี้โดยการนำเสนอแนวคิด EditGraph ซึ่งเป็นโครงสร้างข้อมูลที่ใช้สื่อสารกับ AI Agent ให้เข้าใจถึงวัตถุ, ช่วงเวลา และการเคลื่อนไหวในวิดีโอ แทนที่จะแค่โยนไฟล์ไปให้ LLM แล้วหวังว่ามันจะตัดต่อให้เอง",
+        "ภายใต้ฝากระโปรง Editkin ใช้สถาปัตยกรรมที่ผสมผสานระหว่าง Electron สำหรับ UI และ Rust-based media engine เพื่อรีดประสิทธิภาพในการจัดการ Timeline ภายในโปรเจกต์จะแยกส่วนระหว่างตัว Editor (Editkin) และตัวกฎการตัดต่อ (Video Autopilot Kit) ออกจากกัน วิธีนี้ทำให้ตัว Engine มีความเป็นกลาง และให้ Agent เป็นคนตัดสินใจเชิงสร้างสรรค์ (Creative decisions) ผ่านคำสั่ง MCP (Model Context Protocol)",
+        "ข้อสรุปแบบตรงไปตรงมาสำหรับสาย Dev คือ Editkin เป็นโปรเจกต์ที่น่าศึกษาในแง่ของ 'Architecture ของ Local Video Engine' มากกว่าจะเป็น Tool สำหรับตัดต่อจริงจังในระดับ Production เนื่องจากตัว Source code หลักหยุดพัฒนาแล้ว การจะนำมาใช้งานจริงในระดับธุรกิจมีความเสี่ยงสูง แต่ถ้าคุณกำลังสนใจการทำ Workflow Automation สำหรับวิดีโอ โค้ดชุดนี้คือตำราเรียนชั้นดีว่าเขาเชื่อมต่อ LLM เข้ากับ Timeline-based application อย่างไร"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยน Timeline การตัดต่อให้เป็น Data Structure ที่ AI สามารถอ่านและเขียนโปรแกรมสั่งการได้",
+          "prerequisite_level": "เข้าใจ TypeScript พื้นฐาน และควรคุ้นเคยกับแนวคิดของ MCP (Model Context Protocol) หรือ Agentic workflow",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture แต่ไม่แนะนำสำหรับงาน Production ที่ต้องการความเสถียรในระยะยาว",
+          "context_lineage": "ต่อยอดจากแนวคิด Local-first application และการประยุกต์ใช้ AI Agent ในงานด้าน Creative Tools"
+        },
+        "glossary": [
+          {
+            "term": "EditGraph",
+            "meaning": "รูปแบบข้อมูลโครงสร้างของ Editkin ที่ระบุว่าคลิปไหนอยู่ตำแหน่งใดและมีเอฟเฟกต์อะไรบ้าง",
+            "analogy": "เปรียบเสมือนไฟล์ .prproj ของ Premiere ที่ AI สามารถอ่านและแก้ไขโค้ดได้โดยตรง"
+          },
+          {
+            "term": "MCP (Model Context Protocol)",
+            "meaning": "มาตรฐานที่อนุญาตให้ AI Agent เชื่อมต่อกับข้อมูลและเครื่องมือในเครื่องคอมพิวเตอร์เราได้โดยตรง",
+            "analogy": "เหมือนปลั๊กไฟที่ทำให้ AI เข้าถึง 'ฟังก์ชันตัดต่อ' ในเครื่องเราได้โดยไม่ต้องเปิดหน้าจอ UI"
+          },
+          {
+            "term": "Video Autopilot Kit",
+            "meaning": "ชุดคำสั่งและกฎเกณฑ์การตัดต่อที่เขียนไว้เพื่อให้ Agent นำไปใช้ตามแนวทางที่กำหนด",
+            "analogy": "คือตำราหรือคู่มือการตัดต่อที่ส่งต่อให้ 'ผู้ช่วยอัจฉริยะ' อ่านเพื่อให้ทำงานได้ตรงตามใจเรา"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "เชื่อมต่อ MCP",
+            "detail": "ตั้งค่าคอนฟิกให้ Agent อ่านไฟล์ SKILL.md ใน Kit เพื่อทำความเข้าใจวิธีการตัดต่อและคำสั่งที่รองรับ"
+          },
+          {
+            "step": "ตรวจสอบและแก้ไข",
+            "detail": "Agent จะตรวจสอบเนื้อหาต้นฉบับผ่าน MCP แล้วสร้าง EditGraph Plan ตามกฎของ Kit ที่วางไว้"
+          },
+          {
+            "step": "ประมวลผล Timeline",
+            "detail": "Editkin รับค่าจาก Agent มา Binding เข้ากับTimeline จริงและทำการ Rendering/Preview ผลลัพธ์ในเครื่อง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Node.js version",
+            "value": "22.13 หรือใหม่กว่า",
+            "context": "ข้อกำหนดขั้นต่ำสำหรับการ build source code จากต้นฉบับ"
+          },
+          {
+            "metric": "Supported Version",
+            "value": "0.15.0-preview.20261029",
+            "context": "เวอร์ชันล่าสุดที่มีการเปิดเผย Source code สู่สาธารณะ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Node.js 22.13+",
+            "Rust (สำหรับ native desktop build)",
+            "ความรู้พื้นฐานเรื่อง GitHub Actions"
+          ],
+          "try_it_steps": [
+            "Clone repo ลงมาแล้วรัน npm ci เพื่อติดตั้ง dependency ตามมาตรฐาน",
+            "รัน npm run dev เพื่อทดลองเล่น UI เบื้องต้นใน Browser ดูก่อนว่าโครงสร้าง Timeline ของเขาเป็นยังไง",
+            "ลองศึกษาไฟล์ในโฟลเดอร์ plugins เพื่อดูวิธีการเขียนคำสั่ง MCP สั่งงานการตัดต่อ"
+          ],
+          "next_to_learn": [
+            "Model Context Protocol (MCP) เพื่อดูว่าระบบสื่อสารระหว่าง AI กับ Desktop app ทำงานอย่างไร",
+            "FFmpeg command line interface เพราะงานวิดีโอระดับ Low-level ส่วนใหญ่ยังต้องพึ่งพา FFmpeg"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สายตัดต่อสาย Dev ต้องดู! วันนี้จะพาไปรู้จัก Editkin: โปรเจกต์ Open-source ที่ท้าทายวงการตัดต่อวิดีโอด้วยแนวคิด 'Local-first' และ 'AI Agent-first'\n\nทำไมมันถึงน่าสนใจ?\nปกติเราตัดวิดีโอผ่าน GUI ใช่ไหมครับ แต่ Editkin เปลี่ยน Timeline ให้กลายเป็น 'EditGraph' ซึ่งเป็นโครงสร้างข้อมูลที่ AI Agent สามารถเข้ามาเขียนคำสั่งสั่งการตัดต่อได้โดยตรงผ่านมาตรฐาน MCP\n\nจุดเด่น:\n✅ ทำงานแบบ Local-first: ไฟล์อยู่กับเรา ปลอดภัย ไม่ต้องอัปโหลดขึ้น Cloud\n✅ Automation Pipeline: ไม่ต้องลากวางเองทุกช็อต ถ้าเราเขียน Script หรือมี Agent ที่ฉลาดพอ มันจัดการ Timeline ให้เราได้\n✅ โครงสร้างแบบมาตรฐาน: มีการแยกส่วนระหว่าง 'ตัว Editor' กับ 'กฎการตัดต่อ' (Video Autopilot Kit) ทำให้ยืดหยุ่นมาก\n\nข้อควรระวัง:\n⚠️ โปรเจกต์นี้หยุดอัปเดต Source code แล้ว และเปลี่ยนไปเป็นแบบ Proprietary (ปิดซอร์สในรุ่นถัดไป) ใครจะศึกษาต้องรีบดูเวอร์ชัน 0.15.0 ไว้ก่อน!\n⚠️ การจะ Build ตัว Desktop App ต้องอาศัยทักษะ Rust และ Native media runtime พอสมควร ไม่ใช่แค่กด npm run build จบ\n\nใครอยากเรียนรู้เรื่อง Video Automation และสถาปัตยกรรมแบบ Agentic แนะนำให้ไปส่องโค้ดเก็บความรู้ไว้ครับ เป็นบทเรียนที่ดีมาก!\n\n#Editkin #VideoEditing #AI #LocalFirst #Programming #DevLife"
+    },
+    {
+      "id": "1179388779",
+      "name": "sellbird",
+      "owner": "ethanplusai",
+      "url": "https://github.com/ethanplusai/sellbird",
+      "stars": 8784,
+      "stars_today": 242,
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "autonomous-agent",
+        "claude",
+        "claude-code",
+        "codex",
+        "cold-email",
+        "email-verification",
+        "grok",
+        "grok-bot",
+        "harvey",
+        "lead-generation",
+        "outreach",
+        "prospecting",
+        "python",
+        "sales-agent",
+        "sales-automation",
+        "sellbird"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 135,
+      "one_liner": "Sellbird เป็น AI Agent สำหรับทำ Cold Outreach ที่ทำงานอยู่ภายใน IDE ของคุณ เพื่อค้นหา Lead ตรวจสอบอีเมล และร่างข้อความขายแบบอัตโนมัติ",
+      "problem_solved": "การทำ Cold Email ในปัจจุบันกระจัดกระจายอยู่ระหว่างหน้าเว็บ CRM หลายตัวที่ไม่ได้เชื่อมโยงกับ Context ของธุรกิจจริงๆ Sellbird จึงแก้ด้วยการสร้าง Agent ที่นั่งอยู่ใน IDE หรือ Claude Desktop เพื่ออ่านเว็บไซต์บริษัทแล้ววิเคราะห์ความต้องการเชิงลึกได้ทันที ทุกขั้นตอนต้องผ่านการยืนยันจากมนุษย์ก่อนเสมอเพื่อป้องกันการส่งอีเมลมั่วหรือโดนแบน",
+      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Apollo.io ตรงที่ Sellbird เน้นการทำงานแบบ Local-first และมีตัว Agent คอยทำหน้าที่เป็นผู้ช่วยวางแผนการส่งให้ ไม่ใช่แค่แพลตฟอร์ม Database ขนาดใหญ่ เหมาะสำหรับนักพัฒนาที่ต้องการควบคุม Flow งานด้วยตนเองมากกว่าการพึ่งพา SaaS ปิด",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีฟีเจอร์ครบถ้วนและรองรับการใช้งานผ่าน Claude Code แต่อายุของโปรเจกต์และการจัดการ Issues ที่ยังมีความซับซ้อนในการทำ Integration บ่งบอกว่าเป็นซอฟต์แวร์ที่ยังต้องอาศัยการปรับแต่งสูง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้สร้างระบบ Lead Generation ส่วนตัวเพื่อหาลูกค้าให้โปรเจกต์ Side Project หรือ Freelance ของตัวเองโดยใช้ AI วิเคราะห์ความต้องการในตลาดแทนการซื้อรายชื่อ Lead",
+        "stack_synergy": "เข้าคู่กับ Claude Code หรือ IDE ที่รองรับ MCP (Model Context Protocol) เพื่อให้ AI สามารถรันคำสั่ง terminal และอ่านไฟล์คอนฟิกในเครื่องได้โดยตรง"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "การทำงานแบบเน้น Privacy โดยที่ Agent มี Key จำกัดและมีสวิตช์ปิดการเชื่อมต่อได้",
+          "มี Dashboard ที่ออกแบบมาให้ fit กับหน้าต่างด้านข้างของ IDE หรือจอมือถืออย่างลงตัว"
+        ],
+        "gotchas_and_traps": [
+          "การส่ง Cold Email มีความเสี่ยงเรื่อง Domain Reputation สูงหากไม่เชี่ยวชาญการตั้งค่า DNS",
+          "ข้อมูลที่ใช้ในการประมวลผล (เช่น Sitemap) มีความอ่อนไหวสูง หาก Parser ทำงานพลาดอาจได้ข้อมูลที่ไม่ถูกต้อง"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "sellbird connect",
+      "updated_at": "2026-12-07T02:41:22.607Z",
+      "first_seen_at": "2026-12-07T02:41:22.607Z",
+      "deep_dive_paragraphs": [
+        "ในโลกของการทำ Sales Outreach ปัญหาคอขวดไม่ใช่แค่เรื่องของการหาชื่อคน แต่คือ 'Context' ของธุรกิจที่ซับซ้อนเกินกว่า AI ทั่วไปจะเข้าใจ Sellbird เข้ามาแก้ปัญหาตรงนี้ด้วยการให้ Agent เข้าไปอ่านหน้าเว็บจริงๆ ของบริษัทเป้าหมาย เพื่อหาเหตุผลว่าทำไมเขาถึงต้องซื้อสินค้าเรา แทนการยิงอีเมลแบบหว่านแหที่ไร้ความหมาย",
+        "สถาปัตยกรรมของ Sellbird ถูกออกแบบมาให้ทำงานเป็น Pipeline ตั้งแต่การ Discovery, Signals, Enrich, ไปจนถึง Verify โดยทุกอย่างถูกจัดการภายใต้ระบบของ Agent ที่ทำงานร่วมกับ Claude หรือ Codex ภายในโค้ดมีการแบ่ง module ชัดเจนในไดเรกทอรี /sellbird และ /skills ทำให้การขยายฟีเจอร์เพิ่มอย่าง API ภายนอกหรือ Logic การกรองข้อมูลทำได้เป็นสัดส่วน",
+        "สำหรับนักพัฒนา โปรเจกต์นี้คุ้มค่าที่จะอ่านโค้ดเพื่อเรียนรู้เรื่องการเขียน AI Agent ให้ทำงานประสานกับ User interface ของ IDE แต่อย่าเพิ่งคาดหวังว่ามันจะแทนที่พนักงานขายได้ทันทีโดยไม่ต้องตั้งค่า ข้อจำกัดคือการจัดการ Deliverability ของอีเมลและคุณภาพของ Lead ซึ่งต้องใช้ฝีมือของผู้ใช้ในการคัดกรองอยู่ดี"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือช่วยทำ Sales Outreach อัตโนมัติที่รันในเครื่องและควบคุมโดย Agent ใน IDE",
+          "prerequisite_level": "เข้าใจพื้นฐาน Python 3.11+, การจัดการ API Key และพื้นฐานเรื่องการทำ Cold Email",
+          "worth_deep_dive": "คุ้มค่ามากหากต้องการเห็นโครงสร้างการสร้าง Agent ที่ทำงานประสานกับ IDE",
+          "context_lineage": "พัฒนาต่อมาจากโปรเจกต์เดิมชื่อ Harvey มุ่งเน้นการใช้งานในรูปแบบ AI Agent ที่เป็นผู้ช่วยจริงๆ"
+        },
+        "glossary": [
+          {
+            "term": "Cold Outreach",
+            "meaning": "การติดต่อบุคคลที่ยังไม่เคยรู้จักกันมาก่อนเพื่อเสนอขายสินค้า",
+            "analogy": "เปรียบเหมือนการเดินเคาะประตูบ้านคนแปลกหน้าเพื่อแนะนำตัว"
+          },
+          {
+            "term": "Enrich",
+            "meaning": "กระบวนการค้นหาข้อมูลเพิ่มเติมของบุคคลหรือบริษัทจากฐานข้อมูลที่มีอยู่",
+            "analogy": "เหมือนการหาเบอร์โทรศัพท์เพิ่มจากชื่อคนที่เรามีอยู่แล้ว"
+          },
+          {
+            "term": "Sitemap Index",
+            "meaning": "ไฟล์ XML ที่รวม Sitemap ย่อยๆ ของเว็บไซต์ไว้ด้วยกัน",
+            "analogy": "เหมือนสารบัญของสารบัญที่บอกว่าเว็บนี้มีหน้าอะไรบ้าง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Discovery",
+            "detail": "ค้นหาบริษัทจากแหล่งข้อมูล เช่น OpenStreetMap เพื่อหาลูกค้าที่ตรงตามกลุ่มเป้าหมาย"
+          },
+          {
+            "step": "Signals & Enrichment",
+            "detail": "Agent จะอ่านเนื้อหาหน้าเว็บเพื่อหา Buying Signals และค้นหาชื่อผู้ตัดสินใจในบริษัทนั้นๆ"
+          },
+          {
+            "step": "Verification & Execution",
+            "detail": "ตรวจสอบความถูกต้องของอีเมลก่อนส่ง และรอการอนุมัติขั้นสุดท้ายจากมนุษย์ผ่าน UI"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Python Version",
+            "value": "3.11+",
+            "context": "เป็นเวอร์ชันที่รองรับการพัฒนาหลักของโปรเจกต์"
+          },
+          {
+            "metric": "คนต่อบริษัท",
+            "value": "สูงสุด 2 คน",
+            "context": "จำนวนสูงสุดที่ Agent จะค้นหาต่อหนึ่งบริษัทเพื่อป้องกันความซ้ำซ้อน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.11+, ติดตั้ง Claude Code หรือเครื่องมือที่รองรับตาม README"
+          ],
+          "try_it_steps": [
+            "Clone โปรเจกต์ลงเครื่องและอ่านไฟล์ requirements.txt เพื่อเตรียม Environment",
+            "ลองใช้คำสั่ง `sellbird connect` เพื่อเชื่อมต่อ Agent เข้ากับเครื่องมือของคุณ",
+            "ทดลองใช้คำสั่งในแชทเช่น 'What needs me?' เพื่อดูการตอบสนองของ Agent ต่องานที่รอดำเนินการ"
+          ],
+          "next_to_learn": [
+            "Model Context Protocol (MCP) เพื่อเข้าใจวิธีการที่ Agent เชื่อมต่อกับ IDE",
+            "การทำ Email Deliverability เพื่อศึกษาวิธีไม่ให้เมลที่เราส่งไปกลายเป็น Spam"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครเป็น Solo Dev ที่อยากทำ Marketing เองแต่ไม่มีเวลาบ้าง? ลองดู Sellbird (เดิมคือ Harvey) โปรเจกต์ Open Source ที่น่าสนใจมากครับ\n\nSellbird ไม่ใช่แค่ SaaS ทั่วไป แต่มันคือ AI Agent ที่เข้าไป 'สิง' อยู่ใน IDE หรือ Claude Desktop ของเราเลย\n\nจุดเด่นที่น่าสนใจ:\n- ค้นหาบริษัทเป้าหมายและอ่านเว็บไซต์เพื่อวิเคราะห์ความต้องการให้เราเสร็จสรรพ\n- ทำงานแบบ Local-first: ข้อมูลสำคัญอยู่ในเครื่องเราและต้องกดอนุมัติก่อนส่งเสมอ\n- ทำงานร่วมกับ Claude/Codex ได้แบบเนียนๆ สั่งงานผ่านแชทได้ว่า 'วันนี้มีใครที่ต้องติดต่อบ้าง'\n\nเหมาะมากสำหรับ Dev ที่ต้องการ automate งานขายแบบควบคุมได้เอง ไม่ชอบพึ่งพาแพลตฟอร์มปิด\n\n⚠️ ข้อควรระวัง: แม้เครื่องมือจะเทพ แต่การทำ Cold Email ต้องระวังเรื่อง Domain Reputation นะครับ และโปรเจกต์นี้ยังอยู่ในช่วง Experimental ต้องหมั่นตามอัปเดตใน GitHub กันหน่อย\n\nใครลองแล้วเป็นยังไง มาแลกเปลี่ยนกันได้ครับ!\n\n#AI #Python #DeveloperTools #OpenSource #SalesAutomation"
+    },
+    {
+      "id": "1157102282",
+      "name": "OmniRoute",
+      "owner": "cheaper-inference",
+      "url": "https://github.com/cheaper-inference/OmniRoute",
+      "stars": 92645,
+      "stars_today": 221,
+      "language": "TypeScript",
+      "topics": [
+        "a2a",
+        "ai-agents",
+        "ai-gateway",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "cline",
+        "codex",
+        "copilot",
+        "cursor",
+        "deepseek",
+        "free-ai",
+        "gemini",
+        "kimi",
+        "llm-gateway",
+        "mcp",
+        "openai",
+        "openai-proxy",
+        "qwen",
+        "token-saver"
+      ],
+      "license": "MIT",
+      "open_issues": 1144,
+      "one_liner": "OmniRoute คือ AI Gateway ที่รวบรวมฟรีเทียร์ของ AI Providers กว่า 412 รายมาไว้ภายใต้ Endpoint เดียวแบบ OpenAI-compatible พร้อมระบบสลับโมเดลอัตโนมัติเมื่อโควตาเต็ม",
+      "problem_solved": "นักพัฒนาต้องจัดการกับ API Key และ Rate Limit ของผู้ให้บริการ AI จำนวนมหาศาลด้วยตนเองซึ่งเสียเวลาและซับซ้อนมาก, OmniRoute จึงทำหน้าที่เป็นตัวกลางในการกระจาย Request ไปยัง Providers ที่ยังมีโควตาเหลืออยู่โดยอัตโนมัติ, นอกจากนี้ยังมีระบบบีบอัด Prompt (Token-saver) เพื่อยืดอายุโควตาให้ใช้ได้นานขึ้นโดยไม่ต้องจ่ายเงินเพิ่ม",
+      "alternative_comparison": "หากเทียบกับ LiteLLM ซึ่งเน้นความครบถ้วนของ API, OmniRoute โดดเด่นกว่าที่การรวมเอา Catalog ของแหล่งใช้งานฟรี (Free Tiers) มาให้พร้อมใช้งานทันที, เหมาะสำหรับคนที่ต้องการลดต้นทุนการพัฒนา AI Agent แบบสุดทางโดยไม่ยึดติดกับเจ้าใดเจ้าหนึ่ง",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "มีการระบุเวอร์ชันผ่าน npm อย่างชัดเจน, มีการใช้งาน CI/CD pipeline ที่ซับซ้อน (GitHub Actions, Mergify) รวมถึงระบบตรวจสอบ Release-green และ Quality Gates ที่เข้มงวด",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็น Proxy หลังบ้านสำหรับ AI Agent ส่วนตัวเพื่อให้ใช้งานโมเดลระดับ SOTA ได้โดยไม่ติดขัดเรื่องโควตา และลดค่าใช้จ่ายรายเดือนจากการซื้อ API Key หลายเจ้า",
+        "stack_synergy": "เหมาะมากสำหรับโปรเจกต์ที่ใช้ TypeScript/Node.js, คล่องตัวเมื่อใช้งานคู่กับเครื่องมือประเภท AI Coding Agent อย่าง Cline หรือ Cursor เพื่อสลับโมเดลไปมาโดยอัตโนมัติ"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการรวม API หลายเจ้าผ่าน OpenAI-compatible endpoint มาตรฐาน",
+          "มีระบบบริหารจัดการโควตาที่ช่วยประหยัดเงินได้จริงผ่านการสลับ Provider อัตโนมัติ"
+        ],
+        "gotchas_and_traps": [
+          "ต้องสมัครและจัดการ Account ของ Provider เองทั้งหมด (BYOA - Bring Your Own Account)",
+          "จำนวน free tier ของแต่ละเจ้าเปลี่ยนแปลงบ่อยตามนโยบายบริษัท ต้องคอยตรวจสอบสถานะใน dashboard"
+        ],
+        "hype_vs_reality": 8
+      },
+      "quick_start": "npm install -g omniroute && omniroute",
+      "updated_at": "2026-12-07T02:41:34.511Z",
+      "first_seen_at": "2026-12-07T02:41:34.511Z",
+      "deep_dive_paragraphs": [
+        "ในโลกที่ AI Providers ผุดขึ้นเป็นดอกเห็ด ปัญหาใหญ่ของ Solo Developer คือการติด Rate Limit ในช่วงที่กำลังพัฒนาโปรเจกต์ หรือการที่ต้องเขียน Logic ในการ Switch Model เอง OmniRoute เข้ามาแก้คอขวดนี้ด้วยการเป็นเลเยอร์ขั้นกลางที่ทำหน้าที่ 'Load Balancer' ให้กับ AI Models ทำให้คุณโฟกัสกับการเขียน Code ได้โดยไม่ต้องห่วงเรื่อง Quota ที่กำลังจะหมดไป",
+        "สถาปัตยกรรมของ OmniRoute ขับเคลื่อนด้วยระบบ Routing Strategy ที่ซับซ้อน ซึ่งไม่ได้แค่ส่งต่อ Request แต่ยังมีการคำนวณ Token-saver (RTK + Caveman compression) เข้าไปใน Request Pipeline เพื่อลดปริมาณ Token ที่ใช้ไปโดยไม่จำเป็น รวมถึงมีการเข้ารหัส Key ไว้ในเครื่องของผู้ใช้ (Local-first security) ทำให้ข้อมูล Credential ไม่หลุดออกไปสู่ Cloud ของตัว Gateway เอง",
+        "ในเชิงวิศวกรรม โปรเจกต์นี้มีความเป็นมืออาชีพสูงจากการจัดการ Issues และ CI/CD ที่เข้มงวด แม้ว่าจะเป็นโปรเจกต์ Open Source แต่การบำรุงรักษา Catalog ของ 412 Providers เป็นงานหนักที่ต้องติดตามสถานะตลอดเวลา ดังนั้นหากคุณเป็นสายลุยที่ต้องการความประหยัดและประสิทธิภาพ นี่คือเครื่องมือที่คุ้มค่าแก่การศึกษา Source Code เพราะคุณจะได้เห็นวิธีการทำ Proxy Layer และการจัดการ State ของ Token แบบ real-time"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ใช้ API เดียวเรียก AI ได้ทุกเจ้า และสลับ Provider อัตโนมัติเมื่อของฟรีเต็ม",
+          "prerequisite_level": "เข้าใจพื้นฐาน HTTP Request (REST), JSON, และการทำงานของ API Key/Environment Variables",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโครงสร้าง Gateway และแนวทางการทำ Load Balancing สำหรับ AI",
+          "context_lineage": "ต่อยอดจากแนวคิด AI Gateway ยุคใหม่คล้ายกับ LiteLLM แต่เน้นที่การรวบรวมแหล่งใช้งานฟรีและลดต้นทุนเป็นหลัก"
+        },
+        "glossary": [
+          {
+            "term": "AI Gateway",
+            "meaning": "ตัวกลางที่ทำหน้าที่เป็นจุดเชื่อมต่อเดียวสำหรับเรียก API หลายๆ เจ้า",
+            "analogy": "เหมือนกับปลั๊กพ่วงที่แปลงหัวปลั๊กจากทั่วโลกให้เสียบกับคอมพิวเตอร์ตัวเดียวได้"
+          },
+          {
+            "term": "Token-saver",
+            "meaning": "กระบวนการลดปริมาณ Token ที่ส่งไปประมวลผล เพื่อประหยัดโควตาและลดค่าใช้จ่าย",
+            "analogy": "เหมือนการบีบอัดไฟล์ ZIP ก่อนส่งอีเมลเพื่อให้ส่งผ่านได้ไวขึ้นและไม่เกินลิมิต"
+          },
+          {
+            "term": "OpenAI-compatible",
+            "meaning": "การออกแบบ API ให้มีโครงสร้างรับ-ส่งข้อมูลเหมือนกับ OpenAI ทำให้ใช้กับ library เดิมได้เลย",
+            "analogy": "เหมือนหัวชาร์จ USB-C ที่ไม่ว่าคุณจะใช้เครื่องรุ่นไหนก็เสียบได้เหมือนกัน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "รับ Request",
+            "detail": "Application ส่ง Request มาที่ OmniRoute ผ่านมาตรฐาน OpenAI-compatible endpoint"
+          },
+          {
+            "step": "ประมวลผลและบีบอัด",
+            "detail": "ระบบทำการบีบอัดข้อมูล (Token-saver) ตาม Logic ที่ตั้งไว้เพื่อลดการใช้ Token"
+          },
+          {
+            "step": "Routing และ Fallback",
+            "detail": "เลือก Provider ที่มีโควตาเหลืออยู่ หากเจ้าแรกเต็มจะสลับไปเจ้าถัดไปโดยอัตโนมัติ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวน Provider ทั้งหมด",
+            "value": "412",
+            "context": "จำนวนผู้ให้บริการ AI ที่ถูกรวบรวมไว้ใน catalog ของโปรเจกต์"
+          },
+          {
+            "metric": "จำนวน Token ฟรีต่อเดือนโดยประมาณ",
+            "value": "~11.7B",
+            "context": "ผลรวมการคำนวณโควตาจากทุก Catalog Row"
+          },
+          {
+            "metric": "ประสิทธิภาพการประหยัด Token",
+            "value": "15-95% (เฉลี่ย 89%)",
+            "context": "ผลลัพธ์จากการใช้งานเทคโนโลยี RTK + Caveman compression"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Node.js, Docker หรือระบบ macOS/Windows/Linux, และ API Key ของ Provider ที่คุณต้องการใช้งาน"
+          ],
+          "try_it_steps": [
+            "ติดตั้ง OmniRoute ผ่าน npm หรือใช้ Docker เพื่อรัน Instance ในเครื่องตนเอง",
+            "ตั้งค่า Environment Variables หรือใช้ GUI Dashboard เพื่อเพิ่ม API Key ของแต่ละ Provider เข้าไป",
+            "เปลี่ยน Endpoint ในโค้ดหรือเครื่องมือ AI ของคุณ (เช่น Cursor) ให้ชี้มาที่ Localhost ของ OmniRoute แทน"
+          ],
+          "next_to_learn": [
+            "การจัดการ State ของ Quota เพื่อทำความเข้าใจว่าโปรเจกต์นี้เก็บประวัติการใช้ Token อย่างไร",
+            "หลักการ Load Balancing สำหรับ API เพื่อทำความเข้าใจเบื้องหลังการเลือก Route ของโมเดล"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สายประหยัดงบทำ AI ห้ามพลาด! 🚀\n\nใครที่กำลังปวดหัวกับการจ่ายค่า API ยิบย่อย หรือเบื่อการสลับ Model ไปมา OmniRoute คือทางออกครับ นี่คือ AI Gateway ที่รวบรวมฟรีเทียร์ของ AI Providers ไว้กว่า 412 รายภายใต้ Endpoint เดียว!\n\nทำไมต้องลอง?\n✅ รองรับ OpenAI-compatible endpoint: เอาไปต่อกับ Cursor, Cline, หรือ App อื่นได้ทันที\n✅ ระบบสลับโมเดลอัตโนมัติ: ถ้าเจ้าไหนเต็ม ก็สลับไปเจ้าอื่นให้แบบเนียนๆ\n✅ ประหยัด Token: มีระบบบีบอัดข้อมูลที่ช่วยประหยัด Token ได้สูงสุดถึง 95%\n✅ ไม่ต้องกังวลเรื่องติดลิมิต: มี Dashboard ให้เช็คโควตาที่เหลืออยู่ตลอด\n\nโปรเจกต์นี้เป็น Open Source แบบ 100% เหมาะมากสำหรับ Solo Dev ที่อยากลองเล่นโมเดลเทพๆ อย่าง Claude, GPT, หรือ Gemini โดยใช้งบศูนย์บาท!\n\nไปลองดูโค้ดและวิธีติดตั้งได้ที่นี่เลย:\nhttps://github.com/cheaper-inference/OmniRoute\n\n#AI #Developer #OmniRoute #FreeAI #CodingTips #TechCommunity"
+    },
+    {
+      "id": "992424531",
+      "name": "donutbrowser",
+      "owner": "donutbrowser",
+      "url": "https://github.com/donutbrowser/donutbrowser",
+      "stars": 4820,
+      "stars_today": 213,
+      "language": "Rust",
+      "topics": [
+        "anti-detect",
+        "anti-detect-browser",
+        "anti-detection",
+        "browser",
+        "browser-automation",
+        "browser-fingerprint-bypass",
+        "browser-fingerprinting",
+        "browser-management",
+        "chromium",
+        "management",
+        "manager",
+        "orchestration",
+        "orchestrator",
+        "privacy",
+        "profile-management"
+      ],
+      "license": "AGPL-3.0",
+      "open_issues": 28,
+      "one_liner": "Donut Browser คือเบราว์เซอร์ Open Source ที่เน้นความเป็นส่วนตัวและการจัดการหลายโปรไฟล์ (Anti-detect) สำหรับการรันงานอัตโนมัติหลายบัญชีพร้อมกัน",
+      "problem_solved": "ปัญหาคือเว็บไซต์ยุคใหม่มักเก็บ Fingerprint เพื่อแบนบัญชีที่ใช้งานบนเครื่องเดียวกัน ทำให้การทำ Automation หรือจัดการหลายบัญชีทำได้ยาก Donut แก้ด้วยการแยกโปรไฟล์ที่มี Fingerprint, Cookies และ Proxy แยกอิสระจากกันในระดับ Chromium engine โดยตรง ช่วยให้นักพัฒนาสามารถรันหลาย Workload ได้โดยไม่ถูกเว็บไซต์ตรวจจับว่ามาจากอุปกรณ์เดียวกัน",
+      "alternative_comparison": "เทียบกับเบราว์เซอร์ทั่วไปคือเครื่องมือนี้ออกแบบมาเพื่อทำ Fingerprint isolation โดยเฉพาะ ต่างจากเบราว์เซอร์หลักตรงที่เน้นการทำ Orchestration และรองรับการทำ Automation ข้ามบัญชีโดยไม่ต้องใช้ปลั๊กอินเสริม",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังอยู่ในช่วงการพัฒนาที่ค่อนข้างเร็ว (v0.37.1) และยังมี Issue เกี่ยวกับบั๊กในการติดตั้งหรือการเชื่อมต่อเครือข่ายบนบาง Linux Distro ทำให้ยังไม่ใช่โปรเจกต์ที่นิ่งพอสำหรับงานสาย Critical",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็นฐานในการรัน AI Agent หลายตัวให้ทำงานเลียนแบบพฤติกรรมมนุษย์บนเว็บไซต์ต่างๆ เพื่อเก็บข้อมูลหรือทดสอบระบบโดยไม่ให้ถูกบล็อก IP หรือ Fingerprint",
+        "stack_synergy": "Rust สำหรับตัว Core เบราว์เซอร์, Node.js/TypeScript สำหรับตัวจัดการ UI และการเขียนสคริปต์ควบคุมผ่าน Automation"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ใช้ Chromium fork (Wayfern) ที่ปรับจูน Fingerprint ในระดับ Engine ทำให้เนียนกว่าการใช้ Script ปลอมแปลงหน้าเว็บ",
+          "มีระบบการจัดการ Profile ที่ชัดเจน รองรับการตั้ง Proxy รายโปรไฟล์ และใช้งานง่ายสำหรับงาน Automation"
+        ],
+        "gotchas_and_traps": [
+          "มีปัญหาเรื่องความเสถียรบนบางสภาพแวดล้อม เช่น AppImage ที่อาจเกิด Segmentation fault ใน Debian",
+          "กระบวนการอัปเดตและจัดการไฟล์ Data ในเวอร์ชัน Portable อาจมีความซับซ้อนสำหรับมือใหม่"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "brew install --cask donut",
+      "updated_at": "2026-12-07T02:41:46.016Z",
+      "first_seen_at": "2026-12-07T02:41:46.016Z",
+      "deep_dive_paragraphs": [
+        "Donut Browser เกิดขึ้นมาเพื่อตอบโจทย์สาย Automation ที่ต้องการความรวดเร็วและแม่นยำในการแยกตัวตนของแต่ละโปรไฟล์ออกจากกัน ปัญหาที่นักพัฒนาเจอในปัจจุบันคือการทำ Browser Automation ด้วยเบราว์เซอร์ปกติจะเจอกับ Anti-bot ระดับสูงที่ตรวจจับจาก Hardware Fingerprint ทำให้บัญชีถูกแบนโดยง่าย Donut จึงเข้ามาเป็นโซลูชันที่จัดการตั้งแต่ระดับ Network ไปจนถึง Engine ให้แยกกันโดยเด็ดขาด",
+        "ในแง่ของสถาปัตยกรรม Donut ใช้ Rust เป็นหัวใจหลักในการคุม Engine (Chromium fork) ซึ่งให้ความปลอดภัยและ Performance สูง ตัวโปรเจกต์เน้นไปที่การทำ Orchestration โดยจัดการผ่าน Profile-based approach แต่ละโปรไฟล์จะมีพื้นที่การเก็บ Cookies และ Proxy config ของตัวเอง นอกจากนี้ยังมีแนวคิดการใช้ Wayfern เพื่อจัดการ Fingerprint ลึกถึงระดับ Engine ทำให้เว็บไซต์มองเห็นเป็นอุปกรณ์ที่ต่างกันจริงๆ โดยไม่มีการฉีด Script ปลอมแปลงไปบนหน้าเว็บให้เครื่องมือตรวจสอบจับพิรุธได้",
+        "สำหรับการใช้งานจริง ต้องยอมรับว่านี่คือเครื่องมือระดับ Experimental ที่เน้นการนำไปใช้งานเพื่อทดลองหรือโปรเจกต์ส่วนตัวที่ต้องการความเร็วในการทำ Automation เป็นหลัก ใครที่จะเอาไปใช้ในงาน Production ต้องระวังเรื่องความเสถียรและการจัดการ Dependency บน Linux หรือ Windows ที่อาจพบปัญหาเฉพาะตัว (เช่น Issues เรื่อง AppImage หรือการเชื่อมต่อเครือข่าย) โค้ด Rust ของโปรเจกต์นี้ถือเป็นแหล่งเรียนรู้ที่ดีมากหากคุณอยากเข้าใจวิธีควบคุม Browser Engine ในระดับลึก"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เบราว์เซอร์ที่สร้างมาเพื่อแยก Fingerprint ของโปรไฟล์ออกจากกันเพื่อรันหลาย Account ในเวลาเดียวกัน",
+          "prerequisite_level": "เข้าใจคอนเซปต์ Browser Fingerprinting, Proxy, และพื้นฐานการรันโปรเจกต์ด้วย Nix หรือ Rust",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโค้ดสาย Rust และ Browser Orchestration แต่ถ้าจะใช้งานจริงแนะนำให้ทดสอบใน VM ก่อน",
+          "context_lineage": "ต่อยอดมาจาก Chromium fork (Wayfern) พัฒนาขึ้นมาเป็น Anti-detect browser ยุคใหม่"
+        },
+        "glossary": [
+          {
+            "term": "Anti-detect browser",
+            "meaning": "เบราว์เซอร์ที่ถูกปรับแต่งมาเพื่อซ่อนหรือปลอมแปลงข้อมูลอุปกรณ์เพื่อให้เว็บไซต์ตรวจจับไม่ได้ว่าเป็นคนเดียวกัน",
+            "analogy": "เหมือนกับการปลอมตัวเปลี่ยนหน้ากากไปเดินเข้าคาสิโนหลายๆ ครั้งโดยที่ยามจำไม่ได้"
+          },
+          {
+            "term": "Browser Fingerprint",
+            "meaning": "ข้อมูลจำเพาะของเครื่องผู้ใช้ (เช่น ความละเอียดจอ, Font, Hardware info) ที่เว็บเอาไว้ใช้ระบุตัวตน",
+            "analogy": "เหมือนลายนิ้วมือดิจิทัลที่ระบุตัวตนเราได้แม่นยำกว่า IP Address"
+          },
+          {
+            "term": "Orchestrator",
+            "meaning": "ระบบที่ทำหน้าที่จัดการและควบคุมการทำงานของเบราว์เซอร์หลายๆ ตัวพร้อมกัน",
+            "analogy": "เหมือนวาทยกรที่คอยคุมวงออเคสตราให้เล่นไปพร้อมๆ กัน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Profile Separation",
+            "detail": "สร้างโฟลเดอร์แยกสำหรับ Cookies และ Local storage ของแต่ละโปรไฟล์ เพื่อป้องกันการรั่วไหลของข้อมูลระหว่างกัน"
+          },
+          {
+            "step": "Fingerprint Injection",
+            "detail": "ใช้ Chromium fork (Wayfern) เพื่อปรับค่า Fingerprint ในระดับ Engine ทำให้ค่าที่ส่งไปยัง Website ดูสมจริงโดยไม่ต้องรัน Javascript"
+          },
+          {
+            "step": "Proxy Routing",
+            "detail": "กำหนด Proxy รายโปรไฟล์ที่ระดับชั้น Network ของเบราว์เซอร์ เพื่อให้แต่ละโปรไฟล์วิ่งผ่าน IP ที่ต่างกัน"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนดาวบน GitHub",
+            "value": "4820",
+            "context": "จำนวนดาว ณ วันที่อ่านข้อมูล"
+          },
+          {
+            "metric": "เวอร์ชันซอฟต์แวร์",
+            "value": "0.37.1",
+            "context": "เวอร์ชันปัจจุบันที่ระบุใน README"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "macOS / Windows / Linux (x64/ARM64)",
+            "ถ้าใช้ Linux ต้องติดตั้ง libfuse2 หรือพิจารณาเลือกใช้ .deb/.rpm ตามความเหมาะสม"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดไฟล์ติดตั้งเวอร์ชันล่าสุดจาก GitHub Release ตาม OS ที่คุณใช้งาน",
+            "เปิดเบราว์เซอร์และกดสร้าง Profile ใหม่เพื่อตรวจสอบว่า Fingerprint และ Proxy ทำงานแยกกันจริงหรือไม่",
+            "หากเจอปัญหาในการรัน AppImage ให้ตรวจสอบ Log ของระบบและลองใช้การติดตั้งผ่าน .deb หรือ .rpm แทน"
+          ],
+          "next_to_learn": [
+            "การจัดการ Proxy แบบ Dynamic เพื่อทำ Automation ในวงกว้าง",
+            "ศึกษากลไกการปรับแต่ง Chromium Engine ในโปรเจกต์ Wayfern เพื่อเข้าใจวิธีจัดการ Fingerprint ในระดับต่ำ"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังเจอปัญหาเรื่องการทำ Browser Automation แล้วโดนแบนหรือโดนจับ Fingerprint ต้องลองดูโปรเจกต์นี้ครับ Donut Browser เป็น Anti-detect browser ที่น่าจับตามองมาก!\n\nจุดเด่นของตัวนี้คือ:\n- ใช้พื้นฐาน Chromium fork ที่ตั้งค่า Fingerprint ในระดับ Engine เลย ไม่ใช่การยัด Script ปลอมๆ ไปบนเว็บ ซึ่งเนียนกว่ามาก\n- จัดการโปรไฟล์แยกกันอิสระ ทั้ง Cookies และ Proxy ในตัว\n- เป็น Open Source พัฒนาด้วย Rust\n\nเหมาะมากสำหรับสาย Automation ที่ต้องเปิดหลายบัญชีพร้อมกันแล้วไม่อยากให้เว็บรู้ว่าเราคือคนเดียวกัน แต่เตือนก่อนว่าตอนนี้โปรเจกต์ยังค่อนข้างใหม่ (v0.37.1) ใครจะเอาไปใช้ในงานใหญ่แนะนำให้ลองเทสบนเครื่อง VM ก่อนครับ\n\nใครเป็นสาย Rust หรือสนใจเรื่อง Browser Internals แนะนำให้ลองไปดู Source Code ครับ เห็นสถาปัตยกรรมแล้วน่าศึกษามาก!\n\nดูรายละเอียดเพิ่มเติมได้ที่: https://github.com/donutbrowser/donutbrowser\n\n#DonutBrowser #AntiDetect #Automation #RustLang #BrowserAutomation"
+    },
+    {
+      "id": "1168753718",
+      "name": "open-seo",
+      "owner": "every-app",
+      "url": "https://github.com/every-app/open-seo",
+      "stars": 29904,
+      "stars_today": 161,
+      "language": "TypeScript",
+      "topics": [
+        "backlink-analysis",
+        "google-search-console-mcp",
+        "keyword-research",
+        "mcp",
+        "seo",
+        "seo-agent",
+        "seo-audit",
+        "seo-automation",
+        "seo-skills",
+        "seo-tools",
+        "site-audit"
+      ],
+      "license": "MIT",
+      "open_issues": 67,
+      "one_liner": "OpenSEO คือเครื่องมือจัดการ SEO แบบ Self-hosted ที่รวมเอา AI Agent เข้ากับ workflow การวิเคราะห์ข้อมูล โดยตัดระบบ Subscription รายเดือนที่แพงเกินจริงออกไป",
+      "problem_solved": "นักพัฒนาต้องเจอกับเครื่องมือ SEO ระดับ Enterprise ที่มีราคาแพงและฟีเจอร์ที่เกินความจำเป็น โปรเจกต์นี้แก้ปัญหาโดยการให้เราเลือกจ่ายเฉพาะ DataForSEO API ตามการใช้งานจริง และเปลี่ยนวิธีการทำงานให้ AI Agent สามารถเข้าถึงข้อมูล SEO ผ่านโปรโตคอล MCP ได้โดยตรง",
+      "alternative_comparison": "ต่างจาก Semrush/Ahrefs ที่เป็น SaaS ปิดตายและราคาแพง แต่ OpenSEO เน้นความโปร่งใสและให้ผู้ใช้ควบคุม Infrastucture เองได้ผ่าน Docker หรือ Cloudflare โดยเน้นการสั่งงานผ่าน LLM มากกว่า UI แดชบอร์ดทั่วไป",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ยังมี Issue เปิดอยู่ถึง 67 รายการ และมีการพัฒนาระบบใหม่ๆ เช่น Google Trends และ PageSpeed integration อยู่ตลอดเวลา ซึ่งบ่งบอกว่าฟีเจอร์ยังไม่นิ่งและเป็นช่วงของการเพิ่มความสามารถต่อเนื่อง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้สร้าง SEO Content Pipeline ส่วนตัวที่ประหยัดต้นทุน โดยให้ AI ทำงาน Audit เว็บไซต์ตัวเองอัตโนมัติแล้วเขียนบทความเพื่อดึง Organic Traffic แทนการจ้าง Outsource",
+        "stack_synergy": "เข้าคู่กันได้ดีกับเครื่องมือในระบบนิเวศ AI Agent เช่น Claude Code, Cursor หรือ OpenClaw เพื่อเปลี่ยนงาน SEO Routine ให้เป็นชุดคำสั่ง Automation ใน Terminal ของเราเอง"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "สถาปัตยกรรมรองรับ MCP (Model Context Protocol) ทำให้เชื่อมต่อกับ AI หลายตัวได้ยืดหยุ่น",
+          "โปร่งใสเรื่องราคา ไม่มีค่าใช้จ่ายแอบแฝงรายเดือนนอกจาก API ที่เราจ่ายเองตามจริง"
+        ],
+        "gotchas_and_traps": [
+          "มี Dependency สูงกับ DataForSEO API ซึ่งถ้าขาด API Key นี้ไป ตัวเครื่องมือจะทำอะไรไม่ได้เลย",
+          "การ Deployment บน Cloudflare หรือ Docker ต้องมีความรู้เรื่อง Infrastructure ระดับหนึ่ง ไม่ใช่แค่กดคลิกแล้วจบ"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "npm install -g everyapp && everyapp install https://github.com/every-app/open-seo",
+      "updated_at": "2026-12-07T02:41:57.592Z",
+      "first_seen_at": "2026-12-07T02:41:57.592Z",
+      "deep_dive_paragraphs": [
+        "ในโลกที่ SEO Tool มักผูกขาดด้วยโมเดล Subscription รายเดือนที่แพงระยับ OpenSEO เกิดมาเพื่อทำลายกำแพงนั้นโดยเปลี่ยนไปใช้โมเดล 'Pay-as-you-go' ผ่านการเชื่อมต่อกับ DataForSEO โดยตรง ปัญหาคอขวดของนักพัฒนาไม่ใช่แค่เรื่องเงิน แต่เป็นความยากในการดึงข้อมูลจาก Dashboard มาทำ Automation ซึ่ง OpenSEO แก้ด้วยการสร้างโปรโตคอลกลางเพื่อให้ AI สามารถ Query ข้อมูลได้เอง",
+        "โครงสร้างโปรเจกต์นี้ใช้ TypeScript เป็นแกนหลัก โดยมีการแบ่งส่วนของ Agent Skills ไว้อย่างเป็นสัดส่วน ในโฟลเดอร์ .agents และ plugins มีการทำตัวเป็น MCP Server ที่ช่วยให้ LLM (เช่น Claude) มองเห็นความสามารถในการดึงข้อมูล SEO เป็น 'Tools' ชุดหนึ่ง ทำให้เกิด Pipeline การทำงานที่เรียกว่า Agentic SEO คือคุณสั่งงานผ่าน Chat Interface แล้ว Agent จะไปเรียก API เหล่านี้กลับมาประมวลผลให้โดยไม่ต้องสลับหน้าจอ",
+        "สำหรับ Developer การแกะโค้ดตัวนี้คุ้มค่ามากเพราะมันเป็นบทเรียนชั้นดีเรื่องการทำ 'Wrapper' ที่ดีให้กับ API ภายนอก รวมถึงการออกแบบระบบ Plugin ที่ยืดหยุ่น แต่ข้อควรระวังคือมันยังไม่ได้ผลิตมาเพื่อรองรับผู้ใช้ทั่วไปในลักษณะ Home Lab แบบง่ายที่สุด (Raspberry Pi ยังมีปัญหาในการติดตั้ง) หากคุณมองหาความเสถียรแบบ Enterprise อาจต้องชั่งใจ แต่ถ้ามองหาการเรียนรู้ระบบ Automation ของ AI นี่คือโปรเจกต์ที่น่าจับตาที่สุดในตอนนี้"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "ทำ SEO Tool ให้กลายเป็นเครื่องมือที่ AI Agent คุยด้วยได้ผ่านโปรโตคอลมาตรฐาน",
+          "prerequisite_level": "เข้าใจ TypeScript พื้นฐาน และมีพื้นฐานการใช้ Docker หรือ Cloudflare ในการ Deploy",
+          "worth_deep_dive": "คุ้มค่ามากหากคุณต้องการสร้าง AI Agent เพื่อทำ SEO Automation หรือต้องการเข้าใจการใช้งาน MCP ในโปรเจกต์จริง",
+          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของ AI Agentic Workflows ที่พยายามเปลี่ยน UI-centric apps ให้กลายเป็น API/Agent-first apps"
+        },
+        "glossary": [
+          {
+            "term": "MCP (Model Context Protocol)",
+            "meaning": "มาตรฐานกลางที่ช่วยให้ AI Agent เชื่อมต่อกับข้อมูลและเครื่องมือภายนอกได้โดยตรง",
+            "analogy": "เหมือนปลั๊กไฟมาตรฐานที่เสียบเข้ากับเครื่องใช้ไฟฟ้าอะไรก็ได้โดยไม่ต้องกังวลเรื่องระบบไฟ"
+          },
+          {
+            "term": "DataForSEO API",
+            "meaning": "แหล่งข้อมูล SEO ขนาดใหญ่ที่เปิดให้ Developer เรียกใช้ข้อมูล Ranking, Keyword ได้ผ่าน API",
+            "analogy": "คือคลังข้อมูลดิบที่คุณต้องจ่ายเงินเพื่อเบิกของออกมาใช้งาน"
+          },
+          {
+            "term": "Self-hosted",
+            "meaning": "การนำโค้ดไปรันบน Server ของตัวเองแทนที่จะใช้บริการ SaaS บน Cloud ของผู้ให้บริการ",
+            "analogy": "เหมือนการทำกับข้าวทานเองที่บ้าน แทนที่จะสั่ง Grab มาส่ง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Authentication",
+            "detail": "ผู้ใช้ตั้งค่า API Key จาก DataForSEO แล้วระบบจะเก็บไว้ในสภาพแวดล้อมที่ปลอดภัยเพื่อใช้ในการทำ Request"
+          },
+          {
+            "step": "MCP Execution",
+            "detail": "AI Agent (เช่น Claude) จะส่งคำสั่งผ่านโปรโตคอล MCP ไปยังตัว OpenSEO Server เพื่อร้องขอข้อมูล SEO"
+          },
+          {
+            "step": "Data Processing",
+            "detail": "OpenSEO รับคำสั่ง ไปดึงข้อมูลจาก API ต้นทาง ประมวลผลเป็น JSON แล้วส่งกลับให้ Agent สรุปผลหรือตัดสินใจ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ค่าใช้จ่าย DataForSEO OnPage",
+            "value": "0.00425 USD ต่อหน้า",
+            "context": "เป็นต้นทุนจริงที่ระบบต้องจ่ายต่อการทำ Site Audit หนึ่งหน้า"
+          },
+          {
+            "metric": "ขีดจำกัด PageSpeed Insights (Free)",
+            "value": "25,000 requests/day",
+            "context": "เป็นโควต้าฟรีที่นักพัฒนาสามารถนำมาใช้แทนการจ่ายเงิน Audit ได้"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "DataForSEO API Key",
+            "Docker หรือ Cloudflare account",
+            "Node.js 18+"
+          ],
+          "try_it_steps": [
+            "ติดตั้ง EveryApp CLI เพื่อทดสอบการ Deploy ครั้งแรกตามขั้นตอนใน README เพื่อดูว่าระบบ Self-hosted ทำงานอย่างไร",
+            "เข้าไปดูไฟล์ใน /plugins เพื่อทำความเข้าใจว่าการสร้าง Skill เพิ่มเติมให้กับ Agent ต้องเขียน Interface อย่างไร",
+            "ลองเชื่อมต่อ OpenSEO กับ Cursor หรือ Claude Desktop ผ่าน MCP URL ที่ได้จากการรันในเครื่อง เพื่อลอง Query ข้อมูล SEO ผ่าน Chat"
+          ],
+          "next_to_learn": [
+            "Model Context Protocol (MCP) Specification เพราะเป็นหัวใจสำคัญของการเชื่อมต่อ Agent",
+            "Drizzle ORM เพราะโปรเจกต์นี้ใช้ในการจัดการฐานข้อมูล และเป็นเครื่องมือที่กำลังนิยมในฝั่ง TypeScript"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สาย SEO และ Dev ที่เบื่อค่าสมาชิกรายเดือนแพงๆ ต้องมาดูโปรเจกต์ OpenSEO ครับ! 🚀\n\nOpenSEO คือเครื่องมือ SEO แบบ Open-source ที่เปิดให้เราเอามาโฮสต์เองได้ (Self-hosted) โดยจุดเด่นที่ทำให้น่าสนใจมากคือ:\n\n✅ ใช้โมเดล Pay-as-you-go จ่ายค่า API ตามที่ใช้จริง (ผ่าน DataForSEO) ไม่มีค่าสมาชิกรายเดือนโหดๆ\n✅ รองรับ MCP (Model Context Protocol) เต็มตัว ทำให้เราสั่งให้ AI Agent อย่าง Claude หรือ Cursor ไปดึงข้อมูล SEO มาวิเคราะห์ให้เราได้ทันที!\n✅ เหมาะมากสำหรับคนที่ทำ Automation หรืออยากทำ SEO แบบ Agentic Workflow\n\nโปรเจกต์นี้ไม่ได้มีแค่ UI สวยๆ แต่เน้นการเป็น 'Server' ที่ส่งข้อมูลให้ AI ทำงานต่อได้เลย ไม่ว่าจะเป็นงาน Audit, Keyword Research หรือ Rank Tracking\n\nถ้าใครกำลังมองหาทางเลือกใหม่ในการจัดการ SEO และอยากได้ความยืดหยุ่นในการเขียนโค้ดเอง ผมแนะนำให้ลองเข้าไปแกะโค้ดดูครับ เป็นจุดเริ่มต้นที่ดีในการทำความเข้าใจการเชื่อมต่อ AI กับข้อมูลเฉพาะทาง\n\nเข้าไปดูได้ที่: https://github.com/every-app/open-seo\n\n#OpenSEO #SEOAutomation #AI #TypeScript #SelfHosted #DeveloperLife"
+    },
+    {
+      "id": "808045485",
+      "name": "ladybird",
+      "owner": "LadybirdBrowser",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "stars": 70790,
+      "stars_today": 159,
+      "language": "Rust",
+      "topics": [
+        "browser",
+        "browser-engine"
+      ],
+      "license": "BSD-2-Clause",
+      "open_issues": 811,
+      "one_liner": "Ladybird คือเว็บเบราว์เซอร์ที่สร้างขึ้นใหม่ตั้งแต่ศูนย์ด้วยแนวทางอิสระ (Independent Engine) ไม่ได้ Fork มาจาก Chromium หรือ WebKit",
+      "problem_solved": "เบราว์เซอร์หลักในปัจจุบันส่วนใหญ่ผูกขาดเทคโนโลยีด้วยการใช้ Engine เดียวกันคือ Blink ทำให้ขาดความหลากหลายและนวัตกรรมใหม่ๆ ในการเรนเดอร์หน้าเว็บ Ladybird จึงสร้าง Engine ของตัวเองขึ้นมาใหม่ทั้งหมดเพื่อก้าวข้ามข้อจำกัดของ Legacy Codebase และสร้างมาตรฐานเว็บที่เป็นอิสระจริง",
+      "alternative_comparison": "เทียบกับ Chromium หรือ WebKit แล้ว Ladybird เป็นคนละชั้นเพราะไม่ได้ใช้โค้ดเดิมเลย ทำให้มันเล็กกว่าและมีสถาปัตยกรรมที่ชัดเจนกว่า แต่ในแง่ความเข้ากันได้กับเว็บไซต์ (Web Compatibility) ยังถือว่าตามหลังยักษ์ใหญ่เหล่านั้นอยู่มาก",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "ทีมพัฒนาระบุชัดเจนว่าเป็นซอฟต์แวร์ระดับ Alpha ที่ยังไม่เสถียรและมีโอกาส Crash สูง รวมถึงมี Issues ค้างอยู่กว่า 811 รายการที่ต้องสะสาง",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็น Sandbox สำหรับศึกษาการทำ Fuzzing หรือ Automated Testing บน Browser Engine ระดับ Low-level เพื่อตรวจจับบั๊กในหน่วยความจำ",
+        "stack_synergy": "Rust สำหรับความปลอดภัยของหน่วยความจำ, C++ สำหรับ Legacy library ที่ดึงมาจาก SerenityOS, และ CMake สำหรับการจัดการ Build system"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "สถาปัตยกรรม Multi-process ที่แยกส่วนชัดเจนระหว่าง UI, WebContent และ Helper processes",
+          "โปรเจกต์มีความโปร่งใสสูงและมีแนวทางการพัฒนา (Roadmap) ที่เป็นอิสระจากบริษัท Tech ยักษ์ใหญ่"
+        ],
+        "gotchas_and_traps": [
+          "เว็บไซต์สมัยใหม่จำนวนมากอาจเปิดไม่ได้หรือแสดงผลผิดพลาดเพราะยังพัฒนาไม่สมบูรณ์",
+          "จำเป็นต้องมีความเข้าใจ C++ และ Rust ลึกซึ้งหากต้องการมีส่วนร่วมหรือ Debug ตัวโปรเจกต์เอง"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "./Meta/serenity.sh run",
+      "updated_at": "2026-12-07T02:42:08.833Z",
+      "first_seen_at": "2026-12-07T02:42:08.833Z",
+      "deep_dive_paragraphs": [
+        "ในยุคที่เบราว์เซอร์เกือบทั้งโลกกลายเป็น Blink-based ไปเสียหมด Ladybird เข้ามาตอบโจทย์นักพัฒนาที่ต้องการเห็นความเป็นไปได้ใหม่ๆ ในการสร้าง Web Engine โดยไม่ติดกับดัก Legacy code หลายทศวรรษของ Chromium หรือ WebKit ซึ่งคอขวดที่โปรเจกต์นี้แก้คือการสร้างความมั่นใจว่า 'เราสามารถสร้าง Browser จากศูนย์ได้ในยุคปัจจุบัน'",
+        "เบื้องหลังการทำงาน Ladybird ใช้สถาปัตยกรรม Multi-process ที่ทันสมัย โดยแบ่งแยกหน้าที่ชัดเจน เช่น LibWeb ทำหน้าที่ Render หน้าเว็บ, LibJS เป็นตัวรัน JavaScript, และ LibIPC จัดการการสื่อสารข้ามกระบวนการ การที่ตัว Browser ดึงเอา Component หลักมาจาก SerenityOS (เช่น LibGfx, LibCore) ทำให้มันมีรากฐานที่ค่อนข้างเป็นปึกแผ่นและจัดการ Memory ได้อย่างเป็นระบบมากกว่าโปรเจกต์ทดลองทั่วไป",
+        "มุมมองเชิงวิศวกรรม: โปรเจกต์นี้ไม่ได้เหมาะสำหรับคนทั่วไปที่จะเอามาใช้แทน Chrome แต่คือ 'ขุมทรัพย์' สำหรับคนที่อยากรู้ว่า Browser จริงๆ ทำงานอย่างไรใต้ฝากระโปรง หากคุณกำลังมองหาโปรเจกต์ระดับ Hardcore เพื่อฝึกทักษะการทำ Low-level C++/Rust การไล่โค้ดที่นี่จะทำให้คุณเข้าใจสิ่งที่อยู่หลังคำสั่ง document.querySelector() ได้ทะลุปรุโปร่ง"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "สร้าง Browser Engine อิสระที่รองรับมาตรฐานเว็บสมัยใหม่ โดยไม่พึ่งพาเครื่องมือจากค่ายใหญ่",
+          "prerequisite_level": "ต้องมีความเข้าใจ C++ (ระดับสูง), การทำงานของ IPC (Inter-Process Communication), และพื้นฐานการทำงานของ Web Standards",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture แต่ยังไม่พร้อมสำหรับการนำมาใช้งานจริงในฐานะ Browser หลัก",
+          "context_lineage": "ต่อยอดแนวคิดจากโปรเจกต์ SerenityOS มาสู่เบราว์เซอร์ที่ใช้งานได้จริงข้ามแพลตฟอร์ม"
+        },
+        "glossary": [
+          {
+            "term": "LibWeb",
+            "meaning": "Component หลักที่ใช้ในการทำ Rendering และประมวลผล HTML/CSS",
+            "analogy": "เหมือนกับ 'หัวใจ' ที่คอยแปลงรหัสเว็บให้ออกมาเป็นหน้าจอที่ตาเห็น"
+          },
+          {
+            "term": "IPC (Inter-Process Communication)",
+            "meaning": "กลไกที่ทำให้ Process ต่างๆ ในระบบคุยกันได้โดยไม่ต้องแชร์ Memory ตรงๆ",
+            "analogy": "เหมือนกับ 'ไปรษณีย์' ที่รับส่งจดหมายระหว่างหน่วยงานเพื่อความปลอดภัย"
+          },
+          {
+            "term": "WebContent",
+            "meaning": "Renderer Process ที่ทำหน้าที่โหลดและรันหน้าเว็บแยกจากตัว UI หลัก",
+            "analogy": "เหมือนกับ 'คุกส่วนตัว' ที่เอาไว้ขังโค้ดจากเว็บไซต์ไม่ให้มาระรานระบบหลัก"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Process Separation",
+            "detail": "แยก UI ออกจาก WebContent Process เพื่อป้องกันไม่ให้เว็บหนึ่งเว็บใดทำ Browser ล่มทั้งหมด"
+          },
+          {
+            "step": "IPC Communication",
+            "detail": "ใช้ LibIPC ในการสื่อสารข้อมูลระหว่าง Process อย่างปลอดภัยผ่านข้อความที่ถูกกำหนดโครงสร้างไว้"
+          },
+          {
+            "step": "Resource Rendering",
+            "detail": "LibGfx และ LibWeb ทำงานร่วมกันเพื่อเปลี่ยน DOM Tree และ Style ให้ออกมาเป็นรูปภาพที่แสดงผลได้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวน Issues ใน GitHub",
+            "value": "811",
+            "context": "สถานะการทำงานปัจจุบันที่รอการแก้ไขและพัฒนาต่อในโปรเจกต์"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Git, CMake, C++ compiler (Clang/GCC), และ Rust toolchain"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดไฟล์ Build จากหน้าเว็บ ladybird.org เพื่อดู UI เบื้องต้นและลองเข้าเว็บง่ายๆ",
+            "ศึกษาโฟลเดอร์ Documentation/BuildInstructionsLadybird.md เพื่อลอง Build ตัวโปรเจกต์จากซอร์สโค้ดในเครื่องตัวเอง",
+            "ลองเปิดไฟล์ใน Library/LibWeb/ เพื่อทำความเข้าใจว่าเขามีการ Implement มาตรฐาน HTML/CSS อย่างไร"
+          ],
+          "next_to_learn": [
+            "ศึกษาการทำ Sandboxing ใน Browser เพื่อเข้าใจว่าเขาป้องกันเว็บอันตรายอย่างไร",
+            "อ่านเรื่อง Memory Safety in C++/Rust เพื่อดูว่าโปรเจกต์นี้เปลี่ยนผ่านจาก C++ ไป Rust อย่างไร"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่เบื่อ Chrome หรือ WebKit แล้วอยากเห็นเบราว์เซอร์ทางเลือกที่ 'สร้างใหม่จริง' ไม่ใช่แค่การเอาโค้ดเดิมมาเปลี่ยน UI ต้องลองดู Ladybird ครับ! \n\nโปรเจกต์นี้เป็น Browser Engine ตัวใหม่ที่น่าสนใจมาก เพราะเขาตั้งใจทำ Engine ขึ้นมาเองใหม่หมด ไม่ได้พึ่งพา Blink (Chromium) หรือ WebKit เลย ทำให้สถาปัตยกรรมมีความคลีนและแยกส่วน (Multi-process) ได้ชัดเจนมาก \n\nจุดที่น่าสนใจสำหรับ Dev:\n✅ สถาปัตยกรรมแบบแยก Process ทำให้ Browser มีความปลอดภัยสูงขึ้น\n✅ ใช้ Rust ร่วมกับ C++ ในการสร้าง Engine รุ่นใหม่\n✅ เป็นแหล่งเรียนรู้ชั้นยอดว่า Browser ในระดับต่ำทำงานอย่างไร\n\n⚠️ ต้องย้ำว่าตอนนี้เป็น Alpha นะครับ เว็บส่วนใหญ่ยังเปิดไม่ได้หรือ Crash ได้ง่ายๆ เหมาะสำหรับคนอยากศึกษา Source Code หรืออยากช่วย contribute มากกว่าจะเอามาใช้แทน Browser หลักในชีวิตประจำวัน\n\nใครเป็นสาย Systems Programming หรือชอบแกะดูว่า browser engine ทำงานยังไง บอกเลยว่าคลังโค้ดนี้คือสมบัติล้ำค่าครับ \n\nลองเข้าไปส่องได้ที่: https://github.com/LadybirdBrowser/ladybird\n\n#LadybirdBrowser #BrowserEngine #SystemsProgramming #RustLang #WebDevelopment"
+    },
+    {
+      "id": "658928958",
+      "name": "ollama",
+      "owner": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "stars": 189399,
+      "stars_today": 146,
+      "language": "Go",
+      "topics": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
+        "llm",
+        "llms",
+        "minimax",
+        "mistral",
+        "muse",
+        "ollama",
+        "qwen"
+      ],
+      "license": "MIT",
+      "open_issues": 5001,
+      "one_liner": "Ollama คือ CLI tool ที่ทำให้การรันและจัดการ Large Language Models (LLMs) บนเครื่องตัวเองกลายเป็นเรื่องง่ายเหมือนการสั่งติดตั้งโปรแกรมทั่วไป",
+      "problem_solved": "นักพัฒนาทั่วไปมักติดปัญหาการจัดการสภาพแวดล้อม Python/CUDA ที่ซับซ้อนและการตั้งค่า Inference Engine ที่กินทรัพยากรเครื่องมหาศาล ทำให้การรัน Local LLM เป็นเรื่องยากสำหรับมือใหม่ Ollama จึงเข้ามาจัดการการดาวน์โหลด การทำ Quantization อัตโนมัติ และการเสิร์ฟโมเดลผ่าน API ให้อยู่ในชุดเดียวที่พร้อมใช้ทันที",
+      "alternative_comparison": "หากเทียบกับ llama.cpp ตัวดั้งเดิม Ollama จะเน้น User Experience (UX) ที่เป็นมิตรและเป็น Service มากกว่า เหมาะกับคนที่ต้องการ 'แค่รันให้ติด' ในขณะที่ถ้าต้องการปรับแต่งระดับลึกถึง Parameter ของโมเดลหรือต้องการบีบอัด Latency ให้สุดขีดแบบ Manual อาจจะยังต้องใช้ llama.cpp โดยตรง",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "มีการรองรับ Multi-platform ทั้ง macOS, Windows, Linux และมี Ecosystem ของเครื่องมือภายนอก (Integrations) จำนวนมากที่นำไปใช้ใน Production จริง ประกอบกับมีการ Maintain โค้ดผ่าน Go และรองรับ Hardware Backend หลากหลาย (Apple Metal, CUDA, ROCm)",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้สร้าง Private AI Backend สำหรับแอปพลิเคชันองค์กรที่ต้องการเก็บข้อมูลไว้ในเครื่อง (On-premise) หรือทำระบบ RAG (Retrieval Augmented Generation) บนข้อมูลภายในบริษัทโดยไม่ต้องส่งข้อมูลขึ้น Cloud",
+        "stack_synergy": "เข้าคู่กันได้ดีกับ Go (สำหรับเขียนแอปเสริม), Python (ผ่าน ollama-python library) และเครื่องมืออย่าง LangChain หรือ LlamaIndex ที่มี Native support ให้กับ Ollama อยู่แล้ว"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ติดตั้งง่ายและรองรับเกือบทุกระบบปฏิบัติการ",
+          "มี REST API ที่มาตรฐาน ทำให้เชื่อมต่อกับแอปอื่นได้สะดวกมาก"
+        ],
+        "gotchas_and_traps": [
+          "การรันโมเดลขนาดใหญ่ต้องใช้ RAM/VRAM สูงมาก ซึ่งอาจทำให้เครื่องค้างถ้าสเปกไม่ถึง",
+          "การอัปเดตเวอร์ชันและ Support ฟีเจอร์ใหม่ๆ ของ GPU บางรุ่นอาจมีความล่าช้าหรือต้องรอคอมมูนิตี้แก้ไข"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "curl -fsSL https://ollama.com/install.sh | sh",
+      "updated_at": "2026-12-07T02:42:20.619Z",
+      "first_seen_at": "2026-12-07T02:42:20.619Z",
+      "deep_dive_paragraphs": [
+        "Ollama เกิดขึ้นมาเพื่อทลายกำแพงของ 'Entry Barrier' สำหรับนักพัฒนาที่อยากจะรัน LLM บนเครื่องตัวเองโดยไม่ต้องเป็น AI Engineer ความยุ่งยากแต่เดิมคือการตั้งค่า CUDA, การจัดการ Weights ของโมเดลที่ไฟล์ใหญ่โต และการเขียน Service มาครอบเพื่อใช้งานผ่าน API ซึ่ง Ollama ทำทั้งหมดนี้ให้เป็นแบบ Zero-config ผ่านการทำงานของ Binary ไฟล์เดียวที่ห่อหุ้มทุกอย่างไว้",
+        "โครงสร้างภายในของมันใช้ Go เป็นตัวขับเคลื่อน (Orchestrator) โดยมีการเชื่อมต่อไปยัง llama.cpp ซึ่งเป็นหัวใจหลักในการทำ Inference ส่วนการทำงานมีลักษณะเป็น Service daemon ที่รอรับคำสั่งผ่าน REST API เมื่อเราสั่ง `ollama run` ระบบจะทำการตรวจสอบ Hardware (GPU/Metal) จากนั้นจะโหลดโมเดลที่อยู่ในรูปแบบของ Modelfile ลงสู่หน่วยความจำและเริ่มให้บริการ Inference แบบสตรีมมิ่ง",
+        "ในแง่ของวิศวกรรม นี่คือโปรเจกต์ที่น่าศึกษามากสำหรับการทำ 'Abstraction Layer' เหนือเครื่องมือที่ซับซ้อน อย่างไรก็ตาม ข้อควรระวังคือมันเป็นแนวทางแบบ 'Black Box' ในหลายๆ ส่วน หากคุณต้องการปรับจูนระดับ Kernel หรือ CUDA flags แบบละเอียดยิบ การใช้ Ollama อาจจะมีข้อจำกัด แต่ถ้าเป้าหมายคือการสร้างแอปพลิเคชันที่ต้องเชื่อมต่อกับ Local LLM อย่างรวดเร็วและเสถียร นี่คือเครื่องมือที่คุ้มค่าแก่การลงทุนเวลาที่สุด"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยนการรันโมเดล AI ให้เป็นเรื่องของการเรียกใช้ Service ผ่าน API หรือ CLI",
+          "prerequisite_level": "เข้าใจพื้นฐานการรันคำสั่งใน Terminal และคอนเซปต์ของ HTTP REST API",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการเข้าใจโครงสร้างการทำ Local Inference และการจัดทำ Library/Wrapper",
+          "context_lineage": "เป็นส่วนหนึ่งของยุค Local AI ที่พยายามดึง AI ออกจาก Cloud ไปไว้ในเครื่อง (Edge AI)"
+        },
+        "glossary": [
+          {
+            "term": "Quantization",
+            "meaning": "กระบวนการลดขนาดของโมเดลโดยลดความละเอียดของตัวเลข (Weights) จาก Float16 เป็น Int4/Int8 เพื่อให้ใช้ VRAM น้อยลง",
+            "analogy": "เหมือนการลดความละเอียดของภาพถ่ายเพื่อประหยัดพื้นที่เก็บข้อมูลแต่ยังมองออกว่าคืออะไร"
+          },
+          {
+            "term": "VRAM",
+            "meaning": "Video RAM ที่อยู่บนการ์ดจอ ซึ่งใช้เป็นที่พักข้อมูลหลักในการประมวลผล LLM ให้รวดเร็ว",
+            "analogy": "เปรียบเหมือนโต๊ะทำงาน ถ้าโต๊ะใหญ่ (VRAM เยอะ) ก็วางเอกสาร (Model) ได้เยอะและทำงานไว"
+          },
+          {
+            "term": "Inference",
+            "meaning": "กระบวนการนำโมเดลที่เทรนเสร็จแล้วมาประมวลผลข้อมูล (Prompt) เพื่อให้ได้ผลลัพธ์",
+            "analogy": "เหมือนการส่งโจทย์เลขให้เครื่องคิดเลขที่จดจำวิธีการแก้โจทย์ไว้แล้ว"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Model Loading",
+            "detail": "Ollama จะอ่าน Modelfile เพื่อดึงไฟล์ GGUF ของโมเดลจาก Registry เข้าสู่ระบบ"
+          },
+          {
+            "step": "Compute Mapping",
+            "detail": "ระบบจะตรวจหา Hardware Accelerator (CUDA/Metal) และแบ่งส่วนการทำงานของ Layers ระหว่าง CPU และ GPU"
+          },
+          {
+            "step": "API Serving",
+            "detail": "เปิด Local Server (พอร์ต 11434) เพื่อรับ HTTP Request และส่งผลลัพธ์ผ่าน JSON Stream"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "KV Cache Quantization",
+            "value": "ใช้ VRAM น้อยลง 50%",
+            "context": "เมื่อตั้งค่าเป็น Q8_0 (จากการทดสอบใน Issue)"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Windows/macOS/Linux ที่มี GPU รองรับ (แนะนำ NVIDIA หรือ Apple Silicon)",
+            "พื้นที่ว่างใน Disk สำหรับโหลดโมเดล (หลาย GB ขึ้นไป)"
+          ],
+          "try_it_steps": [
+            "รันติดตั้งตาม OS ของคุณเพื่อให้ตัว Daemon พร้อมทำงานใน Background",
+            "รันคำสั่ง `ollama run gemma4` เพื่อโหลดโมเดลเข้าเครื่องและทดสอบการ Chat",
+            "ใช้ `curl` หรือเขียน Python สั้นๆ เรียก API `http://localhost:11434/api/chat` เพื่อทำความเข้าใจการเชื่อมต่อแบบโปรแกรม"
+          ],
+          "next_to_learn": [
+            "Modelfile syntax: เพื่อเรียนรู้ว่าเราสามารถ Custom System Prompt หรือเปลี่ยน Parameters (Temperature) ได้อย่างไร",
+            "llama.cpp: เพื่อเข้าใจว่าในระดับล่าง (C++) การจัดการ Tensor และ Memory เขาทำกันอย่างไร"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครอยากรัน LLM บนเครื่องตัวเองแบบไม่ต้องปวดหัวกับการตั้งค่า Python/CUDA/Docker มามุงตรงนี้ครับ! 🤖💻\n\nวันนี้แนะนำ 'Ollama' พระเอกของวงการ Local LLM ที่เปลี่ยนเรื่องยากๆ ให้กลายเป็นเรื่องง่ายเหมือนการพิมพ์คำสั่งแค่บรรทัดเดียว\n\nทำไมถึงน่าสนใจ:\n✅ รันโมเดลยอดนิยมอย่าง DeepSeek, Gemma, Mistral ได้ในเครื่องตัวเอง\n✅ ไม่ต้องกลัวข้อมูลรั่วไหล เพราะทำงานแบบ Private 100% ไม่ส่งขึ้น Cloud\n✅ มี REST API ให้เรียกใช้ต่อยอดทำแอปต่อได้ง่ายๆ (เชื่อมได้ทั้ง Python/JS)\n✅ ประหยัด VRAM ได้มากด้วยฟีเจอร์ Quantization ช่วยให้การ์ดจอทั่วไปรันโมเดลใหญ่ๆ ได้\n\nถ้าคุณเป็น Dev ที่อยากทำ RAG หรืออยากมี AI ผู้ช่วยส่วนตัวที่ทำงาน Offline ได้ Ollama คือคำตอบที่เร็วที่สุดตอนนี้ครับ\n\nวิธีเริ่มก็แค่:\n1. โหลดจาก ollama.com\n2. พิมพ์ `ollama run gemma4` ในเทอร์มินัล\n3. สนุกกับการใช้งานได้ทันที!\n\nใครลองแล้วติดขัดตรงไหน หรือมีเคสการใช้งานเจ๋งๆ มาแลกเปลี่ยนกันได้นะครับ! 👇\n\n#Ollama #LocalLLM #AI #DeveloperTools #TechDeepDive"
+    }
+  ],
+  "yesterday": [
+    {
       "id": "521655652",
       "name": "infisical",
       "owner": "Infisical",
@@ -1372,1411 +2774,6 @@
       "facebook_post": "เบื่อไหมที่ถาม AI ไปเรื่องหนึ่ง แต่ต้องอ่านเกริ่นนำยาวเหยียด แถมตบท้ายด้วย 'Hope this helps!'? \n\nวันนี้แนะนำโปรเจกต์ที่ชื่อว่า 'i-have-adhd' ครับ นี่ไม่ใช่โปรเจกต์สำหรับรักษาโรค แต่เป็น 'Skill/Plugin' สำหรับ AI Coding Assistant ของคุณที่ช่วยบังคับให้ AI ตอบกลับแบบ 'เข้าประเด็น' สุดๆ\n\nหัวใจหลักคือการใช้ชุดกฎ 10 ข้อ (เช่น ต้องเริ่มด้วย Action ทันที, จำกัดรายการที่ 5 ข้อ, ไม่ต้องเกริ่นนำ) มาบังคับพฤติกรรม AI ทำให้คุณไม่ต้องเลื่อนหาคำตอบในกองข้อมูลขยะอีกต่อไป\n\nใครที่เป็นสายโปรแกรมเมอร์ที่ชอบความเร็ว และรู้สึกว่า AI ยิ่งตอบยาวยิ่งเสียเวลา แนะนำให้ลองไปดูวิธีตั้งค่าที่ GitHub ของเขาครับ มันเป็นการทำ Prompt Engineering ที่เปลี่ยน Workflow การทำงานได้จริงๆ\n\nจุดเด่น:\n- บังคับ AI ให้ตอบตรงประเด็น (Action-first)\n- ปรับแต่งกฎเองได้ผ่านไฟล์ Markdown\n- เหมาะสำหรับคนทำงานที่ชอบความกระชับ\n\nไปลองศึกษากันได้ที่: https://github.com/ayghri/i-have-adhd\n\n#DeveloperTools #AI #Productivity #PromptEngineering #Coding"
     }
   ],
-  "yesterday": [
-    {
-      "id": "1148788086",
-      "name": "skills",
-      "owner": "mattpocock",
-      "url": "https://github.com/mattpocock/skills",
-      "stars": 339620,
-      "stars_today": 694,
-      "language": "Shell",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 248,
-      "one_liner": "คลังคำสั่ง (Skills) สำหรับ AI Coding Agents เพื่อให้ Agent ทำงานได้เหมือน Software Engineer ที่มีประสบการณ์จริง ไม่ใช่แค่การเขียนโค้ดมั่วๆ",
-      "problem_solved": "ปัญหาหลักคือความไม่เข้าใจกันระหว่างผู้ใช้และ Agent (Misalignment) รวมถึงการที่ Agent มักจะ verbose เกินไปหรือทำงานไม่เป็นระเบียบ โปรเจกต์นี้แก้ด้วยการใส่ 'Skills' ที่บังคับให้ Agent ทำการซักถาม (Grilling) และสร้างภาษาที่ใช้ร่วมกันในโปรเจกต์ (Shared Language) เพื่อลดช่องว่างในการสื่อสาร",
-      "alternative_comparison": "ต่างจาก GSD หรือ Spec-Kit ที่พยายามครอบงำ Workflow ทั้งหมด แต่ตัวนี้เน้นความ Composable และยืดหยุ่นกว่ามาก เหมาะสำหรับคนที่ต้องการควบคุม Agent เองมากกว่าการใช้ Automation ที่ 'ปิดตาย' กระบวนการไว้",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "มีการเคลื่อนไหวของ Issues ที่แสดงถึงการพยายามปรับโครงสร้าง (เช่น การเปลี่ยนชื่อ convention) และยังมีจำนวน Issue ที่ค่อนข้างเยอะซึ่งสะท้อนถึงการทดลองใช้งานในหลากหลาย Environment",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เพิ่ม Productivity ในทีมพัฒนาด้วยการติดตั้งมาตรฐานการทำ ADR (Architectural Decision Records) และ Glossary ให้กับ Agent ในโปรเจกต์ส่วนตัวเพื่อลดเวลาการ Onboarding สมาชิกใหม่",
-        "stack_synergy": "ใช้ร่วมกับ Claude Code, Cursor หรือ CLI Agents ใดๆ ที่รองรับการ Custom Plugins เพื่อเพิ่มความสามารถในการจัดการ Ticket, Triage และการเขียนโค้ดตามมาตรฐานที่กำหนดเอง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "เน้นการสื่อสารที่ลึกซึ้ง (Grilling Session) ช่วยลดความผิดพลาดจากการตีความโจทย์ผิดของ AI",
-          "มีระบบ Glossary ที่ชัดเจน ช่วยให้ AI เข้าใจศัพท์เฉพาะทางของโปรเจกต์นั้นๆ ได้ดีขึ้น"
-        ],
-        "gotchas_and_traps": [
-          "อาจเกิดชื่อคำสั่งทับซ้อนกับ CLI Agent ตัวเดิม (เช่น /code-review) ทำให้ใช้งานยากถ้าไม่ตั้งค่าดีๆ",
-          "ต้องมีการอัปเดตและบำรุงรักษา Skill เองด้วยมือในบางกรณี ไม่ใช่ทุกอย่างจะอัตโนมัติ 100%"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npx skills@latest add mattpocock/skills",
-      "updated_at": "2026-12-05T02:57:50.078Z",
-      "first_seen_at": "2026-12-05T02:57:50.078Z",
-      "deep_dive_paragraphs": [
-        "ในยุคที่ AI Coding Agent เริ่มแพร่หลาย ปัญหาที่นักพัฒนาเจอไม่ใช่แค่เรื่องเขียนโค้ดไม่เป็น แต่คือการที่ AI ไม่เข้าใจบริบท (Context) ของโปรเจกต์ ทำให้ผลลัพธ์ที่ได้มักจะ 'สวยหรูแต่ใช้งานจริงไม่ได้' โปรเจกต์นี้จึงเกิดมาเพื่อแก้จุดตายนี้ด้วยการทำสิ่งที่เรียกว่า 'Grilling Session' หรือการบังคับให้ AI เป็นฝ่ายซักถามก่อนเริ่มงาน เพื่อขุดเอาความต้องการที่แท้จริงออกมา",
-        "ตัวโครงสร้างโปรเจกต์ไม่ได้เป็นแอปพลิเคชันที่มี Backend/Frontend แต่เป็นคลังคำสั่ง (Skills) ที่เขียนมาให้ Agent ใช้งานผ่าน CLI แต่ละสกิลถูกแยกส่วนประกอบกันไว้อย่างชัดเจน (Composable) โดยมีหัวใจอยู่ที่การสร้าง 'Shared Language' เช่น GLOSSARY.md ซึ่งทำหน้าที่เหมือนพจนานุกรมให้ AI อ้างอิงเวลาคุยกับเรา เพื่อไม่ให้มันหลงทางกับคำศัพท์เฉพาะในโปรเจกต์",
-        "ในฐานะวิศวกร ผมมองว่าโปรเจกต์นี้คือ 'เครื่องมือปรับจูนความคิด' มากกว่าเป็นแค่ Library สำหรับใครที่อยากจะลองใช้แนะนำให้เริ่มจากตัว '/grill-with-docs' ก่อน เพราะมันคือหัวใจที่จะเห็นผลลัพธ์ทันที แต่ต้องระวังเรื่อง 'Over-engineering' เพราะการเพิ่ม Skill มากเกินไปอาจทำให้ Agent สับสนหรือโดนจำกัดด้วยกฎที่เราเขียนเองได้"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยนพฤติกรรม AI จาก 'ทำตามสั่ง' เป็น 'วิศวกรที่คอยซักถามและมีบริบทของโปรเจกต์'",
-          "prerequisite_level": "เข้าใจการใช้งาน CLI พื้นฐาน และมีประสบการณ์ใช้งาน Coding Agent มาบ้าง",
-          "worth_deep_dive": "คุ้มค่าสำหรับคนที่จริงจังกับการทำ Automate workflow ในโปรเจกต์ตัวเอง",
-          "context_lineage": "ต่อยอดมาจากแนวคิด Pragmatic Programmer ในการจัดการความต้องการ (Requirements) และ Domain-Driven Design"
-        },
-        "glossary": [
-          {
-            "term": "Grilling Session",
-            "meaning": "กระบวนการให้ AI เป็นฝ่ายถามคำถามเราเกี่ยวกับงานที่จะทำจนกว่ามันจะเข้าใจรายละเอียดชัดเจน",
-            "analogy": "เหมือนการบรีฟงานกับเพื่อนร่วมงานก่อนเริ่มโปรเจกต์เพื่อป้องกันการเข้าใจผิด"
-          },
-          {
-            "term": "Shared Language",
-            "meaning": "เอกสารกลางที่ระบุคำศัพท์เฉพาะในโปรเจกต์เพื่อให้ทั้งมนุษย์และ AI เข้าใจตรงกัน",
-            "analogy": "เหมือนการทำ Dictionary เฉพาะกลุ่มงานที่ไม่ให้คนนอกเข้าใจ"
-          },
-          {
-            "term": "Composable",
-            "meaning": "การที่แต่ละ Skill สามารถหยิบมาใช้รวมกันได้โดยไม่พึ่งพากันจนเกินไป",
-            "analogy": "เหมือนการต่อเลโก้ที่เลือกต่อเฉพาะชิ้นที่อยากใช้ได้"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Installation",
-            "detail": "การติดตั้งผ่าน CLI Agent โดยเครื่องมือจะ copy ไฟล์สกิลมาวางในโปรเจกต์ของคุณเพื่อให้แก้ไขได้โดยตรง"
-          },
-          {
-            "step": "Context Injection",
-            "detail": "ใช้ไฟล์อย่าง GLOSSARY.md เพื่อให้ AI อ่านบริบทของโครงการก่อนเริ่มประมวลผลคำสั่ง"
-          },
-          {
-            "step": "Interactive Grilling",
-            "detail": "รันคำสั่ง /grill เพื่อเปิดโหมดถาม-ตอบ ให้ AI ขุดความต้องการให้ครบถ้วนก่อนลงมือเขียนโค้ด"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนผู้ติดตาม Newsletter",
-            "value": "60,000",
-            "context": "จำนวนฐานผู้อ่านที่ติดตามการพัฒนาทักษะเหล่านี้ในอีเมลของ Matt Pocock"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "มี AI Coding Agent ที่รองรับ Plugin (เช่น Claude Code, Cursor)"
-          ],
-          "try_it_steps": [
-            "ติดตั้งสกิลด้วย npx เพื่อทดลองเลือกใช้เฉพาะสกิลที่จำเป็นสำหรับ Workflow ของคุณ",
-            "ลองรัน /grill-with-docs ในโปรเจกต์ที่มีอยู่เพื่อดูว่า AI พยายามถามคำถามเพื่อเอา Context เพิ่มไหม",
-            "สร้างไฟล์ GLOSSARY.md และระบุคำเฉพาะในโปรเจกต์ เพื่อทดสอบว่า AI ใช้งานคำศัพท์ตามนั้นได้แม่นยำขึ้นหรือไม่"
-          ],
-          "next_to_learn": [
-            "ศึกษาแนวคิด Domain-Driven Design เพื่อทำความเข้าใจว่าการกำหนดภาษาที่ใช้ร่วมกันมีความสำคัญอย่างไร",
-            "เรียนรู้เรื่อง Prompt Engineering เบื้องต้น เพื่อปรับแต่ง Prompt ภายในตัว Skill ให้เข้ากับสไตล์การทำงานของคุณ"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "เลิกพึ่งพา AI ที่เดาสุ่ม! Matt Pocock ปล่อยโปรเจกต์ 'Skills' ที่จะเปลี่ยน AI Agent ให้ทำงานเหมือนวิศวกรมืออาชีพ \n\nปัญหาใหญ่เวลาใช้ Agent คือเราบอกโจทย์ไม่ชัด หรือ AI ไม่เข้าใจบริบทโปรเจกต์ แต่โปรเจกต์นี้มาแก้ Pain point ด้วยแนวคิด:\n\n1. Grilling Session: บังคับให้ AI ต้อง 'ซักถาม' เราจนกว่าจะเข้าใจงานจริงก่อนลงมือทำ ไม่ใช่แค่นั่งเดาแล้วเขียนโค้ดออกมา\n2. Shared Language: ใช้ไฟล์ GLOSSARY.md เพื่อกำหนดคำศัพท์เฉพาะให้ AI เข้าใจตรงกับเรา\n3. Composable Skills: อยากใช้สกิลไหนก็หยิบมาใส่ ไม่ต้องง้อ Framework ใหญ่ๆ \n\nถ้าใครรู้สึกว่าใช้ Cursor หรือ Claude Code แล้วยังไม่ได้ดั่งใจ ลองเอา Skills เหล่านี้ไปติดตั้งดูครับ มันเปลี่ยนวิธีการสื่อสารกับ AI ได้แบบผิดหูผิดตาเลย\n\nใครลองแล้วผลเป็นยังไงมาแชร์กันครับ!\n\n#AI #CodingAgent #SoftwareEngineering #DeveloperTools #MattPocock"
-    },
-    {
-      "id": "1181927",
-      "name": "bitcoin",
-      "owner": "bitcoin",
-      "url": "https://github.com/bitcoin/bitcoin",
-      "stars": 91060,
-      "stars_today": 49,
-      "language": "C++",
-      "topics": [
-        "bitcoin",
-        "c-plus-plus",
-        "cryptocurrency",
-        "cryptography",
-        "p2p"
-      ],
-      "license": "MIT",
-      "open_issues": 879,
-      "one_liner": "Bitcoin Core คือซอฟต์แวร์ Node อ้างอิงที่เป็นหัวใจสำคัญในการตรวจสอบธุรกรรมและจัดการ Ledger ของเครือข่าย Bitcoin โดยตรง",
-      "problem_solved": "นักพัฒนาทั่วไปมักมองข้ามความซับซ้อนในการตรวจสอบข้อมูล Transaction และ Block ที่ต้องตรงกับกฎของเครือข่าย Bitcoin ทั้งหมด โปรเจกต์นี้จึงสร้างมาตรฐานความปลอดภัยสูงสุด (Security-critical) ที่ใช้จัดการการสื่อสาร P2P และตรวจสอบความถูกต้องของข้อมูลโดยไม่พึ่งพาตัวกลางใดๆ โปรเจกต์นี้แก้ปัญหาการขาดความโปร่งใสและลดความเสี่ยงจากการใช้งานโหนดจากบุคคลที่สาม",
-      "alternative_comparison": "หากเทียบกับ Light Client หรือ Node ที่พัฒนาโดยภาษาอื่น Bitcoin Core คือมาตรฐานสูงสุดที่เป็น 'Reference Implementation' หากต้องการความมั่นคงระดับสูงสุดหรือศึกษาอัลกอริทึมต้องใช้ตัวนี้ แต่หากเน้นแค่การเขียน Wallet ง่ายๆ อาจใช้ Library เล็กๆ แทนได้",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "เป็นซอฟต์แวร์ระดับโลกที่รันระบบการเงินที่มีมูลค่ามหาศาลมายาวนาน โดยมีระบบ CI/CD ที่เข้มงวดและมีนักพัฒนาในระดับ Global ช่วยกัน Review โค้ดผ่าน Pull Request อย่างต่อเนื่อง",
-      "ai_opportunity": {
-        "monetization_idea": "สร้างระบบวิเคราะห์ข้อมูลบน Blockchain หรือเครื่องมือตรวจจับพฤติกรรมผิดปกติโดยดึงข้อมูลจาก Node นี้ไปประมวลผลผ่าน Libbitcoinkernel",
-        "stack_synergy": "C++ สำหรับ Core Engine, Python สำหรับการเขียน Test และ Automation, และ gRPC/RPC สำหรับเชื่อมต่อกับระบบภายนอก"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "เป็นมาตรฐานอุตสาหกรรมที่ตรวจสอบได้ทุกบรรทัด (Open Source)",
-          "มีความปลอดภัยสูงสุดเพราะมีการทำ Review อย่างละเอียดในทุก PR"
-        ],
-        "gotchas_and_traps": [
-          "การ Review โค้ดเข้มงวดมากและช้ากว่าปกติ เพราะทุกการเปลี่ยนแปลงมีผลต่อเงินจริง",
-          "การตั้งค่า Node เพื่อให้ทำงานเต็มประสิทธิภาพต้องอาศัยทรัพยากรเครื่องและ Network ที่เสถียร"
-        ],
-        "hype_vs_reality": 9
-      },
-      "quick_start": "cmake -B build && cmake --build build",
-      "updated_at": "2026-12-05T02:58:03.269Z",
-      "first_seen_at": "2026-12-05T02:58:03.269Z",
-      "deep_dive_paragraphs": [
-        "Bitcoin Core ไม่ใช่แค่แอปพลิเคชัน แต่มันคือโครงสร้างพื้นฐานของระบบการเงินแบบกระจายศูนย์ คอขวดสำคัญที่โปรเจกต์นี้แก้คือปัญหา 'Trust' นักพัฒนาซอฟต์แวร์ส่วนใหญ่มักทำตัวเป็นผู้ใช้ API ของคนอื่น แต่ Bitcoin Core ให้คุณเป็นผู้ตรวจสอบ (Validator) ของเครือข่ายเอง เพื่อให้มั่นใจว่าข้อมูลที่ได้รับมีความถูกต้อง 100% ตามกฎ Consensus",
-        "ภายใต้ฝากระโปรง โค้ดหลักเขียนด้วย C++ โดยจัดการเรื่อง P2P Networking, Validation Logic และ Wallet Management โครงสร้างไฟล์ใน src/ คือหัวใจสำคัญ โดยเฉพาะการแยกโมดูลการตรวจสอบ Block เข้ากับส่วนติดต่อผู้ใช้ (GUI) ผ่านโปรเจกต์รอง นอกจากนี้ยังมี Libbitcoinkernel ที่พยายามเปิด API ให้โปรเจกต์อื่นใช้งาน Validation Logic ของ Bitcoin Core ได้โดยตรง",
-        "คำแนะนำในฐานะ Principal Engineer: การอ่านโค้ดโปรเจกต์นี้คือ 'ปริญญาเอก' ด้าน Engineering หากคุณต้องการเข้าใจการทำมัลติเธรด, การจัดการ Memory, และความปลอดภัยในระดับ Low-level ที่ห้ามพลาดแม้แต่ Bit เดียว นี่คือที่ที่ดีที่สุด แต่ต้องเตรียมใจว่านี่ไม่ใช่โปรเจกต์ที่จะลองเล่นจบใน 5 นาที"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การสร้างโหนดที่รันกฎ Consensus ของ Bitcoin อย่างสมบูรณ์และปลอดภัยที่สุด",
-          "prerequisite_level": "เข้าใจ C++, ภาษา Python สำหรับทำ Script ทดสอบ, และความเข้าใจพื้นฐานเกี่ยวกับ Distributed Systems",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture ระดับตำนาน แต่ต้องให้เวลากับมันสูงมาก",
-          "context_lineage": "เป็นต้นกำเนิดของระบบ Bitcoin ทั้งหมดและเป็น Reference Implementation หลักที่โหนดอื่นๆ ต้องยึดถือตาม"
-        },
-        "glossary": [
-          {
-            "term": "Consensus",
-            "meaning": "ข้อตกลงร่วมกันของเครือข่ายว่าข้อมูลชุดไหนคือความจริง",
-            "analogy": "เหมือนการโหวตในที่ประชุมที่ทุกคนต้องเห็นตรงกันถึงจะบันทึกรายงาน"
-          },
-          {
-            "term": "TxOrphanage",
-            "meaning": "ที่พักธุรกรรมที่ยังไม่สามารถประมวลผลได้เนื่องจากขาดข้อมูลอ้างอิง",
-            "analogy": "เปรียบเหมือนพัสดุที่มาถึงคลังแต่ยังไม่มีที่อยู่จัดส่งที่ชัดเจนเลยต้องพักไว้ก่อน"
-          },
-          {
-            "term": "Libbitcoinkernel",
-            "meaning": "Library ที่รวม Logic การตรวจสอบหลักของ Bitcoin ไว้เพื่อให้ซอฟต์แวร์อื่นเรียกใช้ได้",
-            "analogy": "เหมือนการดึง Engine รถยนต์ออกมาเพื่อให้คนอื่นนำไปวางใน Chassis ของตัวเอง"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "P2P Handshake",
-            "detail": "โหนดเชื่อมต่อกับ Peer อื่นๆ ในเครือข่ายเพื่อแลกเปลี่ยนที่อยู่และเริ่มการ sync ข้อมูล"
-          },
-          {
-            "step": "Block Validation",
-            "detail": "ตรวจสอบโครงสร้าง Block และลายเซ็นดิจิทัลของธุรกรรมให้ถูกต้องตามกฎ Consensus"
-          },
-          {
-            "step": "Ledger Update",
-            "detail": "อัปเดตยอดคงเหลือในฐานข้อมูลภายใน (UTXO set) หลังจาก Block ผ่านการตรวจสอบ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "GitHub Stars",
-            "value": "91060",
-            "context": "เป็นจำนวนคนที่ให้ความสนใจและติดตามโปรเจกต์ใน GitHub"
-          },
-          {
-            "metric": "Open Issues",
-            "value": "879",
-            "context": "จำนวนงานที่อยู่ระหว่างการพัฒนาหรือรอการแก้ไขในสถานะปัจจุบัน"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "เครื่องที่รัน Linux/macOS, ติดตั้ง C++ Toolchain (CMake/GCC/Clang), และ Python สำหรับ Test Runner"
-          ],
-          "try_it_steps": [
-            "Clone repo ลงเครื่องและลองคอมไพล์ด้วย CMake ตามคำแนะนำใน INSTALL.md",
-            "รัน Unit tests ด้วยคำสั่ง `ctest` เพื่อทดสอบความถูกต้องของโมดูลในระดับต่ำ",
-            "ลองรัน Python functional tests ในโฟลเดอร์ test/ เพื่อดูว่าระบบสื่อสาร P2P ทำงานอย่างไร"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง Elliptic Curve Cryptography เพื่อเข้าใจการยืนยันความเป็นเจ้าของธุรกรรม",
-            "ศึกษาเรื่อง Mempool management เพื่อเข้าใจการจัดการลำดับคิวของธุรกรรมก่อนถูกบรรจุลง Block"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ถ้าคุณเป็นนักพัฒนาสาย Low-level หรืออยากเข้าใจว่าระบบการเงินที่รันมูลค่ามหาศาลเขาเขียนโค้ดกันยังไง วันนี้ผมแนะนำให้ลองเจาะ Bitcoin Core (github.com/bitcoin/bitcoin) ครับ\n\nนี่ไม่ใช่โปรเจกต์แนว SaaS ทั่วไป แต่มันคือ 'Reference Implementation' ของเครือข่าย Bitcoin ที่โค้ดทุกบรรทัดมีผลต่อความปลอดภัยของเงินมหาศาล\n\nสิ่งที่น่าสนใจ:\n- มันเขียนด้วย C++ เน้นประสิทธิภาพและความมั่นคงระดับสูงสุด\n- กระบวนการ Review โค้ดที่เข้มงวดที่สุดในโลกแห่ง Open Source\n- เป็นแหล่งความรู้ชั้นดีเรื่องการจัดการ Distributed Systems, P2P, และการตรวจสอบธุรกรรมแบบกระจายศูนย์\n\nสำหรับมือใหม่: อย่าเพิ่งตกใจกับความยาก ลองเริ่มจากเข้าไปดูไฟล์ใน /src และอ่านเรื่องการทำ Test ใน /test ดูก่อน จะเห็นเลยว่าการสร้าง Software ที่ไม่มีวันพัง (หรือพยายามให้พังน้อยที่สุด) นั้นทำกันยังไง\n\nใครสนใจอยากเข้าใจไส้ใน Blockchain แบบถึงกึ๋น นี่คือคัมภีร์ที่ต้องอ่านครับ!\n\n#BitcoinCore #Cpp #Blockchain #Engineering #OpenSource"
-    },
-    {
-      "id": "897268988",
-      "name": "openui",
-      "owner": "thesysdev",
-      "url": "https://github.com/thesysdev/openui",
-      "stars": 17278,
-      "stars_today": 231,
-      "language": "TypeScript",
-      "topics": [
-        "ag-ui",
-        "agent",
-        "agents",
-        "ai",
-        "generative-ui",
-        "javascript",
-        "langchain",
-        "llm",
-        "mastra",
-        "react"
-      ],
-      "license": "MIT",
-      "open_issues": 226,
-      "one_liner": "OpenUI คือ Framework ที่ช่วยให้คุณสร้าง UI ผ่านการสตรีมจาก LLM โดยมีภาษาเฉพาะตัว (OpenUI Lang) ที่จัดการโครงสร้างส่วนประกอบหน้าตาของแอปได้ประหยัด Token กว่า JSON ปกติ",
-      "problem_solved": "การให้ LLM พ่นโค้ด React หรือ HTML ออกมาตรงๆ มักจะกิน Token มหาศาลและควบคุมยากเมื่อต้องการความแม่นยำของ UI, OpenUI เข้ามาแก้ด้วยการทำ Component Library-driven prompts ที่กำหนดขอบเขตให้โมเดลเลือกใช้ UI ได้อย่างมีประสิทธิภาพ, และยังมี Renderer ที่รองรับการสตรีม UI ขึ้นหน้าจอแบบ Real-time แทนที่จะรอโหลดทั้งก้อน",
-      "alternative_comparison": "หากเทียบกับ Vercel AI SDK ตัวนั้นจะเน้นไปที่การจัดการ Chat state และการรัน LLM บน Edge มากกว่า, ในขณะที่ OpenUI โฟกัสหนักไปที่ 'Standardization' ของส่วนประกอบ UI และภาษา Lang ที่ออกแบบมาเพื่อการเรนเดอร์โดยเฉพาะ, เหมาะกับคนที่ต้องการทำระบบ Generative UI ที่ซับซ้อนและต้องการ Framework-agnostic",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ยังมีจำนวน Open Issues มากถึง 226 รายการ ซึ่งบ่งบอกว่ายังมีการเปลี่ยนแปลงโครงสร้างบ่อย (เช่น การ refactor codebase), รวมถึงยังอยู่ในช่วงเริ่มต้นของการวางมาตรฐาน (Standardization) ให้ครอบคลุมหลายเฟรมเวิร์ก",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้สร้างระบบ Internal Dashboard หรือ Admin Panel ที่ผู้ใช้งานสามารถสั่งสร้าง Widget สรุปข้อมูลหรือตารางรายงานได้เองด้วยภาษาธรรมชาติ ช่วยลดเวลาการเขียนโค้ด CRUD ซ้ำซาก",
-        "stack_synergy": "เข้าคู่กันได้ดีกับ LangChain หรือ Mastra สำหรับจัดการ Agent flow และใช้กับ TypeScript ในการนิยาม Type ของ Component ให้ LLM เข้าใจขอบเขตงานได้แม่นยำขึ้น"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับหลาย Framework (React, Vue, Svelte, Angular) ทำให้มีความยืดหยุ่นในการนำไปใช้ต่อสูง",
-          "มี OpenUI Lang ที่ลดภาระการกิน Token ของ LLM ได้สูงสุดถึง 67% เมื่อเทียบกับ JSON มาตรฐาน"
-        ],
-        "gotchas_and_traps": [
-          "หากไม่มีประสบการณ์การเขียน Prompt Engineering หรือการจัดการ LLM Streaming อาจจะทำความเข้าใจโค้ดส่วน Renderer ได้ยาก",
-          "โปรเจกต์ยังมีการพัฒนาอย่างรวดเร็ว (Churn สูง) ต้องคอยอัปเดตตาม API ที่เปลี่ยนไปตาม Commit"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npx @openuidev/cli@latest create --name genui-chat-app",
-      "updated_at": "2026-12-05T02:58:16.062Z",
-      "first_seen_at": "2026-12-05T02:58:16.062Z",
-      "deep_dive_paragraphs": [
-        "ในยุคที่ Generative UI กำลังเป็นที่นิยม คอขวดที่แท้จริงคือ 'การคุยกับโมเดลให้คาย UI ออกมาอย่างถูกต้องและแม่นยำ' นักพัฒนาส่วนใหญ่มักเจอปัญหาการพ่นโค้ดที่ผิดพลาด หรือการกิน Token เกินความจำเป็น OpenUI ถูกสร้างขึ้นมาเพื่อเปลี่ยนจากระบบ 'พ่น Code' มาเป็น 'การส่งคำสั่งผ่าน Component Library' ที่เรากำหนดเอง เพื่อให้ได้ UI ที่ใช้งานได้จริงและไม่ต้องเดาใจโมเดล",
-        "หัวใจสำคัญของ OpenUI คือ `lang-core` และ `Renderer` ที่ทำงานร่วมกัน โดยแทนที่โมเดลจะเขียน HTML ยาวเหยียด OpenUI จะใช้ภาษา `OpenUI Lang` เพื่อระบุ Component ที่มีอยู่แล้วในไลบรารีของเรา จากนั้น Renderer ที่ติดตั้งใน Frontend (เช่น React) จะทำการดักจับ Stream เหล่านี้แล้วเปลี่ยนให้เป็น UI Element ทันทีที่ Token มาถึง ทำให้ได้ประสบการณ์เหมือนแอป Native ที่ค่อยๆ วาดตัวเองขึ้นมา",
-        "หากคุณเป็น Developer ที่ต้องการทำเครื่องมือ AI Agent ที่มีหน้าตา (Interface) เป็นของตัวเอง ไม่ใช่แค่ Chat text-box ผมแนะนำให้ศึกษาโปรเจกต์นี้อย่างยิ่ง อย่างน้อยที่สุดการอ่าน `packages/lang-core` จะทำให้คุณเข้าใจหลักการทำ 'Domain-specific Language for LLM' ซึ่งเป็นทักษะขั้นสูงที่คุ้มค่ากับการลงทุนเวลาศึกษา แม้ตัวโปรเจกต์จะยังอยู่ในระยะ Experimental ก็ตาม"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เป็นการทำ UI ที่สร้างโดย LLM ผ่านโปรโตคอลที่จำกัดขอบเขตด้วย Component Library ของเราเอง",
-          "prerequisite_level": "เข้าใจ TypeScript ระดับกลาง, เคยใช้งาน React หรือ Framework อื่นๆ มาบ้าง และเข้าใจว่า LLM Streaming ทำงานอย่างไร",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจงานด้าน AI Agent ที่มี UI ติดมาด้วย",
-          "context_lineage": "เป็นหนึ่งในเครื่องมือยุคใหม่ที่เน้น Standardizing Generative UI ต่อยอดมาจากแนวคิด Tool-use ของ LLM"
-        },
-        "glossary": [
-          {
-            "term": "Generative UI",
-            "meaning": "การที่ UI ไม่ได้ถูกเขียนโค้ดไว้ตายตัว แต่ถูกสร้างหรือปรับเปลี่ยนโดย AI ขณะใช้งาน",
-            "analogy": "เหมือนการสั่งร้านอาหารให้ปรุงเมนูเฉพาะหน้าที่คุณอยากกินตอนนั้น ไม่ใช่แค่สั่งตามเมนูที่พิมพ์ไว้"
-          },
-          {
-            "term": "OpenUI Lang",
-            "meaning": "ภาษาที่ออกแบบมาให้กระชับสำหรับสื่อสารกับ LLM เพื่อบอกว่าต้องแสดง Component ไหนด้วย Argument อะไร",
-            "analogy": "เหมือนเป็นภาษากลาง (เช่น JSON) ที่ถูกบีบอัดให้สั้นลงเพื่อให้ AI ประหยัดการใช้พื้นที่สมอง (Token)"
-          },
-          {
-            "term": "Streaming Renderer",
-            "meaning": "กลไกที่ค่อยๆ วาดหน้าจอ UI ทีละส่วนตามข้อมูลที่โมเดลส่งออกมาเรื่อยๆ",
-            "analogy": "เหมือนการค่อยๆ พิมพ์จดหมายให้คุณอ่านแบบบรรทัดต่อบรรทัด แทนที่จะรอให้เขียนจบทั้งฉบับแล้วค่อยยื่นให้"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "นิยาม Component Library",
-            "detail": "เตรียมชุดของ Component ที่อนุญาตให้โมเดลเรียกใช้ได้ เพื่อคุมขอบเขต UI"
-          },
-          {
-            "step": "สร้าง System Prompt",
-            "detail": "ระบบจะเปลี่ยนนิยาม Component ของเราให้กลายเป็น System Prompt เพื่อให้ LLM รู้จักคำสั่งที่ใช้ได้"
-          },
-          {
-            "step": "Streaming & Rendering",
-            "detail": "เมื่อ LLM ส่ง OpenUI Lang กลับมา Client จะใช้ Renderer แปลงข้อมูลนั้นเป็น Component จริงๆ บนหน้าจอ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "อัตราการประหยัด Token ของ OpenUI Lang เมื่อเทียบกับ JSON",
-            "value": "67% fewer tokens",
-            "context": "เป็นการเปรียบเทียบประสิทธิภาพของการแสดงผลโครงสร้างข้อมูล UI เทียบกับรูปแบบ JSON ปกติ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js (แนะนำ version ล่าสุด)",
-            "pnpm (ตามที่ repository ใช้)",
-            "API Key สำหรับ LLM (เช่น OpenAI หรือ Anthropic)"
-          ],
-          "try_it_steps": [
-            "ใช้คำสั่ง `npx @openuidev/cli@latest create` เพื่อรัน Template เริ่มต้นที่ทำมาให้เสร็จ",
-            "ลองแก้ไขไฟล์ใน `packages/react-ui` เพื่อเพิ่ม Component ของตัวเองเข้าไปในระบบ",
-            "ใช้ Playground ในเว็บ openui.com เพื่อทดสอบ Prompt ในการ generate หน้า UI ก่อนเริ่มเขียนโค้ดจริง"
-          ],
-          "next_to_learn": [
-            "AI Agent Tool Calling: เพื่อเข้าใจว่าการสั่งให้ LLM ใช้เครื่องมือต่างจาก UI การสร้างอย่างไร",
-            "AST (Abstract Syntax Tree) Parsing: เพื่อทำความเข้าใจว่า `lang-core` แปลงข้อความจาก LLM เป็น object ได้อย่างไร"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สาย Generative AI ต้องดู! ใครที่กำลังเบื่อกับการทำ UI แบบเดิมๆ และอยากให้ LLM ช่วยสร้าง Dashboard หรือเครื่องมือต่างๆ แบบเรียลไทม์ ต้องลองมาดูโปรเจกต์ 'OpenUI' ครับ\n\nโปรเจกต์นี้ไม่ได้มาแค่เป็นของเล่น แต่ตั้งใจทำเป็น 'Open Standard' สำหรับ Generative UI ที่ทำลายกำแพงเดิมๆ ของการที่ LLM พ่นโค้ดมั่วซั่ว:\n\n🚀 จุดเด่นที่น่าสนใจ:\n- มีภาษา OpenUI Lang ที่ลดการใช้ Token ไปได้ถึง 67% (ประหยัดงบ API ไปเยอะ!)\n- Framework-agnostic: รองรับทั้ง React, Vue, Svelte, Angular\n- มี Renderer มาให้พร้อม สตรีม UI ออกมาได้แบบ Real-time\n\nถ้าคุณเป็น Solo dev ที่อยากสร้าง Tool/Copilot ที่มี UI สวยๆ ปรับแต่งได้ตามใจสั่งโดยที่หน้าจอไม่ต้องโหลดใหม่ทั้งหน้า นี่คือของที่ต้องไปศึกษาครับ คอนเซปต์เรื่อง Component-driven prompt คืออนาคตแน่นอน\n\nใครอยากเริ่ม ลองรันคำสั่ง: npx @openuidev/cli@latest create --name my-app\n\nรายละเอียดเพิ่มเติม: https://github.com/thesysdev/openui\n\n#GenerativeUI #OpenUI #TypeScript #LLM #AI #WebDevelopment #Programming"
-    },
-    {
-      "id": "1306128367",
-      "name": "openworker",
-      "owner": "andrewyng",
-      "url": "https://github.com/andrewyng/openworker",
-      "stars": 20456,
-      "stars_today": 297,
-      "language": "Python",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 459,
-      "one_liner": "OpenWorker คือ Desktop App และ SDK สำหรับสร้าง AI Agent ที่เน้นความปลอดภัยและการควบคุมแบบ Governed-by-design เพื่อให้ AI ทำงานบนเครื่องของคุณได้อย่างมีประสิทธิภาพ",
-      "problem_solved": "ปัญหาหลักคือการใช้ AI Agent ทั่วไปมักไม่มีการควบคุมสิทธิ์ที่รัดกุม ทำให้เสี่ยงต่อการทำลายไฟล์หรือเข้าถึงข้อมูลเกินขอบเขต OpenWorker จึงเข้ามาแก้ด้วยระบบ Approval และ Sandboxing ที่บังคับใช้ตั้งแต่ระดับโครงสร้าง ทำให้ผู้ใช้มั่นใจได้ว่า Agent จะไม่ทำอะไรเกินกว่าที่อนุญาตไว้",
-      "alternative_comparison": "ต่างจาก AutoGPT หรือ Agent ทั่วไปที่มักเป็น Black box ตรงที่ OpenWorker เน้นความโปร่งใสและการควบคุมผ่าน UI ที่ตรวจสอบได้ และมี Harness SDK ให้เราสร้าง Agent ที่มีการจัดการ Session และ Tool calls แบบ Durable ที่แม่นยำกว่าการเขียนโค้ดเองตั้งแต่ศูนย์",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "สถานะปัจจุบันยังอยู่ในช่วง Open Beta และยังมี Issues ค้างอยู่จำนวนมาก รวมถึงความเห็นจาก Community ที่พบปัญหาการเชื่อมต่อกับ Local Model ในบางกรณี",
-      "ai_opportunity": {
-        "monetization_idea": "สร้างทูลสำหรับ Automate เวิร์กโฟลว์เฉพาะทางในออฟฟิศ เช่น การสรุปรายงานการประชุมหรือการรีวิว Code PR แบบอัตโนมัติ โดยใช้ระบบ Approval ของ OpenWorker เพื่อสร้างความมั่นใจให้ผู้ใช้งาน",
-        "stack_synergy": "เข้าคู่ได้ดีเยี่ยมกับ Ollama สำหรับการรันโมเดลภายในเครื่อง และการใช้ TypeScript เพื่อเชื่อมต่อกับ Harness SDK ในการสร้าง Agentic Application"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "สถาปัตยกรรมเน้นความปลอดภัย (Hard floors) ที่ไม่อนุญาตให้ Agent ข้ามขั้นตอนการอนุมัติได้ด้วยการ Prompt",
-          "รองรับการใช้งานแบบ Local-first ผ่าน Ollama ช่วยลดความเสี่ยงในการส่งข้อมูลความลับออกสู่ Cloud"
-        ],
-        "gotchas_and_traps": [
-          "ระบบความปลอดภัยยังใหม่มาก อาจมีพฤติกรรมที่ไม่คาดคิดเมื่อใช้กับโมเดลที่ไม่รองรับการทำ Function calling ได้แม่นยำ",
-          "การติดตั้งและ Config บน Windows ยังไม่มีการ Sign code อาจทำให้ระบบ SmartScreen เตือนตลอดเวลา"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npm install @openworkerai/harness-sdk",
-      "updated_at": "2026-12-05T02:58:33.111Z",
-      "first_seen_at": "2026-12-05T02:58:33.111Z",
-      "deep_dive_paragraphs": [
-        "OpenWorker เกิดขึ้นเพื่อแก้ปัญหาความเชื่อมั่นในการใช้งาน AI Agent ในชีวิตประจำวัน โดยเฉพาะการที่ AI เข้าถึงไฟล์หรือคำสั่งในเครื่องได้โดยไม่มีกลไกการควบคุมที่ชัดเจน คอขวดสำคัญคือ 'ความกลัว' ที่จะปล่อยให้ Agent ทำงานเองแล้วเผลอลบไฟล์งานหรือเปลี่ยนค่าคอนฟิกสำคัญ ซึ่งโปรเจกต์นี้แก้ด้วยแนวคิด Governance เป็นหัวใจหลัก ไม่ใช่แค่ฟีเจอร์เสริม",
-        "ภายใต้โครงสร้างโค้ด เราจะพบกับตัว Core ที่เป็น Python ซึ่งควบคุม Agent loop และการจัดการ Tool call ผ่าน SDK ที่ชื่อว่า Harness ตัวโปรเจกต์แยกส่วนการทำงานระหว่าง Desktop App (สำหรับผู้ใช้ทั่วไป) และ SDK (สำหรับ Dev) อย่างชัดเจน มีการใช้ sandbox mechanism และการจัดการ Session แบบ Stateful เพื่อให้ Agent จดจำบริบทและจำกัดขอบเขตการเข้าถึงข้อมูลตามสิทธิ์ที่ผู้ใช้มอบหมายผ่าน UI",
-        "ในแง่ของ Engineering ถือว่าเป็นโปรเจกต์ที่น่าศึกษามากในเชิง 'Agentic Pattern' โดยเฉพาะวิธีทำ circuit breaker ในกรณีที่ Agent ทำงานพลาดซ้ำๆ อย่างไรก็ตาม หากจะนำไปใช้จริงในระดับ Enterprise ต้องระวังเรื่องความเสถียรและความพร้อมของ API ในส่วนของ SDK ซึ่งยังถือว่าอยู่ในช่วงพัฒนาและปรับจูนบ่อยครั้ง"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "สร้าง AI Agent ที่ทำหน้าที่เป็นเพื่อนร่วมงานดิจิทัลบน Desktop โดยมีการกำกับดูแลและตรวจสอบคำสั่งก่อน実行จริง",
-          "prerequisite_level": "เข้าใจ Python เบื้องต้น, เคยใช้งาน LLM API/Ollama, และพอเข้าใจ Concept ของ Tool Calling / Function Calling",
-          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะถ้าคุณกำลังสนใจสร้าง AI Agent ที่ทำงานในเครื่อง (Local Agent) และต้องการเรียนรู้วิธีจัดการความปลอดภัยของคำสั่ง",
-          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของ Agentic Desktop Apps ที่ต่อยอดแนวคิดความปลอดภัยในยุคที่ LLM เริ่มเข้ามาจัดการงานในเครื่องจริง"
-        },
-        "glossary": [
-          {
-            "term": "Hard floors",
-            "meaning": "กฎเหล็กที่ไม่ว่า AI จะเก่งแค่ไหนก็ห้ามทำเด็ดขาดโดยไม่มีมนุษย์กดอนุมัติ",
-            "analogy": "เหมือนปุ่ม Emergency Stop ในโรงงานที่ต่อให้ระบบรวนแค่ไหนก็ต้องตัดไฟ"
-          },
-          {
-            "term": "Harness SDK",
-            "meaning": "ชุดคำสั่งที่ให้นักพัฒนาใช้สร้าง Agentic apps โดยมีระบบจัดการ loop และ session ให้เสร็จสรรพ",
-            "analogy": "เหมือนเฟรมเวิร์กจัดการคิวงานที่ช่วยให้เราไม่ต้องเขียนโค้ดวนลูปเรียก LLM เอง"
-          },
-          {
-            "term": "OpenShell",
-            "meaning": "Sandboxed environment ที่ OpenWorker ใช้รันคำสั่งต่างๆ เพื่อจำกัดไม่ให้ Agent เข้าถึงไฟล์ระบบในวงกว้าง",
-            "analogy": "เหมือนกรงขังจำลองที่ให้ AI ทำงานได้แค่ในห้องที่ระบุเท่านั้น"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "รับคำสั่งจากผู้ใช้",
-            "detail": "ผู้ใช้ป้อน Prompt ผ่าน App โดยระบุเป้าหมาย เช่น อ่านโน้ตสรุปประชุม"
-          },
-          {
-            "step": "ประเมินและขออนุมัติ",
-            "detail": "Agent วางแผนและเสนอการทำงาน (Plan) ถ้ามีการแตะต้องไฟล์หรือระบบ จะหยุดเพื่อรอการคลิกอนุญาตจากผู้ใช้"
-          },
-          {
-            "step": "รันใน Sandbox",
-            "detail": "คำสั่งที่ได้รับการอนุมัติจะถูกส่งไปรันผ่าน OpenShell เพื่อจัดการไฟล์หรือเชื่อมต่อ Tool ตามที่กำหนด"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Issues ใน Github",
-            "value": "459",
-            "context": "สะท้อนถึงจำนวนปัญหาหรือฟีเจอร์ที่ยังคงถูกจัดการอยู่ (ข้อมูล ณ เวลาที่สืบค้น)"
-          },
-          {
-            "metric": "OS Compatibility",
-            "value": "macOS 12+, Windows 10/11 (x64)",
-            "context": "ระบุแพลตฟอร์มที่รองรับการใช้งาน Desktop App อย่างเป็นทางการ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "ติดตั้ง Ollama เพื่อรัน Model ภายในเครื่อง",
-            "Python 3.10+ หากต้องการรันหรือศึกษาโค้ดฝั่ง Backend",
-            "Node.js สำหรับการลองใช้ SDK ผ่าน npm"
-          ],
-          "try_it_steps": [
-            "ดาวน์โหลด Desktop App มาติดตั้งตาม OS ของคุณ",
-            "ไปที่ Settings → Models & Keys เพื่อเลือก Local Model จาก Ollama",
-            "สร้างโฟลเดอร์ทดสอบที่มีไฟล์ .txt แล้วลองให้ Agent อ่านและสรุปความ ตาม Tutorial ใน README"
-          ],
-          "next_to_learn": [
-            "Function Calling API ของ LLM เพื่อเข้าใจวิธีที่ AI เรียกใช้เครื่องมือ",
-            "State Machine design สำหรับ Agentic loop เพื่อเรียนรู้การจัดการ Context ระยะยาว"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังอินกับเรื่อง AI Agents แต่อยากได้ความมั่นใจว่ามันจะไม่แอบไปรันคำสั่งประหลาดในเครื่องเรา ต้องลองดูโปรเจกต์ 'OpenWorker' ครับ\n\nจุดเด่นของตัวนี้ที่ต่างจากโปรเจกต์อื่นคือมันไม่ได้เปิดให้ AI ทำงานแบบอิสระ 100% แต่ใช้คอนเซปต์ 'Governed-by-design' คือตัว Agent จะมี Hard floors หรือกฎเหล็กที่ไม่ว่าจะเก่งแค่ไหน ก็ข้ามไม่ได้ถ้าเราไม่อนุมัติ แถมยังมี OpenShell ไว้ Sandbox การทำงานอีกด้วย\n\nเหมาะมากสำหรับคนที่อยากลอง:\n- ให้ AI ช่วยสรุปงาน/จัดระเบียบไฟล์บนเครื่องโดยไม่ต้องอัปโหลดขึ้น Cloud\n- สร้าง Agent ส่วนตัวที่ควบคุมสิทธิ์ได้ผ่าน Harness SDK\n- รันโมเดล Local ผ่าน Ollama แล้วสั่งงานผ่าน Desktop App\n\nตอนนี้โปรเจกต์ยังเป็น Beta อยู่ อาจจะมีบั๊กบ้าง แต่ใครสายลุยอยากลอง Tool ใหม่ๆ ที่เน้นความโปร่งใสและปลอดภัย ไปลองเล่นกันได้ที่ GitHub ของ andrewyng/openworker ครับ\n\n#AI #OpenWorker #AgenticAI #Python #DeveloperTools #LocalAI"
-    },
-    {
-      "id": "1160885886",
-      "name": "Droidspaces-OSS",
-      "owner": "ravindu644",
-      "url": "https://github.com/ravindu644/Droidspaces-OSS",
-      "stars": 3110,
-      "stars_today": 135,
-      "language": "Kotlin",
-      "topics": [
-        "android",
-        "containerization",
-        "docker",
-        "droidspaces",
-        "kernelsu",
-        "lxc",
-        "namespaces",
-        "rooting"
-      ],
-      "license": "GPL-3.0",
-      "open_issues": 5,
-      "one_liner": "โปรเจกต์ที่ทำให้คุณรันลีนุกซ์แบบ Native (ไม่ใช่ Virtual Machine หรือ PRoot) บนมือถือ Android ที่รูทแล้วได้โดยตรงผ่านคอนเทนเนอร์",
-      "problem_solved": "การใช้งาน Linux บนมือถือแบบเดิมมักพึ่งพาการจำลอง (Emulation) หรือการใช้ chroot ซึ่งทำให้ประสิทธิภาพต่ำและไม่เสถียร Droidspaces แก้ด้วยการใช้ Kernel ของโฮสต์โดยตรง ทำให้รันระบบได้เหมือน Native Linux เครื่องหนึ่งเลย นักพัฒนาที่ต้องการรัน Docker หรือ Container อื่นๆ บนมือถือจึงทำได้จริงโดยไม่มี Overhead ของการทำ VM",
-      "alternative_comparison": "ต่างจาก Termux ตรงที่ Droidspaces ให้ความเป็น Full Linux distro (Systemd/OpenRC) มากกว่า และต่างจาก Proot/Chroot ตรงที่เป็น Container แท้ๆ ที่มี Network isolation และ Hardware access ที่สมบูรณ์กว่ามาก",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "มีการเปิด Issues เกี่ยวกับการบูตไม่ติดในรุ่นใหม่ๆ และข้อจำกัดเรื่อง Kernel configuration ที่เฉพาะเจาะจงมาก รวมถึงตัวโค้ดหลักยังมีการพัฒนาฟีเจอร์พื้นฐานต่อเนื่อง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้มือถือเครื่องเก่าเป็น Home Server ส่วนตัวหรือเครื่องรัน Agent ที่ต้องเข้าถึง Hardware โดยตรงผ่าน Linux environment เพื่อประหยัดต้นทุนค่า Cloud",
-        "stack_synergy": "เข้าคู่กับ Docker, Podman และ NixOS ที่รันใน container เพื่อทำ Infrastructure as Code บนอุปกรณ์พกพา"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ประสิทธิภาพระดับ Native เพราะไม่มี Layer Emulation",
-          "รองรับการใช้งาน Systemd/Init system เต็มรูปแบบเหมือนใช้งานบน PC จริง"
-        ],
-        "gotchas_and_traps": [
-          "ต้องการ Root และ Kernel ที่ต้อง Compile พิเศษเฉพาะตัว (ไม่ใช่ทุกเครื่องที่ใช้ได้ทันที)",
-          "มีความเสี่ยงด้านความปลอดภัยระดับสูงเพราะเป็นการรัน privileged container runtime"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "sudo droidspaces check",
-      "updated_at": "2026-12-05T02:58:49.078Z",
-      "first_seen_at": "2026-12-05T02:58:49.078Z",
-      "deep_dive_paragraphs": [
-        "Droidspaces เข้ามาแก้ปัญหาความยุ่งยากของนักพัฒนาสาย Mobile Linux ที่ต้องการสภาพแวดล้อมที่เสถียรและทรงพลังบนมือถือ แทนที่จะต้องทนกับข้อจำกัดของ Proot หรือการจำลองที่กินทรัพยากรเครื่องจนใช้งานจริงได้ยาก มันเปลี่ยนมือถือของคุณให้กลายเป็นเซิร์ฟเวอร์ย่อมๆ ที่รัน Docker ได้จริง",
-        "กลไกข้างในใช้การทำ Containerization ผ่าน Kernel namespaces บน Android ทำให้กระบวนการ (PID 1) ของลีนุกซ์ที่คุณติดตั้ง (เช่น Arch, Debian) คุยตรงกับ Kernel ของเครื่องได้เลย ไม่ต้องผ่านตัวแปลกลาง ระบบไฟล์และการจัดการเน็ตเวิร์กถูกทำผ่าน binary ขนาดเล็กเพียง 450 KB ทำให้กินทรัพยากรต่ำมากเมื่อเทียบกับสิ่งที่มันทำได้",
-        "ในแง่ของ Engineering มันคือเครื่องมือที่น่าทึ่งมากสำหรับคนชอบ Hack ระบบ แต่ต้องยอมรับว่ามันยังมีความเสี่ยงและต้องการความรู้เรื่อง Kernel สูงมาก ก่อนจะเริ่ม แนะนำให้เช็ครายการ Community-supported devices ก่อนว่าเครื่องที่ใช้อยู่รองรับหรือไม่ เพื่อไม่ให้เสียเวลาแก้ Kernel เอง"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การใช้เทคนิค Containerization ของ Linux มาประยุกต์ให้รันบน Kernel ของ Android โดยตรง",
-          "prerequisite_level": "ต้องเข้าใจเรื่อง Linux Container, Namespaces, Root access และการจัดการ Kernel Android",
-          "worth_deep_dive": "คุ้มค่าหากคุณกำลังศึกษาเรื่อง OS Low-level หรือต้องการทำ Home Lab บนมือถือ",
-          "context_lineage": "ต่อยอดแนวคิดมาจาก LXC (Linux Containers) แต่ปรับให้ทำงานบน Kernel ของโทรศัพท์"
-        },
-        "glossary": [
-          {
-            "term": "KernelSU",
-            "meaning": "วิธีการทำ Root รูปแบบใหม่ที่ทำผ่าน Kernel space ไม่ใช่แค่แก้ไข partition ระบบ",
-            "analogy": "เหมือนกุญแจมาสเตอร์คีย์ที่ฝังลงไปในระบบป้องกันบ้าน"
-          },
-          {
-            "term": "Namespaces",
-            "meaning": "ฟีเจอร์ของ Linux kernel ที่แยกส่วนทรัพยากร (เช่น Network, Process ID) ให้คอนเทนเนอร์มองเห็นแค่ของตัวเอง",
-            "analogy": "เหมือนการกั้นห้องส่วนตัวในบ้านหลังใหญ่เพื่อให้แต่ละคนทำงานไม่กวนกัน"
-          },
-          {
-            "term": "Rootfs",
-            "meaning": "ไฟล์ระบบรากของลีนุกซ์ (เช่น Ubuntu/Debian) ที่ถูกบีบอัดไว้เพื่อนำไปรันในคอนเทนเนอร์",
-            "analogy": "เหมือน ISO หรือไฟล์ติดตั้ง Windows ที่ถูกแตกไฟล์ไว้พร้อมบูต"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การ Hook Kernel",
-            "detail": "Droidspaces ใช้สิทธิ root เพื่อปรับแต่งสภาพแวดล้อมและดึงความสามารถ namespace ของ kernel ให้พร้อมรองรับคอนเทนเนอร์"
-          },
-          {
-            "step": "การทำ Container Runtime",
-            "detail": "ใช้ binary ขนาด 450KB ในการจำลองสภาวะแวดล้อมแยกจากระบบ Android โดยไม่ต้องพึ่ง Virtualization"
-          },
-          {
-            "step": "การรัน Init System",
-            "detail": "เมื่อคอนเทนเนอร์เริ่มทำงาน มันจะรัน Systemd หรือ OpenRC เป็น PID 1 เหมือนบนเซิร์ฟเวอร์ลีนุกซ์ทั่วไป"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ขนาดของ Static binary",
-            "value": "450 KB",
-            "context": "ขนาดของโปรแกรมหลักที่ใช้ในการรันคอนเทนเนอร์ทั้งหมด"
-          },
-          {
-            "metric": "ความต้องการขั้นต่ำของ Kernel",
-            "value": "3.10 ขึ้นไป",
-            "context": "เวอร์ชัน Kernel ต่ำสุดที่ระบบสนับสนุน"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "มือถือ Android ที่รูทแล้ว (แนะนำ KernelSU)",
-            "Kernel ที่ผ่านการปรับแต่งให้รองรับ Namespace/Cgroups"
-          ],
-          "try_it_steps": [
-            "ดาวน์โหลด APK ล่าสุดจาก Release page และติดตั้งเพื่อเตรียม Backend",
-            "กด + ในแท็บ Containers และดาวน์โหลด Linux Distribution ที่ต้องการ",
-            "กด Start แล้วเข้าผ่าน Terminal tab เพื่อลองใช้คำสั่งพื้นฐานเช่น 'uname -a' หรือ 'systemctl'"
-          ],
-          "next_to_learn": [
-            "Linux Namespace documentation เพื่อเข้าใจกลไกการแยกส่วนทรัพยากร",
-            "Kernel configuration สำหรับ Android เพื่อรู้วิธีเปิดใช้ cgroup v2"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครอยากลองเปลี่ยนมือถือ Android ให้เป็น Linux เครื่องจริงที่รัน Docker ได้บ้าง? ลองดูโปรเจกต์ Droidspaces ครับ!\n\nไม่ใช่ Emulator นะครับ แต่เป็นการรัน Linux Distro แท้ๆ (Ubuntu, Debian, Arch) บนมือถือโดยตรงผ่านเทคนิค Containerization ของ Linux Kernel เลย!\n\nจุดเด่น:\n- Native Speed: ไม่มีการทำ Emulation หรือ Virtualization ให้ช้า\n- Full Linux: รัน Systemd หรือ OpenRC ได้เหมือน PC\n- Docker/Podman: รัน Container ซ้อนในมือถือได้เลย\n- พกพาสะดวก: อัพเดทหรือรีสตาร์ทคอนเทนเนอร์ได้จากในมือถือ\n\nข้อควรระวัง:\n- มือถือต้อง Root (แนะนำ KernelSU)\n- ต้องเช็ค Kernel ของมือถือว่ารองรับฟีเจอร์ที่โปรเจกต์ต้องการไหม\n- เป็นโปรเจกต์เชิงทดลอง (Experimental) ควรสำรองข้อมูลก่อนเริ่ม\n\nใครเป็นสาย Hardcore Linux อยากพกเซิร์ฟเวอร์ติดตัวไปไหนมาไหน ลองไปศึกษาโค้ดหรือลองเล่นกันดูครับ\n\n#Android #Linux #Droidspaces #Containerization #Docker #KernelSU"
-    },
-    {
-      "id": "997390194",
-      "name": "Decepticon",
-      "owner": "BitterSecurity",
-      "url": "https://github.com/BitterSecurity/Decepticon",
-      "stars": 7229,
-      "stars_today": 28,
-      "language": "Python",
-      "topics": [
-        "agent",
-        "ai",
-        "ai-penetration-testing",
-        "autonomous-exploit-testing",
-        "cybersecurity",
-        "generative-ai",
-        "hacking",
-        "langchain",
-        "langgraph",
-        "llm",
-        "pentest",
-        "pentesting"
-      ],
-      "license": "Apache-2.0",
-      "open_issues": 7,
-      "one_liner": "Autonomous Red Team Agent ที่ใช้ LLM และ LangGraph เพื่อทำ Penetration Testing แบบอัตโนมัติทั้งวงจรตั้งแต่สำรวจยันเจาะระบบ",
-      "problem_solved": "การทำ Penetration Testing แบบเดิมต้องอาศัยผู้เชี่ยวชาญไล่ทำ Manual tasks จำนวนมากและใช้เวลานานในการเขียนรายงาน โปรเจกต์นี้แก้ด้วยการใช้ AI Agent จัดการ Workflow ตั้งแต่ Recons, Vulnerability Scanning จนถึงการรัน Exploits อัตโนมัติ โดยเชื่อมต่อเครื่องมือสาย Security เข้าด้วยกันผ่าน Orchestration layer เพื่อลดคอขวดของการสลับเครื่องมือไปมา",
-      "alternative_comparison": "ต่างจาก Metasploit หรือ Cobalt Strike ตรงที่เป็น Agent-driven เต็มรูปแบบที่ตัดสินใจเลือกเครื่องมือเองตามบริบทผ่าน LLM ในขณะที่เครื่องมือดั้งเดิมเน้นการสั่งการโดยมนุษย์ (Manual operator)",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีระบบ CLI ที่สมบูรณ์และชุดทดสอบกว่า 698 รายการ แต่สถานะของโค้ดฐานยังอยู่ในช่วงปรับโครงสร้างแพ็กเกจ (Monolith split) และการอัปเดตฟีเจอร์เชิงรุกที่ยังไม่นิ่งพอสำหรับ Production",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือตรวจช่องโหว่ใน CI/CD Pipeline ของโปรเจกต์ซอฟต์แวร์ส่วนตัวเพื่อเช็ค Security posture อัตโนมัติก่อน Deploy",
-        "stack_synergy": "เข้าคู่กับ LangChain/LangGraph สำหรับงาน Agentic Orchestration, Docker สำหรับ Isolation, และเครื่องมืออย่าง BloodHound หรือ Ghidra สำหรับงานเฉพาะทาง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "สถาปัตยกรรมรองรับการขยายตัวผ่านระบบ Skill/Agent ที่ยืดหยุ่น",
-          "มีเครื่องมือเชื่อมต่อกับ LLM ผ่าน LiteLLM ทำให้สลับ Model ได้ง่าย"
-        ],
-        "gotchas_and_traps": [
-          "ความเสี่ยงสูงในการรันคำสั่งโดยอัตโนมัติบนระบบที่ไม่ใช่ Sandbox (ควรใช้ในเครือข่ายทดสอบเท่านั้น)",
-          "การตั้งค่า Environment ค่อนข้างซับซ้อนเพราะต้องรัน Service หลายตัวผ่าน Docker Compose"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "curl -fsSL https://decepticon.red/install | bash && decepticon onboard && decepticon",
-      "updated_at": "2026-12-05T02:59:02.624Z",
-      "first_seen_at": "2026-12-05T02:59:02.624Z",
-      "deep_dive_paragraphs": [
-        "ในโลกของการทำ Cybersecurity ปัญหาสุดคลาสสิกคือ 'Tool Fatigue' นักเจาะระบบต้องสลับไปมาระหว่าง Nmap, Metasploit, และระบบรายงานผล Decepticon ถูกออกแบบมาเพื่อทลายกำแพงนี้โดยใช้ AI Agent เป็นตัวประสาน (Orchestrator) ที่เข้าใจขั้นตอนการโจมตีจริงแทนที่จะเป็นแค่ Script รันคำสั่งทื่อๆ",
-        "ภายใต้ฝากระโปรง โปรเจกต์นี้ใช้ LangGraph ในการบริหารจัดการ State และ Flow ของ Agent ตัวโปรเจกต์แบ่งส่วนประกอบเป็น Core, Framework, และ SDK (ตามรายละเอียดใน Issues) โดยมีเครื่องมือช่วยรัน Payload หรือทำ Reconnaisance แยกเป็นส่วนๆ ซึ่งช่วยให้นักพัฒนาสามารถเขียน 'Skill' ใหม่ๆ เข้าไปเสริมได้ง่ายโดยไม่ต้องรื้อระบบ Core",
-        "สำหรับสาย Engineer ที่สนใจ นี่คือโปรเจกต์ที่น่าศึกษาในแง่ของ 'Autonomous Orchestration' มากกว่าจะมองว่าเป็นแค่แฮ็กเกอร์ AI มันสอนให้เราเห็นวิธีออกแบบ Agent ให้รู้จักการรอผล (Callback) และการตัดสินใจ (Decision making) บนงานที่ซับซ้อน แต่ต้องระวังเรื่องความปลอดภัยในการใช้งานจริงและข้อจำกัดของ LLM ที่อาจสร้างคำสั่งผิดพลาดได้ถ้าคุม Prompt ไม่ดีพอ"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยนขั้นตอนการทำ Pen-test ให้เป็น Workflow ของ AI Agent ที่รันผ่าน Docker",
-          "prerequisite_level": "เข้าใจ Python, Docker Compose และพื้นฐานของเครื่องมือ Security (Nmap/C2)",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่อยากเห็นตัวอย่างจริงของ LangGraph ในงานสาย Security",
-          "context_lineage": "ต่อยอดจากแนวคิด AI Agentic Framework นำมาประยุกต์ใช้กับ Offensive Security"
-        },
-        "glossary": [
-          {
-            "term": "LangGraph",
-            "meaning": "เฟรมเวิร์กของ LangChain ที่ใช้สร้างสถานะ (Stateful) ให้ Agent ทำงานวนลูปได้",
-            "analogy": "เหมือนโฟลว์ชาร์ตที่ Agent สามารถตัดสินใจเดินย้อนกลับไปจุดก่อนหน้าได้หากงานไม่สำเร็จ"
-          },
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "มาตรฐานการเชื่อมต่อให้ LLM คุยกับข้อมูลหรือเครื่องมือภายนอกได้",
-            "analogy": "เปรียบเสมือนปลั๊กไฟมาตรฐานที่เสียบเครื่องมืออะไรก็ได้ให้ LLM ใช้งาน"
-          },
-          {
-            "term": "Red Team",
-            "meaning": "กลุ่มนักเจาะระบบที่ทำหน้าที่จำลองการโจมตีเพื่อหาช่องโหว่",
-            "analogy": "เหมือนการจ้างคนมาลองงัดแงะบ้านตัวเองดูว่าล็อกกุญแจแข็งแรงพอไหม"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Initialization",
-            "detail": "Docker Compose สปินเครื่องมือพื้นฐาน เช่น LiteLLM, PostgreSQL และตัว Runtime Environment ขึ้นมา"
-          },
-          {
-            "step": "Orchestration",
-            "detail": "LangGraph จัดการ Loop การทำงานของ Agent เพื่อรับคำสั่งจาก CLI แล้วแปลงเป็น Plan"
-          },
-          {
-            "step": "Execution",
-            "detail": "Agent เรียกใช้ 'Skills' ที่เขียนด้วย Python เพื่อรันคำสั่ง Recon หรือ Vulnerability Scan บนเป้าหมาย"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนไฟล์ที่ถูกปรับปรุงใน Sisyphus PR",
-            "value": "160 ไฟล์",
-            "context": "เป็นข้อมูลการอัปเดตโครงสร้างระบบครั้งใหญ่"
-          },
-          {
-            "metric": "ผลลัพธ์การรัน Unit tests",
-            "value": "698",
-            "context": "จำนวนเทสต์ที่ผ่านในเครื่องผู้พัฒนาหลังรวม PR"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Docker และ Docker Compose v2",
-            "Python 3.10+",
-            "API Key สำหรับผู้ให้บริการ LLM (เช่น OpenAI/Anthropic)"
-          ],
-          "try_it_steps": [
-            "รัน `curl -fsSL https://decepticon.red/install | bash` เพื่อดึงตัวติดตั้งและเตรียม Image",
-            "ใช้ `decepticon onboard` เพื่อตั้งค่า API Key และเลือกโมเดลที่ต้องการใช้งาน",
-            "รัน `decepticon` เพื่อเข้าสู่ CLI แล้วลองพิมพ์ `/plan` เพื่อสั่งให้ Agent เริ่มออกแบบขั้นตอนการทำงาน"
-          ],
-          "next_to_learn": [
-            "ศึกษา LangGraph documentation เพื่อเข้าใจการสร้าง State machine",
-            "ลองเขียน custom skill ด้วย Python เพื่อเรียนรู้การเพิ่มความสามารถให้ Agent"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังสนใจสาย AI Agent และ Cybersecurity ต้องลองส่องโปรเจกต์ BitterSecurity/Decepticon ครับ! 🚀\n\nโปรเจกต์นี้ไม่ใช่แค่ Tool รันสคริปต์ทั่วไป แต่มันคือ Autonomous Red Team Agent ที่ใช้ LangGraph มาเป็นตัว Orchestrator ในการทำ Penetration Testing แบบครบวงจร สิ่งที่ผมชอบคือเขามองการทำ Pen-test เป็น Pipeline ที่ Agent ต้องตัดสินใจเองว่าเมื่อเจอผลลัพธ์แบบนี้ ควรจะเรียกใช้เครื่องมืออะไรต่อ\n\nจุดที่น่าสนใจ:\n✅ สถาปัตยกรรมแบบ Agentic Workflow ที่ยืดหยุ่น\n✅ มีระบบจัดการ Skill ให้เราเขียนเพิ่มเองได้\n✅ ใช้ Docker-based รันแยกสภาพแวดล้อมได้สะอาดตา\n\nเหมาะสำหรับคนที่อยากศึกษาการออกแบบ AI ที่ต้องมีการตัดสินใจและเชื่อมต่อกับ Tool ภายนอก ไม่ใช่แค่เอาไว้คุยตอบโต้เฉยๆ ครับ\n\n⚠️ คำเตือน: โปรเจกต์นี้เป็นสาย Offensive Security ควรใช้ในระบบทดสอบ (Lab/Sandbox) ของตัวเองเท่านั้นนะ!\n\nลองเข้าไปดูโค้ดและวิธีการติดตั้งได้ที่: https://github.com/BitterSecurity/Decepticon\n\n#Decepticon #CyberSecurity #AIAgent #LangGraph #Python #RedTeam"
-    },
-    {
-      "id": "521655652",
-      "name": "infisical",
-      "owner": "Infisical",
-      "url": "https://github.com/Infisical/infisical",
-      "stars": 31413,
-      "stars_today": 66,
-      "language": "TypeScript",
-      "topics": [
-        "acme",
-        "agents",
-        "ai-agents",
-        "certificate-management",
-        "devsecops",
-        "environment-variables",
-        "kubernetes",
-        "open-source",
-        "pam",
-        "pki",
-        "postgres",
-        "private-ca",
-        "privileged-access-management",
-        "secret-management",
-        "secret-manager",
-        "secrets",
-        "secrets-management",
-        "security",
-        "security-tools",
-        "vault"
-      ],
-      "license": "NOASSERTION",
-      "open_issues": 889,
-      "one_liner": "แพลตฟอร์ม Open-source สำหรับจัดการความปลอดภัยแบบครบวงจร ทั้ง secrets, certificates, และการเข้าถึงข้อมูลของ AI Agent",
-      "problem_solved": "นักพัฒนามักทำไฟล์ .env หลุดหรือจัดการความลับกระจัดกระจาย ทำให้ความปลอดภัยไม่รวมศูนย์และเสี่ยงต่อข้อมูลรั่วไหล โปรเจกต์นี้จึงสร้าง Platform ที่ทำหน้าที่เป็น Single Source of Truth สำหรับ Secrets และการทำ Rotation ให้โดยอัตโนมัติ ช่วยลดภาระการจัดการ Security ด้วยตนเอง",
-      "alternative_comparison": "เทียบได้กับ HashiCorp Vault แต่เน้น Developer Experience (DX) ที่ใช้งานง่ายกว่าและมีหน้า Dashboard ที่เป็นมิตรกับทีมขนาดเล็กถึงกลางมากกว่า ต้องเลือกใช้เมื่อต้องการความง่ายในการติดตั้งและฟีเจอร์ Secret Sync ไปยัง Cloud ต่างๆ ที่ครบถ้วน",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "มีการใช้งานที่แพร่หลาย (Downloads กว่า 6.95 ล้านครั้งบน Cloudsmith) และมีการรักษาระบบจัดการ Secret, PKI, และการทำ Audit Log อย่างเป็นรูปธรรมในโปรเจกต์ขนาดใหญ่",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้จัดการ API Keys สำหรับ AI Agent ในโปรเจกต์ส่วนตัว เพื่อทำ Dynamic Secrets ที่จะหมดอายุเองหลังจากงานประมวลผลเสร็จสิ้น ป้องกันการถูกขโมย Token",
-        "stack_synergy": "เข้าคู่กับ Kubernetes (ใช้ Operator เพื่อ inject secrets) และ TypeScript Ecosystem สำหรับการดึงค่า Config แบบ Dynamic เข้าสู่ Node.js backend"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "มีฟีเจอร์ครบตั้งแต่วงจรชีวิต Secret (Versioning/Rotation) ไปจนถึง PKI/Certificate Management",
-          "รองรับการทำ Secret Scanning ในระดับเครื่องและ Git History ช่วยป้องกันความผิดพลาดก่อน Push Code"
-        ],
-        "gotchas_and_traps": [
-          "การตั้งค่า Self-hosted มีความซับซ้อนในเชิง Infrastructure (ต้องดูแล PostgreSQL และจัดการ Persistence)",
-          "จำนวน Issue ที่เปิดค้างอยู่ค่อนข้างเยอะ (889) ซึ่งอาจเป็นภาระหากต้องแก้ Bug เฉพาะทางด้วยตัวเอง"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "docker-compose up",
-      "updated_at": "2026-12-05T02:59:15.208Z",
-      "first_seen_at": "2026-12-05T02:59:15.208Z",
-      "deep_dive_paragraphs": [
-        "Infisical เกิดขึ้นเพื่อแก้ปัญหาคอขวดที่นักพัฒนาส่วนใหญ่ต้องเผชิญ คือ 'การจัดการความลับในหลายสภาพแวดล้อม' (Dev/Staging/Prod) ซึ่งมักจบลงด้วยไฟล์ .env ที่ไม่ปลอดภัยหรือกระจายตัวอยู่หลายที่ โปรเจกต์นี้ไม่ได้ทำแค่เก็บค่าตัวแปร แต่รวมเอาเรื่องของ Certificate และ Access Control เข้ามาด้วย ทำให้ทีม Security สามารถควบคุมความปลอดภัยของทั้งระบบได้จากจุดเดียว",
-        "ในแง่ของสถาปัตยกรรม Infisical มีโครงสร้างที่แบ่งเป็น Backend (Node.js/TypeScript) และส่วนติดต่อผู้ใช้ โดยมีกลไกที่น่าสนใจคือ 'Infisical Agent' ที่ทำหน้าที่เป็น Proxy หรือ sidecar คอยฉีดความลับเข้าสู่ Container โดยไม่ต้องเขียนโค้ดเพิ่ม อีกทั้งยังมีระบบ 'Secret Sync' ที่คอยเชื่อมข้อมูลจากในระบบออกไปยัง Third-party เช่น Vercel หรือ AWS ทำให้ Workflow ไม่ติดขัด",
-        "ในมุมมองวิศวกร Infisical เป็นเครื่องมือที่น่าสนใจมากสำหรับทีมที่เริ่มก้าวข้ามช่วง PoC ไปสู่ระดับ Professional เพราะมันลดความเสี่ยงที่เกิดจาก 'Secret Sprawl' ได้ดีเยี่ยม อย่างไรก็ตาม หากคุณเป็น Solo Developer ที่ทำโปรเจกต์เล็กมากๆ อาจรู้สึกว่า Overhead ในการดูแลระบบมันเยอะเกินไป แต่ถ้าคุณเน้นความปลอดภัยเป็นหัวใจหลัก นี่คือเครื่องมือที่คุ้มค่าแก่การลงทุนลงแรงศึกษาโครงสร้างที่สุด"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เป็นศูนย์กลางการเก็บความลับและกุญแจสำคัญของแอปพลิเคชัน เพื่อให้การเข้าถึงข้อมูลมีความปลอดภัยและเป็นระบบ",
-          "prerequisite_level": "ควรเข้าใจพื้นฐานการจัดการ Environment Variables, Docker และแนวคิดเรื่อง OAuth/Authn/Authz",
-          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะในส่วนของการออกแบบระบบ Secret Sync และ Kubernetes Operator",
-          "context_lineage": "เป็นทางเลือก Open-source ที่มาแทนที่การใช้ Configuration แบบ Local หรือบริการ Secret Management แบบปิด"
-        },
-        "glossary": [
-          {
-            "term": "Secret Rotation",
-            "meaning": "การเปลี่ยนรหัสผ่านหรือกุญแจความลับโดยอัตโนมัติเป็นรอบๆ",
-            "analogy": "เหมือนการเปลี่ยนกุญแจบ้านทุกๆ 30 วัน เพื่อความปลอดภัย"
-          },
-          {
-            "term": "PKI (Public Key Infrastructure)",
-            "meaning": "ระบบสำหรับบริหารจัดการใบรับรองดิจิทัล (Certificates) เพื่อยืนยันตัวตน",
-            "analogy": "เหมือนสำนักงานเขตที่ออกบัตรประชาชนให้ทุกคนในระบบ"
-          },
-          {
-            "term": "Honey Tokens",
-            "meaning": "กุญแจความลับปลอมที่ใส่ไว้เพื่อดักจับแฮกเกอร์",
-            "analogy": "เหมือนกล้องวงจรปิดปลอมหรือกับดักหนูที่คอยเตือนเมื่อมีคนมาขโมย"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Authentication/Authorization",
-            "detail": "ผู้ใช้หรือ Service เข้ามาตรวจสอบตัวตนผ่านระบบ Role-based access ของ Infisical ก่อนเริ่มขอข้อมูล"
-          },
-          {
-            "step": "Secret Retrieval/Injection",
-            "detail": "ระบบส่งข้อมูลที่ต้องการผ่าน Agent หรือ SDK เข้าไปในแอปพลิเคชันแบบ Memory-only หรือผ่าน Environment variable"
-          },
-          {
-            "step": "Syncing & Rotation",
-            "detail": "ระบบตรวจสอบและอัปเดตค่าความลับในเป้าหมาย (เช่น Vercel/AWS) และสั่งให้ Service หมุนเวียนคีย์ใหม่โดยอัตโนมัติเมื่อครบกำหนด"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Downloads",
-            "value": "6.95 ล้าน",
-            "context": "ยอดดาวน์โหลดผ่าน Cloudsmith แสดงถึงการใช้งานในวงกว้าง"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Docker และ Docker Compose",
-            "Node.js 18+ (สำหรับรันตัวระบบ)"
-          ],
-          "try_it_steps": [
-            "Clone repository ลงเครื่องเพื่อทำความเข้าใจโครงสร้างไฟล์ผ่าน `README.md`",
-            "ใช้ `docker-compose up` ตามคำแนะนำในเอกสารเพื่อรัน Dashboard ตัวอย่างแบบ Local",
-            "ทดลองสร้าง Project และลองเพิ่ม Secret แรก เพื่อดูว่าระบบมีการเก็บ Versioning และทำ Log อย่างไร"
-          ],
-          "next_to_learn": [
-            "Kubernetes Secret Management: ศึกษาว่า Agent ของมันสื่อสารกับ Pod อย่างไร",
-            "PKI Lifecycle Management: เรียนรู้การออกใบรับรองภายในผ่าน Private CA"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่ยังจัดการ API Key หรือ Password ของโปรเจกต์ด้วยการแปะใน .env แล้ว push ขึ้น Git อยู่ ต้องดูตัวนี้ครับ! Infisical คือเครื่องมือระดับ Enterprise-grade ที่เป็น Open-source สำหรับจัดการความลับแบบครบวงจร\n\nสิ่งที่ผมชอบในตัวนี้คือ:\n✅ จัดการ Secret ได้เป็นระเบียบ พร้อมระบบ Versioning และ Point-in-time recovery\n✅ มีระบบ Secret Rotation หมุนเวียนรหัสผ่านให้เอง ลดความเสี่ยงข้อมูลรั่วไหล\n✅ มี Secret Scanning ตรวจสอบไฟล์ในเครื่องก่อนเราจะเผลอ commit โค้ดหลุด\n✅ มีระบบจัดการ Certificate (PKI) ในตัว ไม่ต้องไปหาเครื่องมืออื่นเพิ่ม\n\nเหมาะมากสำหรับใครที่อยากเปลี่ยนผ่านจาก Workflow เดิมๆ มาเป็น Security-first แบบมืออาชีพ ผมลองดูไส้ในแล้วโครงสร้างโค้ด TypeScript ทำออกมาดีมาก น่าศึกษาการออกแบบระบบที่ต้องเน้นความปลอดภัยระดับสูงสุดครับ\n\nใครกำลังหาทางแก้ปัญหา Secrets Management ในทีม แนะนำให้ลองตัวนี้ครับ!\n\n#Infisical #DevSecOps #SecretManagement #OpenSource #DeveloperExperience"
-    },
-    {
-      "id": "1054793726",
-      "name": "chrome-devtools-mcp",
-      "owner": "ChromeDevTools",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-      "stars": 60642,
-      "stars_today": 158,
-      "language": "TypeScript",
-      "topics": [
-        "browser",
-        "chrome",
-        "chrome-devtools",
-        "debugging",
-        "devtools",
-        "mcp",
-        "mcp-server",
-        "puppeteer"
-      ],
-      "license": "Apache-2.0",
-      "open_issues": 75,
-      "one_liner": "สะพานเชื่อมระหว่าง AI Coding Agent กับเบราว์เซอร์ Chrome โดยใช้โปรโตคอล MCP เพื่อให้ AI สามารถสั่งงาน ตรวจสอบ และดีบั๊กหน้าเว็บได้เหมือนมนุษย์",
-      "problem_solved": "นักพัฒนาที่ใช้ AI ช่วยเขียนโค้ดมักเจอปัญหา AI 'เดา' โค้ดโดยมองไม่เห็นสภาพแวดล้อมจริง ทำให้แก้ไขปัญหา UI หรือ Network ช้าและแม่นยำต่ำ โปรเจกต์นี้จึงเปิดช่องให้ AI เข้าถึง Chrome DevTools API โดยตรงเพื่อดึงข้อมูลจริงมาตัดสินใจ และใช้ Puppeteer ในการทำ Automation ที่เชื่อถือได้แทนการเดาผ่านข้อความเพียงอย่างเดียว",
-      "alternative_comparison": "ต่างจาก Playwright หรือ Puppeteer เพียวๆ ตรงที่โปรเจกต์นี้ห่อหุ้มคำสั่งเหล่านั้นให้เป็นมาตรฐาน MCP ซึ่งทำให้ Agent อย่าง Cursor หรือ Claude Code สามารถเรียกใช้เป็น 'Tools' ได้ทันทีโดยไม่ต้องเขียนโค้ดเชื่อมต่อเองเพิ่ม",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีฟีเจอร์ครบและรองรับการใช้งานผ่าน MCP แต่ยังมีการแจ้งเตือนเรื่องการรองรับเบราว์เซอร์ที่จำกัด และพบ Open Issues จำนวน 75 รายการที่ยังคงมีการพัฒนาฟีเจอร์ใหม่ๆ อย่างต่อเนื่อง",
-      "ai_opportunity": {
-        "monetization_idea": "สร้าง Agent ทำหน้าที่เป็น 'QA Automation Engineer' ส่วนตัว ที่คอยตรวจสอบ LCP (Largest Contentful Paint) หรือ Memory Leak ของเว็บเราอัตโนมัติทุกครั้งที่ Deploy งาน",
-        "stack_synergy": "ใช้ร่วมกับ Claude Code หรือ Cursor ในสภาพแวดล้อมที่รองรับ MCP โดยเน้นการใช้ร่วมกับ Node.js LTS เพื่อประสิทธิภาพสูงสุดของ TypeScript codebase"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการดึงข้อมูลจาก Chrome DevTools Frontend โดยตรง ทำให้ได้ Performance Metrics ที่แม่นยำ",
-          "มีระบบ Skills ที่ทำไว้เป็นสำเร็จรูป ช่วยให้ Agent รู้วิธีแก้ปัญหาเฉพาะทาง เช่น การ Debug Cookie หรือ Memory Leak"
-        ],
-        "gotchas_and_traps": [
-          "รองรับเฉพาะ Google Chrome และ Chrome for Testing เท่านั้น เบราว์เซอร์อื่นอาจทำงานผิดพลาดหรือไม่เสถียร",
-          "มีการเก็บ Usage Statistics เป็นค่าเริ่มต้น ถ้ากังวลเรื่องความเป็นส่วนตัวต้องอย่าลืมเซต Flag หรือ Environment Variable ปิดการเก็บข้อมูล"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npx -y chrome-devtools-mcp@latest",
-      "updated_at": "2026-12-05T02:59:27.965Z",
-      "first_seen_at": "2026-12-05T02:59:27.965Z",
-      "deep_dive_paragraphs": [
-        "โปรเจกต์นี้เกิดมาเพื่อแก้ปัญหาคอขวดที่ใหญ่ที่สุดของ AI Coding Agent นั่นคือ 'การขาดการรับรู้สภาพแวดล้อม' (Lack of Context Awareness) ของหน้าเว็บจริง เมื่อ AI เขียนโค้ดเสร็จ แทนที่จะให้มนุษย์นำไปรันแล้วค่อยดูผล AI สามารถใช้เครื่องมือนี้เปิดเบราว์เซอร์ วิเคราะห์ Network Tab, Console Log หรือแม้แต่ทำ Lighthouse Audit เพื่อรับ Feedback ได้ทันทีในลูปการทำงาน",
-        "สถาปัตยกรรมภายในถูกออกแบบมาเป็น MCP Server โดยใช้ TypeScript เป็นภาษาหลัก ตัวโปรเจกต์แบ่งส่วนประกอบเป็น 'Tools' (เช่น การสั่ง Navigating หรือ screenshot) และ 'Skills' (ชุดคำสั่งที่ซับซ้อนขึ้น) โดยเบื้องหลังใช้ Puppeteer เป็นตัวคุม Chrome ในระดับ low-level และใช้ DevTools Protocol ในการดึงข้อมูลเชิงลึกผ่านสิ่งที่เรียกว่า 'traces' หรือ 'snapshots' โครงสร้างไฟล์ใน repo แสดงให้เห็นถึงการทำ Plugin-based architecture ที่รองรับการขยายฟังก์ชันผ่าน `codex-plugin` หรือ `claude-plugin` ทำให้มันยืดหยุ่นพอที่จะไปโผล่ในเครื่องมือ AI หลายตัว",
-        "ในเชิงวิศวกรรม นี่เป็นโปรเจกต์ที่น่าศึกษาอย่างยิ่ง โดยเฉพาะในแง่ของการทำ Bridge ระหว่าง LLM กับ Hardware/Browser API การอ่าน Source Code ในโฟลเดอร์ `/skills` จะช่วยให้เห็นว่านักพัฒนาตัวจริงเขียน Prompt/Tools อย่างไรให้ Agent ทำงานได้แบบ deterministic ไม่ใช่แค่การเดาสุ่ม อย่างไรก็ตาม ด้วยความที่เป็นเครื่องมือใหม่ ต้องระวังเรื่องความปลอดภัยในการรันโค้ดและข้อมูลส่วนตัวในเบราว์เซอร์ เพราะมันคือการให้อำนาจ AI เข้าถึงเบราว์เซอร์แบบเต็มสิทธิ์"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ทำ Chrome ให้เป็นส่วนหนึ่งของระบบไฟล์และคำสั่งของ AI Agent ผ่านโปรโตคอล MCP",
-          "prerequisite_level": "ต้องคุ้นเคยกับการรัน Node.js และเข้าใจแนวคิดของ LLM Tools/Function Calling",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจสร้างเครื่องมือให้ AI สามารถทดสอบเว็บด้วยตัวเองได้",
-          "context_lineage": "ต่อยอดจากโปรโตคอล MCP ของ Anthropic และมาตรฐาน Chrome DevTools Protocol"
-        },
-        "glossary": [
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "มาตรฐานการเชื่อมต่อที่ช่วยให้ AI คุยกับเครื่องมือภายนอก (เช่น Chrome หรือ Database) ได้อย่างเป็นสากล",
-            "analogy": "เปรียบเหมือนปลั๊กไฟมาตรฐานที่เสียบกับอุปกรณ์อะไรก็ได้โดยไม่ต้องกังวลเรื่องยี่ห้อ"
-          },
-          {
-            "term": "Puppeteer",
-            "meaning": "Library ของ Node.js ที่เอาไว้สั่ง Chrome ให้กดปุ่ม พิมพ์ข้อความ หรือดึงข้อมูลหน้าเว็บแทนมนุษย์",
-            "analogy": "เปรียบเหมือนหุ่นยนต์ที่เดินไปเปิดเว็บและคลิกปุ่มแทนเรา"
-          },
-          {
-            "term": "DevTools Protocol",
-            "meaning": "ช่องทางสื่อสารระดับลึกที่ยอมให้ซอฟต์แวร์สั่ง Chrome ได้ว่าต้องทำอะไรบ้าง",
-            "analogy": "เปรียบเหมือนรีโมทคอนโทรลขั้นเทพที่สั่ง Chrome ได้ทุกอย่างที่หน้าจอมนุษย์ปกติทำไม่ได้"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Handshake & Registration",
-            "detail": "MCP Client (เช่น Cursor) เรียกใช้ `npx` เพื่อรัน MCP Server และลงทะเบียน Tools ที่พร้อมใช้งาน (Navigate, Screenshot, Trace)"
-          },
-          {
-            "step": "Tool Invocation",
-            "detail": "เมื่อได้รับ Prompt จากผู้ใช้ AI จะเลือกใช้เครื่องมือที่ลงทะเบียนไว้ แล้วส่งคำสั่งผ่าน MCP Protocol กลับไปที่ MCP Server"
-          },
-          {
-            "step": "Execution & Feedback",
-            "detail": "MCP Server สั่งงานผ่าน Puppeteer เข้าไปที่ Chrome Instance จากนั้นดึงข้อมูลผลลัพธ์ (เช่น Performance Score หรือ Error Log) ส่งกลับไปให้ AI วิเคราะห์"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "การรองรับเบราว์เซอร์",
-            "value": "Google Chrome และ Chrome for Testing เท่านั้น",
-            "context": "ข้อจำกัดเรื่อง Compatibility ที่ทีมงานยืนยันใน README"
-          },
-          {
-            "metric": "จำนวนสาขาหรือปลั๊กอิน (ในไฟล์ structure)",
-            "value": "รองรับหลายตัว อาทิ .claude-plugin, .codex-plugin, .cursor-plugin",
-            "context": "โครงสร้างไฟล์ยืนยันว่าถูกออกแบบให้ทำงานได้กับหลาย Platform"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js LTS, npm, และ Google Chrome"
-          ],
-          "try_it_steps": [
-            "ติดตั้งตัว CLI ไว้ในเครื่องก่อนด้วยคำสั่ง `npm i -g chrome-devtools-mcp` เพื่อทดสอบว่าเครื่องเราควบคุม Chrome ได้จริงไหม",
-            "ลองรันคำสั่ง `chrome-devtools navigate_page 1 --url \"https://www.google.com\"` เพื่อดูว่า Chrome เปิดขึ้นมาตามคำสั่งหรือไม่",
-            "ลองนำ config ไปใส่ใน Cursor หรือ Claude Code เพื่อใช้ผ่าน UI จริงของ Editor"
-          ],
-          "next_to_learn": [
-            "MCP Protocol Specification เพื่อเข้าใจว่า Client กับ Server คุยกันผ่าน JSON-RPC อย่างไร",
-            "Puppeteer API documentation เพื่อเข้าใจความสามารถในการควบคุมเบราว์เซอร์เชิงลึกเพิ่มเติม"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่ใช้ Cursor หรือ Claude Code เขียนเว็บอยู่ แล้วเบื่อกับการที่ต้องสลับหน้าจอไปมาเพื่อแก้บั๊ก ต้องดูโปรเจกต์นี้ครับ!\n\nChrome DevTools MCP คือการเอาพลังของเบราว์เซอร์มาให้ AI ใช้ได้โดยตรงผ่านมาตรฐาน MCP ทำให้ AI ของเราไม่ได้เป็นแค่ 'ตัวเขียนโค้ด' แต่มันเป็น 'ตัวเทส' ได้ด้วย\n\nสิ่งที่เจ๋งคือ:\n✅ สั่ง AI ให้เช็ค Performance (LCP) ได้เลยใน Chat\n✅ ให้ AI Debug บั๊กหน้าเว็บผ่าน Network Tab หรือ Console log ได้เอง\n✅ ทำ Automate screenshots หรือทดสอบ Accessibility ได้แบบไม่ต้องเขียน Test script ยาวๆ\n\nโปรเจกต์นี้รองรับทั้ง CLI และเชื่อมต่อเข้ากับ AI Editor ยอดฮิตอย่าง Cursor หรือ Claude Code ได้ทันที ถ้าใครอยากอัปเกรด Workflow ให้ AI ของตัวเองฉลาดขึ้นแบบก้าวกระโดด ลองเอาไปเล่นดูครับ\n\nรายละเอียดเพิ่มเติมดูได้ใน GitHub ของ ChromeDevTools/chrome-devtools-mcp เลยครับ\n\n#ChromeDevTools #MCP #AI #CodingAgent #WebDevelopment #Automation"
-    },
-    {
-      "id": "909213664",
-      "name": "TradingAgents",
-      "owner": "TauricResearch",
-      "url": "https://github.com/TauricResearch/TradingAgents",
-      "stars": 125180,
-      "stars_today": 215,
-      "language": "TypeScript",
-      "topics": [
-        "agent",
-        "finance",
-        "llm",
-        "multiagent",
-        "trading"
-      ],
-      "license": "Apache-2.0",
-      "open_issues": 159,
-      "one_liner": "TradingAgents คือแพลตฟอร์ม Terminal-based Agentic AI ที่ช่วยสรุปและวิเคราะห์ข้อมูลการเงิน หุ้น และกลยุทธ์ตลาดแบบ Multi-agent โดยไม่ต้องเขียนโค้ดเพิ่ม",
-      "problem_solved": "นักวิเคราะห์ต้องสลับไปมาระหว่างแหล่งข้อมูลดิบ เช่น SEC Filings และข่าวสารซึ่งใช้เวลานานและซับซ้อนเกินไป, เครื่องมือนี้เปลี่ยนข้อมูลที่กระจัดกระจายให้กลายเป็นบทวิเคราะห์เชิงโครงสร้างผ่านการทำงานของ Agent เฉพาะทาง, ช่วยลดภาระการประมวลผลข้อมูลด้วยการใช้ LLM ในการทำ Data Extraction และ Reasoning แทนคน",
-      "alternative_comparison": "ต่างจาก Financial Chatbot ทั่วไปตรงที่เน้น 'Multi-agent architecture' โดยแบ่งหน้าที่เป็น Equity, Macro, Quant และ Risk ชัดเจน, หากต้องการเน้น Research เชิงลึกใน Terminal แนะนำตัวนี้ แต่ถ้าเน้น Data Visualization หรือ Dashboard แบบสำเร็จรูปควรไปใช้เครื่องมือสาย BI อย่าง Tableau หรือ Bloomberg Terminal",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้มี Community สนับสนุนดี แต่ยังมี Open Issues ถึง 159 รายการ และการพัฒนาในส่วนของ Module ใหม่ๆ เช่น Prediction Markets ยังคงเป็นแนวทดลองในเชิงโครงสร้างโค้ด",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือส่วนตัวเพื่อสร้าง 'Investment Thesis' ของตนเองก่อนตัดสินใจลงทุน ช่วยประหยัดเวลาอ่านรายงานประจำปีหรือข่าวสารรายวัน",
-        "stack_synergy": "เข้าคู่ได้ดีกับ Local LLM (Ollama/vLLM) สำหรับการประมวลผลข้อมูลการเงินที่เป็นความลับส่วนบุคคลโดยไม่ต้องส่งขึ้น Cloud รวมถึงการใช้ Python ในการเขียน Custom Skills เพิ่มเติมในอนาคต"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับ Provider หลากหลายตั้งแต่ OpenAI ไปจนถึง Self-hosted models อย่าง Ollama",
-          "มีสถาปัตยกรรมแบบ Agent เฉพาะทาง (Specialist Agents) ทำให้การวิเคราะห์มีความลึกกว่า Chatbot ทั่วไป"
-        ],
-        "gotchas_and_traps": [
-          "ระบบเน้นการวิเคราะห์ข้อมูลและ Research ไม่ใช่ Bot เทรดอัตโนมัติ (ห้ามคาดหวังให้มันเทรดให้)",
-          "ประสิทธิภาพขึ้นอยู่กับการเลือกใช้ Model ถ้าใช้ Model ขนาดเล็กผลการวิเคราะห์ข้อมูลการเงินอาจมีความแม่นยำต่ำ"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npm i -g @tauric/tradingagents && tradingagents",
-      "updated_at": "2026-12-05T02:59:41.485Z",
-      "first_seen_at": "2026-12-05T02:59:41.485Z",
-      "deep_dive_paragraphs": [
-        "โปรเจกต์นี้ถือกำเนิดขึ้นเพื่อแก้คอขวดของนักลงทุนหรือนักวิจัยที่ต้องจมอยู่กับกองเอกสาร SEC Filings, รายงานการเงิน, และข่าวสารตลาดที่ไหลบ่าเข้ามาในแต่ละวัน วิธีการแบบเดิมคือการค้นหาด้วย Google แล้วนำมาอ่านเอง ซึ่งเสียเวลาและขาดบริบทที่เชื่อมโยงกัน TradingAgents จึงเข้ามาแทนที่ในส่วนของ 'การรวบรวมและกลั่นกรอง' โดยใช้ Agentic workflow ช่วยทำหน้าที่เป็นผู้ช่วยส่วนตัวที่สรุปข้อมูลสำคัญจากแหล่งข้อมูลดิบ",
-        "ภายในโปรเจกต์ใช้โครงสร้างแบบ Multi-agent ซึ่งถูกออกแบบมาให้ทำหน้าที่ต่างกัน เช่น Equity Research ที่เน้นงบการเงิน, Macro Strategy ที่เน้นปัจจัยภาพใหญ่ และ Quant Research ที่เน้นตัวเลขทางสถิติ ตัวโค้ดใน src จัดการผ่านระบบที่สามารถ 'Brief' หรือส่งงานต่อให้ Agent เฉพาะทางใน Context ของตัวเองได้ ทำให้การตอบคำถามมีความลึกซึ้งกว่าการให้ LLM ตอบกว้างๆ เพียงตัวเดียว นอกจากนี้ยังรองรับการเชื่อมต่อกับหลาย Data Vendor ทำให้ระบบมีความยืดหยุ่นสูง",
-        "ในเชิงวิศวกรรม โปรเจกต์นี้เหมาะอย่างยิ่งสำหรับการศึกษาการออกแบบระบบ Agent ที่มีหน้าที่แตกต่างกัน (Separation of Concerns) ไม่ใช่แค่การเรียก API ไปเรื่อยๆ อย่างไรก็ตาม ผู้ใช้งานต้องตระหนักว่านี่คือเครื่องมือสนับสนุนการตัดสินใจ (Decision Support) ไม่ใช่ Oracle ที่จะทำนายราคาหุ้นได้แม่นยำ 100% การนำไปใช้จริงควรศึกษาโค้ดในส่วนของ Data fetching ให้ดี เพื่อตรวจสอบความน่าเชื่อถือของแหล่งข้อมูลก่อนตัดสินใจลงทุน"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "สร้างระบบผู้ช่วย AI ที่ช่วยสรุปและวิเคราะห์ข้อมูลการเงินจากรายงานและข่าวสารจริงผ่าน Multi-agent pipeline",
-          "prerequisite_level": "เข้าใจการใช้งาน Terminal/CLI และมีความเข้าใจพื้นฐานเกี่ยวกับ LLM API และ Prompt Engineering",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture ของ Multi-agent ที่ไม่ใช่แค่การร้อยต่อ Prompt ง่ายๆ",
-          "context_lineage": "ต่อยอดจากแนวคิด Agentic Workflow ในงานวิจัยด้านการเงิน (เช่น งานใน ArXiv ที่อ้างอิง) พัฒนาขึ้นมาเพื่อแก้โจทย์ความซับซ้อนของข้อมูลการเงิน"
-        },
-        "glossary": [
-          {
-            "term": "Agentic",
-            "meaning": "ระบบ AI ที่สามารถวางแผนและดำเนินการตามขั้นตอนเพื่อให้บรรลุเป้าหมายเองได้ แทนที่จะตอบแค่คำถามสั้นๆ",
-            "analogy": "เปรียบเหมือนมีเลขาส่วนตัวที่รู้ว่าต้องไปหาเอกสารจากไหนและสรุปออกมาให้แทนที่เราจะไปนั่งอ่านเอง"
-          },
-          {
-            "term": "SEC EDGAR",
-            "meaning": "ระบบฐานข้อมูลรายงานประจำปีและงบการเงินของบริษัทในตลาดหลักทรัพย์สหรัฐฯ",
-            "analogy": "เปรียบเหมือนคลังเอกสารงบการเงิน (แบบ SetSmart ของไทยแต่เป็นของอเมริกา)"
-          },
-          {
-            "term": "Multi-agent",
-            "meaning": "ระบบที่มี Agent หลายตัวทำงานร่วมกัน แต่ละตัวมีความเชี่ยวชาญคนละด้าน",
-            "analogy": "เปรียบเหมือนการมีทีมงานประกอบด้วย นักบัญชี, นักวิเคราะห์เศรษฐกิจ, และนักสถิติ ช่วยกันสรุปงานในโปรเจกต์เดียว"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Planning Phase",
-            "detail": "Main Agent รับคำถามและวิเคราะห์ว่าจะต้องใช้ความเชี่ยวชาญจาก Agent ตัวไหน (Equity, Macro, Quant) เพื่อตอบคำถามให้ครอบคลุม"
-          },
-          {
-            "step": "Research Phase",
-            "detail": "Agent แต่ละตัวดึงข้อมูลดิบจาก Data Tools (เช่น ข่าว, filings) และประมวลผลข้อมูลในบริบทเฉพาะของตัวเอง"
-          },
-          {
-            "step": "Synthesize Phase",
-            "detail": "รวบรวมผลลัพธ์จาก Agent ทุกตัวมาเขียนสรุปพร้อมทำ Citation อ้างอิงแหล่งที่มาของตัวเลขทุกจุด"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนแหล่งข้อมูลในการดึงข้อมูล Verified Intelligence",
-            "value": "23",
-            "context": "จำนวนแหล่งข้อมูลที่รองรับผ่าน VeroQ data vendor"
-          },
-          {
-            "metric": "จํานวน Open Issues ในโปรเจกต์",
-            "value": "159",
-            "context": "จำนวนปัญหาที่เปิดรอการแก้ไข ณ วันที่ตรวจสอบต้นฉบับ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js (สำหรับติดตั้งผ่าน npm)",
-            "API Key ของ LLM provider หรือ Tauric AI API Key"
-          ],
-          "try_it_steps": [
-            "รันคำสั่ง npm i -g @tauric/tradingagents เพื่อติดตั้งตัวโปรแกรมลงในเครื่อง",
-            "ตั้งค่า API Key ด้วยคำสั่ง /model ใน Terminal เพื่อเชื่อมต่อกับ LLM ที่จะใช้งาน",
-            "ลองพิมพ์คำถามที่ซับซ้อนเช่น 'Compare the financial health of AAPL vs MSFT' เพื่อดูการทำงานของ Multi-agent flow"
-          ],
-          "next_to_learn": [
-            "Multi-agent Orchestration: ศึกษาว่าตัว Main Agent สั่งงาน Specialist Agent อย่างไรผ่าน Prompt หรือ Logic code",
-            "Financial Data APIs: ศึกษาว่าการดึงข้อมูลจากแหล่งอย่าง SEC EDGAR หรือ yfinance มาทำ Structured Data นั้นทำอย่างไร"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สายการเงินและนักพัฒนาห้ามพลาด! วันนี้มีโปรเจกต์ TradingAgents ที่น่าสนใจมากมาแนะนำครับ \n\nคือเครื่องมือประเภท AI Agent ที่ช่วยทำ 'Financial Research' ผ่าน Terminal โดยเฉพาะ ใครที่เบื่อการอ่านรายงานประจำปีหรือหาข้อมูลหุ้นแบบ manual ตัวนี้คือตัวช่วยชั้นดีเลยครับ\n\nจุดเด่นคือสถาปัตยกรรมแบบ Multi-agent:\n- Equity Research: เจาะลึกงบการเงินและ Filing\n- Macro Strategy: วิเคราะห์เศรษฐกิจมหภาค\n- Quant Research: วิเคราะห์ค่าสถิติ ความผันผวน\n- Risk Analysis: วิเคราะห์ความเสี่ยง\n\nสิ่งที่ชอบคือมันมี Citations อ้างอิงแหล่งที่มาของข้อมูลชัดเจน ไม่ใช่แค่ AI พูดมั่วๆ เหมาะสำหรับเอาไว้เตรียม Investment Thesis ของตัวเอง โดยเครื่องมือนี้เน้นการวิเคราะห์ข้อมูลเชิงลึก ไม่ใช่การเทรดอัตโนมัติครับ\n\nใครสนใจลองเล่นได้ผ่าน npm หรือใช้โมเดลผ่าน Ollama ในเครื่องได้เลย (ใครสาย Privacy น่าจะชอบจุดนี้)\n\n#AI #TradingAgents #FinTech #DeveloperTool #TypeScript"
-    },
-    {
-      "id": "1183888342",
-      "name": "orca",
-      "owner": "stablyai",
-      "url": "https://github.com/stablyai/orca",
-      "stars": 156624,
-      "stars_today": 2327,
-      "language": "TypeScript",
-      "topics": [
-        "agent-ide",
-        "ai-agents",
-        "automation",
-        "bot",
-        "claude-code",
-        "codex",
-        "ghostty",
-        "grok-bot",
-        "hermes-agent",
-        "mobile-app",
-        "muse",
-        "openclaw",
-        "opencode",
-        "orchestration",
-        "pi",
-        "runtime",
-        "swarm",
-        "terminal",
-        "worktrees",
-        "yc-backed"
-      ],
-      "license": "MIT",
-      "open_issues": 10918,
-      "one_liner": "Orca คือ Agentic IDE ที่ทำหน้าที่เป็นตัวกลางในการ Orchestrate AI Agents หลากหลายตัวให้ทำงานร่วมกันบนสภาพแวดล้อมจริง",
-      "problem_solved": "นักพัฒนาต้องเจอกับการสลับหน้าจอระหว่างเครื่องมือหลายตัวและเสียเวลาในการคุม Agent ให้ทำงานซับซ้อน เช่น การแก้ไขบั๊กหลายจุดพร้อมกัน Orca เข้ามาแก้โดยใช้โครงสร้าง Agent ที่ Orchestrate งานและกระจายไปยัง Workspaces แยกกันได้แบบอัตโนมัติ ทำให้ไม่ต้องคอยคุมมือทุกขั้นตอน",
-      "alternative_comparison": "ต่างจาก Cursor หรือ VS Code ที่เน้นการทำ Copilot หรือแชทใน Editor แต่ Orca คือ Orchestrator ที่มอง LLM เป็น 'คนทำงาน' (Bot) ที่จัดการกระบวนการตั้งแต่ต้นจนจบผ่าน CLI/Chat/Mobile ซึ่งมีความยืดหยุ่นสูงกว่าในการจัดการ Workflow ที่ซับซ้อน",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้มี Community ขนาดใหญ่และฟีเจอร์ที่น่าสนใจ แต่จำนวน Open Issues สูงถึง 10918 สะท้อนถึงสถานะการพัฒนาที่ยังไม่นิ่งและอยู่ในช่วงทดลองสูง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นแพลตฟอร์มส่วนตัวเพื่อสร้าง 'Automated QA Agent' ที่ช่วยตรวจ Pull Request หรือรัน Test suite อัตโนมัติเมื่อมีการ push โค้ดผ่าน Slack หรือ Mobile",
-        "stack_synergy": "เข้าคู่กับ Claude Code, Docker (สำหรับแยก Workspace), และเครื่องมือประเภท Worktrees ใน Git"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการทำงานหลาย Agent พร้อมกันผ่านโครงสร้าง Workspace ที่แยกกันจริง (Orchestration)",
-          "มี Mobile App ที่ช่วยให้ Monitor และตอบกลับ Agent ได้ทุกที่"
-        ],
-        "gotchas_and_traps": [
-          "การตั้งค่า Agent ให้ทำงานได้อย่างถูกต้องในแต่ละ Environment อาจต้องปรับแต่งเยอะกว่าโปรแกรมสำเร็จรูป",
-          "Issue ที่ค้างอยู่เป็นจำนวนมากแสดงว่าโปรเจกต์อาจมีบั๊กจุกจิกเยอะในเวอร์ชันปัจจุบัน"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "Download and install from https://orca.dev/download",
-      "updated_at": "2026-12-05T02:59:53.497Z",
-      "first_seen_at": "2026-12-05T02:59:53.497Z",
-      "deep_dive_paragraphs": [
-        "ในยุคที่ AI Agent ผุดขึ้นเป็นดอกเห็ด ปัญหาที่นักพัฒนาเจอไม่ใช่การหา AI มาเขียนโค้ด แต่คือการ 'จัดการ' AI ให้ทำงานตาม Workflow ที่ซับซ้อนได้โดยไม่หลุดโฟกัส Orca เกิดมาเพื่อแก้คอขวดนี้ด้วยการเป็นสะพานเชื่อมระหว่างคำสั่งมนุษย์กับระบบปฏิบัติการ ทำให้ Agent ไม่ได้อยู่แค่ในช่องแชท แต่สามารถเข้าถึง Terminal, Git Worktrees และ File System ของเราได้จริง",
-        "ภายใต้โครงสร้าง TypeScript หลัก โปรเจกต์นี้ใช้แนวคิดการทำ Orchestration ผ่านการแยก Worker Agents แต่ละตัวให้มี Runtime ของตัวเอง โดยเชื่อมต่อผ่านไฟล์คอนฟิกอย่าง orca.yaml และ opencode.json ตัวสถาปัตยกรรมรองรับการทำ Remote Server, SSH และการใช้ Cloud VM ช่วยให้นักพัฒนาสามารถ delegate งานไปทิ้งไว้บนเครื่อง Server แรงๆ ในขณะที่ตัวเราใช้มือถือควบคุมผ่าน Mobile App",
-        "ในฐานะวิศวกร ผมมองว่าโปรเจกต์นี้ทะเยอทะยานมากในการพยายามเป็น OS สำหรับ AI Agents ความคุ้มค่าในการศึกษาคือการดูวิธีที่ผู้เขียนจัดการกับ 'State' ของ Agent หลายตัวที่ทำงานขนานกัน แต่ต้องระวังเรื่อง Security และการกินทรัพยากรเครื่อง เหมาะสำหรับการเรียนรู้โครงสร้างระบบ AI Agent ระดับสูง แต่ถ้าจะเอาไปใช้ในงาน Production ซีเรียสๆ แนะนำให้รอเวอร์ชันที่เสถียรกว่านี้"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือที่เปลี่ยน AI จากแชทบอทให้เป็น Agent ที่ลงมือแก้ปัญหาบน Terminal และ File System ของเราได้จริงๆ",
-          "prerequisite_level": "ต้องคุ้นเคยกับ Terminal, Git Worktrees และมีประสบการณ์ใช้งาน LLM API",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture การทำ Multi-agent Orchestration",
-          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของ AI-native IDE ที่ต่อยอดจากแนวคิดของ Agentic Workflow"
-        },
-        "glossary": [
-          {
-            "term": "Worktrees",
-            "meaning": "การเปิด Git Repo เดียวกันในหลาย Directory พร้อมกันโดยใช้ Branch คนละตัว",
-            "analogy": "เหมือนเปิดไฟล์งานหลายหน้าต่างที่แก้ไขคนละจุดได้โดยไม่กวนกัน"
-          },
-          {
-            "term": "Orchestration",
-            "meaning": "กระบวนการที่ระบบหลักสั่งให้ Agent ย่อยแต่ละตัวทำหน้าที่แยกกันและรวมผลลัพธ์กลับมา",
-            "analogy": "เหมือนวาทยกรที่คุมนักดนตรีหลายคนให้เล่นตามจังหวะที่วางไว้"
-          },
-          {
-            "term": "MCP",
-            "meaning": "Model Context Protocol มาตรฐานที่ใช้เชื่อมต่อ AI กับข้อมูลภายนอก",
-            "analogy": "เหมือนปลั๊กไฟที่ทำให้ AI เชื่อมต่อกับเครื่องมือต่างๆ ได้แบบมาตรฐานเดียวกัน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การรับคำสั่ง",
-            "detail": "ผู้ใช้ป้อนงานผ่าน CLI หรือ Chat โดยระบบจะประเมินว่างานนี้ควรใช้ Agent ประเภทไหน"
-          },
-          {
-            "step": "การแบ่งงาน",
-            "detail": "Coordinator Agent จะแยกงานใหญ่เป็นงานย่อย และสร้าง Workspace หรือ Worktree ใหม่ให้ Worker Agent แต่ละตัวลงมือทำ"
-          },
-          {
-            "step": "การสรุปผล",
-            "detail": "Agent จะส่งความคืบหน้ากลับมาให้ผู้ใช้ผ่าน Notification หรือ UI และรอการ Review หรือคำสั่งถัดไป"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนดาวบน GitHub",
-            "value": "156624",
-            "context": "เป็นดัชนีความนิยมของโปรเจกต์ ณ วันที่ข้อมูลถูกรวบรวม"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "macOS / Linux / Windows, Node.js environment, และ Git"
-          ],
-          "try_it_steps": [
-            "ดาวน์โหลดไฟล์ติดตั้งผ่าน https://orca.dev/download เพื่อสัมผัส UI ของเครื่องมือ",
-            "ทดลองใช้คำสั่ง CLI เพื่อเรียก Agent ให้จัดการไฟล์ในโปรเจกต์จำลอง เพื่อดูว่ามันแยก Workspace อย่างไร",
-            "ลองเชื่อมต่อ Mobile App เข้ากับ Desktop Client เพื่อทดสอบการรับ Notification"
-          ],
-          "next_to_learn": [
-            "Model Context Protocol (MCP) เพื่อดูว่าเขาเชื่อมต่อ Data กับ AI อย่างไร",
-            "Agentic Workflow Pattern เพื่อทำความเข้าใจลำดับการสั่งงานของ Agent หลายตัว"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่เบื่อกับการนั่งรอ Agent ตอบในแชทแล้วต้องคอย Copy/Paste มาวางใน IDE เอง ต้องดูโปรเจกต์ 'Orca' ตัวนี้ครับ!\n\nOrca ไม่ใช่แค่ Chatbot ทั่วไป แต่มันคือ Agentic IDE ที่ออกแบบมาเพื่อ 'Orchestrate' งานของ AI ให้จบในที่เดียว:\n\n• ทำงานจริงใน Terminal: ไม่ใช่แค่พิมพ์ตอบ แต่สั่งรัน command แก้บั๊ก และจัดการ Worktree ให้เลย\n• Multi-agent Orchestration: แยกงานให้ Agent หลายตัวทำขนานกันได้โดยไม่ตีกัน\n• รองรับ Workflow มือถือ: มีแอปบน iOS/Android ให้เราตรวจสอบงานหรือตอบกลับ Agent ได้แม้ไม่ได้อยู่หน้าคอม\n• ขยายขอบเขต: รองรับตั้งแต่ Git ไปจนถึง Perforce workspaces\n\nโปรเจกต์นี้เปิดโอกาสให้นักพัฒนาสร้าง Automation ของตัวเองได้ลึกมาก เหมาะกับคนที่อยากเห็นอนาคตของ AI ที่ไม่ใช่แค่คนคุยด้วย แต่เป็น 'เพื่อนร่วมงาน' ที่ทำอะไรได้จริง\n\nใครลองแล้วเป็นไงบ้าง มาแชร์กันครับ!\n\n#Orca #AIagents #DevTools #LLM #Automation #Coding"
-    },
-    {
-      "id": "1106996539",
-      "name": "ui-ux-pro-max-skill",
-      "owner": "nextlevelbuilder",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "stars": 158808,
-      "stars_today": 611,
-      "language": "Python",
-      "topics": [
-        "ai-skills",
-        "antigravity",
-        "claude",
-        "claude-code",
-        "codex",
-        "command-line",
-        "copilot",
-        "cursor-ai",
-        "html5",
-        "kiro",
-        "landing-page",
-        "mobile-ui",
-        "qoder",
-        "react",
-        "tailwindcss",
-        "trae",
-        "ui-design",
-        "uikit",
-        "windsurf-ai"
-      ],
-      "license": "MIT",
-      "open_issues": 88,
-      "one_liner": "เครื่องมือ CLI ช่วยเจนระบบดีไซน์และโครงสร้าง UI/UX อัตโนมัติด้วย AI ที่เชื่อมต่อกับ workflow ของนักพัฒนาผ่าน Claude Code",
-      "problem_solved": "นักพัฒนาส่วนใหญ่เสียเวลากับการเลือกโครงสร้าง UI และวาง Layout แบบเดาสุ่ม การใช้ AI ช่วยออกแบบแบบเดิมขาดความเชื่อมโยงกับโค้ดจริงในโปรเจกต์ โปรเจกต์นี้จึงเปลี่ยนขั้นตอนดังกล่าวให้เป็นระบบด้วย CLI ที่ดึงค่าจากฐานข้อมูลสไตล์และกฎการออกแบบมาใช้โดยตรง",
-      "alternative_comparison": "ต่างจาก Vercel v0 หรือ Bolt.new ที่เน้นสร้างโค้ดหน้าเว็บแบบจบในที่เดียว UI UX Pro Max เน้นที่ 'Design Intelligence' เพื่อช่วยตัดสินใจวางเลย์เอาต์และเลือก Pattern โดยทำงานร่วมกับเครื่องมืออย่าง Claude Code เป็นหลัก",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "มี Issues ค้างอยู่เป็นจำนวนมากและพบปัญหาเรื่องการจัดการเวอร์ชันระหว่าง npm package กับตัว repo หลัก รวมถึงมีการอ้างอิง path ในเครื่องที่ยังไม่เป็นมาตรฐาน (hard-coded)",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นเครื่องมือเร่งความเร็ว (Productivity Tool) ในการทำ Rapid Prototyping ให้ลูกค้า ช่วยให้การดีลงานแก้ UI/UX ลดระยะเวลาลงได้เกิน 50% ด้วยชุด Pattern ที่ปรับจูนมาแล้ว",
-        "stack_synergy": "เข้าคู่กับ Claude Code ในการทำ Coding Agent workflow และเหมาะมากสำหรับโปรเจกต์ที่ใช้ React/Tailwind CSS ตามที่ระบบรองรับ"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "มีชุดข้อมูลกฎการออกแบบ (Reasoning Rules) และ UI Styles สำเร็จรูปที่ชัดเจน",
-          "รองรับการใช้งานร่วมกับ AI agent ยอดนิยมอย่าง Claude Code ช่วยให้ Pipeline การทำงานดูต่อเนื่อง"
-        ],
-        "gotchas_and_traps": [
-          "การติดตั้งผ่าน CLI มีปัญหาเรื่องการจัดการ path และ version mismatch บ่อยครั้งตามรายงานใน GitHub",
-          "ยังขาดการรองรับ RTL (Right-to-Left) แบบ Native ในเวอร์ชันปัจจุบัน ทำให้ไม่เหมาะกับงานที่ต้องการขยายตลาดไปภูมิภาคอาหรับ"
-        ],
-        "hype_vs_reality": 6
-      },
-      "quick_start": "npm install -g uipro-cli && uipro init --ai claude",
-      "updated_at": "2026-12-05T03:00:09.866Z",
-      "first_seen_at": "2026-12-05T03:00:09.866Z",
-      "deep_dive_paragraphs": [
-        "ในโลกที่นักพัฒนาต้องสลับไปมาระหว่างงาน Code และงาน Design คอขวดที่ใหญ่ที่สุดคือการตัดสินใจเลือก Pattern ที่ถูกต้องและเข้ากับ stack ของโปรเจกต์ UI UX Pro Max เข้ามาแก้ปัญหานี้ด้วยการแปลง 'ความเข้าใจ' ด้าน UI ให้กลายเป็น CLI Command ทำให้เราไม่ต้องเสียเวลาเปิด Documentation หรือนั่งดู Reference ทั่วไป แต่สามารถเรียกใช้ระบบดีไซน์ที่ผ่านการกลั่นกรองมาแล้วผ่านเทอร์มินัลได้ทันที",
-        "ภายใต้ฝากระโปรง โปรเจกต์นี้ใช้ Python เป็นแกนหลักในการประมวลผลคำสั่ง CLI และมีโครงสร้างการเก็บข้อมูลเป็น CSV (เช่น app-interface.csv) เพื่อทำหน้าที่เป็น Knowledge Base สำหรับ AI โดยตัว CLI จะไปดึง stack configuration จากโฟลเดอร์ data/stacks มาวิเคราะห์และสร้างโค้ดที่สอดคล้องกับ framework ที่ใช้อยู่ การทำงานเน้นการเชื่อมต่อกับ Claude Code ผ่าน Plugin เพื่อให้ AI เข้าใจ context ของโปรเจกต์ปัจจุบันก่อนจะเริ่มเจนดีไซน์",
-        "ในแง่ของวิศวกรรม โปรเจกต์นี้ถือว่ามีความทะเยอทะยานสูงในการรวม AI เข้ากับ workflow ของนักพัฒนา แต่ในปัจจุบันยังติดขัดเรื่องความเสถียรของ CLI และการจัดการ Dependency หากคุณเป็น Solo Dev ที่อยากลองเล่น แนะนำให้ศึกษาโค้ดส่วนการจัดการ .claude-plugin และวิธีการเรียกใช้ data/stacks เพื่อเป็นแนวทางในการทำ Automate Tool ของตัวเอง ส่วนการใช้งานจริงใน Production แนะนำให้รอจนกว่า Issues เรื่องเวอร์ชันจะนิ่งกว่านี้"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือช่วยตัดสินใจและ Generate โครงสร้าง UI ด้วย AI ผ่าน CLI โดยอิงจากกฎการออกแบบที่ถูกเขียนเป็นระบบ",
-          "prerequisite_level": "เข้าใจ Python เบื้องต้นและเคยใช้งาน CLI tool ในการติดตั้ง Plugin ให้ Claude Code",
-          "worth_deep_dive": "คุ้มค่ามากหากต้องการเรียนรู้การทำ CLI ที่เชื่อมต่อกับ AI Assistant",
-          "context_lineage": "เป็นหนึ่งในเครื่องมือตระกูล 'Agentic Tools' ที่เน้นการเพิ่มศักยภาพให้นักพัฒนาผ่านโมเดลภาษาขนาดใหญ่"
-        },
-        "glossary": [
-          {
-            "term": "Claude Code",
-            "meaning": "เครื่องมือ CLI ที่เปิดให้ AI เข้าถึงไฟล์โปรเจกต์และพิมพ์คำสั่งใน Terminal ได้",
-            "analogy": "เหมือนมีนักพัฒนานั่งข้างๆ แล้วเราให้เขาเป็นคนพิมพ์คำสั่งแทน"
-          },
-          {
-            "term": "Design System Generator",
-            "meaning": "ระบบที่วิเคราะห์ความต้องการโปรเจกต์แล้วออกแบบ UI, Font, และ Layout ให้โดยอัตโนมัติ",
-            "analogy": "เหมือนมีสถาปนิกคอยเขียนพิมพ์เขียวให้ก่อนเริ่มก่อสร้าง"
-          },
-          {
-            "term": "Stack Discovery",
-            "meaning": "ความสามารถของโปรแกรมในการตรวจหาว่าโปรเจกต์เราใช้ React, Vue หรืออะไร เพื่อปรับแต่งผลลัพธ์ให้ตรงจุด",
-            "analogy": "เหมือนการที่ซอฟต์แวร์สแกนหาไดรเวอร์ที่เหมาะสมให้คอมพิวเตอร์เรา"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การวิเคราะห์โปรเจกต์",
-            "detail": "CLI ตรวจสอบ Stack ของโปรเจกต์ผ่านไฟล์คอนฟิกเพื่อดูว่าใช้ Framework อะไรและต้องการ UI สไตล์ไหน"
-          },
-          {
-            "step": "ดึงกฎจากฐานข้อมูล",
-            "detail": "ระบบดึงข้อมูลจากไฟล์ CSV ใน /data/stacks มาเพื่อตั้งค่า Parameters ให้กับ AI"
-          },
-          {
-            "step": "เรียกใช้ AI Reasoning",
-            "detail": "ส่งข้อมูลที่ได้ไปยัง Claude Code เพื่อให้ AI สร้างไฟล์โครงสร้าง UI หรือ Design System ตามกฎที่กำหนดไว้"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนผลิตภัณฑ์ที่รองรับ",
-            "value": "161",
-            "context": "จำนวน Product Types ที่ระบบดีไซน์รองรับได้ในปัจจุบัน"
-          },
-          {
-            "metric": "จำนวนสไตล์ UI",
-            "value": "80",
-            "context": "จำนวน searchable UI styles ที่มีอยู่ในเครื่องมือ"
-          },
-          {
-            "metric": "Reasoning Rules",
-            "value": "194",
-            "context": "จำนวนกฎการตัดสินใจของ AI ที่ใช้ในการประมวลผลดีไซน์"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.x",
-            "Claude Code ติดตั้งในเครื่อง",
-            "npm สำหรับติดตั้ง CLI"
-          ],
-          "try_it_steps": [
-            "ติดตั้ง CLI ด้วยคำสั่ง npm install -g uipro-cli เพื่อเตรียมเครื่องมือ",
-            "รัน uipro init --ai claude เพื่อให้ตัว CLI เริ่มคอนฟิกกับสภาพแวดล้อม Claude Code",
-            "สำรวจโฟลเดอร์ data/stacks ใน source code เพื่อดูว่ามันเก็บข้อมูล Framework ไว้ยังไง"
-          ],
-          "next_to_learn": [
-            "Plugin Architecture ของ Claude Code เพื่อเข้าใจวิธีการที่ CLI จะเข้าไปยุ่งกับเครื่องมืออื่น",
-            "การจัดการ Prompt Engineering สำหรับการทำ Design Reasoning เพื่อลองสร้างกฎของตัวเอง"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สาย Dev ที่ใช้ Claude Code พลาดไม่ได้! 🚀\n\nเพิ่งไปลองไล่ดู repo UI UX Pro Max มา ตัวนี้เป็น Tool ที่ช่วยให้เราจบเรื่องการวาง Layout และ Design System ได้ผ่าน CLI โดยตรง ไม่ต้องเสียเวลาปั้นเองตั้งแต่ศูนย์!\n\nจุดที่น่าสนใจ:\n✅ มีฐานข้อมูล Reasoning Rules กว่า 194 กฎ สำหรับตัดสินใจวาง UI\n✅ รองรับดีไซน์สไตล์กว่า 80 แบบ \n✅ เชื่อมต่อกับ Claude Code ได้เลย สาย Agentic Workflow น่าจะชอบ\n\nแต่เตือนไว้ก่อน: ตอนนี้ยังเป็นเวอร์ชัน Experimental ใครจะเอาไปลง Production ต้องระวังเรื่อง version collision ที่หลายคนรายงานไว้ และยังไม่มีรองรับ RTL สำหรับโปรเจกต์ภาษาอาหรับนะครับ\n\nเหมาะสำหรับคนสายลุยที่อยากทำ Rapid Prototyping หรืออยากศึกษาการทำ CLI ที่คุยกับ AI ได้ลึกๆ ไปลองกันได้เลย!\n\n#AI #UIUX #DeveloperTools #ClaudeCode #Python #CodingTips"
-    },
-    {
-      "id": "430744346",
-      "name": "fframes",
-      "owner": "dmtrKovalenko",
-      "url": "https://github.com/dmtrKovalenko/fframes",
-      "stars": 5236,
-      "stars_today": 481,
-      "language": "Rust",
-      "topics": [
-        "agentic-ai",
-        "motion-graphics",
-        "remotion",
-        "video"
-      ],
-      "license": "MIT",
-      "open_issues": 33,
-      "one_liner": "เฟรมเวิร์กสำหรับเขียนโปรแกรมสร้างวิดีโอ (Video Vibe Coding) ด้วยภาษา Rust ที่เน้นประสิทธิภาพการเรนเดอร์ระดับสูงและทำงานร่วมกับ AI Agent ได้ดี",
-      "problem_solved": "นักพัฒนาวิดีโอผ่านโค้ดแบบเดิมมักประสบปัญหาเรื่องความเร็วในการเรนเดอร์ที่ช้าเกินไป (Bottleneck ของ Node.js) เฟรมเวิร์กนี้จึงใช้ Rust เข้ามาเปลี่ยนวิธีจัดการ Graphic Pipeline ทำให้เรนเดอร์ได้เร็วกว่าเครื่องมือเดิมในตลาดถึง 30 เท่า พร้อมระบบ Preview ที่ทำงานได้แบบ Real-time",
-      "alternative_comparison": "หากเทียบกับ Remotion ที่เป็น React-based จะพบว่า fframes ให้ความเร็วที่สูงกว่ามากด้วยความเป็น Native/GPU-accelerated แต่แลกมาด้วยความซับซ้อนของภาษา Rust ที่สูงกว่าการเขียน TS/JS ทั่วไป",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีโปรเจกต์ตัวอย่างและโครงสร้างโค้ดที่ชัดเจน แต่การใช้งานยังจำกัดอยู่ในกลุ่มผู้ใช้ Rust และมีการพัฒนาฟีเจอร์อย่างต่อเนื่องผ่าน Issues จำนวนมากซึ่งบ่งบอกถึงสถานะการทดลองใช้ในวงกว้าง",
-      "ai_opportunity": {
-        "monetization_idea": "การสร้างระบบ Automatic Video Content Generator สำหรับ Content Creator โดยใช้ AI Agent เขียนไฟล์ Rust เพื่อสร้างคลิปวิดีโอสั้นหรือสื่อการสอนโดยไม่ต้องตัดต่อเอง",
-        "stack_synergy": "เข้าคู่กับโมเดลอย่าง Claude 3.5 Sonnet สำหรับการเขียน Rust code ตาม Prompt และสามารถใช้ระบบจัดการ Metadata ของตัวโปรเจกต์ร่วมกับ AI workflow ได้ทันที"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ประสิทธิภาพการเรนเดอร์สูงมากเมื่อเทียบกับเฟรมเวิร์กวิดีโอที่เป็น JS-based",
-          "รองรับการทำงานกับ Graphics แบบเต็มรูปแบบทั้ง GPU (WGPU/Vulkan/Metal) และ CPU fallback"
-        ],
-        "gotchas_and_traps": [
-          "มี Learning Curve ที่สูงกว่าเฟรมเวิร์กวิดีโอทั่วไปเนื่องจากต้องเข้าใจระบบ Ownership ของ Rust",
-          "ระบบ Preview อาจจะต้องพึ่งพา Environment ที่ติดตั้ง Native Dependencies ของกราฟิกไว้ครบถ้วน"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npx skills add https://fframes.studio",
-      "updated_at": "2026-12-05T03:00:23.326Z",
-      "first_seen_at": "2026-12-05T03:00:23.326Z",
-      "deep_dive_paragraphs": [
-        "ในโลกของการผลิตวิดีโอด้วยโค้ด (Programmatic Video) นักพัฒนามักติดคอขวดที่การเรนเดอร์ผ่าน Browser engine ซึ่งกินทรัพยากรสูงและมี Latency ในการ Preview นาน fframes เกิดมาเพื่อแก้ปัญหานี้โดยใช้ Rust เข้ามาจัดการการวาดกราฟิกโดยตรงผ่าน SVG และ GPU ทำให้การ iteration ในการแก้ไขวิดีโอทำได้เร็วเหมือนการเขียนโปรแกรมทั่วไป",
-        "ภายใต้ฝากระโปรง fframes คือการรวมกันของ Skia renderer และระบบจัดการ Time-line ของวิดีโอเข้าด้วยกัน โดยเน้นที่การใช้ Macros อย่าง svgr! เพื่อจัดการกับโครงสร้าง SVG ให้อยู่ในรูปของ Code-as-UI สถาปัตยกรรมภายในแยกส่วนชัดเจนระหว่าง Editor Controller, Renderer และ Media layer ทำให้สามารถรองรับได้ทั้ง 2D และ 3D (three-js style) บน GPU",
-        "หากคุณเป็น Developer ที่ชอบ Rust หรือต้องการทำโปรเจกต์ Automation ที่ต้องการความเร็วการผลิตสูง นี่เป็น Tool ที่คุ้มค่าที่จะเรียนรู้โครงสร้างโค้ด แต่ควรระวังว่ามันไม่ได้ง่ายเหมือนเขียนเว็บ และ Ecosystem ยังอยู่ในช่วงสร้างตัว ความพร้อมใช้งานอาจจะยังไม่เท่ากับ Library ที่มีประวัติยาวนานในฝั่ง Web"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ใช้ภาษา Rust สร้างวิดีโอผ่านการประกาศ SVG ในโค้ด แทนการใช้เครื่องมือตัดต่อทั่วไป",
-          "prerequisite_level": "ต้องมีความเข้าใจภาษา Rust พื้นฐานและเคยผ่านแนวคิดเรื่อง Graphics Pipeline หรือ SVG มาบ้าง",
-          "worth_deep_dive": "คุ้มค่าสำหรับคนที่สนใจการทำ Tooling ฝั่ง Media หรือต้องการ Optimize งานวิดีโอให้ได้ประสิทธิภาพสูงสุด",
-          "context_lineage": "เป็นการต่อยอดแนวคิด Programmatic Video แบบ Remotion แต่เปลี่ยนไปใช้ Native Stack (Rust)"
-        },
-        "glossary": [
-          {
-            "term": "svgr!",
-            "meaning": "Macro ที่ใช้แปลงโครงสร้าง XML/SVG ให้เป็น Component ของ fframes",
-            "analogy": "เปรียบเหมือน JSX ใน React แต่ทำมาเพื่อวาดรูปและแสดงผลวิดีโอโดยเฉพาะ"
-          },
-          {
-            "term": "fframes::Duration",
-            "meaning": "โครงสร้างข้อมูลที่ใช้กำหนดความยาววิดีโอในรูปแบบของเวลาจริง",
-            "analogy": "เหมือนการตั้งค่า Time Limit ให้กับฟังก์ชันหลักของการเรนเดอร์"
-          },
-          {
-            "term": "SkSL",
-            "meaning": "Skia Shading Language สำหรับเขียน Shader บน GPU",
-            "analogy": "ภาษาระบายสีขั้นสูงที่บอก GPU ว่าต้องแสดงผลพิกเซลแต่ละตัวอย่างไร"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Define Composition",
-            "detail": "นักพัฒนาสร้างไฟล์ Rust ที่ implement trait Video โดยระบุ FPS และ Resolution ไว้"
-          },
-          {
-            "step": "SVG Tree Generation",
-            "detail": "ฟังก์ชัน render_frame จะคืนค่า SVG tree ออกมาโดยใช้ Macro svgr! ในทุกๆ เฟรมที่เกิดขึ้น"
-          },
-          {
-            "step": "GPU Rendering",
-            "detail": "fframes จะนำ SVG เหล่านั้นไปประมวลผลผ่าน Skia engine หรือ WGPU เพื่อออกมาเป็นไฟล์วิดีโอหรือ Preview แบบ Real-time"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Rendering Speed",
-            "value": "30x faster than remotion",
-            "context": "เป็นการเปรียบเทียบเชิงประสิทธิภาพที่ผู้พัฒนาเคลมไว้ใน README"
-          },
-          {
-            "metric": "Supported Rendering Backend",
-            "value": "Skia (Metal/Vulkan/CPU)",
-            "context": "ความหลากหลายของ Engine ที่ใช้จัดการงานกราฟิก"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Rust (latest stable)",
-            "Cargo",
-            "System graphic libraries (ขึ้นอยู่กับ OS)"
-          ],
-          "try_it_steps": [
-            "Clone repo ลงในเครื่องเพื่อศึกษาโครงสร้างภายในของตัวอย่างในโฟลเดอร์ examples/",
-            "ลองรันตัวอย่าง hello-world ด้วย cargo run เพื่อดูผลลัพธ์การเรนเดอร์บนหน้าจอ",
-            "ทดลองแก้ไขค่าใน timeline! macro ของโปรเจกต์ hello-world เพื่อดูการเปลี่ยนแปลงของ Animation แบบ real-time"
-          ],
-          "next_to_learn": [
-            "Skia Graphics Library: เพื่อทำความเข้าใจว่ากราฟิกถูกวาดลงบนหน้าจออย่างไรในเชิงลึก",
-            "WGPU: สำหรับคนที่ต้องการทำ Advance Effects หรือ Shader ซับซ้อนในวิดีโอ"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่เบื่อการเรนเดอร์วิดีโอด้วยเฟรมเวิร์ก JS ที่ช้าและอืด ต้องลองมาดู fframes ครับ! 🚀\n\nนี่คือ Framework สำหรับทำ 'Video Vibe Coding' ด้วยภาษา Rust ที่เคลมว่าเร็วกว่า Remotion ถึง 30 เท่า! ตัวโปรเจกต์นี้ไม่ได้ขายฝัน แต่มันเน้นไปที่ความสามารถในการเรนเดอร์ระดับ Native โดยใช้ GPU (WGPU/Vulkan/Metal) เข้ามาช่วยจัดการกราฟิกโดยตรงผ่าน SVG\n\nสิ่งที่น่าสนใจคือ:\n- เขียนวิดีโอเป็นโค้ดด้วย Rust: เหมาะสำหรับคนที่ชอบความ Type-safe และต้องการ Performance สูง\n- SVG-first approach: ใช้ Macro svgr! เพื่อจัดการงานกราฟิกได้ลื่นไหล\n- มีฟีเจอร์สำหรับงาน Advance อย่าง 3D scenes (three.js style) และ GPU Shaders\n\nเหมาะมากสำหรับคนที่จะทำระบบ Automate วิดีโอ หรืออยากเรียนรู้โครงสร้างกราฟิกในระดับที่ลึกกว่าเดิม \n\nลองเข้าไปดู Source code ที่:\nhttps://github.com/dmtrKovalenko/fframes\n\n#RustLang #ProgrammaticVideo #VideoEngineering #TechInsights #OpenSource"
-    }
-  ],
   "seen_history": {
     "elementalsouls/claude-bughunter": {
       "first_seen_date": "2026-11-18",
@@ -3245,18 +3242,18 @@
     },
     "jundot/omlx": {
       "first_seen_date": "2026-12-06",
-      "last_seen_date": "2026-12-06",
-      "appearances": 1
+      "last_seen_date": "2026-12-07",
+      "appearances": 2
     },
     "unslothai/unsloth": {
       "first_seen_date": "2026-12-06",
-      "last_seen_date": "2026-12-06",
-      "appearances": 1
+      "last_seen_date": "2026-12-07",
+      "appearances": 2
     },
     "niko1221/strata": {
       "first_seen_date": "2026-12-06",
-      "last_seen_date": "2026-12-06",
-      "appearances": 1
+      "last_seen_date": "2026-12-07",
+      "appearances": 2
     },
     "ggml-org/llama.cpp": {
       "first_seen_date": "2026-12-06",
@@ -3286,6 +3283,51 @@
     "ayghri/i-have-adhd": {
       "first_seen_date": "2026-12-06",
       "last_seen_date": "2026-12-06",
+      "appearances": 1
+    },
+    "jesdga95/basalt": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "rindig/icm-architect": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "hao0321/editkin": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "ethanplusai/sellbird": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "cheaper-inference/omniroute": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "donutbrowser/donutbrowser": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "every-app/open-seo": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "ladybirdbrowser/ladybird": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
+      "appearances": 1
+    },
+    "ollama/ollama": {
+      "first_seen_date": "2026-12-07",
+      "last_seen_date": "2026-12-07",
       "appearances": 1
     }
   }

@@ -1,6 +1,6 @@
 {
-  "last_sync_at": "2026-12-06T02:30:24.022Z",
-  "last_sync_date_ict": "2026-12-06",
+  "last_sync_at": "2026-12-07T02:43:31.397Z",
+  "last_sync_date_ict": "2026-12-07",
   "new_counts": {
     "repos": 9,
     "papers": 2,
@@ -9,32 +9,32 @@
   },
   "total_counts": {
     "repos_today": 12,
-    "papers_today": 78,
+    "papers_today": 2,
     "news_total": 45
   },
   "new_ids": {
     "repos": [
-      "1157171418",
-      "725205304",
-      "1385946301",
-      "612354784",
-      "1144520675",
-      "1032420465",
-      "1212568469",
-      "1206390571",
-      "1238120057"
+      "1407972121",
+      "1304957651",
+      "1382782510",
+      "1179388779",
+      "1157102282",
+      "992424531",
+      "1168753718",
+      "808045485",
+      "658928958"
     ],
     "papers": [
-      "2612.06003",
-      "2612.06312"
+      "2611.34292",
+      "2612.00794"
     ],
     "news": []
   },
   "highlights": {
-    "top_paper": "ฉีกกฎ LLM เดิมๆ ด้วย Flow Matching: ทางเลือกใหม่ที่ปรับจูนคำตอบได้จนวินาทีสุดท้าย",
-    "top_repo": "jundot/omlx: oMLX คือ LLM Inference Server บน macOS ที่ดึงศักยภาพ Apple Silicon ด้วยการทำ Tiered KV Caching และการจัดการหน่วยความจำระดับลึกผ่าน UI เมนูบาร์",
+    "top_paper": "WebVibe: เปลี่ยนวิธีฝึก AI สร้างเว็บ Interactive ให้แม่นยำด้วยการทำ Replay แบบย้อนกลับ",
+    "top_repo": "jesdga95/basalt: Basalt คือ Inference Engine ประสิทธิภาพสูงเขียนด้วย C++ สำหรับรัน LLM ระดับเรือธง (SOTA) บนฮาร์ดแวร์ NVIDIA Blackwell และสถาปัตยกรรมกลุ่ม GB10",
     "top_news": "Google เปิดตัว Pillowfort เครื่องมือสร้างเกมบนเว็บด้วย AI ที่เน้นการ Remix"
   },
-  "telegram_sent_at": "2026-12-06T02:30:24.763Z",
+  "telegram_sent_at": "2026-12-07T02:43:32.808Z",
   "run_source": "github-actions"
 }
