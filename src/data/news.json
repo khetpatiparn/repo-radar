@@ -1,6 +1,272 @@
 {
-  "updated_at": "2026-12-07T02:43:31.056Z",
+  "updated_at": "2026-12-08T07:31:23.542Z",
   "articles": [
+    {
+      "id": "developers-tools-kaggle-ai-evaluation-intensive--be4a6b",
+      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-07",
+      "published_at": "2026-12-07T18:00:00.000Z",
+      "updated_at": "2026-12-08T07:31:23.530Z",
+      "first_seen_at": "2026-12-08T07:31:23.530Z",
+      "authors": [
+        "Anant Nawalgaria",
+        "Frank Guan"
+      ],
+      "rss_categories": [
+        "Developer tools",
+        "AI",
+        "Gemini models",
+        "Google Cloud",
+        "Google DeepMind"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Kaggle_Technical-Overlay_Benchm.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google เปิดคอร์สฟรี 5 วันสอนทำ 'AI Evaluation' เจาะลึกการทดสอบ Agent ให้แม่นยำและทำซ้ำได้",
+      "short_teaser": "Google ร่วมมือกับ Kaggle จัดคอร์ส 5-Day AI Evaluation Intensive เริ่ม 25-29 ม.ค. 2027 มุ่งเน้นการสร้าง Benchmark สำหรับ AI Agents",
+      "tldr_takeaways": [
+        "คอร์สเปิดสอนวันที่ 25-29 มกราคม 2027 ไม่มีค่าใช้จ่าย",
+        "สอนตั้งแต่การเขียน Benchmark จนถึงการวัดผลประสิทธิภาพของ AI Agent เพื่อให้ผลลัพธ์ที่เชื่อถือได้ (Rigorous, Repeatable)",
+        "เนื้อหาเน้น Platform Neutral ใช้ได้กับทุก Model/Framework/Stack ไม่ยึดติดเครื่องมือเฉพาะ"
+      ],
+      "layman_story": [
+        "ประกาศนี้คือการเปิดคอร์สสอนทำ 'Evaluation' สำหรับ AI Agent ที่ผ่านการใช้งานจริงแล้ว ซึ่งมักจะเจอปัญหาว่าเราไม่มีวิธีการวัดผลที่ชัดเจน (นอกจากการไล่ดูด้วยตา หรือ Vibe Checks)",
+        "เนื้อหาจะเจาะลึกตั้งแต่วิธีสร้าง Benchmark ที่ทำซ้ำได้ (Repeatable) โดยวิศวกรและนักวิจัยของ Google เอง เพื่อให้นักพัฒนาสามารถตรวจจับข้อผิดพลาดก่อนที่จะปล่อยให้ผู้ใช้งานจริงเจอ",
+        "คอร์สนี้เปรียบเสมือนคู่มือภาคปฏิบัติที่เน้นการทำจริงมากกว่าทฤษฎี โดยมี Case Study และ Codelab ให้ลองทำตาม ถือเป็นการอัปเกรดทักษะสำคัญสำหรับยุคที่ AI Agent กำลังแพร่หลาย"
+      ],
+      "impact_comparison": {
+        "before": "ประเมินผลผ่านการสุ่มทดสอบ (Vibe Check) ขาดตัวชี้วัดที่แม่นยำและเป็นระบบ",
+        "after": "เปลี่ยนมาใช้วิธีทางวิศวกรรมในการสร้าง Benchmark ที่วัดผลได้จริงและตรวจจับความล้มเหลวได้อัตโนมัติ",
+        "why_it_matters": "ช่วยให้ Dev ลดความเสี่ยงในการ Deploy AI Agent และสร้างมาตรฐานการวัดผลภายในทีมที่เชื่อถือได้"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ลงทะเบียนคอร์ส",
+          "role": "เรียนรู้หลักการ",
+          "description": "ลงชื่อผ่านเว็บไซต์ของโครงการเพื่อรับเนื้อหาและเข้าร่วม Livestream",
+          "example": "สมัครผ่านลิงก์บนหน้าบล็อกหลักของ Google AI"
+        },
+        {
+          "title": "เตรียม Case Study ของตัวเอง",
+          "role": "ประยุกต์ใช้",
+          "description": "นำ Agent ที่เคย Deploy แล้วมาเป็นโจทย์ในการทำ Lab",
+          "example": "เตรียม Logs หรือ Input/Output ปัจจุบันไว้สำหรับทดสอบ"
+        },
+        {
+          "title": "ศึกษาแนวทางการทำ Eval",
+          "role": "ยกระดับโปรเจกต์",
+          "description": "ทำความเข้าใจโครงสร้างการวัดผลที่เป็นกลางตามคำแนะนำในคอร์ส",
+          "example": "ลองออกแบบ Test Case สำหรับ Agent ของคุณเองโดยอิงจากมาตรฐาน Kaggle"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "คอร์สเข้มข้น 5 วันที่เน้นการทำ Eval โดยเฉพาะ",
+          "เนื้อหาออกแบบโดยวิศวกรจากทีม Kaggle และ Google"
+        ],
+        "watchouts": [
+          "คอร์สเปิดตามกำหนดการวันที่ 25-29 ม.ค. 2027",
+          "ต้นฉบับไม่ระบุจำนวนที่นั่งสูงสุดหรือเงื่อนไขพิเศษเพิ่มเติม"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "คอร์สสอนมาตรฐานการทำ AI Evaluation ที่เป็นกลางสำหรับนักพัฒนาทุกกลุ่ม",
+          "prerequisite_level": "ควรมีประสบการณ์การทำ/Deploy AI Agent หรือ LLM-based Application มาแล้ว",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev ที่ต้องการยกระดับจาก Prototype ไปเป็น Production-ready",
+          "context_lineage": "ต่อยอดจากแนวทางการทำ Benchmark บน Kaggle สู่ภาคปฏิบัติสำหรับ AI Agent"
+        },
+        "glossary": [
+          {
+            "term": "Evaluation (Eval)",
+            "meaning": "กระบวนการทดสอบและวัดผลประสิทธิภาพของโมเดลหรือ Agent อย่างเป็นระบบ",
+            "analogy": "เหมือนการทำ Unit Test สำหรับโค้ดทั่วไปแต่ใช้กับความถูกต้องของคำตอบ AI"
+          },
+          {
+            "term": "Vibe Checks",
+            "meaning": "การสุ่มทดสอบด้วยความรู้สึกว่าคำตอบที่ AI ให้มาดูดีหรือยัง ไม่ได้วัดผลเชิงปริมาณ",
+            "analogy": "เหมือนการเดาสุ่มว่าโปรแกรมจะผ่านไหมโดยไม่เขียน Test เคส"
+          },
+          {
+            "term": "AI Agent",
+            "meaning": "ระบบ AI ที่สามารถตัดสินใจและลงมือปฏิบัติภารกิจแทนมนุษย์ได้ต่อเนื่อง",
+            "analogy": "เปรียบเหมือนพนักงานดิจิทัลที่สามารถกดสั่งงานในแอปต่างๆ ได้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การกำหนด Benchmarks",
+            "detail": "การสร้างชุดข้อมูลมาตรฐานที่ใช้ทดสอบผลลัพธ์ของ Agent ทุกครั้งที่มีการอัปเดต"
+          },
+          {
+            "step": "การวิเคราะห์ผลลัพธ์",
+            "detail": "ใช้เครื่องมือที่เรียนรู้ในคอร์สเปรียบเทียบคำตอบของ Agent กับคำตอบที่คาดหวัง"
+          },
+          {
+            "step": "การตรวจจับข้อผิดพลาด",
+            "detail": "การตั้ง Alert หรือเงื่อนไขหยุดการทำงานเมื่อ Agent ตอบผิดพลาดในระดับความมั่นใจที่ตั้งไว้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนผู้เข้าเรียนคอร์ส AI Intensive กับ Kaggle ที่ผ่านมา",
+            "value": "มากกว่า 2 ล้านคน",
+            "context": "อ้างอิงจากฐานข้อมูลผู้เรียนเดิมของ Google"
+          },
+          {
+            "metric": "ระยะเวลาหลักสูตร",
+            "value": "5 วัน",
+            "context": "เริ่มตั้งแต่ 25-29 มกราคม 2027"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "อินเทอร์เน็ต, อีเมลสำหรับลงทะเบียน และโปรเจกต์ AI Agent ที่ต้องการทดสอบ"
+          ],
+          "try_it_steps": [
+            "ลงทะเบียนล่วงหน้าผ่านเว็บไซต์เพื่อให้ได้สิทธิ์เข้าถึงเนื้อหา",
+            "ในวันที่คอร์สเริ่ม ให้ติดตาม Whitepaper และ Codelab ที่ปล่อยออกมาในแต่ละวัน",
+            "ทดลองทำตาม Case Study เพื่อสร้างโครงสร้างการทำ Eval ให้กับ Agent ของคุณ"
+          ],
+          "next_to_learn": [
+            "Automated Evaluation Frameworks: เพื่อทำความเข้าใจเครื่องมือทำ Eval อัตโนมัติ",
+            "Unit Testing for LLMs: เพื่อเพิ่มทักษะการเขียน Test เคสให้โมเดล"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "ใครที่กำลังทำ AI Agent อยู่แล้วเจอปัญหาว่า 'มันทำงานได้จริงไหม?' หรือวัดผลยังไงให้ชัวร์ก่อนปล่อยใช้ งานนี้ห้ามพลาดครับ!\n\nGoogle จับมือกับ Kaggle เปิดคอร์สฟรี '5-Day AI Evaluation Intensive' ตั้งแต่วันที่ 25-29 ม.ค. 2027\n\nทำไมคอร์สนี้ถึงน่าสนใจ?\n✅ สอนการสร้าง Benchmark ที่ทำซ้ำได้ (Repeatable) ไม่ใช่แค่การเดาสุ่ม\n✅ เน้น Platform Neutral ใช้ได้กับทุก Model และ Framework ที่คุณใช้อยู่\n✅ สอนโดยวิศวกรและนักวิจัย Google ที่ทำระบบ Eval มาแล้วจริงๆ\n✅ มีทั้ง Podcast, Codelab, และเคสตัวอย่างให้ลองทำตาม\n\nใครเป็นสาย AI Engineer หรือ Developer ที่ต้องการยกระดับ Agent ของตัวเองให้พร้อมสู้ในระดับ Production ต้องไปลงทะเบียนด่วนครับ\n\nรายละเอียดเพิ่มเติมดูได้ที่บล็อก Google เลยครับ\n\n#GoogleAI #Kaggle #AIEvaluation #AIagent #DeveloperTools"
+    },
+    {
+      "id": "google-labs-pomelli-features-update-10a8e7",
+      "title": "Pomelli can now turn your photos and video clips into short promo videos.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/",
+      "source": "Google Labs",
+      "published_date": "2026-12-07",
+      "published_at": "2026-12-07T18:00:00.000Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
+      "first_seen_at": "2026-12-08T07:31:23.539Z",
+      "authors": [],
+      "rss_categories": [
+        "Google Labs",
+        "Small Business"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Static_Blog_Team_Post.max-600x600.format-webp.webp",
+      "reading_time_minutes": 2,
+      "hook_headline": "Pomelli จาก Google Labs อัปเดตฟีเจอร์ใหม่: เปลี่ยนภาพนิ่งและคลิปมือถือเป็นวิดีโอโปรโมตอัตโนมัติ",
+      "short_teaser": "Pomelli เพิ่มฟีเจอร์ใหม่ 3 รูปแบบ ช่วยสร้างวิดีโอการตลาดสำหรับธุรกิจขนาดเล็กจากภาพถ่ายและวิดีโอสั้นโดยไม่ต้องพึ่งทีมตัดต่อ",
+      "tldr_takeaways": [
+        "เปลี่ยนรูปภาพสินค้าเป็นวิดีโอแนวตั้งพร้อมดนตรีประกอบและข้อความในสไตล์แบรนด์",
+        "ฟีเจอร์ Highlight Reel คัดเลือกและตัดต่อช็อตที่ดีที่สุดจากคลิปดิบให้โดยอัตโนมัติ",
+        "เปลี่ยนภาพนิ่งให้กลายเป็นภาพเคลื่อนไหว (Motion Images) สำหรับใช้ในโซเชียล"
+      ],
+      "layman_story": [
+        "Pomelli คือเครื่องมือทดลองจาก Google Labs ที่เข้ามาแก้ปัญหาคอขวดของร้านค้าขนาดเล็กที่ไม่มีทีมกราฟิกหรือตัดต่อวิดีโอ แต่ต้องการคอนเทนต์วิดีโอคุณภาพสูงเพื่อใช้ทำการตลาด",
+        "กลไกการทำงานใช้ AI วิเคราะห์เนื้อหาจากรูปและคลิปที่ผู้ใช้ Upload ขึ้นไป แล้วจัดการ stitch ตัดต่อ ใส่ดนตรี และคุมโทนสี/ฟอนต์ให้เข้ากับแบรนด์โดยอัตโนมัติ",
+        "นี่ถือเป็นทางเลือกสำหรับเจ้าของธุรกิจที่ต้องการสร้าง Social Post อย่างรวดเร็ว แต่มีข้อจำกัดเรื่องภาษา (รองรับเฉพาะภาษาอังกฤษ) และผลลัพธ์อาจจะแตกต่างกันไปตามภาพต้นฉบับ"
+      ],
+      "impact_comparison": {
+        "before": "การตัดต่อวิดีโอโปรโมตต้องพึ่งพาทักษะสูงหรือโปรแกรมซับซ้อน และใช้เวลานาน",
+        "after": "ใช้เพียงรูปถ่ายหรือวิดีโอสั้นๆ จากมือถือ Pomelli ช่วยจัดการให้จบภายในไม่กี่ขั้นตอน",
+        "why_it_matters": "ลดระยะเวลาและต้นทุนในการผลิต Content สำหรับธุรกิจรายย่อยอย่างมาก"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ลองใช้งาน Pomelli",
+          "role": "ทดสอบฟีเจอร์",
+          "description": "เข้าใช้งานผ่านแพลตฟอร์มที่ระบุ (ภาษาอังกฤษ)",
+          "example": "ทดลอง Upload ภาพถ่ายสินค้า 3-5 ภาพเพื่อให้ AI สร้างวิดีโอตัวอย่าง"
+        },
+        {
+          "title": "เตรียม Assets",
+          "role": "เตรียมความพร้อม",
+          "description": "ถ่ายรูปสินค้าในแสงที่เหมาะสมและถ่ายวิดีโอสั้นที่หลากหลายเพื่อช่วย AI เลือกช็อต",
+          "example": "ถ่ายคลิปสั้นต่อเนื่อง 5-10 วินาที เพื่อดูว่า AI เลือกจังหวะไหนไปใช้"
+        },
+        {
+          "title": "ตรวจสอบผลลัพธ์",
+          "role": "ประเมินคุณภาพ",
+          "description": "ดูความสอดคล้องของข้อความและโทนสีว่าตรงกับ Brand Identity หรือไม่",
+          "example": "เปรียบเทียบวิดีโอที่ได้กับวิดีโอที่ทำเองเบื้องต้น"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ฟีเจอร์สร้างวิดีโอโปรโมตจากรูปภาพ",
+          "ฟีเจอร์ Highlight Reel จากคลิปมือถือ",
+          "ฟีเจอร์เปลี่ยนภาพนิ่งเป็นวิดีโอวนลูป (Motion Images)"
+        ],
+        "watchouts": [
+          "รองรับเฉพาะภาษาอังกฤษเท่านั้น",
+          "ผลลัพธ์อาจแตกต่างกันขึ้นอยู่กับคุณภาพของภาพต้นฉบับ"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือสร้างวิดีโอการตลาดสำหรับธุรกิจขนาดเล็กโดยใช้ AI จาก Google Labs",
+          "prerequisite_level": "ไม่มีพื้นฐานตัดต่อก็ใช้งานได้",
+          "worth_deep_dive": "เหมาะสำหรับคนทำคอนเทนต์หรือเจ้าของธุรกิจรายย่อยที่ต้องการเครื่องมือช่วยลดเวลาการทำงาน",
+          "context_lineage": "เป็นหนึ่งในโปรเจกต์ทดลองจาก Google Labs ที่นำ Generative AI มาประยุกต์ใช้กับงาน Marketing"
+        },
+        "glossary": [
+          {
+            "term": "Motion Images",
+            "meaning": "การนำภาพนิ่งมาทำให้ดูเหมือนเคลื่อนไหวได้ด้วย AI",
+            "analogy": "เหมือนไฟล์ GIF หรือวิดีโอสั้นที่ดูสะดุดตาบนฟีดโซเชียล"
+          },
+          {
+            "term": "Highlight Reel",
+            "meaning": "วิดีโอรวมช่วงเวลาสำคัญที่ AI เลือกมาให้",
+            "analogy": "เหมือนไฮไลท์การแข่งขันกีฬาที่ AI ตัดมาเฉพาะจังหวะสำคัญ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Input Processing",
+            "detail": "ผู้ใช้อัปโหลดรูปภาพหรือวิดีโอจากมือถือ"
+          },
+          {
+            "step": "AI Synthesis",
+            "detail": "AI วิเคราะห์ส่วนประกอบของภาพและตัดต่อตามรูปแบบ (Promo, Highlight, Motion)"
+          },
+          {
+            "step": "Branding & Export",
+            "detail": "ใส่ข้อความ ดนตรี และโทนสีตามที่ผู้ใช้กำหนด แล้วให้ดาวน์โหลดไฟล์วิดีโอ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนฟีเจอร์ใหม่ที่เพิ่มเข้ามา",
+            "value": "3 รูปแบบ",
+            "context": "promo video จากรูป, highlight reel จากคลิป, และ motion images จากภาพนิ่ง"
+          },
+          {
+            "metric": "สถานะการให้บริการ",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "ให้บริการฟรีสำหรับผู้ที่อายุ 18 ปีขึ้นไปในพื้นที่ที่กำหนด"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "สมาร์ทโฟนหรือคอมพิวเตอร์ และไฟล์รูปภาพ/วิดีโอธุรกิจ"
+          ],
+          "try_it_steps": [
+            "เข้าเว็บไซต์ Pomelli",
+            "เลือกโหมดที่ต้องการ (Photo-to-Video หรือ Video Highlights)",
+            "อัปโหลดสื่อและเลือกสไตล์ของแบรนด์เพื่อดูผลลัพธ์"
+          ],
+          "next_to_learn": [
+            "Generative Video Tools: ศึกษาเพิ่มเติมว่า AI เปลี่ยนภาพเป็นวิดีโอได้อย่างไร",
+            "Social Media Marketing Best Practices: เพื่อให้รู้ว่าจะเขียนคำโปรโมตอย่างไรให้เข้ากับวิดีโอ"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "เจ้าของร้านหรือคนทำคอนเทนต์ต้องดู! Pomelli เครื่องมือจาก Google Labs อัปเดตใหม่ ช่วยเปลี่ยนรูปนิ่งและคลิปมือถือให้เป็นวิดีโอโปรโมตสวยๆ ได้อัตโนมัติ!\n\nฟีเจอร์ใหม่ที่เพิ่มเข้ามา:\n✅ เปลี่ยนภาพสินค้าเป็นวิดีโอโปรโมตพร้อมดนตรี\n✅ สั่งให้ AI เลือกช่วงที่ดีที่สุดจากคลิปดิบ (Highlight Reel) มาตัดต่อให้\n✅ ทำภาพนิ่งให้ขยับได้ (Motion Images) เพิ่มจุดสนใจในฟีด\n\nใครอยากได้วิดีโอคุณภาพงานดีแต่ไม่อยากเสียเวลาตัดต่อนานๆ ลองไปเล่นกันดูครับ งานนี้ฟรี! (รองรับภาษาอังกฤษ)\n\n#GoogleLabs #Pomelli #AI #SmallBusiness #ContentCreation"
+    },
     {
       "id": "google-labs-try-pillowfort-f66e56",
       "title": "Try Pillowfort, an experimental game creation tool built with game creators",
@@ -8,7 +274,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.774Z",
       "authors": [
         "Elliott Breece"
@@ -133,7 +399,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.781Z",
       "authors": [
         "Trey Nguyen",
@@ -259,7 +525,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -394,7 +660,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "Gaurav Mohta",
@@ -528,7 +794,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T14:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -658,7 +924,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T12:54:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "Heather Adkins"
@@ -781,7 +1047,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-02T22:02:42.724Z",
       "authors": [
         "Bo Li",
@@ -918,7 +1184,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Lindsay Schneider"
@@ -1052,7 +1318,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T16:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [],
       "rss_categories": [
@@ -1177,7 +1443,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Bjørn Kilburn"
@@ -1301,7 +1567,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Bjørn Kilburn"
@@ -1434,7 +1700,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Shekoofeh Azizi",
@@ -1824,7 +2090,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-01T10:18:56.928Z",
       "authors": [
         "Lindsay Schneider"
@@ -1955,7 +2221,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T15:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [],
       "rss_categories": [
@@ -2077,7 +2343,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-25T04:32:37.134Z",
       "authors": [
         "Oran Kelly"
@@ -2205,7 +2471,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [],
       "rss_categories": [
@@ -2333,7 +2599,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Zahra Thompson"
@@ -2579,7 +2845,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-24T05:28:25.868Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -2821,7 +3087,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Robby Stein"
@@ -3064,7 +3330,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T16:12:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-24T05:28:25.874Z",
       "authors": [
         "Rohan Doshi",
@@ -3554,7 +3820,7 @@
       "source": "Google Developers",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T18:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Lucia Loher",
@@ -3690,7 +3956,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [
         "Yulie Kwon Kim"
@@ -3811,7 +4077,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-20T04:27:43.489Z",
       "authors": [],
       "rss_categories": [
@@ -4068,7 +4334,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-20T07:22:30.577Z",
       "authors": [],
       "rss_categories": [
@@ -4557,7 +4823,7 @@
       "source": "Google Research",
       "published_date": "2026-11-19",
       "published_at": "2026-11-19T13:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-20T04:27:43.490Z",
       "authors": [
         "Travis Beals"
@@ -4680,7 +4946,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T21:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-19T04:37:36.106Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -4813,7 +5079,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T18:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Diego Rivas",
@@ -5013,7 +5279,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-18",
       "published_at": "2026-11-18T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-19T04:37:36.109Z",
       "authors": [
         "Angus Logan"
@@ -5205,7 +5471,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-17",
       "published_at": "2026-11-17T22:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.049Z",
+      "updated_at": "2026-12-08T07:31:23.539Z",
       "first_seen_at": "2026-11-18T04:52:36.444Z",
       "authors": [
         "Lindsey Lanquist"
@@ -5332,196 +5598,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google DeepMind ตอกย้ำความล้ำในงานวิจัยชีวภาพด้วย AlphaGenome 2! 🧬\n\nหัวใจสำคัญของการประกาศนี้คือการยกระดับการถอดรหัสพันธุกรรม ไม่ใช่แค่การอ่าน แต่เป็นการทำนายความผิดปกติที่อาจเกิดขึ้นกับยีนได้แม่นยำขึ้นมาก โดยเฉพาะในระดับ 'Cell-type' ที่ระบุเจาะจงชนิดของเซลล์ได้เลย\n\nประเด็นสำคัญที่น่าสนใจ:\n✅ AlphaGenome Atlas ช่วยสรุปการเปลี่ยนแปลงใน DNA 9 พันล้านจุด ให้เหลือเพียง AVI Score ทำให้การคัดกรอง Variant ที่ก่อโรคทำได้เร็วกว่าเดิมหลายเท่า\n✅ งานนี้ช่วยลดช่องว่างระหว่างการวิจัยในห้องแล็บที่กินเวลาหลายปี ให้สั้นลงด้วย AI\n✅ ปัจจุบันถูกนำไปใช้ในงานวิจัยโรคหายาก (Rare diseases) และการหาความสัมพันธ์ของยีนกับสุขภาพอย่างได้ผลจริง\n\nสำหรับนักพัฒนาที่สนใจสาย AI for Science นี่เป็นเครื่องมือที่ต้องจับตาครับ เพราะมันคือการเปลี่ยน Biology ให้กลายเป็นเรื่องของ Data Engineering เต็มตัว!\n\n#GoogleDeepMind #AlphaGenome #AI #Genomics #Bioinformatics #HealthTech"
-    },
-    {
-      "id": "gemini-gemini-4-carbon-builders-cdc732",
-      "title": "See what 5 builders are making with Gemini 4 Carbon",
-      "url": "https://blog.google/products-and-platforms/products/gemini/gemini-4-carbon-builders/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-17",
-      "published_at": "2026-11-17T21:00:00.000Z",
-      "updated_at": "2026-11-19T04:37:36.109Z",
-      "authors": [
-        "Kimberly Fusaro"
-      ],
-      "rss_categories": [
-        "Gemini"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/5_buildersGemini_4_Carbon_hero.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "ส่องไอเดียล้ำๆ จาก 5 Builder ผู้สร้างนวัตกรรมด้วยพลังของ Gemini 4 Carbon",
-      "short_teaser": "พาไปดู 5 กรณีศึกษาจากนักพัฒนาทั่วโลกที่นำ Gemini 4 Carbon ไปต่อยอดสร้างโซลูชันเปลี่ยนโลก",
-      "tldr_takeaways": [
-        "Gemini 4 Carbon มอบขีดความสามารถใหม่ในการสร้าง AI Agent",
-        "นักพัฒนาสามารถสร้างแอปพลิเคชันที่ประมวลผลงานซับซ้อนได้อัตโนมัติ",
-        "ตัวอย่างจริงพิสูจน์ให้เห็นว่าพลัง AI ช่วยเพิ่ม Productivity ได้จริง"
-      ],
-      "layman_story": [
-        "ที่ผ่านมาการสร้างแอปพลิเคชันที่ชาญฉลาดจำเป็นต้องใช้ทักษะการเขียนโปรแกรมและการจัดการระบบที่ซับซ้อน หลายโปรเจกต์จึงหยุดอยู่แค่ไอเดียเพราะข้อจำกัดทางเทคนิคในการเชื่อมต่อโมเดลเข้ากับงานจริง",
-        "Gemini 4 Carbon ได้รับการออกแบบมาให้มีความสามารถแบบ Agentic คือไม่ได้แค่ตอบคำถาม แต่สามารถ 'ลงมือทำ' งานต่อเนื่องได้เอง ไม่ว่าจะเป็นการดึงข้อมูล จัดการไฟล์ หรือสื่อสารกับระบบอื่นอย่างเป็นระบบ ทำให้การสร้างแอปฯ ที่ซับซ้อนกลายเป็นเรื่องง่ายสำหรับนักพัฒนา",
-        "ความสำเร็จของ 5 Builder กลุ่มนี้เป็นตัวพิสูจน์ว่ายุคของ AI Agent ได้มาถึงแล้ว และเป็นแรงบันดาลใจให้โปรเจกต์อื่นๆ นำเทคโนโลยีนี้ไปปรับใช้เพื่อสร้างมูลค่าใหม่ๆ ในตลาด"
-      ],
-      "impact_comparison": {
-        "before": "การพัฒนา AI ต้องอาศัยการเขียน Prompt สลับกับการเขียน Code แบบ Manual",
-        "after": "Gemini 4 Carbon ช่วยให้ AI จัดการ Workflow แบบครบวงจรได้ด้วยตนเอง",
-        "why_it_matters": "ช่วยลดเวลาการพัฒนาระบบลงหลายเท่าตัวและเพิ่มความสามารถให้แอปฯ ฉลาดขึ้นอย่างเห็นได้ชัด"
-      },
-      "actionable_playbook": [
-        {
-          "title": "เริ่มต้นทดสอบความสามารถ Agentic",
-          "role": "สำหรับนักพัฒนา / AI Builder",
-          "description": "ลองนำ Gemini 4 Carbon ไปลองทำโปรเจกต์เชื่อมต่อ API ภายนอก",
-          "example": "การสร้าง AI ช่วยจัดการนัดหมายหรือคัดกรองอีเมลอัตโนมัติ"
-        },
-        {
-          "title": "ประเมิน Use-case ของธุรกิจ",
-          "role": "สำหรับทีม Product / ธุรกิจ",
-          "description": "มองหา Workflow ในบริษัทที่ทำซ้ำๆ แล้วนำ Gemini มาช่วยรวบยอดงาน",
-          "example": "การสร้างระบบสรุปรายงานการประชุมพร้อมลงตารางงานให้โดยอัตโนมัติ"
-        },
-        {
-          "title": "เรียนรู้ผ่านตัวอย่างจริง",
-          "role": "สำหรับผู้ใช้งานทั่วไป / องค์กร",
-          "description": "ศึกษาเคสตัวอย่างของ 5 Builder เพื่อหาแรงบันดาลใจ",
-          "example": "การเลียนแบบ Workflow ที่สำเร็จแล้วมาใช้ในหน่วยงานตัวเอง"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์การทำงานแบบ Agentic ที่มีประสิทธิภาพสูงขึ้น",
-          "การรองรับการเชื่อมต่อกับเครื่องมือภายนอกได้อย่างไร้รอยต่อ"
-        ],
-        "watchouts": [
-          "การควบคุมความปลอดภัยของสิทธิ์การเข้าถึงข้อมูล",
-          "ความแม่นยำในการตีความคำสั่งที่ซับซ้อน"
-        ]
-      },
-      "first_seen_at": "2026-11-18T04:52:36.448Z"
-    },
-    {
-      "id": "developers-tools-embeddinggemma-2-technical-repo-3e6e11",
-      "title": "Read the EmbeddingGemma 2 technical report.",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2-technical-report/",
-      "source": "Google Developers",
-      "published_date": "2026-11-17",
-      "published_at": "2026-11-17T17:00:00.000Z",
-      "updated_at": "2026-12-07T02:43:31.056Z",
-      "first_seen_at": "2026-11-18T04:52:36.449Z",
-      "authors": [
-        "The EmbeddingGemma 2 team"
-      ],
-      "rss_categories": [
-        "Developer tools"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EmbeddingGemma_2_explained_soci.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google เปิดตัว EmbeddingGemma 2: โมเดล Embeddings แบบมัลติโมดอลที่คอมแพคและประหยัดพื้นที่",
-      "short_teaser": "EmbeddingGemma 2 ขยับจากการรองรับแค่ Text มาเป็นโมเดลที่เข้าใจทั้งภาพ เสียง วิดีโอ และข้อความใน Vector Space เดียวกัน โดยเน้นสถาปัตยกรรมที่กะทัดรัดขึ้น",
-      "tldr_takeaways": [
-        "รองรับ Input หลากหลายประเภท ได้แก่ ข้อความ รูปภาพ เสียง และวิดีโอ",
-        "ใช้กลยุทธ์การเทรนที่ต่อยอดมาจาก Gemma 4 และ Gemini Embedding 2",
-        "ออกแบบมาให้มีขนาดเล็กลง (Compact profile) ในขณะที่รักษาประสิทธิภาพการแมปข้อมูลเข้าสู่ Vector Space"
-      ],
-      "layman_story": [
-        "EmbeddingGemma 2 คือก้าวสำคัญของเครื่องมือ Open Models ที่พยายามแก้ปัญหาคอขวดของการจัดการข้อมูลมัลติโมดอล โดยการบีบอัดข้อมูลที่ต่างประเภทกันให้มาอยู่ใน 'ภาษาเดียวกัน' (Vector Space) ได้อย่างมีประสิทธิภาพ",
-        "สถาปัตยกรรมตัวนี้เป็นการรวมความสามารถในการประมวลผล Text, Image, Audio และ Video เข้ามาไว้ในโมเดลเดียว ทำให้ Developer สามารถทำ Semantic Search หรือ Similarity Matching ข้ามประเภทข้อมูลได้ง่ายขึ้น",
-        "แม้จะมีจุดเด่นเรื่องความคอมแพค แต่ผู้ใช้ควรศึกษา Technical Report ให้ละเอียดก่อนนำไป Production เพราะโมเดลนี้เป็นการต่อยอดจาก Gemma 4 ซึ่งอาจมีข้อจำกัดด้านทรัพยากรประมวลผลที่ต้องคำนวณตาม Use Case"
-      ],
-      "impact_comparison": {
-        "before": "การทำ Embeddings แยกส่วนกันระหว่าง Text และรูปภาพ ทำให้การค้นหาข้ามโหมดมีความซับซ้อนและต้องใช้โมเดลหลายตัว",
-        "after": "ใช้โมเดลตัวเดียว EmbeddingGemma 2 รองรับข้อมูลหลายรูปแบบใน Space เดียว ช่วยลดความซับซ้อนของ Pipeline",
-        "why_it_matters": "ช่วยให้งานด้าน Retrieval-Augmented Generation (RAG) ที่ซับซ้อนขึ้น สามารถประมวลผลข้อมูลมัลติโมดอลได้ด้วยสถาปัตยกรรมที่เบากว่าเดิม"
-      },
-      "actionable_playbook": [
-        {
-          "title": "อ่าน Technical Report",
-          "role": "วิศวกรข้อมูล",
-          "description": "เจาะลึกวิธีการเทรนและกลยุทธ์ Vector Space เพื่อประเมินความเหมาะสมกับโปรเจกต์",
-          "example": "อ่านหัวข้อ Evaluation methodology ในเอกสารอย่างเป็นทางการ"
-        },
-        {
-          "title": "ทดสอบด้วยข้อมูลตัวอย่าง",
-          "role": "นักพัฒนา AI",
-          "description": "ลองใช้โมเดลในการ Map ข้อมูลที่ต่างประเภทกันแล้วเทียบค่า Cosine Similarity",
-          "example": "ทดลองป้อนภาพและข้อความเข้าสู่โมเดลแล้วเช็ก Vector Output"
-        },
-        {
-          "title": "ดูวิดีโออธิบายการทำงาน",
-          "role": "ผู้สนใจทั่วไป",
-          "description": "Google มีคลิปอธิบาย 5 นาทีที่สรุปการพัฒนาโมเดลตัวนี้",
-          "example": "กดดู Five-minute explainer จากหน้าเว็บหลัก"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ความสามารถ Native Multimodal Understanding (รองรับภาพ เสียง วิดีโอ)",
-          "การบีบอัดสถาปัตยกรรม (Backbone compression) ให้ประหยัดทรัพยากร"
-        ],
-        "watchouts": [
-          "ต้นฉบับไม่ระบุตัวเลข Benchmark เฉพาะเจาะจงที่ทดสอบได้เองตอนนี้",
-          "ต้องอ้างอิงสถาปัตยกรรมจาก Gemma 4 ซึ่งอาจต้องใช้ความเข้าใจในการ Deploy"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "โมเดล Open Embedding ที่ขยายจากการทำ Text-only มาเป็น Multimodal โดยเน้นความกะทัดรัด",
-          "prerequisite_level": "เข้าใจแนวคิดเรื่อง Embedding, Vector Database และพื้นฐาน Transformer",
-          "worth_deep_dive": "คุ้มค่าสำหรับสาย RAG ที่ต้องการทำระบบค้นหาข้อมูลหลากหลายประเภทในที่เดียว",
-          "context_lineage": "พัฒนาต่อยอดจากความสำเร็จของ Gemma 4 และ Gemini Embedding 2"
-        },
-        "glossary": [
-          {
-            "term": "Unified Vector Space",
-            "meaning": "พื้นที่เชิงตัวเลขที่ข้อมูลทุกประเภทถูกแปลงมาเป็นเวกเตอร์เพื่อให้เปรียบเทียบกันได้โดยตรง",
-            "analogy": "เหมือนการแปลงทุกอย่างเป็นพิกัดบนแผนที่ ไม่ว่าจะเป็นรูปหรือคำก็วางลงบนจุดเดียวกันได้"
-          },
-          {
-            "term": "Multimodal",
-            "meaning": "ระบบที่สามารถประมวลผลและเข้าใจข้อมูลได้มากกว่า 1 รูปแบบ เช่น ทั้งข้อความและรูปภาพ",
-            "analogy": "มนุษย์ที่ฟัง พูด อ่าน เขียน ได้ในคนเดียว"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Input Processing",
-            "detail": "รับข้อมูลประเภท Text, Image, Audio หรือ Video เข้าสู่โมเดลพร้อมกัน"
-          },
-          {
-            "step": "Unified Embedding",
-            "detail": "โมเดลแมปข้อมูลทุกประเภทลงไปใน Vector Space เดียวกันโดยใช้สถาปัตยกรรมที่พัฒนาจาก Gemma 4"
-          },
-          {
-            "step": "Compression",
-            "detail": "ใช้เทคนิคการบีบอัด Backbone ทำให้โมเดลมีขนาดกะทัดรัดสำหรับงานโปรดักชั่น"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "สเปกด้านประสิทธิภาพและ Benchmark",
-            "value": "ต้นฉบับไม่ระบุตัวเลข",
-            "context": "ต้องดูในตัว Technical Report สำหรับตัวเลขคะแนนทดสอบ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "พื้นฐาน Python",
-            "ความเข้าใจเรื่อง Vector Embeddings"
-          ],
-          "try_it_steps": [
-            "ดาวน์โหลด Technical Report มาศึกษาโครงสร้าง",
-            "ลองทำความเข้าใจวิธีการคำนวณ Vector สำหรับ Data 2 รูปแบบที่ต่างกัน",
-            "วางแผนทดสอบการทำ Similarity Search ใน Vector Database ของคุณ"
-          ],
-          "next_to_learn": [
-            "Gemma 4 architecture เพื่อทำความเข้าใจพื้นฐาน",
-            "Vector Space Alignment เทคนิคการทำให้ข้อมูลต่างชนิดกันคุยกันรู้เรื่อง"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "สาย RAG ห้ามพลาด! Google ปล่อย 'EmbeddingGemma 2' ที่ขยับขยายจากโมเดลข้อความธรรมดา สู่พลังมัลติโมดอลเต็มตัว\n\nสิ่งที่น่าสนใจ:\n✅ รองรับทั้งข้อความ, ภาพ, เสียง และวิดีโอ ภายใน Vector Space เดียวกัน\n✅ พัฒนาต่อยอดจากเทคโนโลยีของ Gemma 4 และ Gemini Embedding 2\n✅ ออกแบบมาให้มีขนาดกะทัดรัด (Compact Profile) เหมาะกับการนำไปใช้งานจริง\n\nใครทำระบบ Search หรือ AI ที่ต้องจัดการข้อมูลหลายรูปแบบ นี่คือตัวเลือกที่น่าสนใจมาก ลองไปอ่าน Technical Report กันครับ\n\n#GoogleAI #Gemma2 #Embedding #AI #DataEngineering"
     }
   ]
 }
