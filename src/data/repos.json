@@ -1,6 +1,1393 @@
 {
   "today": [
     {
+      "id": "43723161",
+      "name": "helm",
+      "owner": "helm",
+      "url": "https://github.com/helm/helm",
+      "stars": 30777,
+      "stars_today": 23,
+      "language": "Go",
+      "topics": [
+        "chart",
+        "charts",
+        "cncf",
+        "helm",
+        "kubernetes"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 542,
+      "one_liner": "Helm คือโปรเจกต์โอเพนซอร์สมาตรฐานอุตสาหกรรมที่ทำหน้าที่เป็น Package Manager สำหรับแอปพลิเคชันบน Kubernetes",
+      "problem_solved": "การจัดการไฟล์ Manifest ของ Kubernetes ด้วยมือทำได้ยากเพราะไม่มีการทำ Template ทำให้เกิดความซ้ำซ้อนเมื่อต้อง Deploy แอปฯ หลายสภาพแวดล้อม Helm แก้ปัญหานี้ด้วยการใช้ Chart ซึ่งรวมเอา Template และคอนฟิกเข้าด้วยกันเป็นหน่วยเดียว ช่วยให้ติดตั้งและจัดการรุ่นของแอปพลิเคชันได้ง่ายขึ้นเหมือนกับการใช้ apt หรือ brew",
+      "alternative_comparison": "เทียบกับ Kustomize ที่ใช้การ patch ไฟล์ YAML แบบดิบๆ ซึ่ง Helm จะเด่นกว่าในแง่ของ Template Engine ที่ทรงพลัง (Go templating) เหมาะกับการตั้งค่าแบบไดนามิกซับซ้อน ส่วน Kustomize จะดีกว่าในแง่ที่ไม่ต้องเรียนรู้ภาษา template เพิ่ม แต่ Helm ยังคงเป็นมาตรฐานหลักใน CNCF ecosystem",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นโครงการระดับ Cloud Native Computing Foundation (CNCF) ที่มีการพัฒนามาอย่างยาวนานและถูกใช้งานในระดับ Enterprise ทั่วโลก มีการจัดการ Lifecycle ของเวอร์ชันอย่างชัดเจนและมีมาตรฐานความปลอดภัยผ่าน OpenSSF Scorecard",
+      "ai_opportunity": {
+        "monetization_idea": "สร้างเครื่องมือ AI Agent ที่ช่วยวิเคราะห์และแปลงไฟล์ YAML แบบเดิมให้เป็น Helm Chart อัตโนมัติ หรือใช้ Agent ช่วย Debug Error การ Render Template ที่ซับซ้อน",
+        "stack_synergy": "เข้าคู่กันได้ดีที่สุดกับ Go (ภาษาที่ใช้เขียน) และเครื่องมือในตระกูล Kubernetes Ecosystem เช่น Kustomize, ArgoCD หรือ Flux สำหรับงาน GitOps"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ระบบ Chart Repository ที่ทำให้สามารถแชร์และ Reuse แอปพลิเคชันข้ามองค์กรได้ง่าย",
+          "มี Ecosystem ที่ใหญ่และเครื่องมือเสริมมากมาย (เช่น ArtifactHub) ที่พร้อมให้นำไปใช้งานได้ทันที"
+        ],
+        "gotchas_and_traps": [
+          "ความซับซ้อนของ Go Templating อาจกลายเป็น 'Hell' ของการจัดการวงเล็บและช่องว่างหากเขียนไม่ระมัดระวัง",
+          "มีเส้นแบ่งระหว่างเวอร์ชัน (v3 vs v4) ที่นักพัฒนาต้องคอยติดตามสถานะการ Support ในแต่ละ Branch ให้ดี"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "brew install helm",
+      "updated_at": "2026-12-09T05:56:05.290Z",
+      "first_seen_at": "2026-12-09T05:56:05.290Z",
+      "deep_dive_paragraphs": [
+        "ในโลกของ Kubernetes การจัดการแอปพลิเคชันผ่านไฟล์ YAML จำนวนมหาศาลมักนำไปสู่ปัญหาการคัดลอกไฟล์ซ้ำ (copy-paste) และแก้ไขจุดเดิมซ้ำๆ Helm เข้ามาแก้คอขวดนี้ด้วยการเป็น 'Package Manager' ที่ทำให้เราสามารถประกาศตัวแปรต่างๆ ไว้ใน `values.yaml` แล้วส่งค่าเหล่านั้นเข้าไปใน Template ซึ่งช่วยลด human error และทำให้ Infrastructure เป็นสิ่งที่ทำซ้ำได้ (reproducible) จริงๆ",
+        "หัวใจหลักของ Helm คือการที่มันใช้ Go template engine เพื่อสร้าง manifest ไฟล์ออกมาให้ Kubernetes API เข้าใจ ผ่านกระบวนการ `helm install` หรือ `helm upgrade` โดยมี `Chart.yaml` เป็นจุดอ้างอิงข้อมูลของแพ็กเกจ โค้ดในส่วน `pkg/` ของ Helm จะทำหน้าที่จัดการตั้งแต่การดึง Chart จาก Repository (เช่น OCI Registry), การ Render template ด้วย `sprig` library ไปจนถึงการสื่อสารกับ Kubernetes API เพื่อทำ Three-way merge patch ให้สถานะของคลัสเตอร์ตรงกับสิ่งที่เราประกาศไว้",
+        "สำหรับนักพัฒนา การจะเข้าใจ Helm ไม่ใช่แค่การรันคำสั่ง แต่คือการเข้าใจ Workflow ของ `release` และการทำ Versioning ของแอปพลิเคชันผ่าน `appVersion` หากคุณจริงจังกับ Kubernetes ผมแนะนำให้ลองศึกษาโค้ดในส่วน `pkg/engine` เพื่อดูว่ามันเปลี่ยน Template ให้กลายเป็น Manifest ได้อย่างไร แต่อย่าลืมว่า Helm มีความซับซ้อนแฝงอยู่มาก หากโปรเจกต์ของคุณไม่ได้ต้องการความซับซ้อนระดับ Multi-environment, การเริ่มจากวิธีที่ง่ายกว่าอาจจะคุ้มค่าเวลากว่าครับ"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Helm ช่วยให้การแพ็กแอปพลิเคชัน Kubernetes เป็น Chart เพื่อการติดตั้งและอัปเกรดที่ง่ายผ่าน CLI",
+          "prerequisite_level": "ต้องมีความเข้าใจในพื้นฐาน Kubernetes Objects (Pod, Service, Deployment) และมีประสบการณ์การเขียน Go เบื้องต้นจะช่วยให้อ่านโค้ดใน pkg ได้เร็วขึ้น",
+          "worth_deep_dive": "คุ้มค่าหากคุณต้องจัดการ Infrastructure ระดับมืออาชีพที่ต้อง Scale และทำ Release Management",
+          "context_lineage": "เป็นหนึ่งในโปรเจกต์ระดับ Graduated ของ CNCF ที่เปรียบเสมือนฐานรากของการทำ Deployment บน K8s ในปัจจุบัน"
+        },
+        "glossary": [
+          {
+            "term": "Chart",
+            "meaning": "กลุ่มของไฟล์ที่บรรจุ Kubernetes resources ที่ถูกจัดเตรียมไว้สำหรับติดตั้ง",
+            "analogy": "เหมือนกับ folder โปรเจกต์ที่มีไฟล์ติดตั้งซอฟต์แวร์สำเร็จรูป"
+          },
+          {
+            "term": "Release",
+            "meaning": "การติดตั้งของ Chart ลงใน Kubernetes cluster 1 ชุด (1 Chart สามารถติดตั้งเป็นหลาย Release ได้)",
+            "analogy": "เหมือนกับการติดตั้งโปรแกรม 1 ชุดบนคอมพิวเตอร์"
+          },
+          {
+            "term": "Template",
+            "meaning": "ไฟล์ YAML ที่มี Logic พิเศษ (เช่น `{{ .Values.replicaCount }}`) เพื่อใส่ค่าตัวแปรจากภายนอก",
+            "analogy": "เหมือนฟอร์มเอกสารเปล่าที่เรากรอกชื่อบริษัทลงไปในช่องว่าง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Template Rendering",
+            "detail": "Helm อ่านไฟล์ในไดเรกทอรี template และใช้ค่าจาก values.yaml มาแทนที่ในช่องว่างตาม syntax ของ Go template"
+          },
+          {
+            "step": "Manifest Generation",
+            "detail": "หลังจาก render เสร็จ จะได้ชุดไฟล์ YAML ที่พร้อมจะถูกส่งไปยัง Kubernetes"
+          },
+          {
+            "step": "K8s API Communication",
+            "detail": "Helm ใช้ Go client เพื่อส่งคำสั่งไปสร้างหรือปรับปรุงสถานะของ Object บนคลัสเตอร์และเก็บประวัติไว้ในรูปแบบของ Release"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนสาขาที่รองรับ",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "มีการแยกดูแล v3 และ v4 เพื่อความเสถียรของระบบ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Kubernetes cluster (เช่น Minikube หรือ Kind)",
+            "Helm CLI ติดตั้งในเครื่อง"
+          ],
+          "try_it_steps": [
+            "รัน `helm create my-app` เพื่อสร้างโครงสร้าง Chart มาตรฐานที่ Helm จัดเตรียมไว้ให้",
+            "เปิดไฟล์ `values.yaml` และ `templates/deployment.yaml` เพื่อแก้ไขค่าจำลองการเปลี่ยน replica count",
+            "รัน `helm install test-release ./my-app --dry-run --debug` เพื่อดูว่า Helm Render ไฟล์ออกมาหน้าตาเป็นอย่างไรก่อนจะ apply จริง"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง Helm Hooks เพื่อควบคุมลำดับการทำงาน (เช่น ทำงานก่อนหรือหลังการ Install)",
+            "ศึกษาเรื่อง OCI Artifacts เพื่อดูการเก็บ Chart ใน Registry สมัยใหม่"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังทำ Kubernetes แล้วเหนื่อยกับการแก้ไฟล์ YAML ซ้ำๆ ต้องรู้จัก Helm ครับ!\n\nHelm คือ Package Manager ที่ช่วยให้การ Deploy แอปพลิเคชันบน K8s ง่ายขึ้นเหมือนการใช้ Homebrew หรือ apt บนเครื่องเราเลยครับ\n\nหัวใจสำคัญที่ผมชอบ:\n• Chart: การแพ็กไฟล์ Manifest ทั้งหมดไว้ในก้อนเดียว ทำให้จัดการได้ง่าย\n• Templating: ใช้ Go engine ช่วยให้เราปรับค่าคอนฟิกได้โดยไม่ต้องแก้ YAML ดิบๆ\n• Versioning: ช่วยจัดการ Release ทำให้เราย้อนกลับ (Rollback) ได้สะดวกมาก\n\nถ้าใครทำโปรเจกต์ส่วนตัวหรือทำงานกับคลัสเตอร์บ่อยๆ แนะนำให้ลองศึกษาดูครับ มันช่วยประหยัดเวลาและลด Error ในการตั้งค่า Production ได้เยอะมากครับ\n\nลองเล่นง่ายๆ ด้วยคำสั่ง:\n`helm create my-app`\n`helm install my-release ./my-app --dry-run`\n\nลองไปอ่านต่อกันได้ที่ GitHub เลยครับ: https://github.com/helm/helm\n\n#Kubernetes #Helm #DevOps #CloudNative #Coding"
+    },
+    {
+      "id": "995029641",
+      "name": "ruflo",
+      "owner": "ruvnet",
+      "url": "https://github.com/ruvnet/ruflo",
+      "stars": 83499,
+      "stars_today": 129,
+      "language": "TypeScript",
+      "topics": [
+        "agent-memory",
+        "agent-orchestration",
+        "agentic-ai",
+        "agentic-workflow",
+        "ai-agents",
+        "autonomous-agents",
+        "claude",
+        "claude-code",
+        "codex",
+        "hnsw",
+        "mcp",
+        "mcp-server",
+        "multi-agent",
+        "multi-agent-systems",
+        "plugins",
+        "rvf",
+        "swarm",
+        "swarm-intelligence",
+        "typescript",
+        "vector-search"
+      ],
+      "license": "MIT",
+      "open_issues": 599,
+      "one_liner": "Ruflo คือ Meta-harness สำหรับ Agentic AI ที่ทำหน้าที่เป็นตัวประสานงาน (Orchestrator) ระหว่างผู้ใช้กับ Claude Code หรือ Codex เพื่อให้การรัน Agent ในโปรเจกต์ซับซ้อนเป็นระบบมากขึ้น",
+      "problem_solved": "การใช้งาน AI Agent แบบตัวเดี่ยวๆ มักเจอปัญหาขาด Context ระยะยาวและไม่มีทิศทางในการทำงานร่วมกันเป็นทีม, Ruflo เข้ามาแก้ด้วยการจัดเตรียม Harness, Memory, และ MCP Server เพื่อควบคุม Agent หลายตัวให้ทำงานตาม Workflow ได้, ช่วยให้นักพัฒนาไม่ต้องตั้งค่า Agent เองใหม่ทุกโปรเจกต์",
+      "alternative_comparison": "ต่างจาก Claude Code โดยตรงตรงที่ Ruflo เป็น 'เลเยอร์เสริม' ที่เพิ่มความสามารถในการจัดการ Agent หลายตัว (Swarm) และหน่วยความจำข้าม session, หากต้องการแค่ใช้ AI ช่วยเขียนโค้ดทั่วไป Claude Code ก็เพียงพอ แต่หากต้องการทำระบบ Agent ที่มีสถานะและ Workflow ซับซ้อน Ruflo จะตอบโจทย์กว่า",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีฟีเจอร์ครบและยอดดาวน์โหลดสูง แต่ใน Issues ยังพบรายงานข้อผิดพลาดระดับ High เกี่ยวกับ Witness signature และ Drift ของ Manifest รวมถึงการพัฒนาที่เน้นทดลองฟีเจอร์ใหม่ๆ เป็นหลัก",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้สร้าง Automate Development Pipeline สำหรับโปรเจกต์ขนาดกลางที่ต้องการ Test/Refactor อัตโนมัติในสเกลที่คนทำไม่ไหว",
+        "stack_synergy": "เข้าคู่กับ Claude Code, MCP (Model Context Protocol) และ TypeScript/Node.js environment สำหรับการสร้าง Plugin เสริม"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "มี Ecosystem ของ Agents, Hooks, และ MCP Server ที่พร้อมใช้งานทันที",
+          "ช่วยลดภาระการตั้งค่าเครื่องมือ AI ในโปรเจกต์ใหม่ๆ ให้เหลือเพียงคำสั่งเดียว"
+        ],
+        "gotchas_and_traps": [
+          "มีการพึ่งพาโครงสร้างไฟล์เยอะ อาจทำให้ Workspace รกหรือขัดกับ Git Workflow ของทีม",
+          "มีรายงาน Issue การตรวจสอบความถูกต้อง (Verification) ล้มเหลวบ่อยในหลายแพลตฟอร์ม"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "npx ruflo@latest init",
+      "updated_at": "2026-12-09T05:56:16.602Z",
+      "first_seen_at": "2026-12-09T05:56:16.602Z",
+      "deep_dive_paragraphs": [
+        "คอขวดที่นักพัฒนาเจอในปัจจุบันไม่ใช่การเรียก LLM แต่เป็นการจัดการ 'บริบทของโปรเจกต์' ที่ Agent มักจะลืมหรือทำซ้ำซ้อน Ruflo เข้ามาแก้ปัญหาด้วยการสร้างมาตรฐานในการทำ Agentic Workflow ทำให้ Agent รู้ว่าต้องอ่านไฟล์ไหน ใช้ Tool อะไร และมีหน่วยความจำที่คงอยู่ตลอดการทำงาน ซึ่งเป็นก้าวสำคัญสำหรับนักพัฒนาที่ต้องการทำโปรเจกต์ที่ 'รันตัวเองได้'",
+        "ภายใน Ruflo ใช้สถาปัตยกรรมแบบ Meta-harness ซึ่งใช้ hooks และ MCP (Model Context Protocol) เป็นแกนหลัก ในการจัดการโครงสร้างไฟล์ เช่น .claude/ หรือ agentdb.rvf เพื่อเก็บสถานะและหน่วยความจำ กลไกการทำงานคือการฝังตัวเข้าไปเป็น middleware ที่รับคำสั่งจากผู้ใช้ ส่งผ่านไปยังโมเดล ผ่านคำสั่ง CLI ที่ปรับแต่งมาแล้ว ทำให้ Agent สามารถทำ 'Swarm execution' หรือการทำงานร่วมกันเป็นกลุ่มเพื่อแก้โจทย์ที่ซับซ้อนได้",
+        "ในแง่ของวิศวกรรม ผมมองว่า Ruflo คุ้มค่าแก่การศึกษาในฐานะตัวอย่างการออกแบบ Agentic Infrastructure ที่ดีมาก แม้จะมี Issue เรื่องความเสถียรอยู่บ้าง แต่ถ้าคุณต้องการทำเครื่องมือพัฒนา AI ที่มีความซับซ้อนสูง การอ่านโค้ดในโปรเจกต์นี้จะทำให้เห็นวิธีจัดการ State ของ Agent ได้ดีเยี่ยม เหมาะสำหรับโปรเจกต์ Solo ที่อยากเปลี่ยนมาใช้ AI แบบ Full-stack"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็นการทำ Standardized Agentic Workflow ที่เชื่อมต่อกับ IDE หรือ Console ของ AI ผ่านโปรโตคอลกลาง",
+          "prerequisite_level": "เข้าใจ TypeScript พื้นฐาน และคุ้นเคยกับการใช้งาน Claude Code หรือ LLM API",
+          "worth_deep_dive": "คุ้มค่ามากหากกำลังสนใจเรื่อง Agent Orchestration และการทำระบบอัตโนมัติในโปรเจกต์",
+          "context_lineage": "ต่อยอดแนวคิดจาก Claude Flow ของ rUv เพื่อขยายขีดความสามารถไปสู่ระบบที่ซับซ้อนยิ่งขึ้น"
+        },
+        "glossary": [
+          {
+            "term": "MCP (Model Context Protocol)",
+            "meaning": "มาตรฐานการเชื่อมต่อระหว่างโมเดล AI กับระบบข้างนอก (เช่น ฐานข้อมูลหรือระบบไฟล์)",
+            "analogy": "เหมือนปลั๊กไฟมาตรฐานที่เสียบกับอุปกรณ์อะไรก็ได้โดยไม่ต้องกังวลเรื่องการเชื่อมต่อ"
+          },
+          {
+            "term": "Agent Swarm",
+            "meaning": "การให้ AI Agent หลายตัวร่วมมือกันทำงานเป็นกลุ่ม โดยแต่ละตัวมีความเชี่ยวชาญต่างกัน",
+            "analogy": "เหมือนการรวมทีม Expert หลายด้านมาทำงานในโปรเจกต์เดียว"
+          },
+          {
+            "term": "Harness",
+            "meaning": "กรอบหรือสภาพแวดล้อมที่เตรียมไว้เพื่อหุ้มการทำงานของ Agent",
+            "analogy": "เหมือนชุดเกราะที่ช่วยให้ AI ทำงานได้ปลอดภัยและไม่หลุดกรอบที่เราวางไว้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Initialization",
+            "detail": "รัน npx ruflo init เพื่อสร้างโครงสร้างโฟลเดอร์ไฟล์ config และ hooks ลงในโปรเจกต์"
+          },
+          {
+            "step": "Context Injection",
+            "detail": "Ruflo จะดึงข้อมูล Agent/Memory จาก agentdb.rvf เข้าสู่ระบบของ Claude Code"
+          },
+          {
+            "step": "Agentic Loop",
+            "detail": "โมเดลรับคำสั่งผ่าน MCP server เพื่อดำเนินการรัน Task และบันทึกผลลัพธ์กลับลงสู่ระบบไฟล์"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "npm download events",
+            "value": "120.95 ล้าน (observed events)",
+            "context": "ตัวเลขดาวน์โหลดรวมของระบบตั้งแต่ 1 ตุลาคม 2025 ถึง 16 พฤศจิกายน 2026"
+          },
+          {
+            "metric": "Verification status",
+            "value": "missing=95 drift=2",
+            "context": "สถานะความคลาดเคลื่อนของ Manifest ที่ตรวจพบในระบบการตรวจสอบอัตโนมัติ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Node.js (เวอร์ชันล่าสุดที่เสถียร)",
+            "ความเข้าใจเรื่อง Claude Code หรือการใช้งาน CLI ของ Anthropic"
+          ],
+          "try_it_steps": [
+            "รัน npx ruflo@latest init เพื่อเริ่มติดตั้งโครงสร้างในโปรเจกต์",
+            "รัน Claude Code ในโฟลเดอร์นั้น แล้วใช้คำสั่งถามเรื่องโครงสร้างโปรเจกต์ผ่าน Ruflo",
+            "ตรวจสอบไฟล์ใน .claude/ เพื่อดูลักษณะการทำงานของ Prompt และ Memory ที่ Ruflo สร้างขึ้น"
+          ],
+          "next_to_learn": [
+            "MCP (Model Context Protocol) specification เพื่อสร้าง Tools ของตัวเอง",
+            "Agent Orchestration Patterns สำหรับอ่านเทคนิคการทำ Swarm"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สาย Dev สาย AI ห้ามพลาด! วันนี้ไปเจอตัวท็อปใน GitHub ที่ชื่อว่า 'Ruflo' มันคือ Meta-harness สำหรับ Agentic AI ที่จะเปลี่ยนชีวิตการใช้ Claude Code หรือ Codex ไปตลอดกาล\n\nทำไมตัวนี้ถึงน่าสนใจ?\n- มันไม่ใช่แค่ Plugin กระจอกๆ แต่มันเป็นตัว Orchestrator ที่ทำหน้าที่เชื่อมต่อ Agent, Memory และ MCP Server เข้ากับโปรเจกต์เราได้แบบเนียนๆ\n- ปัญหาส่วนใหญ่ที่เราเจอคือ Agent ลืมบริบท หรือทำงานข้ามกันมั่ว Ruflo จัดการให้ด้วยโครงสร้างมาตรฐานและระบบ Memory ที่ชัดเจน\n- มีคำสั่ง npx ruflo@latest init จบในบรรทัดเดียว\n\nข้อควรระวัง: ตัวนี้ยังเป็น Experimental นะครับ มีบั๊กเรื่องการตรวจสอบ (Verification) บ้าง และการติดตั้งจะเพิ่มไฟล์เข้าไปใน Workspace เราพอสมควร แต่ถ้าใครอยากทำระบบ Agent ที่รันตัวเองได้ หรือทำ Auto-testing ในสเกลใหญ่ บอกเลยว่าควรค่าแก่การแกะโค้ดศึกษาครับ\n\nใครลองแล้วเป็นไงบ้าง มาแชร์กัน!\n\n#AI #AgenticAI #ClaudeCode #TypeScript #DeveloperTools #Ruflo"
+    },
+    {
+      "id": "75104123",
+      "name": "prettier",
+      "owner": "prettier",
+      "url": "https://github.com/prettier/prettier",
+      "stars": 52751,
+      "stars_today": 19,
+      "language": "JavaScript",
+      "topics": [
+        "angular",
+        "ast",
+        "css",
+        "flow",
+        "formatter",
+        "graphql",
+        "html",
+        "javascript",
+        "json",
+        "jsx",
+        "less",
+        "markdown",
+        "prettier",
+        "printer",
+        "scss",
+        "typescript",
+        "vue",
+        "yaml"
+      ],
+      "license": "MIT",
+      "open_issues": 1521,
+      "one_liner": "Prettier คือเครื่องมือจัดรูปแบบโค้ดอัตโนมัติ (Code Formatter) ที่ยึดถือมาตรฐานเดียวทั้งโปรเจกต์ เพื่อจบปัญหาการถกเถียงเรื่องสไตล์การเขียนโค้ดในทีม",
+      "problem_solved": "นักพัฒนามักเสียเวลาไปกับการแก้สไตล์โค้ดใน Code Review ทำให้งานไม่เดินและเกิดความขัดแย้งในทีม โปรเจกต์นี้จึงเปลี่ยนมาใช้วิธี parse โค้ดใหม่หมดตามกฎที่ตั้งไว้ ทำให้ไม่ต้องตั้งค่าสไตล์กันเองให้วุ่นวาย ผลลัพธ์คือทุกคนในทีมได้โค้ดที่หน้าตาเหมือนกันเป๊ะโดยไม่ต้องออกแรง",
+      "alternative_comparison": "ต่างจาก ESLint ที่เน้นตรวจจับ Bug และหาจุดผิดเชิงตรรกะ ในขณะที่ Prettier โฟกัสเรื่องหน้าตาโค้ดเพียงอย่างเดียว (Formatting) การใช้คู่กันโดยให้ Prettier จัดฟอร์แมตและให้ ESLint ตรวจสอบ Syntax คือแนวทางปฏิบัติที่เป็นมาตรฐานสูงสุดในอุตสาหกรรม",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นเครื่องมือที่ใช้แพร่หลายในอุตสาหกรรมทั่วโลก มีการบำรุงรักษาอย่างต่อเนื่องผ่าน CI/CD ที่เข้มงวด และมีการรองรับภาษาโปรแกรมที่ครอบคลุมมาก",
+      "ai_opportunity": {
+        "monetization_idea": "การทำ Custom Plugin เพื่อปรับแต่งกฎการ format เฉพาะทางสำหรับโปรเจกต์ที่มี Domain-specific patterns จะช่วยประหยัดเวลาทำ Code Review ได้มหาศาล",
+        "stack_synergy": "ใช้งานได้ดีเยี่ยมกับ Husky (Git hooks) และ Lint-staged เพื่อบังคับใช้กฎการเขียนโค้ดก่อนทำการ Commit เข้าสู่ Repository"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ลดความขัดแย้งในทีมเพราะกฎเป็นแบบ Opinionated (ไม่ต้องเถียงกันว่าเคาะกี่บรรทัด)",
+          "รองรับภาษาและไฟล์หลากหลายตั้งแต่วงการ Frontend จนถึง Config ไฟล์ต่างๆ (JS, TS, YAML, GraphQL)"
+        ],
+        "gotchas_and_traps": [
+          "กฎที่เข้มงวดของมันอาจจะขัดใจคนที่ชอบสไตล์การเขียนโค้ดแบบเดิมของตัวเองในช่วงแรก",
+          "การตั้งค่าคอนฟิกบางอย่างอาจขัดกับกฎของ Linter ตัวอื่นหากไม่ได้ติดตั้งปลั๊กอินเพื่อเชื่อมต่อกันให้ดี"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "npx prettier --write .",
+      "updated_at": "2026-12-09T05:56:27.914Z",
+      "first_seen_at": "2026-12-09T05:56:27.914Z",
+      "deep_dive_paragraphs": [
+        "ในโปรเจกต์ขนาดใหญ่หรือแม้แต่โปรเจกต์ส่วนตัวที่มีอายุงานยาวนาน ปัญหาที่น่ารำคาญที่สุดคือ 'การจัดรูปแบบโค้ดที่ไม่เหมือนกัน' เมื่อนักพัฒนาหลายคนมาเขียนโค้ดร่วมกัน สไตล์การเว้นวรรคหรือการขึ้นบรรทัดใหม่ที่ต่างกันจะทำให้ Diff ใน Git อ่านยากขึ้นมหาศาล Prettier เข้ามาแก้ปัญหานี้ด้วยการบังคับใช้ 'Style เดียวทั้งโปรเจกต์' ทำให้ปัญหา nit-pick ใน Code Review หายไปอย่างถาวร",
+        "เบื้องหลังการทำงานคือกระบวนการ Parsing โค้ดเข้าสู่ AST (Abstract Syntax Tree) เพื่อทำความเข้าใจโครงสร้างทางตรรกะของไฟล์ จากนั้นมันจะทำการ Re-printing โดยใช้เครื่องมือที่เรียกว่า Printer เพื่อสร้าง Text ใหม่ตามกฎที่ถูกตั้งไว้ เช่น การคำนวณความยาวบรรทัดสูงสุด (Print width) เพื่อตัดสินใจว่าควรจะห่อโค้ด (Wrap) หรือไม่ ทำให้มันไม่ใช่แค่ตัวจัดการ Text ทั่วไป แต่เป็นการจัดเรียงตามความหมายของโค้ดจริงๆ",
+        "การศึกษาโค้ดของ Prettier เป็นการลงทุนที่คุ้มค่าสำหรับคนที่อยากเข้าใจเรื่อง AST และการจัดการภาษา (Language Parsing) ถึงแม้จะมีข้อจำกัดที่กฎของมันเปลี่ยนไม่ได้มากนัก แต่ถ้าคุณมองหามาตรฐานที่เป็นสากลและอยากลดความเหนื่อยล้าในการจัดการความเรียบร้อยของโค้ด นี่คือเครื่องมือที่ 'ต้องมี' ติดเครื่องไว้อย่างหลีกเลี่ยงไม่ได้"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Prettier คือเครื่องมือจัดรูปแบบโค้ดที่ตัดเรื่อง 'สไตล์' ออกจากการตัดสินใจของมนุษย์ เพื่อให้โค้ดสะอาดตาและเป็นระเบียบเท่ากันเสมอ",
+          "prerequisite_level": "เข้าใจพื้นฐาน JavaScript และโครงสร้างของโปรเจกต์ในวงการ Web Development",
+          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะการอ่านส่วนของ AST Handling เพื่อเรียนรู้การจัดการโค้ดในระดับลึก",
+          "context_lineage": "เป็นหนึ่งในเครื่องมือที่เป็นรากฐานของวงการ Web Development สมัยใหม่ ที่เปลี่ยนวิธีจัดการ Code Style ไปตลอดกาล"
+        },
+        "glossary": [
+          {
+            "term": "AST (Abstract Syntax Tree)",
+            "meaning": "โครงสร้างต้นไม้ที่แสดงรูปแบบไวยากรณ์ของโค้ดเรา เพื่อให้คอมพิวเตอร์เข้าใจว่าอะไรคือตัวแปร อะไรคือฟังก์ชัน",
+            "analogy": "เปรียบเสมือนแผนผังโครงสร้างของตึกที่บอกว่าตรงไหนเป็นเสา ตรงไหนเป็นกำแพง"
+          },
+          {
+            "term": "Opinionated",
+            "meaning": "คือซอฟต์แวร์ที่ตั้งกฎเกณฑ์มาให้ตายตัว ผู้ใช้ต้องทำตามวิธีของมัน ไม่สามารถตั้งค่าปรับแก้ได้ทุกอย่างตามใจ",
+            "analogy": "เหมือนเชฟที่ทำเมนูมาให้เลือกเลย โดยไม่ยอมให้คุณเปลี่ยนวัตถุดิบเพราะเชื่อว่าสูตรนี้อร่อยที่สุดแล้ว"
+          },
+          {
+            "term": "Printer",
+            "meaning": "ส่วนประกอบหนึ่งใน Prettier ที่ทำหน้าที่แปลง AST กลับมาเป็น String หรือโค้ดจริงๆ ตามกฎการเว้นวรรคที่กำหนดไว้",
+            "analogy": "เหมือนเครื่องพิมพ์ดีดที่จัดระยะขอบและตัวอักษรให้สวยงามตามพิมพ์เขียวที่ออกแบบไว้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Parsing",
+            "detail": "เปลี่ยนไฟล์โค้ดดิบๆ ของเราให้กลายเป็น AST ซึ่งเป็นโครงสร้างข้อมูลที่แสดงตรรกะของโปรแกรม"
+          },
+          {
+            "step": "Transforming/Printing",
+            "detail": "ใช้กฎมาตรฐานของ Prettier เดินทางผ่าน AST นั้นเพื่อสร้างรูปแบบการเขียนที่ถูกต้อง"
+          },
+          {
+            "step": "Output",
+            "detail": "นำผลลัพธ์ที่จัดรูปแบบใหม่แล้วเขียนทับลงในไฟล์เดิมหรือแสดงผลตามการสั่งการ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ยอดดาวน์โหลดรายสัปดาห์ (Weekly downloads)",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "สถานะบน npm registry เป็นตัววัดความนิยมหลักในระบบนิเวศ JavaScript"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Node.js ติดตั้งอยู่ในเครื่อง"
+          ],
+          "try_it_steps": [
+            "ติดตั้งแบบ global ด้วย npm install -g prettier เพื่อทดลองใช้งาน CLI ในเครื่อง",
+            "รันคำสั่ง prettier --write . เพื่อให้ตัวโปรแกรมจัดรูปแบบไฟล์ทั้งหมดในโฟลเดอร์ปัจจุบัน",
+            "สังเกตไฟล์ที่เปลี่ยนไปหลังจากรันคำสั่งเพื่อให้เข้าใจว่ากฎการจัดฟอร์แมตของมันมีหน้าตาเป็นอย่างไร"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง AST (Abstract Syntax Tree) เพื่อเข้าใจว่าเครื่องมือจัดการโค้ดระดับสูงทำงานอย่างไร",
+            "ศึกษาการทำ Plugin ใน Prettier หากต้องการเพิ่มการรองรับภาษาใหม่ๆ หรือสไตล์เฉพาะตัวที่บริษัทต้องการ"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "เคยไหม? เสียเวลาเถียงกันใน PR ว่าต้องเคาะเว้นวรรคกี่ช่อง หรือปีกกานี้ควรวางไว้ตรงไหน? 🤯\n\nใครทำสาย Web dev ต้องรู้จัก 'Prettier' ครับ นี่คือเครื่องมือที่มาจบดราม่าเรื่อง Code Style ในทีมได้อย่างอยู่หมัด โดยไม่ต้องพึ่งพาทักษะการเถียงแต่อย่างใด เพราะมันจัดการให้ 'อัตโนมัติ' แบบ 100%!\n\nทำไมถึงน่าสนใจ?\n✅ Opinionated: ไม่ต้องตั้งค่าเยอะ เพราะมันมีมาตรฐานที่ดีมาให้อยู่แล้ว\n✅ รองรับทุกอย่าง: ไม่ใช่แค่ JS/TS แต่ครอบคลุมถึง CSS, HTML, Vue, Angular, GraphQL ยัน Markdown\n✅ CI/CD Friendly: ผูกกับ Git hooks ได้ สั่งให้ format ทุกครั้งที่ commit ทำให้โค้ดใน repo สะอาดกริ๊บเสมอ\n\nหัวใจสำคัญที่อยากให้ Dev รุ่นใหม่ลองศึกษาคือการที่มันทำงานโดยเปลี่ยนโค้ดให้เป็น AST (Abstract Syntax Tree) แล้วค่อยพิมพ์ใหม่ นี่คือพื้นฐานสำคัญของการเขียนโปรแกรมที่ไปยุ่งกับ Parser และ Compiler ครับ\n\nใครยังไม่ได้ลองใช้ หรือยังเถียงกันเรื่องวรรคตอนในทีม แนะนำให้ไปจัดด่วนครับชีวิตดีขึ้นเยอะ!\n\n#SoftwareEngineering #WebDevelopment #Prettier #CodeQuality #DeveloperTips"
+    },
+    {
+      "id": "258469100",
+      "name": "flux2",
+      "owner": "fluxcd",
+      "url": "https://github.com/fluxcd/flux2",
+      "stars": 8746,
+      "stars_today": 13,
+      "language": "Go",
+      "topics": [
+        "continuous-delivery",
+        "gitops",
+        "gitops-toolkit",
+        "helm",
+        "kubernetes",
+        "kustomize"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 252,
+      "one_liner": "เครื่องมือทำ GitOps สำหรับ Kubernetes ที่ช่วยซิงค์สถานะของ Cluster ให้ตรงกับ Git repository โดยอัตโนมัติ",
+      "problem_solved": "นักพัฒนาไม่ต้องคอยสั่ง kubectl apply ด้วยมือซึ่งเสี่ยงต่อความผิดพลาดและจัดการยาก, Flux2 จึงเข้ามาสร้างวงจรการทำงานที่ให้ Git เป็น 'Single Source of Truth', และจัดการอัปเดตทรัพยากรในคลัสเตอร์แบบ Real-time ตามความเปลี่ยนแปลงของ Code",
+      "alternative_comparison": "เทียบกับ Argo CD ที่เน้น UI Dashboard สวยงามใช้งานง่าย, Flux2 จะเน้นความเป็น CLI-first และ Lightweight มากกว่า ซึ่งเหมาะกับผู้ที่ต้องการ Integrate เข้ากับ CI/CD pipeline ของตัวเองอย่างลึกซึ้ง",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นโปรเจกต์ที่ได้รับการรับรองจาก CNCF ในระดับ Graduated และมีประวัติการใช้งานใน Production จริงจาก Cloud Provider และองค์กรขนาดใหญ่มากมาย",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้ Flux2 จัดการ Infrastructure เป็น Code สำหรับโปรเจกต์งาน Freelance หลายโปรเจกต์ ทำให้จัดการ Multi-tenant คลัสเตอร์ได้ง่ายผ่าน Git commit เดียว",
+        "stack_synergy": "Go (ภาษาหลักที่ใช้เขียน Controllers), Helm, Kustomize และ Terraform (ผ่าน Flux controllers) ซึ่งเป็นมาตรฐานอุตสาหกรรมในสายงาน DevOps"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการทำงานกับ multi-tenancy อย่างเป็นระบบ",
+          "มี Ecosystem ของ controller ที่ขยายต่อได้ผ่าน GitOps Toolkit APIs"
+        ],
+        "gotchas_and_traps": [
+          "การตั้งค่าเบื้องต้นต้องใช้ความเข้าใจ Kubernetes RBAC อย่างเคร่งครัด",
+          "อาจต้องใช้เวลาปรับตัวกับแนวคิด 'Pull-based' แทนการกด Push จาก CI"
+        ],
+        "hype_vs_reality": 8
+      },
+      "quick_start": "flux bootstrap github --owner=<your-username> --repository=<your-repo> --path=clusters/my-cluster --personal",
+      "updated_at": "2026-12-09T05:56:37.740Z",
+      "first_seen_at": "2026-12-09T05:56:37.740Z",
+      "deep_dive_paragraphs": [
+        "Flux2 เกิดขึ้นมาเพื่อแก้ปัญหาคอขวดของการจัดการ Configuration บน Kubernetes ที่กระจัดกระจาย โดยแก้ปัญหา 'Configuration Drift' หรือสภาวะที่สิ่งที่รันอยู่ในคลัสเตอร์ไม่ตรงกับที่เขียนไว้ใน Git ซึ่ง Flux2 จะทำหน้าที่เป็น Controller ที่คอยคุมความถูกต้องนี้ไว้ให้ตลอดเวลา",
+        "สถาปัตยกรรมของ Flux2 ถูกสร้างขึ้นบน GitOps Toolkit โดยแบ่งการทำงานเป็น Controller ย่อยๆ เช่น Source Controller ทำหน้าที่ดึงข้อมูลจาก Git/Helm repository, Kustomize Controller ทำหน้าที่ Apply manifest และ Helm Controller จัดการ Deployment ของ Chart ทำให้สามารถขยายขีดความสามารถ (Composable) ได้ตามต้องการโดยไม่ต้องแก้โค้ดหลัก",
+        "ในมุมของวิศวกร Flux2 มีความคุ้มค่าสูงมากในการศึกษา เพราะมันเป็นมาตรฐานระดับอุตสาหกรรมในการทำ Platform Engineering แต่ต้องระวังเรื่อง Learning Curve ของ Custom Resource Definition (CRD) ที่ค่อนข้างเยอะ หากจะลงไปอ่านโค้ดแนะนำให้เริ่มที่ส่วน pkg และ internal เพื่อดูว่าเขาเขียน Kubernetes controller pattern อย่างไร"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยน Kubernetes ให้กลายเป็นระบบที่ Deploy ตัวเองตาม Git repository โดยอัตโนมัติ",
+          "prerequisite_level": "ต้องเข้าใจพื้นฐาน Kubernetes (deployment, pod, crd) และ Git workflow",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการวางระบบโครงสร้างพื้นฐานระดับมืออาชีพ",
+          "context_lineage": "พัฒนาต่อยอดมาจาก Flux v1 โดยเปลี่ยนโครงสร้างใหม่ทั้งหมดให้เป็น Cloud Native มากขึ้น"
+        },
+        "glossary": [
+          {
+            "term": "GitOps",
+            "meaning": "แนวคิดการจัดการโครงสร้างพื้นฐานโดยใช้ Git เป็นแหล่งอ้างอิงหลักเพียงแห่งเดียว",
+            "analogy": "เหมือนการมีสมุดจดงานที่เมื่อเขียนปุ๊บ งานในบริษัทจะเปลี่ยนตามที่จดทันที"
+          },
+          {
+            "term": "CRD (Custom Resource Definition)",
+            "meaning": "การขยายความสามารถของ Kubernetes API ให้รองรับ Object ใหม่ที่เราสร้างขึ้นเอง",
+            "analogy": "เหมือนการสอนคำศัพท์ใหม่ให้พนักงานในบริษัทรู้จักและทำตามได้"
+          },
+          {
+            "term": "Kustomize",
+            "meaning": "เครื่องมือที่ช่วยจัดการไฟล์ YAML ของ Kubernetes แบบ Templateless",
+            "analogy": "เหมือนการมีสติกเกอร์แปะทับลงบนพิมพ์เขียวเพื่อปรับแต่งเฉพาะจุด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Source Reconciliation",
+            "detail": "Controller คอยตรวจสอบ Git repository ว่ามีการเปลี่ยนแปลงหรือไม่"
+          },
+          {
+            "step": "Artifact Generation",
+            "detail": "ดึงข้อมูลจาก Source มาสร้างเป็น Artifact ที่พร้อมใช้งานภายในคลัสเตอร์"
+          },
+          {
+            "step": "Cluster Synchronization",
+            "detail": "Kustomize หรือ Helm controller นำ Artifact ไป Apply ลงบนคลัสเตอร์เพื่อให้ตรงกับ Git"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ระดับความปลอดภัย (SLSA Level)",
+            "value": "SLSA 3",
+            "context": "เป็นมาตรฐานความปลอดภัยระดับสูงของ Supply chain สำหรับซอฟต์แวร์"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Kubernetes cluster (เช่น Kind หรือ minikube)",
+            "flux CLI ติดตั้งในเครื่อง"
+          ],
+          "try_it_steps": [
+            "รัน flux check --pre เพื่อตรวจสอบความพร้อมของคลัสเตอร์",
+            "ใช้คำสั่ง flux bootstrap github เพื่อเริ่มเชื่อมต่อ repository กับคลัสเตอร์",
+            "สร้างไฟล์ Kustomization เพื่อดูการซิงค์ไฟล์ YAML อัตโนมัติ"
+          ],
+          "next_to_learn": [
+            "SOPS เพื่อจัดการความลับ (Secrets) อย่างปลอดภัยใน Git",
+            "Image Automation Controller เพื่อเรียนรู้การ Auto-update version ของ Docker image"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "อยากเลิกกด kubectl apply ด้วยมือให้ลองดู Flux2 ครับ! 🚀\n\nใครทำงานสาย DevOps หรืออยากทำ Kubernetes คลัสเตอร์ส่วนตัวให้เป็นมืออาชีพขึ้น ต้องรู้จักแนวคิด 'GitOps' ซึ่ง Flux2 คือเครื่องมือหลักที่เป็นมาตรฐานอุตสาหกรรมในตอนนี้ครับ\n\nทำไมต้องลอง Flux2?\n✅ ใช้ Git เป็น Single Source of Truth: สั่งงานผ่าน Commit ทุกอย่างจบที่ Git\n✅ อัปเดตอัตโนมัติ: คลัสเตอร์จะ Sync ตัวเองให้ตรงกับ Git เสมอ หมดปัญหาคนลืมอัปเดต\n✅ สถาปัตยกรรมแบบ Composable: สร้างบน GitOps Toolkit ที่ออกแบบมาเพื่อรองรับงานระดับ Production\n\nโปรเจกต์นี้ไม่ได้มีแค่ความเท่ แต่เป็นเครื่องมือที่ CNCF รับรองและใช้งานจริงในระดับองค์กร เหมาะสำหรับคนอยากเข้าใจ Kubernetes Controllers แบบเจาะลึกว่ามันคอยเฝ้าดู (Watch) และปรับสถานะ (Reconcile) คลัสเตอร์อย่างไร\n\nใครอยากเริ่มลอง แนะนำให้หาอ่านเรื่อง GitOps Toolkit ใน README ของเขาครับ บอกเลยว่าถ้าเข้าใจตัวนี้ ชีวิตการจัดการ Infra จะเปลี่ยนไปแบบหน้ามือเป็นหลังมือ!\n\n#Kubernetes #GitOps #FluxCD #DevOps #CloudNative"
+    },
+    {
+      "id": "1185590488",
+      "name": "ai-engineering-from-scratch",
+      "owner": "rohitg00",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "stars": 82546,
+      "stars_today": 219,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "ai-engineering",
+        "computer-vision",
+        "course",
+        "deep-learning",
+        "dsh",
+        "from-scratch",
+        "generative-ai",
+        "llm",
+        "machine-learning",
+        "mcp",
+        "python",
+        "rea",
+        "reinforcement-learning",
+        "rust",
+        "transformers",
+        "tutorial",
+        "typescript"
+      ],
+      "license": "MIT",
+      "open_issues": 77,
+      "one_liner": "หลักสูตรเจาะลึกการสร้าง AI Engineering ตั้งแต่พื้นฐานโดยเขียนโค้ดจริง แทนการใช้เพียงแค่เฟรมเวิร์กสำเร็จรูป",
+      "problem_solved": "นักพัฒนามักใช้ Framework อย่าง LangChain หรือ AutoGPT โดยไม่เข้าใจกลไกภายใน ทำให้แก้ปัญหาไม่ได้เมื่อเกิด Error หรือผลลัพธ์แปลกปลอม โครงสร้างนี้เน้นให้เขียนโค้ดเองจากศูนย์ (From Scratch) เพื่อให้เข้าใจถึงแก่นของ LLM, Retrieval, และ Agent Loop จริงๆ โครงสร้างนี้ออกแบบมาให้เห็นรอยต่อที่ชัดเจนระหว่าง 'Code พื้นฐาน' กับ 'สิ่งที่ Framework ทำอัตโนมัติ' ให้ผู้เรียนเห็นภาพในระดับ Low-level",
+      "alternative_comparison": "ต่างจากคอร์สทั่วไปที่เน้นใช้ API/Framework สำเร็จรูป แต่โปรเจกต์นี้ให้คุณ Implement ทุกอย่างเองด้วย Python/Rust/TypeScript เพื่อเข้าใจ Logic เบื้องหลัง คุ้มค่ากว่าการเรียนคอร์สทฤษฎีจ๋าหรือคอร์สสอนทำแอป SaaS เพราะเน้นทักษะวิศวกรรม AI ที่ยั่งยืนกว่า",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "เนื้อหามีการอัปเดตและเพิ่มโปรเจกต์ใหม่ๆ อย่างต่อเนื่อง (เช่น Miles 101, Tool Contract Migration Checker) แต่ด้วยจำนวนบทเรียนกว่า 542 บท ทำให้บางส่วนยังอยู่ในสถานะร่าง (Draft) หรือกำลังพัฒนาอยู่",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้เป็น Roadmap ในการพัฒนาทักษะวิศวกร AI ภายในองค์กรเพื่อสร้างระบบ Agent ที่ปรับแต่งได้เองโดยไม่ต้องพึ่งพา Vendor Lock-in",
+        "stack_synergy": "เข้าคู่กับ Python สำหรับ Data Processing/LLM, TypeScript สำหรับ Agent Runtimes, และ Rust สำหรับงานที่ต้องการ Performance สูงในระดับ Model Internals"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ลงลึกถึงระดับที่ไม่มี Framework มาบังตา ทำให้เข้าใจที่มาของ NaN หรืออาการ Loop ของ Agent",
+          "มีเครื่องมือช่วยสอนเช่น Lesson Screen ที่จำลองสภาพแวดล้อมการเรียนรู้เชิงโต้ตอบ"
+        ],
+        "gotchas_and_traps": [
+          "เนื้อหาเยอะมาก (542 บทเรียน) อาจทำให้เกิดอาการ 'Tutorial Hell' หากไม่ลงมือสร้างโปรเจกต์จริงตาม Roadmap",
+          "ต้องใช้ความพยายามสูงในการทำความเข้าใจโค้ดดิบๆ แทนที่จะเรียกฟังก์ชันจบในบรรทัดเดียว"
+        ],
+        "hype_vs_reality": 8
+      },
+      "quick_start": "npx skills add rohitg00/ai-engineering-from-scratch",
+      "updated_at": "2026-12-09T05:56:49.339Z",
+      "first_seen_at": "2026-12-09T05:56:49.339Z",
+      "deep_dive_paragraphs": [
+        "ในยุคที่ Framework เกิดใหม่ทุกวัน ปัญหาคอขวดที่แท้จริงคือการที่นักพัฒนาไม่เข้าใจ 'กลไกการตัดสินใจ' ของ LLM เมื่อผลลัพธ์ผิดพลาด หากเราใช้แต่ SDK เราจะทำได้แค่ 'รอ Patch จากผู้พัฒนา' แต่โปรเจกต์ AI Engineering from Scratch เข้ามาแก้ด้วยการถอดรื้อทุกอย่างออกมาให้เห็นว่า ReAct loop ทำงานอย่างไรและ Retrieval pipeline มีกี่ขั้นตอน",
+        "โครงสร้างไฟล์เน้นความเป็น Modular แบ่งตามภาษาและบทเรียน (Lesson Template) ภายในมีโฟลเดอร์สำหรับ API และการทดสอบโมเดลโดยเฉพาะ สิ่งที่น่าสนใจคือการใช้ 'Coding Agent' เข้ามาเป็นส่วนหนึ่งของการเรียนรู้ ทำให้ผู้เรียนสามารถเรียนผ่านการรันโค้ดจริงใน Environment ของตัวเอง แทนที่จะแค่นั่งอ่านไฟล์ Markdown ไปวันๆ",
+        "สำหรับ Developer ที่อยากก้าวข้ามการเป็นแค่ 'ผู้ใช้ API' โปรเจกต์นี้คือแหล่งข้อมูลที่ดีที่สุดในปัจจุบัน แนะนำให้หยิบโปรเจกต์ย่อย (Project Challenges) มาลองทำตามแทนการไล่อ่านครบทุกบทเรียน เพราะหัวใจสำคัญอยู่ที่การลงมือเขียนโค้ดจริงจนเข้าใจข้อจำกัด (Limitation) ของโมเดลแต่ละตัว"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "การเรียนรู้วิศวกรรม AI ผ่านการลงมือสร้างส่วนประกอบ (Component) เองตั้งแต่นับหนึ่ง",
+          "prerequisite_level": "เข้าใจ Python เบื้องต้นและมีประสบการณ์การใช้งาน LLM API ผ่านคลังโค้ดอื่นๆ มาบ้าง",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่ต้องการสร้างงาน AI ที่มีเสถียรภาพและสามารถ Debug ได้ในระดับลึก",
+          "context_lineage": "เป็นแหล่งเรียนรู้เชิงปฏิบัติที่ต่อยอดจากแนวคิด 'Build from Scratch' ในแวดวง Deep Learning และ Agentic Workflows"
+        },
+        "glossary": [
+          {
+            "term": "ReAct loop",
+            "meaning": "กลไกการคิดและลงมือทำของ Agent โดยให้โมเดลสร้างเหตุผล (Reasoning) สลับกับการใช้เครื่องมือ (Action)",
+            "analogy": "เหมือนการที่คนเราคิดทบทวนก่อนจะเปิด Google เพื่อหาคำตอบและทำตามขั้นตอนนั้น"
+          },
+          {
+            "term": "Retrieval Pipeline",
+            "meaning": "ขั้นตอนการดึงข้อมูลจากฐานข้อมูลมาให้ LLM เพื่อใช้ตอบคำถาม (RAG)",
+            "analogy": "เหมือนบรรณารักษ์ที่ไปหยิบหนังสือที่ถูกต้องมาให้เราก่อนที่เราจะถามคำถาม"
+          },
+          {
+            "term": "Tool Contract",
+            "meaning": "ข้อกำหนดอินเทอร์เฟซที่ใช้ระหว่างตัวโมเดลและฟังก์ชันที่โมเดลจะเรียกใช้",
+            "analogy": "เหมือนสัญญาหรือใบงานที่ระบุว่าคุณต้องกรอกช่องไหนบ้างเพื่อให้งานผ่าน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "นิยามปัญหา",
+            "detail": "ในแต่ละบทเรียนจะระบุว่า LLM ทำอะไรเองไม่ได้ (เช่น สั่งงานให้ค้นเว็บ) ก่อนเริ่มเขียนโค้ด"
+          },
+          {
+            "step": "เขียนโค้ดดิบ (From Scratch)",
+            "detail": "Implement logic ตามมาตรฐาน stdlib ของภาษานั้นๆ เพื่อทำความเข้าใจกลไกหลัก"
+          },
+          {
+            "step": "เปรียบเทียบกับเครื่องมือโปรดักชัน",
+            "detail": "ดูว่า SDK ชื่อดังอย่าง LangChain หรืออื่นๆ จัดการ Logic นั้นอย่างไร"
+          },
+          {
+            "step": "Ship Artifact",
+            "detail": "สรุปงานออกมาเป็นไฟล์ที่ใช้งานได้จริงในโปรเจกต์ของคุณเอง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนบทเรียน",
+            "value": "542 บทเรียน",
+            "context": "เป็นขนาดของเนื้อหาที่ครอบคลุมถึง 20 Phase ของหลักสูตร"
+          },
+          {
+            "metric": "จำนวนเฟส",
+            "value": "20 เฟส",
+            "context": "โครงสร้างการแบ่งเนื้อหาตาม Roadmap"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.10+, Node.js (สำหรับ npx), API Key (เช่น OpenAI หรือ Anthropic)"
+          ],
+          "try_it_steps": [
+            "รันคำสั่ง `npx skills add rohitg00/ai-engineering-from-scratch` เพื่อดึงบทเรียนเข้ามาในสภาพแวดล้อมการเขียนโค้ดของคุณ",
+            "เปิดโฟลเดอร์ `lessons/` แล้วเลือกบทเรียนที่เป็นหัวข้อ 'Agent Loop' มาลองรันโค้ด Python ในนั้น",
+            "ใช้ตัว Debugger ของ IDE ไล่บรรทัดต่อบรรทัดเพื่อดูว่า Payload ที่ส่งให้ LLM มีการเปลี่ยนแปลงอย่างไรก่อนและหลังผ่าน Tool Call"
+          ],
+          "next_to_learn": [
+            "Reinforcement Learning on Language Models (เช่น Miles 101 เพื่อทำความเข้าใจการเทรนโมเดลด้วยคน)",
+            "Tool Contract Schema validation เพื่อศึกษาเรื่องการจัดการ Schema ของ Tool อย่างปลอดภัย"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่เบื่อกับการใช้ Framework AI สำเร็จรูปแล้วรู้สึกว่า 'พอ Error แล้วงมหาทางแก้ไม่เจอ' ต้องมาดู repo นี้ครับ! \n\nAI Engineering from Scratch เป็นโปรเจกต์ที่สอนเราสร้างระบบ AI ตั้งแต่พื้นฐานจริงๆ ไม่ว่าจะเป็น LLM internals, Retrieval, ยันระบบ Agent Loop โดยการ 'เขียนเองจากศูนย์' แทนการเรียก library สำเร็จรูป \n\nทำไมโปรเจกต์นี้ถึงน่าสนใจ?\n- 542 บทเรียน แบ่งเป็น 20 Phase ตั้งแต่ระดับเริ่มต้นถึง Advance\n- มีการเปรียบเทียบโค้ดที่เราเขียนเอง กับวิธีที่ Library ดังๆ ทำจริง ทำให้เราเห็นภาพว่าทำไม Library ถึงต้องทำแบบนั้น\n- เนื้อหาครอบคลุมหลายภาษาทั้ง Python, TypeScript, Rust, Go\n- มีเครื่องมือสำหรับนักพัฒนาที่ช่วยให้เราเรียนรู้ผ่านการทำโปรเจกต์จริงได้เลย\n\nเหมาะมากสำหรับคนที่เป็นนักพัฒนาแล้วอยากก้าวข้ามการเป็นแค่ 'ผู้ใช้ API' ไปสู่การเป็น AI Engineer ที่ Debug งานเองได้และออกแบบระบบที่ซับซ้อนได้โดยไม่ยึดติดกับ Vendor\n\nใครสนใจลองเข้าไปดูที่ GitHub เขาได้เลยครับ เริ่มต้นง่ายๆ ผ่าน CLI ได้ด้วย!\n\n#AIEngineering #MachineLearning #Python #GenerativeAI #CodingFromScratch"
+    },
+    {
+      "id": "507775",
+      "name": "elasticsearch",
+      "owner": "elastic",
+      "url": "https://github.com/elastic/elasticsearch",
+      "stars": 79139,
+      "stars_today": 18,
+      "language": "Java",
+      "topics": [
+        "elasticsearch",
+        "java",
+        "search-engine"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 6824,
+      "one_liner": "Elasticsearch คือ Distributed Search และ Analytics Engine ที่เน้นความเร็วในการค้นหาขนาดมหาศาล รองรับทั้ง Full-text search และ Vector search สำหรับ RAG",
+      "problem_solved": "การค้นหาข้อมูลใน Database แบบ Relation ปกติเมื่อข้อมูลมีขนาดใหญ่จะทำงานช้ามาก Elasticsearch เข้ามาแก้คอขวดด้วยการทำ Inverted Index ทำให้ค้นหาคำในข้อมูลหลาย Terabyte ได้ในระดับมิลลิวินาที นอกจากนี้ยังรองรับ Vector Database สำหรับงานด้าน AI/LLM โดยตรง",
+      "alternative_comparison": "ต่างจาก PostgreSQL ที่เน้น Consistency ข้อมูลและ Transaction แต่ Elasticsearch เน้น Search Relevance และ Distributed Scalability หากงานของคุณเน้นทำ RAG หรือ Log Analysis ปริมาณมหาศาล Elasticsearch จะได้เปรียบเรื่องประสิทธิภาพการสืบค้นมากกว่า",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นโปรเจกต์ระดับ Enterprise ที่มีการใช้งานทั่วโลกอย่างแพร่หลายในระดับระบบโครงสร้างพื้นฐาน และมีเอกสารประกอบรวมถึง API รองรับที่เสถียรและชัดเจนมาก",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้ทำ Knowledge Base ส่วนตัวที่ฉลาดขึ้นด้วยการเก็บ Vector Embeddings ของเอกสารบริษัท และทำ Hybrid Search (Keyword + Vector) เพื่อให้ได้ผลลัพธ์ที่แม่นยำกว่าแค่ทำ RAG ปกติ",
+        "stack_synergy": "ใช้งานคู่กับ LangChain หรือ LlamaIndex ในฝั่ง Python และใช้ร่วมกับ Vector Databases ecosystem เพื่อทำ Retrieval pipeline"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ประสิทธิภาพการสืบค้นระดับ Near real-time ในข้อมูลขนาดใหญ่",
+          "มี Ecosystem ที่กว้างขวาง ทั้งตัวจัดการข้อมูลและเครื่องมือวิเคราะห์ (Kibana)"
+        ],
+        "gotchas_and_traps": [
+          "การดูแล Cluster เองมี Overhead สูงมาก ถ้าไม่จำเป็นแนะนำให้ใช้ Managed Service อย่าง Elastic Cloud",
+          "การตั้งค่า Shard และ Index Management ที่ผิดวิธีอาจทำให้ประสิทธิภาพตกฮวบได้ง่าย"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "curl -fsSL https://elastic.co/start-local | sh",
+      "updated_at": "2026-12-09T05:56:59.804Z",
+      "first_seen_at": "2026-12-09T05:56:59.804Z",
+      "deep_dive_paragraphs": [
+        "Elasticsearch เกิดมาเพื่อแก้ปัญหาการ Query ข้อมูลแบบ Full-text ที่ Database ทั่วไปทำไม่ได้ดีนัก คอขวดที่เกิดขึ้นมักอยู่ที่ latency ในการค้นหาคำสำคัญเมื่อข้อมูลมีขนาดใหญ่เกินกว่าที่ index ปกติจะรองรับได้ หรือการทำ fuzzy search ที่ช้าเกินไปจน user รอไม่ไหว การที่โปรเจกต์นี้ได้รับความนิยมเพราะมันออกแบบมาให้กระจายตัวอยู่บนหลาย node (distributed) ได้ตั้งแต่วันแรก",
+        "ภายใต้ฝากระโปรง Elasticsearch ทำงานโดยการสร้าง Inverted Index ที่ช่วยให้การค้นหาคำทำได้รวดเร็วเหมือนการดูดัชนีท้ายเล่มหนังสือ โดยใช้ Apache Lucene เป็นแกนหลักในการทำ indexing และ search นอกจากนี้ในเวอร์ชันใหม่ๆ ยังมีการเพิ่มความสามารถในการจัดการกับ Vector data โดยเฉพาะ ทำให้มันกลายเป็นอาวุธหลักของวิศวกร AI ในการทำ RAG (Retrieval-Augmented Generation)",
+        "ในแง่การตัดสินใจ ถ้าคุณเป็น Solo Dev ที่กำลังมองหาแค่ Database ทั่วไป Elasticsearch อาจจะเกินตัวไปมาก (Overkill) แต่ถ้าคุณกำลังทำระบบค้นหาที่ซับซ้อน หรือต้องจัดการ Log ปริมาณมหาศาล การเรียนรู้กลไกของมันจะเปิดโลกให้คุณเข้าใจเรื่อง Scalability ได้ดีมาก ข้อควรระวังที่สุดคืออย่าพยายามจัดการคลัสเตอร์เองหากไม่จำเป็น ให้มองหาทางเลือก Managed Service เพื่อลดภาระงาน Operation"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็น Search Engine ที่ถูกปรับแต่งมาให้ค้นหาข้อมูลมหาศาลได้ในเสี้ยววินาที",
+          "prerequisite_level": "ต้องเข้าใจหลักการพื้นฐานของ Distributed Systems และการออกแบบ REST API",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจงานฝั่ง Data Engineering หรือระบบที่ต้องทำ Search ประสิทธิภาพสูง",
+          "context_lineage": "เป็นหนึ่งใน Stack หลักของอุตสาหกรรม Search Engine ที่ต่อยอดมาจาก Apache Lucene"
+        },
+        "glossary": [
+          {
+            "term": "Inverted Index",
+            "meaning": "โครงสร้างข้อมูลที่ทำแผนผังว่าคำไหนปรากฏอยู่ในเอกสารชุดไหนบ้าง",
+            "analogy": "เหมือนดัชนีท้ายหนังสือที่บอกว่าคำนี้อยู่ที่หน้าไหนบ้าง"
+          },
+          {
+            "term": "Vector Search",
+            "meaning": "การค้นหาโดยเทียบความใกล้เคียงของเวกเตอร์ (ความหมาย) แทนที่จะเทียบตัวอักษร",
+            "analogy": "การหาหนังสือที่มีเนื้อหาคล้ายกัน แม้จะไม่มีคำศัพท์ที่เหมือนกันเลย"
+          },
+          {
+            "term": "Shard",
+            "meaning": "การแบ่งข้อมูลใน Index ออกเป็นส่วนย่อยเพื่อกระจายไปเก็บในหลาย Node",
+            "analogy": "เหมือนการหั่นเค้กเป็นชิ้นเล็กๆ เพื่อให้เพื่อนหลายคนช่วยกันกินได้พร้อมกัน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Indexing",
+            "detail": "รับข้อมูล JSON เข้ามา, วิเคราะห์ข้อความ (Analysis/Tokenization) แล้วเก็บลงใน Inverted Index"
+          },
+          {
+            "step": "Distribution",
+            "detail": "กระจายข้อมูล (Shards) ไปยังหลายๆ Node เพื่อเพิ่มความสามารถในการรองรับการค้นหาพร้อมกัน"
+          },
+          {
+            "step": "Retrieval",
+            "detail": "เมื่อมีการ query ระบบจะรวบรวมผลลัพธ์จากทุก Shard แล้วนำมาจัดลำดับ (Scoring) ก่อนส่งกลับให้ผู้ใช้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "สถานะโปรเจกต์",
+            "value": "79139 Stars",
+            "context": "จำนวนดาวบน GitHub ซึ่งสะท้อนความแพร่หลายในชุมชนนักพัฒนา"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ติดตั้ง Docker Desktop",
+            "มีพื้นฐานการใช้ curl หรือ Postman"
+          ],
+          "try_it_steps": [
+            "ใช้คำสั่ง curl -fsSL https://elastic.co/start-local | sh เพื่อรัน Elasticstack ใน Docker",
+            "คัดลอกรหัสผ่านจากไฟล์ .env ที่ระบบสร้างขึ้นมา",
+            "ทดลองใช้ Kibana Dev Tools ในการสร้าง Index และ Index ข้อมูล JSON ตัวอย่างเพื่อทดสอบ Search"
+          ],
+          "next_to_learn": [
+            "Elasticsearch Query DSL: ภาษาหลักที่ใช้ในการเขียนคำสั่งค้นหา",
+            "Lucene Scoring Algorithm: เพื่อเข้าใจว่าระบบคำนวณความแม่นยำของผลการค้นหาอย่างไร"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังมองหา Engine สำหรับทำ Search คุณภาพสูง หรือกำลังเล่นเรื่อง RAG ในงาน AI ต้องรู้จัก Elasticsearch ครับ!\n\nหลายคนอาจมองว่ามันไกลตัว แต่จริงๆ แล้วนี่คือหัวใจหลักของ Search Engine ระดับโลกหลายตัวเลย\n\nทำไมถึงน่าสนใจ:\n✅ ค้นหาข้อมูลมหาศาลได้ในระดับมิลลิวินาที (Near Real-time)\n✅ รองรับทั้ง Full-text search (ค้นหาคำ) และ Vector search (ค้นหาด้วยความหมาย)\n✅ ปรับแต่งการทำ Index เพื่อประสิทธิภาพการค้นหาได้ละเอียดมาก\n\nสำหรับ Dev ที่สนใจ ผมแนะนำให้ลองเล่นผ่านคำสั่ง start-local ของเขาได้เลยครับ รันผ่าน Docker จบในคำสั่งเดียว!\n\nคำเตือนสำหรับมือใหม่: ถ้าจะใช้จริงในโปรเจกต์ใหญ่ การบริหารจัดการ Cluster เองอาจเป็นภาระหนัก (Overhead สูง) ถ้าเลี่ยงได้ใช้ Managed Service ดีที่สุดครับ\n\nใครลองเอาไปทำ RAG หรือทำระบบ Log แล้วเจอปัญหาอะไร แชร์กันได้นะครับ!\n\n#Elasticsearch #DataEngineering #SearchEngine #AI #RAG #Developer"
+    },
+    {
+      "id": "27193779",
+      "name": "node",
+      "owner": "nodejs",
+      "url": "https://github.com/nodejs/node",
+      "stars": 123769,
+      "stars_today": 45,
+      "language": "JavaScript",
+      "topics": [
+        "javascript",
+        "js",
+        "linux",
+        "macos",
+        "mit",
+        "node",
+        "nodejs",
+        "runtime",
+        "windows"
+      ],
+      "license": "NOASSERTION",
+      "open_issues": 1308,
+      "one_liner": "Node.js คือ JavaScript runtime ที่มีประสิทธิภาพสูงและมีความเสถียรสำหรับใช้รันโค้ดฝั่ง Server และสร้างแอปพลิเคชันแบบ Cross-platform",
+      "problem_solved": "แก้ปัญหาคอขวดของการรัน JavaScript ที่แต่เดิมจำกัดอยู่แค่ใน Browser โดยการดึง V8 engine ออกมาทำหน้าที่เป็น runtime แยกต่างหาก ช่วยให้นักพัฒนาสามารถเขียน Back-end ด้วยภาษาเดียวกับ Front-end ได้อย่างสมบูรณ์แบบโดยไม่ต้องเรียนภาษาใหม่",
+      "alternative_comparison": "เมื่อเทียบกับ Deno หรือ Bun แล้ว Node.js มี Ecosystem ที่ใหญ่ที่สุดและมีความเสถียรที่สุดในตลาดสำหรับโปรดักชั่นระดับองค์กร เหมาะสำหรับโปรเจกต์ที่ต้องการความชัวร์ของ Library และการสนับสนุนระยะยาว (LTS)",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นโปรเจกต์ระดับรากฐานของอุตสาหกรรมที่มี Governance Model ชัดเจนและมีการสนับสนุนแบบ Long Term Support (LTS) มาอย่างยาวนานหลายทศวรรษ",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้ Node.js เพื่อสร้าง Microservices สำหรับจัดการ Queue และ API Gateway ในระบบ AI Pipeline ที่ต้องการความรวดเร็วในการทำ I/O",
+        "stack_synergy": "เข้าคู่กันได้ดีกับ TypeScript สำหรับการจัดการ Type safety ในการดึงข้อมูลจาก LLM API และการใช้งานร่วมกับ C++ Addons เพื่อทำงานประมวลผลหนักๆ"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "มี Ecosystem ของแพ็กเกจ (npm) ที่ใหญ่ที่สุดในโลก",
+          "มีระบบการจัดการเวอร์ชันที่ชัดเจน (LTS, Current, Alpha) ช่วยให้วางแผนอัปเกรดระบบได้แม่นยำ"
+        ],
+        "gotchas_and_traps": [
+          "การจัดการแบบ Asynchronous หากเขียนไม่ดีอาจเกิด Memory leak ได้ง่าย",
+          "การอัปเกรดเวอร์ชันหลัก (Major version) อาจมี breaking changes ที่กระทบต่อไลบรารีเก่าที่ไม่ได้ดูแลต่อ"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "curl -fsO https://nodejs.org/dist/latest/SHASUMS256.txt.asc",
+      "updated_at": "2026-12-09T05:57:10.497Z",
+      "first_seen_at": "2026-12-09T05:57:10.497Z",
+      "deep_dive_paragraphs": [
+        "ในอดีต JavaScript ถูกจำกัดอยู่แค่ใน Browser เท่านั้น ทำให้การสร้าง Web Application ต้องใช้สองภาษา (เช่น PHP/Python กับ JS) Node.js เข้ามาแก้คอขวดตรงนี้ด้วยการใช้ V8 engine ของ Google Chrome มาเปิดโอกาสให้ JS สามารถเข้าถึง File system, Network, และ Database ได้โดยตรงผ่าน Event loop",
+        "โครงสร้างภายในขับเคลื่อนด้วย C++ Core และ JavaScript API ที่หุ้มไว้ การทำงานใช้กลไก libuv เพื่อจัดการ Non-blocking I/O ซึ่งช่วยให้ Node.js รองรับ Connection จำนวนมากพร้อมกันได้โดยใช้ Thread เดียว สิ่งที่นักพัฒนาควรดูคือ `lib/` directory ซึ่งเป็นที่เก็บ Core modules ทั้งหมด",
+        "สำหรับนักพัฒนา การจะอ่านโค้ด Node.js ต้องมีความเข้าใจเรื่อง C++ และ V8 เป็นอย่างดี เพราะโค้ดส่วนใหญ่ทำงานผ่าน Binding คุ้มค่าแก่การศึกษาหากต้องการทำความเข้าใจว่าระบบ OS interaction จริงๆ ทำงานอย่างไร แต่หากแค่ต้องการใช้งานทั่วไป แนะนำให้ศึกษา API docs มากกว่าการเจาะลึก Source code หลัก"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็นการรัน JavaScript นอก Browser เพื่อใช้งานระดับ System/Server",
+          "prerequisite_level": "ต้องแม่น JavaScript (ES6+), เข้าใจกลไก Event loop และ Callback/Promise",
+          "worth_deep_dive": "ถ้าคุณแค่ใช้งานทั่วไป: อ่านแค่ Docs พอ ถ้าอยากเป็น Senior สาย Systems: คุ้มค่ามากที่จะไล่ดู `lib/` และวิธีการทำ Binding",
+          "context_lineage": "เป็นผู้บุกเบิกยุคสมัยของ Modern JavaScript Server-side ที่ต่อยอดจาก V8 engine"
+        },
+        "glossary": [
+          {
+            "term": "LTS",
+            "meaning": "Long Term Support เป็นเวอร์ชันที่เน้นความเสถียรและการดูแลยาวนาน เหมาะกับโปรดักชั่น",
+            "analogy": "เหมือน Windows รุ่น Enterprise ที่ไม่อัปเดตฟีเจอร์หวือหวาแต่เน้นไม่พัง"
+          },
+          {
+            "term": "Event loop",
+            "meaning": "หัวใจหลักที่ทำให้ Node.js ทำงานแบบ Asynchronous ได้แม้จะเป็น Single-threaded",
+            "analogy": "เหมือนพ่อครัวคนเดียวในร้านอาหารที่จดออเดอร์ไว้ แล้วคอยหยิบมาทำทีละอย่างเมื่อเตาว่าง"
+          },
+          {
+            "term": "ABI",
+            "meaning": "Application Binary Interface กฎเกณฑ์ที่ทำให้โค้ดที่คอมไพล์แล้วคุยกันได้",
+            "analogy": "เหมือนปลั๊กไฟที่ต้องมีรูปทรงมาตรฐานเพื่อให้เสียบเข้ากับเครื่องใช้ไฟฟ้าได้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "รับคำสั่งผ่าน JavaScript",
+            "detail": "โค้ด JS ที่เราเขียนจะถูกส่งเข้าสู่ตัวรันไทม์เพื่อเตรียมดำเนินการ"
+          },
+          {
+            "step": "เรียกใช้งาน C++ Core",
+            "detail": "ผ่าน Binding กลไกภายในจะเรียกใช้ Library ฝั่ง C++ (เช่น libuv) เพื่อทำหน้าที่ติดต่อกับ Hardware หรือ OS"
+          },
+          {
+            "step": "ตอบกลับแบบ Asynchronous",
+            "detail": "เมื่อการทำงานฝั่ง OS เสร็จสิ้น Event loop จะนำข้อมูลกลับเข้าสู่ Stack เพื่อรัน Callback ต่อไป"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ระยะเวลาการสนับสนุน LTS",
+            "value": "36 เดือน",
+            "context": "ระยะเวลาตั้งแต่เริ่มเป็น Current จนถึง End-of-life"
+          },
+          {
+            "metric": "ความถี่ของ Nightly builds",
+            "value": "ทุก 24 ชั่วโมง",
+            "context": "เมื่อมีการเปลี่ยนแปลงบน main branch"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Git, C++ Compiler (GCC/Clang), และ Python สำหรับรัน build script"
+          ],
+          "try_it_steps": [
+            "ตรวจสอบเวอร์ชันที่ติดตั้งในเครื่อง: 'node -v' เพื่อเช็คว่าเรากำลังใช้ LTS หรือ Current",
+            "อ่านไฟล์ BUILDING.md ใน Root เพื่อดูขั้นตอนการ Compile จาก Source code ด้วยตัวเอง",
+            "ลองรัน Test suite ด้วยคำสั่ง 'make test' เพื่อทำความเข้าใจ Test case ที่ใช้ทดสอบ Core ในปัจจุบัน"
+          ],
+          "next_to_learn": [
+            "ศึกษาเรื่อง Worker Threads เพื่อใช้ CPU ให้เต็มประสิทธิภาพในงานคำนวณ",
+            "เรียนรู้การเขียน C++ Addons เพื่อต่อยอดให้ Node.js ทำงานที่ภาษา JS เพียวๆ ทำไม่ได้"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "Node.js คือหัวใจสำคัญของ Modern Web Dev ที่ไม่ได้เป็นแค่เครื่องมือ แต่เป็น Ecosystem ระดับโลก! 🌐\n\nใครที่กำลังเขียน JS อยู่แล้วยังไม่เคยเข้าใจว่ามันรันบน Server ได้ยังไง หรือทำไม Node.js ถึงมีเวอร์ชัน LTS ให้เลือกใช้ นี่คือ Repo ที่ต้องไปส่องครับ:\n\n💡 ทำไมถึงต้องสนใจ Node.js?\n✅ เขียน Back-end ด้วยภาษาเดียวกับ Front-end ได้เลย\n✅ มีระบบจัดการเวอร์ชัน (LTS) ที่ดีที่สุดในสายนี้ ช่วยให้ระบบเราไม่พังตอนอัปเดต\n✅ รองรับงานสาย High-performance ด้วย Event Loop\n\nสิ่งที่มือโปรควรโฟกัส:\n- การแบ่งแยกเวอร์ชัน Alpha, Current และ LTS\n- โครงสร้าง lib/ ที่เก็บ Logic การทำงานหลัก\n- การใช้ libuv ในการจัดการงาน I/O\n\nไม่ว่าคุณจะสร้าง Microservices หรือทำ AI Agent pipelines, Node.js ยังคงเป็นฐานที่มั่นที่สำคัญที่สุดสำหรับ Solo Developer ยุคนี้ครับ\n\n#NodeJS #JavaScript #BackendDev #WebDevelopment #Programming"
+    },
+    {
+      "id": "1267145484",
+      "name": "magnitude",
+      "owner": "magnitudedev",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "stars": 13532,
+      "stars_today": 1409,
+      "language": "Rust",
+      "topics": [],
+      "license": "Apache-2.0",
+      "open_issues": 86,
+      "one_liner": "Magnitude เป็น Open-source Inference Engine ที่ช่วยให้รันโมเดลขนาดใหญ่โดยกระจายภาระไปบน GPU, RAM และ SSD ในเครื่องคอมพิวเตอร์ทั่วไปได้",
+      "problem_solved": "โดยทั่วไปการรันโมเดลขนาดใหญ่บนเครื่องส่วนตัวมักติดข้อจำกัดที่ขนาด VRAM ของการ์ดจอทำให้โหลดโมเดลไม่ได้หรือช้า โปรเจกต์นี้แก้ปัญหาโดยการแบ่งโมเดลออกเป็นส่วนๆ (Sparse MoE) แล้วสตรีมน้ำหนักส่วนที่เหลือจาก System RAM และ NVMe SSD เข้ามาล่วงหน้าแบบเรียลไทม์ ทำให้รันโมเดลใหญ่เกิน VRAM ได้",
+      "alternative_comparison": "ต่างจาก Ollama หรือ llama.cpp ทั่วไปตรงที่มีระบบคาดการณ์และพรีฟิช (prefetch) ตัว Expert ของโมเดล MoE จากดิสก์มาไว้ล่วงหน้าก่อนที่ GPU จะเรียกใช้งาน และปรับแต่งเคอร์เนลให้เข้ากับฮาร์ดแวร์เฉพาะตัวตอนดาวน์โหลดโมเดล เหมาะกับนักพัฒนาที่ต้องการรันโมเดลตัวใหญ่ๆ บนฮาร์ดแวร์ที่มีอยู่อย่างจำกัด",
+      "maturity_rating": "Experimental",
+      "maturity_reason": "แม้จะมีระบบดาวน์โหลดและอินเทอร์เฟซใช้งานจริง แต่ยังมี Open Issues เกี่ยวกับอาการโหลดโมเดลไม่ขึ้น อาการค้างตอนประเมินฮาร์ดแวร์ และปัญหาเฉพาะแพลตฟอร์ม (เช่น Vulkan บน Linux/Windows) สะท้อนว่ายังอยู่ในช่วงพัฒนา",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้รัน Local LLM ขนาดใหญ่เพื่อเชื่อมต่อกับ AI Coding Agent ส่วนตัว (เช่น Claude Code, Cline, Pi, OpenCode) โดยไม่ต้องเสียค่า API Token และรักษาความเป็นส่วนตัวของข้อมูลโค้ด 100%",
+        "stack_synergy": "Rust, GGUF Models, Hugging Face, OpenAI-compatible API, Docker, Desktop/CLI environment"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ใช้ทรัพยากรทั้งระบบ (GPU VRAM, System RAM, และ NVMe SSD) ร่วมกันเพื่อรันโมเดลที่ใหญ่กว่าฮาร์ดแวร์เดี่ยวๆ",
+          "รองรับการเชื่อมต่อกับ AI Coding Agent ยอดนิยมได้ทันทีผ่านคลิกเดียวหรือ OpenAI-compatible API"
+        ],
+        "gotchas_and_traps": [
+          "อาจพบบั๊กหรืออาการค้างในกระบวนการประเมินความเข้ากันได้ของฮาร์ดแวร์ (Assessing models) บนบางระบบปฏิบัติการ",
+          "ประสิทธิภาพการสตรีมโมเดลขึ้นอยู่กับความเร็วของ NVMe SSD (เช่น PCIe 5.0) เป็นอย่างมาก"
+        ],
+        "hype_vs_reality": 7
+      },
+      "quick_start": "curl -fsSL https://magnitude.dev/install.sh | sh",
+      "updated_at": "2026-12-09T05:57:10.497Z",
+      "first_seen_at": "2026-12-08T07:10:47.941Z",
+      "deep_dive_paragraphs": [
+        "ในยุคที่โมเดลภาษาขนาดใหญ่โดยเฉพาะตระกูล Sparse MoE มีขนาดใหญ่ขึ้นเรื่อยๆ นักพัฒนาที่มีคอมพิวเตอร์ส่วนตัวมักประสบปัญหาคอขวดเพราะ VRAM ของการ์ดจอไม่พอโหลดโมเดล ทำให้ไม่สามารถทดลองโมเดลที่มีพารามิเตอร์สูงๆ ในเครื่องตัวเองได้โดยไม่ต้องพึ่งพาคลาวด์ Magnitude จึงเข้ามาแก้ปัญหานี้โดยตรงด้วยการทำหน้าที่เป็น Inference Engine ที่ออกแบบมาเพื่อดึงศักยภาพของฮาร์ดแวร์ที่มีอยู่แล้วทั้งหมดมาใช้ร่วมกันอย่างชาญฉลาด",
+        "ในแง่สถาปัตยกรรมภายใน โปรเจกต์นี้ถูกพัฒนาด้วยภาษา Rust โดยอาศัยหลักการแบ่งโมเดลออกเป็นชั้นและพาร์ติชัน (Expert) เก็บส่วนที่ใช้งานบ่อยไว้ใน GPU VRAM ส่วนที่รองลงมาไว้ใน System RAM และเก็บส่วนที่เหลือไว้บน NVMe SSD เมื่อมี Token ถูกประมวลผล ระบบจะทำนายล่วงหน้าว่า Expert ตัวไหนกำลังจะถูกเรียกใช้ แล้วดึงข้อมูลจาก SSD ขึ้นมาเตรียมไว้ในหน่วยความจำก่อนที่ GPU จะต้องการใช้งานจริง นอกจากนี้ยังมีการคอมไพล์และปรับแต่งเคอร์เนลให้เข้ากับชิปของผู้ใช้แต่ละรายโดยเฉพาะเพื่อรีดประสิทธิภาพสูงสุด",
+        "สำหรับนักพัฒนาที่อยากลองใช้งาน ถือเป็นโปรเจกต์ที่น่าสนใจและคุ้มค่าแก่การศึกษาซอร์สโค้ด Rust หรือนำมาใช้รัน Agent ส่วนตัวเพื่อประหยัดค่าใช้จ่าย API แต่ควรเตรียมใจกับบั๊กเบื้องต้นที่อาจเกิดขึ้นตามสถานะ Open Issues (เช่น ปัญหาการโหลดโมเดลบางตัวบนสถาปัตยกรรมหรือไดรเวอร์บางค่าย) ซึ่งทีมงานกำลังทยอยแก้ไขอย่างต่อเนื่อง"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "รันโมเดล AI ขนาดมหึมาบนเครื่องคอมพิวเตอร์ธรรมดา ด้วยการแบ่งข้อมูลไปเก็บใน VRAM, RAM และ SSD แล้วสตรีมเฉพาะส่วนที่จำเป็นเข้ามาประมวลผลแบบเรียลไทม์",
+          "prerequisite_level": "มีความเข้าใจพื้นฐานเกี่ยวกับ GGUF, การทำงานของ LLM (เช่น MoE และ KV Cache) รวมถึงการใช้งาน CLI หรือแอปพลิเคชันเดสก์ท็อป",
+          "worth_deep_dive": "คุ้มค่ามาก — เหมาะสำหรับนักพัฒนาที่อยากเข้าใจการจัดการหน่วยความจำฮาร์ดแวร์ระดับต่ำสำหรับ LLM",
+          "context_lineage": "เป็น Inference Engine ยุคใหม่ที่ต่อยอดแนวคิดจากการรัน Local Model ทั่วไป (เช่น llama.cpp) แต่เน้นการสตรีมข้ามชั้นฮาร์ดแวร์และการปรับแต่งเฉพาะชิปอัตโนมัติ"
+        },
+        "glossary": [
+          {
+            "term": "Sparse MoE",
+            "meaning": "สถาปัตยกรรมโมเดลที่ถูกซอยย่อยเป็นส่วนเล็กๆ (Experts) แต่ละครั้งที่มีการประมวลผลจะมีเพียงบางส่วนเท่านั้นที่ถูกเรียกใช้งาน",
+            "analogy": "เหมือนห้องสมุดที่มีหนังสือหลายร้อยเล่ม แต่ในแต่ละนาทีเราหยิบมาเปิดอ่านแค่หน้าเดียว ไม่ต้องกางอ่านทั้งหมดพร้อมกัน"
+          },
+          {
+            "term": "KV Cache",
+            "meaning": "หน่วยความจำชั่วคราวที่เก็บผลลัพธ์การคำนวณก่อนหน้าของโมเดล เพื่อช่วยให้การพิมพ์ตอบต่อเนื่องไม่ต้องเริ่มคิดใหม่ตั้งแต่ต้น",
+            "analogy": "เหมือนการทดเลขไว้ในกระดาษทดเวลาทำโจทย์ยาวๆ จะได้ไม่ต้องมานั่งคำนวณซ้ำทุกบรรทัด"
+          },
+          {
+            "term": "Speculative Decoding",
+            "meaning": "เทคนิคการใช้โมเดลตัวเล็กช่วยเดาคำตอบล่วงหน้า แล้วให้โมเดลตัวใหญ่ตรวจสอบความถูกต้องทีเดียว เพื่อเร่งความเร็วในการสร้างข้อความ",
+            "analogy": "เหมือนลูกน้องร่างแบบงานคร่าวๆ มาให้หัวหน้าตรวจแก้ทีเดียว แทนที่หัวหน้าจะนั่งเขียนเองตั้งแต่ตัวอักษรแรก"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "โปรไฟล์และวิเคราะห์ฮาร์ดแวร์",
+            "detail": "ระบบจะตรวจสอบสเปก VRAM, System RAM และความเร็ว SSD ของเครื่องผู้ใช้ เพื่อคำนวณความเหมาะสมในการจัดวางเลเยอร์ของโมเดล"
+          },
+          {
+            "step": "คอมไพล์เคอร์เนลเฉพาะชิป",
+            "detail": "ทำการปรับแต่งและคอมไพล์คำสั่งประมวลผลให้เหมาะกับฮาร์ดแวร์เฉพาะรุ่น (เช่น Apple Silicon, NVIDIA, AMD, Intel) ของผู้ใช้"
+          },
+          {
+            "step": "สตรีมและพรีฟิช Expert ล่วงหน้า",
+            "detail": "ระหว่างการประมวลผล Token ระบบจะคาดการณ์ว่า Expert ตัวถัดไปคืออะไร แล้วดึงข้อมูลจาก NVMe SSD ขึ้นมารอไว้ใน RAM และ VRAM ทันทีก่อนที่ GPU จะต้องใช้งาน"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "สถาปัตยกรรมการจัดเก็บข้อมูลโมเดล",
+            "value": "แบ่งเป็น 3 Tier (GPU VRAM, System RAM, NVMe SSD)",
+            "context": "ใช้วิธีจัดสรรน้ำหนักโมเดลตามความถี่ในการใช้งานและขนาดฮาร์ดแวร์ที่มี"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "เครื่องคอมพิวเตอร์ (macOS, Linux หรือ Windows) ที่มีพื้นที่ SSD เพียงพอสำหรับดาวน์โหลดโมเดล และเครื่องมือสำหรับติดตั้ง CLI"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดและติดตั้ง CLI หรือตัวติดตั้งผ่านคำสั่งทางการใน README ตามระบบปฏิบัติการที่ใช้งาน",
+            "รันคำสั่งติดตั้งหรือเปิดแอปพลิเคชันเพื่อให้ระบบประเมินฮาร์ดแวร์และแนะนำโมเดลที่เหมาะสม",
+            "เชื่อมต่อ AI Agent ที่คุณใช้อยู่ (เช่น Pi, OpenCode, หรือผ่าน OpenAI-compatible API) เข้ากับพอร์ตของ Magnitude เพื่อเริ่มใช้งาน"
+          ],
+          "next_to_learn": [
+            "การปรับแต่ง GGUF quantization และการทำงานของ Sparse MoE models",
+            "แนวทางการจัดการหน่วยความจำขั้นสูงและการทำ Prefetching บน NVMe SSD"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สายรัน Local LLM ต้องดู! ช่วงนี้โปรเจกต์ Magnitude กำลังมาแรงมากบน GitHub (Star ทะลุหมื่นแล้ว) ด้วยแนวคิดที่แก้ปัญหาคอขวดเรื่อง VRAM ไม่พอสำหรับโมเดลใหญ่ๆ\n\n📌 ไฮไลต์เด็ดของ Magnitude:\n- รันโมเดลใหญ่เกิน VRAM ได้: โดยการกระจายและสตรีมข้อมูลข้ามระหว่าง GPU VRAM, System RAM และ NVMe SSD\n- พรีฟิชล่วงหน้า: คาดการณ์ Expert ของโมเดล MoE แล้วดึงข้อมูลจากดิสก์รอดักไว้ก่อนที่ GPU จะเรียกใช้\n- ทำงานร่วมกับ Agent ได้ทันที: รองรับการเชื่อมต่อกับ Pi, OpenCode, Claude Code และอื่นๆ ผ่าน OpenAI-compatible API\n- พัฒนาด้วย Rust: ฟรี เป็นส่วนตัว และรันบนเครื่องตัวเอง 100%\n\nใครอยากลองเล่นหรือศึกษาโค้ดเครื่องมือสตรีมโมเดลระดับฮาร์ดแวร์ ไปส่องกันได้ที่ GitHub: magnitudedev/magnitude\n\n#AI #LLM #OpenSource #Rust #LocalLLM #Developer"
+    },
+    {
+      "id": "26337322",
+      "name": "rancher",
+      "owner": "rancher",
+      "url": "https://github.com/rancher/rancher",
+      "stars": 26256,
+      "stars_today": 14,
+      "language": "Go",
+      "topics": [
+        "cattle",
+        "containers",
+        "docker",
+        "kubernetes",
+        "orchestration",
+        "rancher"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 3416,
+      "one_liner": "แพลตฟอร์มบริหารจัดการ Kubernetes แบบหลายคลัสเตอร์ (Multi-cluster) ที่ช่วยรวบรวมงาน Ops มาไว้ในหน้าจอเดียวด้วย Go",
+      "problem_solved": "นักพัฒนาที่จัดการ Kubernetes หลายคลัสเตอร์ต้องเจอกับความซับซ้อนในการตั้งค่า Auth, Policy และ Network ที่ต่างกันในแต่ละที่ Rancher เข้ามาแก้โดยการทำตัวเป็นตัวกลาง (Control Plane) ครอบทุกคลัสเตอร์ไว้ภายใต้หน้าจัดการเดียว ทำให้ทีม DevOps สั่งการครั้งเดียวไปถึงทุกคลัสเตอร์ที่ติดตั้งไว้",
+      "alternative_comparison": "หากเทียบกับเครื่องมืออย่าง ArgoCD ที่เน้น GitOps หรือ Helm ที่เน้นการแพ็คเกจ Rancher จะเน้นไปที่การ 'บริหารจัดการชีวิต' ของคลัสเตอร์ (Lifecycle Management) เช่น การติดตั้ง/อัปเกรด/Scaling คลัสเตอร์ใน AWS หรือ Azure ผ่าน UI/API โดยตรง",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นโปรเจกต์ระดับ Enterprise ที่มีบริษัทอย่าง SUSE ดูแล มีการปล่อย Release เวอร์ชันเสถียรอย่างต่อเนื่องและใช้กันแพร่หลายในระดับองค์กรขนาดใหญ่",
+      "ai_opportunity": {
+        "monetization_idea": "การสร้างระบบ Monitoring หรือ Anomaly Detection อัจฉริยะที่ดึงข้อมูล Metrics จาก API ของ Rancher มาวิเคราะห์เพื่อแจ้งเตือนเรื่องค่าใช้จ่ายหรือประสิทธิภาพของ Pods ล่วงหน้า",
+        "stack_synergy": "เหมาะมากสำหรับทีมที่ใช้ Go ในการเขียนเครื่องมือ Infrastructure, Kubernetes Operators หรือโปรเจกต์ที่ต้อง Integrate กับ API ของ Kubernetes ในเชิงลึก"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ลดความซับซ้อนของการตั้งค่า Kubernetes ในสภาพแวดล้อมที่หลากหลาย",
+          "มี Community ขนาดใหญ่และรองรับการใช้งานร่วมกับ Public Cloud เจ้าใหญ่ได้ทันที"
+        ],
+        "gotchas_and_traps": [
+          "การตั้งค่าเบื้องต้นต้องใช้ความรู้เรื่อง Privileged Container ซึ่งต้องระวังเรื่อง Security Policy ในบาง Environment",
+          "โปรเจกต์มีขนาดใหญ่และซับซ้อนมาก การแกะโค้ดต้องอาศัยความเข้าใจเรื่อง K8s Controller Pattern อย่างสูง"
+        ],
+        "hype_vs_reality": 8
+      },
+      "quick_start": "sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher",
+      "updated_at": "2026-12-09T05:57:22.777Z",
+      "first_seen_at": "2026-12-09T05:57:22.777Z",
+      "deep_dive_paragraphs": [
+        "ในโลกที่การจัดการ Kubernetes คลัสเตอร์เดียวก็ว่ายากแล้ว การต้องคอยดูแลหลาย Environment คือฝันร้ายของ DevOps เพราะแต่ละ Cloud Provider ก็มีวิธีจัดการ Node, Load Balancer และ Security Group ที่ไม่เหมือนกัน Rancher เข้ามาอุดช่องโหว่นี้โดยการสร้างชั้น Abstraction ที่เป็นมาตรฐานเดียวกัน เพื่อให้นักพัฒนาสามารถ Deploy แอปไปที่ไหนก็ได้โดยไม่ต้องแก้ Manifest ใหม่หมด",
+        "ภายใต้ฝากระโปรง Rancher ใช้ Go เป็นภาษาหลักโดยมีหัวใจสำคัญคือการเป็น Kubernetes Controller ขนาดใหญ่ที่รันอยู่ในคลัสเตอร์กลาง (Management Cluster) มันเชื่อมต่อกับคลัสเตอร์อื่น (Downstream Clusters) ผ่าน Agent ที่ติดตั้งไปในคลัสเตอร์ปลายทาง สถาปัตยกรรมภายในเน้นการใช้ custom resources เพื่อจัดการ life cycle ของ node และคลัสเตอร์ผ่านสิ่งที่เรียกว่า 'Cluster API' และ 'RKE' (Rancher Kubernetes Engine)",
+        "ถ้าคุณเป็นนักพัฒนาที่อยากเห็นว่าโค้ดระดับ Infrastructure ระดับโลกเขียนกันยังไง Rancher คือที่ที่ต้องมาดูครับ โดยเฉพาะการจัดการ State ของคลัสเตอร์และการทำ API Aggregation ใน Go แม้ว่าจะมี Issues ค้างอยู่เยอะ แต่นั่นเป็นปกติของโปรเจกต์ระดับนี้ที่ต้องรองรับ Edge Case มหาศาล ถ้าจะใช้ในโปรเจกต์ส่วนตัว แนะนำให้ลองติดตั้งผ่าน Docker ในเครื่องเพื่อดูการเชื่อมต่อเบื้องต้นก่อน อย่าเพิ่งเอาไปรันงาน Production โดยไม่ศึกษาเรื่อง Networking และ RBAC ให้ดีครับ"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็น Control Plane ศูนย์กลางเพื่อบริหารคลัสเตอร์ Kubernetes หลายจุดผ่าน Dashboard หรือ API",
+          "prerequisite_level": "ต้องเข้าใจ Kubernetes พื้นฐาน (Pod, Node, Namespace) และมีประสบการณ์ภาษา Go ระดับกลาง",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Pattern การสร้าง Control Plane ขนาดใหญ่",
+          "context_lineage": "ต่อยอดมาจากแนวคิด Container Orchestration ในช่วงยุคแรกของ Docker/Kubernetes"
+        },
+        "glossary": [
+          {
+            "term": "RKE (Rancher Kubernetes Engine)",
+            "meaning": "เครื่องมือติดตั้ง Kubernetes ของ Rancher เองที่เน้นความง่ายในการรันบน Bare metal หรือ Virtual Machines",
+            "analogy": "เหมือนโปรแกรมช่วยลง Windows ที่เซตทุกอย่างให้พร้อมใช้ในคลิกเดียว"
+          },
+          {
+            "term": "Control Plane",
+            "meaning": "ส่วนสมองของคลัสเตอร์ที่คอยตัดสินใจและเก็บสถานะของระบบ",
+            "analogy": "เหมือนผู้จัดการบริษัทที่คอยดูว่าพนักงาน (Nodes) ทำงานครบไหม"
+          },
+          {
+            "term": "Cluster API",
+            "meaning": "มาตรฐานการจัดการ Lifecycle ของคลัสเตอร์ Kubernetes โดยใช้ YAML",
+            "analogy": "เหมือนพิมพ์เขียว (Blueprint) ที่ระบุว่าเราต้องการ Server หน้าตาแบบไหน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การติดตั้ง Agent",
+            "detail": "เมื่อเพิ่มคลัสเตอร์เข้ามา Rancher จะส่ง Agent ไปรันในคลัสเตอร์ปลายทางเพื่อทำหน้าที่เชื่อมต่อกลับมายัง Management Server"
+          },
+          {
+            "step": "API Aggregation",
+            "detail": "Rancher รวบรวมข้อมูลจาก API Server ของแต่ละคลัสเตอร์มาไว้ที่เดียว เพื่อให้สามารถคิวรีผ่าน API เดียวได้"
+          },
+          {
+            "step": "Controller Loops",
+            "detail": "ใช้ Go code รันลูปต่อเนื่องเพื่อตรวจสอบสถานะจริง (Actual State) เทียบกับที่ผู้ใช้ต้องการ (Desired State) ใน YAML"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Rancher Version",
+            "value": "v2.16.0",
+            "context": "เป็นเวอร์ชัน Stable ปัจจุบันที่ระบุใน README"
+          },
+          {
+            "metric": "License",
+            "value": "Apache-2.0",
+            "context": "สิทธิการใช้งานแบบ Open Source มาตรฐาน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Docker ติดตั้งในเครื่อง",
+            "ความรู้พื้นฐานเกี่ยวกับ Kubernetes Context (kubectl)"
+          ],
+          "try_it_steps": [
+            "รันคำสั่ง Docker เพื่อบูต Rancher Container ขึ้นมาใน Local",
+            "ล็อกอินผ่าน Web UI ที่ localhost เพื่อสร้างคลัสเตอร์จำลอง",
+            "ลองใช้ kubectl เชื่อมต่อไปยังคลัสเตอร์ผ่านไฟล์ Kubeconfig ที่ Rancher ออกให้"
+          ],
+          "next_to_learn": [
+            "Kubernetes Controller Pattern เพราะเป็นหัวใจของ Logic การจัดการทุกอย่าง",
+            "Go Modules ในโปรเจกต์ขนาดใหญ่ เพื่อเรียนรู้การจัดการ Dependency จำนวนมหาศาล"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่ปวดหัวกับการจัดการหลาย Kubernetes Cluster ในโปรเจกต์งานที่ทำอยู่ แนะนำให้ลองศึกษา 'Rancher' ครับ! 🚀\n\nRancher คือตัวท็อปในสาย Container Management Platform ที่ไม่ได้มีดีแค่หน้า UI สวยๆ แต่เบื้องหลังมันคือระบบที่ช่วยทำ Multi-cluster Management ได้แบบครบวงจร ตั้งแต่การ provision, ปรับแต่ง ไปจนถึงการดูแลรักษาในระดับ production\n\nทำไมตัวนี้ถึงน่าสนใจ?\n✅ ช่วยรวมศูนย์การบริหารคลัสเตอร์จากที่ต่างๆ มาไว้ที่เดียว\n✅ มี Community ที่ใหญ่มาก และรองรับทุก Cloud Provider หลักๆ\n✅ โค้ดส่วนใหญ่เขียนด้วย Go ซึ่งเหมาะกับการเรียนรู้ระบบ Infrastructure แบบลึกซึ้ง\n\nสำหรับ Dev ที่อยากแกะโค้ดโปรเจกต์ใหญ่ๆ โปรเจกต์นี้มีโครงสร้างที่น่าสนใจมาก โดยเฉพาะการใช้ Controller Pattern จัดการทรัพยากร เหมาะสำหรับคนที่อยากขยับจากระดับการเขียนแอป ไปสู่ระดับการทำ Platform Engineering\n\nใครสนใจเริ่มลองเล่น แค่มี Docker ในเครื่องก็รัน command เดียวจบครับ ลองดูได้ที่ GitHub เลย!\n\n#Rancher #Kubernetes #DevOps #GoLang #CloudNative #Infrastructure"
+    },
+    {
+      "id": "50613991",
+      "name": "harbor",
+      "owner": "goharbor",
+      "url": "https://github.com/goharbor/harbor",
+      "stars": 30095,
+      "stars_today": 24,
+      "language": "Go",
+      "topics": [
+        "cloud-native",
+        "cncf",
+        "cncf-project",
+        "container",
+        "container-management",
+        "container-registry",
+        "containers",
+        "docker",
+        "hacktoberfest",
+        "helm",
+        "kubernetes",
+        "registry"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 1116,
+      "one_liner": "Harbor คือ Open-source Cloud Native Registry ที่ออกแบบมาเพื่อจัดเก็บ สแกน และจัดการ Container Images รวมถึง Helm Charts ด้วยมาตรฐานความปลอดภัยระดับองค์กร",
+      "problem_solved": "การจัดการ Image ใน Docker Hub แบบสาธารณะอาจมีความเสี่ยงเรื่องความปลอดภัยและขาดการควบคุมสิทธิ์ที่ละเอียดระดับโปรเจกต์ ซึ่งองค์กรต้องการความเป็นส่วนตัวและการสแกนช่องโหว่ก่อน Deploy งาน. Harbor จึงเข้ามาแก้ปัญหาด้วยการสร้าง Registry ส่วนตัว (Private Registry) ที่มีระบบ RBAC, การทำ Replication ระหว่าง Site, และระบบตรวจจับช่องโหว่ที่ฝังตัวอยู่ภายใน",
+      "alternative_comparison": "หากเทียบกับ Docker Registry ทั่วไป Harbor ให้ฟีเจอร์มากกว่ามาก (เหมือนเปลี่ยนจากตู้เก็บของธรรมดาเป็นคลังสินค้าอัจฉริยะที่มีรปภ.เฝ้า) ส่วนถ้าเทียบกับ Cloud Managed Registry (เช่น ECR, GCR) Harbor จะเด่นตรงที่สามารถรันได้เองแบบ Multi-cloud หรือ On-premise ทำให้ไม่ต้องยึดติดกับ Vendor ใด Vendor หนึ่ง",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "Harbor เป็นโปรเจกต์ระดับ Graduated ภายใต้ CNCF ที่มีประวัติการพัฒนาต่อเนื่องยาวนาน และมีการยอมรับจากองค์กรขนาดใหญ่มากมาย นอกจากนี้ยังมีการรักษาระดับความปลอดภัยด้วยการทำ CI/CD และตรวจสอบมาตรฐาน OCI อย่างเข้มงวด",
+      "ai_opportunity": {
+        "monetization_idea": "สร้างบริการ Managed Harbor Registry สำหรับทีมพัฒนาขนาดกลางที่ไม่ต้องการดูแล Infrastructure เอง หรือการเขียน Automation script เพื่อสแกนช่องโหว่ของโมเดล AI ที่บรรจุใน Container Images ผ่าน API ของ Harbor",
+        "stack_synergy": "เข้าคู่กับ Kubernetes, Helm, Docker, และเครื่องมือในกลุ่ม Cloud Native อย่าง Prometheus/Grafana สำหรับการมอนิเตอร์สถานะของ Registry"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการทำ Image Replication ข้าม Registry เพื่อเพิ่มความเร็วในการ Deploy และทำ High Availability",
+          "มีระบบ Role-Based Access Control (RBAC) ที่ละเอียดมาก เหมาะสำหรับการทำงานเป็นทีมที่แบ่งโปรเจกต์ชัดเจน"
+        ],
+        "gotchas_and_traps": [
+          "การติดตั้งและดูแลรักษาค่อนข้างซับซ้อนกว่า Registry ทั่วไป เนื่องจากมี Service ภายในหลายตัว (PostgreSQL, Redis, Trivy)",
+          "Branch 'main' อาจไม่เสถียรเสมอไป ควรใช้งานผ่าน Release version ที่ผ่านการทดสอบมาแล้วเท่านั้น"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "docker-compose up -d",
+      "updated_at": "2026-12-09T05:57:34.518Z",
+      "first_seen_at": "2026-12-09T05:57:34.518Z",
+      "deep_dive_paragraphs": [
+        "ในโลกของ Cloud Native ปัญหาใหญ่ของทีมวิศวกรไม่ได้มีแค่การเขียนโค้ด แต่คือ 'การจัดการ Pipeline' ให้ปลอดภัยตั้งแต่ต้นทางจนถึงรันไทม์ Harbor เข้ามาปิดช่องว่างนี้ด้วยการเป็นตัวกลางที่น่าเชื่อถือ ซึ่งช่วยลดความเสี่ยงจากการนำ Image ที่มีช่องโหว่ไปใช้และควบคุมสิทธิ์การเข้าถึงแบบจำกัดวง",
+        "ในแง่ Architecture ตัว Harbor ใช้สถาปัตยกรรมแบบ Microservices โดยมีตัวคุมหลักเป็น Web Portal และ RESTful API ที่เชื่อมต่อกับฐานข้อมูลและ Object Storage ภายในมี Engine อย่าง Clair หรือ Trivy ที่คอยทำ Vulnerability Scanning และมีระบบ Garbage Collection เพื่อคอยจัดการล้างพื้นที่ที่ไม่ได้ใช้ งานทุกอย่างถูกออกแบบมาให้คุยกันผ่าน OCI สเปกมาตรฐาน",
+        "ในฐานะวิศวกร ผมมองว่า Harbor เป็น 'Must-have' สำหรับโปรเจกต์ระดับ Enterprise หรือทีมที่ต้องการความมั่นคงสูง แต่ถ้าเป็นโปรเจกต์ส่วนตัวขนาดเล็ก อาจรู้สึกว่ามัน 'Overkill' ไปหน่อยเพราะใช้ทรัพยากรเครื่องสูง อย่างไรก็ตาม การได้ศึกษา Codebase ของมันจะทำให้คุณเข้าใจลึกซึ้งว่าการสร้าง Cloud Native Service ระดับโลกที่จัดการทั้ง Auth, Storage และ Security ต้องออกแบบระบบอย่างไร"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Harbor คือระบบจัดเก็บ Container ที่เน้นเรื่องความปลอดภัยและการบริหารจัดการสิทธิ์ในสภาพแวดล้อม Kubernetes",
+          "prerequisite_level": "ต้องมีความเข้าใจ Docker, Container Lifecycle, และพื้นฐานการรันแอปบน Kubernetes/Docker Compose",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture ถ้าคุณตั้งเป้าจะเป็น System Architect หรือ Platform Engineer",
+          "context_lineage": "เป็นโปรเจกต์ภายใต้ CNCF ต่อยอดมาจากแนวคิดการทำ Docker Registry ให้เป็นระบบระดับ Enterprise"
+        },
+        "glossary": [
+          {
+            "term": "OCI",
+            "meaning": "มาตรฐานกลางที่กำหนดวิธีบรรจุและขนส่ง Container ให้ใช้งานได้เหมือนกันทุกที่",
+            "analogy": "เหมือน ISO มาตรฐานขนาดตู้คอนเทนเนอร์ขนส่งสินค้าโลก"
+          },
+          {
+            "term": "RBAC",
+            "meaning": "ระบบกำหนดสิทธิ์การเข้าถึงตามบทบาทหน้าที่ของผู้ใช้งาน",
+            "analogy": "กุญแจห้องที่เข้าได้เฉพาะบางจุด ไม่ใช่คีย์การ์ดใบเดียวเปิดได้ทั้งตึก"
+          },
+          {
+            "term": "Replication",
+            "meaning": "การคัดลอกข้อมูล Image จาก Registry หนึ่งไปยังอีกที่หนึ่งโดยอัตโนมัติ",
+            "analogy": "การ Mirror ข้อมูลข้ามเซิร์ฟเวอร์เพื่อให้เข้าถึงได้เร็วขึ้น"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Authentication & Authorization",
+            "detail": "ผู้ใช้ล็อกอินผ่าน OIDC หรือ LDAP ก่อนที่ระบบ RBAC จะตรวจสอบว่าผู้ใช้มีสิทธิ์อ่านหรือเขียน Repository นั้นๆ หรือไม่"
+          },
+          {
+            "step": "Vulnerability Scanning",
+            "detail": "เมื่อ Image ถูก Push ขึ้นมา ระบบจะสั่งให้ Scanner (เช่น Trivy) ตรวจสอบไฟล์ในเลเยอร์ต่างๆ เพื่อหา CVE"
+          },
+          {
+            "step": "Garbage Collection",
+            "detail": "ระบบคอยสแกนหา Blobs หรือ Manifest ที่ไม่มี Tag อ้างอิงแล้วลบออกจาก Storage เพื่อคืนพื้นที่ให้ระบบ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Docker version support",
+            "value": "20.10.10-ce+",
+            "context": "ข้อกำหนดขั้นต่ำสำหรับ Host ที่จะติดตั้ง Harbor เพื่อให้ทำงานกับ Registry ได้ปกติ"
+          },
+          {
+            "metric": "Docker-compose version support",
+            "value": "1.18.0+",
+            "context": "ข้อกำหนดขั้นต่ำสำหรับการรันแบบ Docker Compose"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Docker 20.10.10+ และ Docker Compose 1.18.0+",
+            "พื้นที่ว่างบน Disk สำหรับเก็บ Image",
+            "ความรู้พื้นฐานในการแก้ไขไฟล์ yaml"
+          ],
+          "try_it_steps": [
+            "Clone โปรเจกต์ลงเครื่องเพื่อสำรวจโครงสร้างไฟล์ src และดู Makefile ว่าเขารันระบบขึ้นมาอย่างไร",
+            "ลองติดตั้งผ่าน Docker Compose ด้วยคำสั่งติดตั้งพื้นฐานที่ระบุใน Installation Guide",
+            "ใช้ Swagger UI ที่ติดมากับตัวแอปทดลองเรียก API v2.0 เพื่อสร้างโปรเจกต์ใหม่และทดสอบการ Push Image"
+          ],
+          "next_to_learn": [
+            "Kubernetes Helm Chart เพื่อเรียนรู้การ Deploy บน K8s cluster จริง",
+            "OCI Artifact specification เพื่อเข้าใจลึกๆ ว่า Image เก็บเป็น Blobs อย่างไรใน Storage"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "สาย Cloud Native ต้องรู้จัก! ถ้าคุณกำลังมองหา Private Container Registry ที่ 'ของจริง' ระดับ Enterprise แนะนำให้ดู Harbor (https://github.com/goharbor/harbor) ของ CNCF ครับ\n\nทำไมต้อง Harbor?\nแทนที่จะใช้แค่ Docker Registry พื้นฐาน Harbor ให้ฟีเจอร์ที่ทีมพัฒนาต้องการแบบครบจบ:\n✅ Role-based access control (RBAC): คุมสิทธิ์ทีมงานได้ละเอียด\n✅ Vulnerability Scanning: สแกนช่องโหว่ Image อัตโนมัติ (Trivy)\n✅ Replication: กระจาย Image ข้าม Data Center ได้\n✅ OIDC/LDAP Support: เชื่อมกับระบบ Login ขององค์กรได้ทันที\n\nเหมาะสำหรับใคร?\n- ทีมที่ต้องการความปลอดภัยสูงและไม่อยากพึ่ง Cloud Provider เพียงอย่างเดียว\n- คนที่อยากศึกษา Architecture ของระบบ Microservices ระดับโปรเจกต์ใหญ่\n- องค์กรที่ใช้ Kubernetes เป็นหลัก\n\nข้อควรระวัง: ถ้าจะรันเอง ต้องเตรียม Resource ให้พร้อมเพราะมันเป็นระบบที่ค่อนข้างใหญ่ครับ\n\nใครกำลังทำระบบ CI/CD อยู่ ลองไปแกะโค้ดดูได้ครับ โครงสร้าง Go เขาทำไว้ดีมาก\n\n#Harbor #CloudNative #Docker #Kubernetes #DevOps #OpenSource"
+    },
+    {
+      "id": "67768325",
+      "name": "meshoptimizer",
+      "owner": "zeux",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "stars": 9358,
+      "stars_today": 27,
+      "language": "C++",
+      "topics": [
+        "compression",
+        "gltf",
+        "gpu",
+        "mesh-processing",
+        "optimization",
+        "simplification"
+      ],
+      "license": "MIT",
+      "open_issues": 6,
+      "one_liner": "ห้องสมุด C++ ประสิทธิภาพสูงสำหรับการปรับแต่ง Mesh 3D เพื่อลดภาระของ GPU และเพิ่มความเร็วในการเรนเดอร์ในระดับโปรดักชัน",
+      "problem_solved": "ข้อมูล 3D ดิบๆ มักจะไม่มีการจัดเรียงที่เหมาะสมกับ GPU Cache ทำให้เกิดคอขวดในการดึงข้อมูล (Vertex Fetch) และการประมวลผลสามเหลี่ยมที่ซ้ำซ้อน Meshoptimizer เข้ามาทำหน้าที่เรียงลำดับดัชนี (Indices) และลดจำนวน Vertex ลงเพื่อให้ GPU ทำงานน้อยลงและเร็วกว่าเดิมมาก โดยที่ยังคงรูปร่างต้นฉบับไว้ได้เกือบสมบูรณ์",
+      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Blender หรือ Unity ที่เป็น GUI-based โดย Meshoptimizer เป็น Library ที่มุ่งเน้นการทำ Pipeline อัตโนมัติ (Automated Pipeline) เหมาะสำหรับงานที่ต้องการ Optimize ไฟล์จำนวนมากผ่าน CI/CD หรือ Runtime โดยตรงมากกว่าการปรับแต่งด้วยมือ",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "มีประวัติการใช้งานยาวนานในอุตสาหกรรมเกมและกราฟิก 3D ระดับโลก มีการจัดการ CI/CD ที่เข้มงวด และรองรับการติดตั้งผ่าน Package Manager มาตรฐานอย่าง vcpkg, Conan และ Linux distros หลักๆ ครบถ้วน",
+      "ai_opportunity": {
+        "monetization_idea": "การสร้างบริการ Web-based 3D Asset Optimizer ที่รับไฟล์ glTF/OBJ แล้วคืนไฟล์ที่เบาและเรนเดอร์เร็วกว่าเดิมให้แก่นักพัฒนาเกมหรือเว็บ 3D",
+        "stack_synergy": "ใช้งานคู่กับภาษา C++ โดยตรง หรือใช้ผ่าน Binding ในโปรเจกต์ TypeScript/Rust เพื่อจัดการ Assets ใน Pipeline ของ Three.js หรือ WebGL"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "ประสิทธิภาพสูงมาก ไม่มีการใช้ Memory Heap ที่ไม่จำเป็น ออกแบบมาเพื่อ Embedded/Game Engine โดยเฉพาะ",
+          "มีความยืดหยุ่นสูง รองรับทั้งการทำ Indexing, Quantization ไปจนถึงระดับ Meshlet/LOD"
+        ],
+        "gotchas_and_traps": [
+          "ต้องระวังเรื่อง Float precision (การคลาดเคลื่อนของทศนิยม) หากทำ Quantization มากเกินไปอาจทำให้ Vertex เพี้ยนได้",
+          "การ Optimize ต้องทำตามลำดับ (Pipeline) ที่ระบุในเอกสาร ถ้าเรียงลำดับผิด ประสิทธิภาพจะลดลงทันที"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "git clone -b v1.3 https://github.com/zeux/meshoptimizer.git && cd meshoptimizer && mkdir build && cd build && cmake .. && make",
+      "updated_at": "2026-12-09T05:57:45.642Z",
+      "first_seen_at": "2026-12-09T05:57:45.642Z",
+      "deep_dive_paragraphs": [
+        "โปรเจกต์นี้แก้คอขวดที่ใหญ่ที่สุดของการทำ Web/Game Graphics คือ 'GPU Bandwidth & Cache Efficiency' นักพัฒนาส่วนใหญ่มักจะส่ง Mesh เข้า GPU แบบดิบๆ ทำให้ GPU เสียเวลาอ่านข้อมูลซ้ำซ้อนและ Cache Miss บ่อยครั้ง meshoptimizer เข้ามาเปลี่ยน Data layout ให้เป็นรูปแบบที่ Hardware ชื่นชอบ ทำให้การแสดงผล 3D ใน browser หรือเกมมีความลื่นไหลมากขึ้น",
+        "หัวใจของมันคือขั้นตอน 'Core pipeline' เริ่มจาก 1. Indexing (ขจัด Vertex ซ้ำ) 2. Vertex Cache Optimization (เรียงให้ GPU อ่านข้อมูลง่ายขึ้น) และ 3. Vertex Quantization (บีบอัดข้อมูลให้เล็ก) โดยมี gltfpack เป็นพระเอกตัวจริงที่เป็น Command-line tool ช่วยทำทั้งหมดนี้โดยอัตโนมัติ โครงสร้างไฟล์ใน src/ ทำมาให้ตัดแปะ (Copy-paste) เข้าโปรเจกต์อื่นได้ทันทีโดยไม่ต้องตั้งค่า Build system ให้ปวดหัว",
+        "ในฐานะวิศวกร ผมมองว่านี่คือ 'Must-read' สำหรับคนที่ทำกราฟิก แม้คุณจะไม่ได้ใช้ C++ โดยตรง แต่การอ่านโค้ดใน src/ จะทำให้คุณเข้าใจหัวใจสำคัญของ Data Structure ในระดับ Memory ที่คนทำเว็บทั่วไปมองข้ามไป ความคุ้มค่าอยู่ตรงที่ความรู้เรื่องนี้สามารถนำไปประยุกต์ใช้ในการลดขนาด Asset หรือเพิ่มความเร็วในการโหลดไฟล์ 3D ในโปรเจกต์ได้มหาศาล"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เครื่องมือช่วยเรียงข้อมูล 3D ในหน่วยความจำเพื่อให้ GPU ทำงานได้เต็มประสิทธิภาพสูงสุด",
+          "prerequisite_level": "เข้าใจโครงสร้างข้อมูลพื้นฐาน (Array, Buffer), เข้าใจการทำงานของ GPU/Render Pipeline",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับสาย 3D Engine และ Graphics Programmer ควรลองรัน gltfpack กับโมเดลตัวเอง",
+          "context_lineage": "เป็นเครื่องมือมาตรฐานในวงการ Game Development ต่อเนื่องจากยุคที่ต้องทำ Manual Mesh Optimization"
+        },
+        "glossary": [
+          {
+            "term": "Vertex Cache",
+            "meaning": "ส่วนความจำเร็วสูงภายใน GPU ที่เก็บข้อมูลจุดยอดของโมเดลไว้",
+            "analogy": "เหมือนสมุดโน้ตหน้ากระดาษแผ่นเดียวที่วางอยู่บนโต๊ะทำงาน ให้หยิบใช้ได้ทันทีไม่ต้องเดินไปหยิบที่ชั้นหนังสือ"
+          },
+          {
+            "term": "Quantization",
+            "meaning": "กระบวนการแปลงข้อมูลจาก Floating point ความละเอียดสูงเป็นค่าจำนวนเต็มที่เล็กลง",
+            "analogy": "การปัดเศษทศนิยมเพื่อประหยัดพื้นที่กระดาษแต่ยังคงข้อมูลหลักไว้ได้"
+          },
+          {
+            "term": "Meshlet",
+            "meaning": "กลุ่มของสามเหลี่ยมเล็กๆ ที่แบ่งซอยออกมาจาก Mesh ใหญ่",
+            "analogy": "การหั่นพิซซ่าถาดใหญ่เป็นชิ้นเล็กๆ เพื่อให้กินสะดวกและบริหารจัดการได้ทีละส่วน"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Indexing & Remapping",
+            "detail": "แปลง Vertex buffer ที่ไม่มี Index ให้เป็น Index-based buffer เพื่อขจัด Vertex ที่ซ้ำกันโดยใช้ Binary equivalence"
+          },
+          {
+            "step": "Vertex Cache Optimization",
+            "detail": "ปรับลำดับของ Index เพื่อให้ GPU สามารถ Re-use Vertex ที่เพิ่งประมวลผลไปเมื่อครู่ได้ใน Cache"
+          },
+          {
+            "step": "Quantization",
+            "detail": "แปลงค่า Normal หรือ Position ให้มีขนาดบิตเล็กลง เช่น จาก float 32-bit เหลือ 16-bit เพื่อประหยัด Memory แบนด์วิธ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ประสิทธิภาพการประมวลผล",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "มีการกล่าวถึงการประมวลผลระดับ 'Billions of triangles in minutes' ในบทความ HN ของผู้เขียน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "CMake 3.x ขึ้นไป",
+            "C++ Compiler ที่รองรับ C++11"
+          ],
+          "try_it_steps": [
+            "Clone โปรเจกต์ลงเครื่อง: git clone https://github.com/zeux/meshoptimizer.git",
+            "ลอง Build gltfpack ด้วย CMake เพื่อเตรียมเครื่องมือใช้งาน",
+            "นำไฟล์ .glb ของคุณมาทดลอง optimize ด้วยคำสั่ง: ./gltfpack -i input.glb -o output.glb เพื่อดูว่าขนาดไฟล์ลดลงแค่ไหน"
+          ],
+          "next_to_learn": [
+            "Continuous Level of Detail (CLOD) - เพื่อเรียนรู้วิธีแสดงผลโมเดลที่ความละเอียดต่างกันตามระยะทาง",
+            "GPU-driven rendering pipeline - เพื่อเข้าใจว่า Meshoptimizer ส่งผลต่อการเรนเดอร์ในยุคสมัยใหม่ (เช่น Nanite) อย่างไร"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครทำสาย Web 3D หรือ Game Dev แล้วเจอไฟล์ 3D หนักๆ โหลดนานจนลูกค้าบ่น ต้องดู repo นี้ครับ: meshoptimizer ของคุณ zeux (Aras Pranckevičius จากทีมกราฟิกเทพๆ)!\n\nทำไมต้องลอง?\n- เปลี่ยน Mesh ดิบๆ ให้เป็นรูปแบบที่ GPU 'รัก' ทำงานได้เร็วขึ้น\n- มีเครื่องมืออย่าง gltfpack ที่ช่วย optimize ไฟล์ glTF ได้อัตโนมัติในคำสั่งเดียว\n- ใช้ในงานระดับอุตสาหกรรมจริง (Game engines ยักษ์ใหญ่ใช้ตัวนี้)\n- โค้ดสะอาดมาก เขียนด้วย C++ ที่เบาและเร็วสุดๆ\n\nหัวใจสำคัญที่ผมชอบคือ Pipeline การ Optimize เขาจัดมาให้เป็นขั้นตอนชัดเจน: เริ่มจากทำ Indexing > ปรับ Cache > ไปจนถึงการทำ Quantization ลดบิตไฟล์ให้เล็กลงโดยที่ความสวยงามยังคงเดิม ใครที่กำลังปวดหัวกับการส่ง 3D model ขึ้นเว็บต้องเอาตัวนี้ไปศึกษาครับ ช่วยลด bandwidth ได้มหาศาล!\n\nลองไปแกะโค้ดดูได้ที่: https://github.com/zeux/meshoptimizer\n\n#3DGraphics #GameDev #WebGL #Optimization #Cpp #TechReview"
+    },
+    {
+      "id": "6838921",
+      "name": "prometheus",
+      "owner": "prometheus",
+      "url": "https://github.com/prometheus/prometheus",
+      "stars": 68447,
+      "stars_today": 43,
+      "language": "Go",
+      "topics": [
+        "alerting",
+        "graphing",
+        "hacktoberfest",
+        "metrics",
+        "monitoring",
+        "prometheus",
+        "time-series"
+      ],
+      "license": "Apache-2.0",
+      "open_issues": 1208,
+      "one_liner": "Prometheus คือระบบ monitoring และ alerting แบบ open-source ที่ใช้วิธีดึงข้อมูล (pull-based) มาจัดเก็บเป็น time-series เพื่อให้เรา query ดูสถานะของระบบได้แบบ multi-dimensional",
+      "problem_solved": "ระบบทั่วไปมักเก็บข้อมูลแบบแยกส่วนและ query ยากเมื่อมีมิติข้อมูลเยอะ ทำให้หาต้นตอของปัญหาในระบบที่ซับซ้อนไม่ได้ Prometheus แก้โดยใช้ PromQL ที่ยืดหยุ่นในการ query ข้อมูลที่เป็น time-series ได้แม่นยำ และทำงานเป็น autonomous node โดยไม่ต้องพึ่งระบบจัดเก็บข้อมูลภายนอก ช่วยให้การทำ Observability ใน distributed system ง่ายขึ้น",
+      "alternative_comparison": "หากเทียบกับ InfluxDB หรือ Graphite, Prometheus โดดเด่นที่ PromQL และ pull-model ที่เหมาะกับ Kubernetes มากกว่า แต่ถ้าต้องการจัดเก็บ log ปริมาณมหาศาลร่วมด้วย อาจต้องมองไปที่ Grafana Loki แทน",
+      "maturity_rating": "Production-Ready",
+      "maturity_reason": "เป็นโปรเจกต์ระดับ CNCF ที่มีประวัติการใช้งานอย่างยาวนานในอุตสาหกรรม มี CI/CD ที่เข้มข้น และมีการจัดการ Issue ที่เป็นระบบชัดเจน",
+      "ai_opportunity": {
+        "monetization_idea": "ใช้ Prometheus เพื่อทำ Predictive Alerting บนโปรเจกต์ส่วนตัว เช่น วิเคราะห์โหลดของ CPU แล้วทำ auto-scale ก่อนที่ระบบจะล่ม หรือทำ dashboard ตรวจสอบสุขภาพของ API ตัวเอง",
+        "stack_synergy": "เข้าคู่กันได้ดีเยี่ยมกับ Grafana สำหรับทำ Visualization, Alertmanager สำหรับจัดการแจ้งเตือน และ Alertmanager สำหรับ Kubernetes environments"
+      },
+      "human_vibe_check": {
+        "pros": [
+          "รองรับการค้นหาข้อมูลที่มีมิติซับซ้อนด้วย PromQL",
+          "ติดตั้งง่ายและทำงานได้โดยไม่ต้องมี dependency ของระบบจัดเก็บข้อมูลภายนอก"
+        ],
+        "gotchas_and_traps": [
+          "เป็น pull-based architecture ดังนั้นต้องมั่นใจว่าเป้าหมายที่ต้องการ monitor สามารถเข้าถึง HTTP endpoint ได้",
+          "การใช้ memory มักจะเพิ่มขึ้นตามจำนวน time-series ที่มีอยู่จริง ต้องวางแผนการจัดเก็บข้อมูลให้ดี"
+        ],
+        "hype_vs_reality": 9
+      },
+      "quick_start": "docker run --name prometheus -d -p 127.0.0.1:9090:9090 prom/prometheus",
+      "updated_at": "2026-12-09T05:57:56.706Z",
+      "first_seen_at": "2026-12-09T05:57:56.706Z",
+      "deep_dive_paragraphs": [
+        "Prometheus เกิดมาเพื่อแก้ปัญหาคอขวดของการ monitor ในโลก Cloud Native ที่บริการต่างๆ ผุดขึ้นลงตลอดเวลา วิธีเดิมๆ อย่างการพ่น log ออกมาเฉยๆ หรือใช้เครื่องมือดึงข้อมูลที่หนักเกินไปมักจะล่มเมื่อระบบขยายตัว ซึ่ง Prometheus แก้ด้วยการดึงข้อมูลผ่าน HTTP แบบ Pull ที่จัดการง่ายและแยกตัวเป็นอิสระ",
+        "สถาปัตยกรรมภายในหัวใจหลักคือ Time Series Database ที่ถูกออกแบบมาเพื่อรองรับมิติข้อมูลที่หลากหลายผ่าน Label โค้ดส่วนใหญ่เขียนด้วย Go และมีการใช้ mmap เข้ามาช่วยบริหารจัดการข้อมูลบนดิสก์ให้มีประสิทธิภาพสูงสุด รวมถึงมี Service Discovery ที่สามารถจับคู่กับ Infrastructure เช่น Kubernetes ได้โดยตรงโดยไม่ต้อง config ทีละตัว",
+        "ในฐานะ Engineer บอกเลยว่าโค้ดมีความเป็น Mature สูงมาก การศึกษาโปรเจกต์นี้ไม่ได้แค่เพื่อใช้เครื่องมือ แต่คือการเรียนรู้วิธีจัดการข้อมูล time-series ขนาดใหญ่ ถ้าคุณกำลังทำระบบที่มีความซับซ้อนระดับ Microservices การเข้าใจโครงสร้างของ Prometheus จะเปลี่ยนวิธีคิดเรื่อง observability ของคุณไปเลย"
+      ],
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เป็นระบบเก็บ Metric แบบ time-series ที่ query ได้ลึกซึ้งและทำงานแบบดึงข้อมูล (Pull) เป็นหลัก",
+          "prerequisite_level": "เข้าใจพื้นฐานของ HTTP, รู้ว่า Metric คืออะไร และมีพื้นฐานภาษา Go ในระดับที่พออ่านโค้ดได้",
+          "worth_deep_dive": "คุ้มค่ามาก — โดยเฉพาะถ้าคุณต้องดูแลระบบใน Production",
+          "context_lineage": "เป็นเครื่องมือที่สร้างตามแนวคิดการจัดการระบบแบบ Cloud Native ซึ่งต่อยอดมาจาก Borgmon ของ Google"
+        },
+        "glossary": [
+          {
+            "term": "PromQL",
+            "meaning": "ภาษา query เฉพาะของ Prometheus สำหรับดึงและจัดการข้อมูล time-series",
+            "analogy": "เหมือน SQL แต่เอาไว้ใช้หาความสัมพันธ์ของข้อมูลที่เปลี่ยนแปลงตามเวลา"
+          },
+          {
+            "term": "m-mapping (Memory Mapping)",
+            "meaning": "เทคนิคการ map ข้อมูลบนดิสก์เข้าไปในพื้นที่ memory เพื่อให้อ่าน/เขียนได้เร็วขึ้นโดยไม่ต้องโหลดทั้งหมดเข้า RAM",
+            "analogy": "เหมือนการเปิดสมุดบันทึกเล่มหนาไว้บนโต๊ะแทนที่จะแบกทั้งห้องสมุดไว้ในหัว"
+          },
+          {
+            "term": "Service Discovery",
+            "meaning": "กลไกที่ Prometheus ใช้ค้นหาว่าเป้าหมายที่ต้อง monitor อยู่ที่ไหนบ้างโดยอัตโนมัติ",
+            "analogy": "เหมือนสมุดโทรศัพท์ที่คอยอัปเดตเบอร์ใหม่ๆ ให้เราโทรไปเช็คได้ตลอดเวลา"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Service Discovery",
+            "detail": "Prometheus จะค้นหาเป้าหมาย (target) จาก config หรือผ่าน Service Discovery plugin อัตโนมัติ"
+          },
+          {
+            "step": "Metric Scraping",
+            "detail": "ทำ HTTP request ไปที่เป้าหมายตามช่วงเวลาที่กำหนดเพื่อดึงข้อมูลที่เป็น metric format"
+          },
+          {
+            "step": "Storage & Evaluation",
+            "detail": "จัดเก็บข้อมูลลงใน Local TSDB และประเมิน Rule เพื่อเปรียบเทียบค่าว่าควรแจ้งเตือน (Alerting) หรือไม่"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนสถานะการใช้งาน",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "ไม่ระบุ benchmark ตัวเลขใน README"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Go (version ตามที่ระบุใน go.mod)",
+            "Docker (สำหรับลองรันแบบ Container)"
+          ],
+          "try_it_steps": [
+            "รัน container พื้นฐานด้วย Docker เพื่อให้คุ้นเคยกับ UI บนพอร์ต 9090",
+            "เขียนไฟล์ configuration (.yml) เพื่อกำหนดค่า scrape targets ของตัวเอง",
+            "ลองเขียน PromQL query ง่ายๆ ในเมนู Graph เพื่อดึงค่า uptime ของระบบ"
+          ],
+          "next_to_learn": [
+            "PromQL aggregation เพื่อทำความเข้าใจการสรุปผลข้อมูล",
+            "Custom Exporters เพื่อรู้วิธีทำให้แอปฯ ของเราส่งข้อมูลให้ Prometheus ได้"
+          ]
+        },
+        "source_depth": "readme_and_issues"
+      },
+      "facebook_post": "ใครที่กำลังมองหาเครื่องมือ Monitor ระบบแบบจริงจัง ผมแนะนำให้ลองดู Prometheus ครับ ตัวนี้ถือเป็นมาตรฐานของสาย Cloud Native เลยทีเดียว\n\nสิ่งที่ทำให้ Prometheus ต่างจากตัวอื่นคือ:\n- ใช้ Pull Model: เราแค่เปิด HTTP endpoint ทิ้งไว้ แล้วให้มันมาดึงข้อมูลไป\n- Multi-dimensional: จัดเก็บข้อมูลแบบ Time Series พร้อม Label ช่วยให้เจาะลึกปัญหาได้ละเอียดมาก\n- PromQL: ภาษา Query ที่ทรงพลังมากในการดึง Data ออกมาทำ Dashboard\n\nไม่ต้องพึ่งระบบ Database แยกส่วน เพราะตัวมันเองจัดการเรื่องนี้ได้เลย เหมาะมากสำหรับใครที่ทำ Microservices หรือมีระบบที่ต้อง Monitor เยอะๆ แล้วเริ่มปวดหัวกับวิธีเดิมๆ\n\nคำเตือน: โปรเจกต์นี้เป็น Pull-based ดังนั้นต้องคุม Network ให้ดี และอย่าลืมเรื่องการบริหารจัดการ memory ตามจำนวนข้อมูลที่เราเก็บด้วยครับ\n\nใครอยากเริ่ม ลองรันผ่าน Docker ง่ายๆ ได้เลยครับ: docker run --name prometheus -d -p 9090:9090 prom/prometheus\n\n#Prometheus #Monitoring #DevOps #CloudNative #Observability"
+    }
+  ],
+  "yesterday": [
+    {
       "id": "1304957651",
       "name": "icm-architect",
       "owner": "RinDig",
@@ -1434,1408 +2821,6 @@
       "facebook_post": "ใครกำลังเบื่อโปรแกรมแต่งภาพที่ทั้งช้าและกินแรม วันนี้ต้องลองมาดู 'PhotoCraft' ครับ!\n\nนี่คือโปรแกรมแก้ไขภาพสาย Open-source ที่เขียนด้วย Rust 100% (ไม่มี Electron ให้หนักเครื่อง) ตัวนี้ไม่ได้มาเล่นๆ แต่ตั้งใจสร้างมาเพื่อแทนที่ Adobe Photoshop โดยตรง\n\nสิ่งที่น่าตื่นเต้นสำหรับสาย Dev คือ:\n- ⚡ Native & Fast: รันเร็วด้วย GPU compositor ของ wgpu\n- 🗂️ Real PSD Support: เปิด/แก้ไขไฟล์ PSD ได้เหมือน Photoshop จริงๆ\n- 🤖 Agent-ready: ทุก Action ในโปรแกรมเป็น Command ที่สั่งงานผ่าน JSON หรือ CLI ได้! เหมาะมากสำหรับใครที่อยากทำ Pipeline งานกราฟิกอัตโนมัติ\n\nตอนนี้โปรเจกต์ยังอยู่ในสถานะ early alpha อาจจะยังไม่เหมาะเอาไปใช้แทน Photoshop ในงานด่วนทันที แต่ถ้าคุณเป็นสายศึกษาโค้ดหรืออยากทำ Automation เกี่ยวกับรูปภาพ นี่คือขุมทรัพย์ที่ห้ามพลาดครับ!\n\nใครลองแล้วเป็นไงบ้าง มาแชร์กันได้ครับ\n\n#PhotoCraft #RustLang #OpenSource #ImageEditing #DeveloperTools"
     }
   ],
-  "yesterday": [
-    {
-      "id": "1385946301",
-      "name": "Strata",
-      "owner": "Niko1221",
-      "url": "https://github.com/Niko1221/Strata",
-      "stars": 54162,
-      "stars_today": 1170,
-      "language": "C++",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 2410,
-      "one_liner": "Strata คือ Engine สำหรับรัน AI Model และ Agent บนคอมพิวเตอร์ส่วนตัวที่เน้นประสิทธิภาพสูงผ่าน C++ และรองรับการจัดการ Memory ที่ปรับแต่งได้ตาม Hardware",
-      "problem_solved": "นักพัฒนาส่วนใหญ่มักประสบปัญหาการรันโมเดลขนาดใหญ่บนเครื่องตัวเองไม่ได้เพราะข้อจำกัดด้าน VRAM และแรมระบบ โปรเจกต์นี้แก้ด้วยการใช้ Engine ที่ปรับแต่ง Kernel เฉพาะทางเพื่อบีบอัดและจัดการโมเดลให้เข้ากับ GPU ได้หลายระดับ อีกทั้งยังแก้ปัญหาเรื่องความหน่วงในการตอบสนองของ Agent ที่ต้องคอยโหลด Context ใหม่ทุกครั้งด้วยกลไก Disk-based conversation persistence",
-      "alternative_comparison": "หากเทียบกับ Ollama ที่เน้นความง่ายแต่ปรับจูน Kernel ลึกๆ ได้ยาก Strata ให้ทางเลือกที่ละเอียดกว่าในการเลือก Pack ของโมเดลตามขนาด RAM ที่เรามีจริง เหมาะกับคนที่ต้องการรีดประสิทธิภาพจาก GPU ระดับกลางถึงสูง (เช่น RTX 20/30/40) มากกว่าการเน้นใช้งานทั่วไป",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ยังมี Issues ค้างอยู่จำนวนมากถึง 2,200+ รายการ และมีการแตก Branch ของ Engine ออกมาบ่อยครั้งเพื่อรองรับ Hardware ใหม่ๆ ซึ่งบ่งบอกถึงสถานะการพัฒนาที่ยังไม่นิ่ง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นฐานรากในการสร้าง Local Agent ส่วนตัวเพื่อทำ Automations บนเครื่องที่ต้องการความเป็นส่วนตัวสูง เช่น การรัน Code Review ภายในเครื่องตัวเองโดยไม่ต้องส่งโค้ดออกไปข้างนอก",
-        "stack_synergy": "เข้าคู่ได้ดีกับเครื่องมือจำพวก Llama.cpp (GGUF format), Unsloth สำหรับการ Finetune โมเดลก่อนนำมาใช้จริง และระบบจัดการ Tooling ผ่าน MCP (Model Context Protocol)"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการปรับแต่ง Kernel เฉพาะทางตามระดับชิปประมวลผล (เช่น Turing sm_75)",
-          "มีตัวเลือกโมเดลที่หลากหลายและแบ่งตามสเปก Hardware อย่างชัดเจน"
-        ],
-        "gotchas_and_traps": [
-          "การติดตั้งบน Windows ที่มีความซับซ้อนเรื่อง Intel Arc SYCL และการแยก repo ระหว่าง App กับ Engine",
-          "การจัดการหน่วยความจำที่ถ้าไม่เข้าใจเรื่องการทำ Quantization ของโมเดลอาจเจอปัญหา Crash ได้ง่าย"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "strata launch",
-      "updated_at": "2026-12-07T02:40:35.710Z",
-      "first_seen_at": "2026-12-06T02:27:07.525Z",
-      "deep_dive_paragraphs": [
-        "Strata เกิดขึ้นมาเพื่อตอบโจทย์ Developer ที่ต้องการรัน LLM บนเครื่องตัวเองโดยไม่พึ่งพา Cloud APIs ปัญหาคอขวดเดิมคือ 'VRAM ไม่พอ' และ 'โมเดลใหญ่เกินไป' ทำให้การใช้งานช้าจนใช้งานจริงไม่ได้ หรือคุณภาพโมเดลต่ำเกินไปจนไม่ได้ประโยชน์ Strata เข้ามาแก้เกมด้วยการสร้าง Engine ที่จัดการเรื่อง Memory Budget ได้แบบละเอียด เพื่อให้นักพัฒนาที่มี GPU ตั้งแต่ 6GB ถึง 32GB เลือกใช้โมเดลระดับ 35B ได้อย่างราบรื่น",
-        "เบื้องหลังโครงสร้างโปรเจกต์นี้ถูกออกแบบให้ Engine แยกส่วนออกจากตัว Application (GUI) โดยใช้ C++ เป็นแกนหลักเพื่อให้ได้ประสิทธิภาพสูงสุดในการสื่อสารกับ GPU (โดยเฉพาะการใช้ SYCL และ CUDA Kernels) ระบบมีการใช้ 'Pack' ซึ่งเป็นการทำ Quantization โมเดลไว้ล่วงหน้าเพื่อให้เข้ากับ VRAM ปริมาณต่างๆ นอกจากนี้ยังมีระบบ Conversation Persistance ที่กำลังพัฒนาเพื่อแก้ปัญหาการลืม Context ของ Agent เมื่อ RAM เต็ม",
-        "ในแง่ของวิศวกรรม Strata เหมาะมากสำหรับคนที่อยากศึกษาวิธีการทำ Model Inference ที่ใกล้ชิดกับ Hardware มากกว่าการใช้ Framework สำเร็จรูป อย่างไรก็ตาม ข้อควรระวังคือโปรเจกต์นี้ยังมีความเป็น 'งานทดลอง' สูงมาก การที่ต้องคอยติดตาม Issues และความเข้ากันได้ของ Driver ทำให้เหมาะกับคนที่อยากเจาะลึกระบบมากกว่าคนที่ต้องการแค่เครื่องมือทำงานแบบ 'ติดตั้งแล้วจบ'"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือรันโมเดล AI ท้องถิ่นที่ปรับจูน Kernel มาเพื่อดึงประสิทธิภาพ VRAM สูงสุด",
-          "prerequisite_level": "เข้าใจเรื่อง GGUF, Quantization และพื้นฐาน GPU Memory Management",
-          "worth_deep_dive": "คุ้มค่ามากหากต้องการเรียนรู้เรื่องการทำ AI Engine บน C++",
-          "context_lineage": "ต่อยอดมาจากแนวคิดการทำ Local Inference ของกลุ่ม Llama.cpp แต่เพิ่มส่วนของ Agent-native tooling"
-        },
-        "glossary": [
-          {
-            "term": "GGUF",
-            "meaning": "ไฟล์ฟอร์แมตสำหรับโมเดล AI ที่ปรับให้รันบน Hardware ทั่วไปได้ง่ายขึ้น",
-            "analogy": "เหมือนไฟล์ zip ที่บีบอัดโมเดลมาให้เครื่องธรรมดาอ่านได้"
-          },
-          {
-            "term": "VRAM",
-            "meaning": "หน่วยความจำบนการ์ดจอที่ใช้เก็บข้อมูลโมเดลระหว่างการประมวลผล",
-            "analogy": "เหมือนโต๊ะทำงาน ถ้าโต๊ะกว้าง (VRAM เยอะ) ก็วางโมเดลใหญ่ได้"
-          },
-          {
-            "term": "Kernel",
-            "meaning": "โค้ดระดับล่างที่คอยสั่งการ GPU ให้คำนวณคณิตศาสตร์ของ AI",
-            "analogy": "เหมือนเครื่องยนต์ที่คอยเร่งสปีดให้รถวิ่งได้เร็วขึ้นตามสภาพถนน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Engine Loading",
-            "detail": "Engine ตรวจสอบสเปก GPU และโหลด Kernel ที่เหมาะสมกับ Arch นั้นๆ ขึ้นมา"
-          },
-          {
-            "step": "Model Quantization Pack",
-            "detail": "เลือกโหลดไฟล์ที่บีบอัดมาแล้วให้พอดีกับ VRAM ที่ว่างอยู่"
-          },
-          {
-            "step": "Conversation Persistance",
-            "detail": "บันทึก Session ลง Disk เมื่อ Memory Cache เต็ม เพื่อไม่ให้ Agent ลืมข้อมูลในแชท"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "VRAM Requirements (Inkling 2 Mini SQ-10)",
-            "value": "10.47 GB",
-            "context": "ขนาดของโมเดลที่แนะนำสำหรับ GPU 12 GiB"
-          },
-          {
-            "metric": "Minimum Graphics Card for Strata packs",
-            "value": "6 GiB",
-            "context": "สเปกขั้นต่ำที่สุดที่ทางโปรเจกต์ระบุว่ารันได้"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "GPU ที่มี VRAM อย่างน้อย 6GB (แนะนำ 12GB+)",
-            "Windows (พร้อม PowerShell) หรือ Linux/macOS"
-          ],
-          "try_it_steps": [
-            "รันคำสั่งติดตั้งผ่าน Terminal ตาม README เพื่อเตรียมสภาพแวดล้อม",
-            "ใช้คำสั่ง strata launch เพื่อโหลดตัว Engine หลัก",
-            "ลองโหลด Model Pack ขนาดเล็ก (เช่น SQ-10) เพื่อทดสอบความเร็วในการตอบสนองกับ Hardware ของเรา"
-          ],
-          "next_to_learn": [
-            "SYCL programming: เพื่อทำความเข้าใจการเชื่อมต่อ AI Engine กับ GPU ค่ายอื่นๆ นอกเหนือจาก NVIDIA",
-            "Quantization math: ศึกษาว่าทำไม Q4_K_M ถึงใช้ RAM น้อยลงแต่ความฉลาดลดลงเพียงเล็กน้อย"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังเจอปัญหา 'อยากรัน AI Model ใหญ่ๆ บนเครื่องตัวเองแต่ติดขัด VRAM ไม่พอ' วันนี้ขอแนะนำโปรเจกต์ที่น่าสนใจชื่อว่า Strata ครับ! 🚀\n\nStrata ไม่ได้มาเป็นแค่ UI สวยๆ แต่เป็น Engine ที่เขียนด้วย C++ เพื่อรีดประสิทธิภาพการประมวลผลจาก GPU โดยตรง โดยเขาทำสิ่งนี้ได้น่าสนใจ:\n\n✅ ปรับจูน Kernels ตามระดับ GPU: รองรับ Hardware ตั้งแต่ระดับเริ่มต้นจนถึงตัวท็อป\n✅จัดการ Model Packs: แบ่งขนาดโมเดลมาให้พอดีกับ VRAM ของเรา ทำให้ไม่ต้องสุ่มมั่วว่าเครื่องเราจะไหวไหม\n✅Disk Persistance: แก้ปัญหาการลืม Context ของ Agent เวลา RAM เต็มด้วยการเขียนลง Disk\n\nโปรเจกต์นี้ยังอยู่ในสถานะ Experimental นะครับ เหมาะมากสำหรับสาย Dev ที่อยากลองของหรือใครที่อยากทำ Local Agent ไว้ใช้งานส่วนตัวโดยไม่ต้องเสียเงิน API\n\nลองเข้าไปดูโค้ดและทดสอบได้ที่: https://github.com/Niko1221/Strata\n\n#AI #LocalLLM #StrataEngine #Developer #CPlusPlus #LocalAI"
-    },
-    {
-      "id": "1157171418",
-      "name": "omlx",
-      "owner": "jundot",
-      "url": "https://github.com/jundot/omlx",
-      "stars": 24782,
-      "stars_today": 306,
-      "language": "Python",
-      "topics": [
-        "apple-silicon",
-        "inference-server",
-        "llm",
-        "macos",
-        "mlx",
-        "openai-api"
-      ],
-      "license": "Apache-2.0",
-      "open_issues": 511,
-      "one_liner": "oMLX คือ LLM Inference Server บน macOS ที่ดึงศักยภาพ Apple Silicon ด้วยการทำ Tiered KV Caching และการจัดการหน่วยความจำระดับลึกผ่าน UI เมนูบาร์",
-      "problem_solved": "นักพัฒนาที่ใช้ LLM รันในเครื่องมักเจอปัญหาบริบทหายหรือโหลดโมเดลใหม่ช้าเกินไปเมื่อสลับงานกัน oMLX เข้ามาแก้ด้วยการทำ Persistent KV Cache ทั้งบน RAM และ SSD เพื่อให้ Context ไม่หายแม้สลับโมเดล และจัดการผ่าน CLI/Menu Bar ได้เลยโดยไม่ต้องเสียเวลาคอนฟิกซับซ้อน",
-      "alternative_comparison": "ต่างจาก Ollama ตรงที่ oMLX ออกแบบมาเพื่อ Power User บน Mac ที่ต้องการการปรับแต่งเชิงลึก (เช่น การใช้ Custom Kernel) และการจัดการหน่วยความจำที่ฉลาดกว่าในงาน Agentic workflow; ควรเลือก oMLX หากต้องการความเร็วระดับ Native และการจัดการ Context ที่ทนทานกว่า",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ยังมี Issue รายงานเรื่อง Kernel Panic และ Infinite Loop ของโมเดลในบางกรณี รวมถึงมีการปรับปรุง API และ CI Workflow อยู่ตลอด แสดงถึงสถานะการพัฒนาที่ยังไม่นิ่งพอสำหรับโปรดักชันที่ต้องการความเสถียรสูง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็น Local Inference Engine สำหรับสร้าง Tooling เฉพาะทางสำหรับนักพัฒนาสาย Mac เช่น การทำ IDE Plugin ที่ต่อกับโมเดลขนาดใหญ่โดยยังคงความเร็วในการตอบสนองผ่าน Local Cache",
-        "stack_synergy": "เข้าคู่กับ Python 3.11-3.13, MLX Framework, และ MCP (Model Context Protocol) เพื่อสร้าง Pipeline การทำงานอัตโนมัติบนเครื่อง Mac"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ประสิทธิภาพระดับ Native บน Apple Silicon โดยเฉพาะการใช้ Custom Kernel",
-          "ระบบจัดการ KV Cache ที่แยก Tier ระหว่าง RAM และ SSD ทำให้ประหยัด Memory และคงบริบทได้ดี"
-        ],
-        "gotchas_and_traps": [
-          "การรันโมเดลหนักๆ อาจนำไปสู่ Kernel Panic หรือเครื่องรีบูตได้ในบางสภาวะ",
-          "การติดตั้งฟีเจอร์เต็มรูปแบบต้องการ Full Xcode เพื่อ compile Metal Toolchain ซึ่งซับซ้อนกว่าการใช้คำสั่งติดตั้งทั่วไป"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "omlx serve --model-dir ~/models",
-      "updated_at": "2026-12-07T02:40:35.710Z",
-      "first_seen_at": "2026-12-06T02:26:44.196Z",
-      "deep_dive_paragraphs": [
-        "oMLX เกิดขึ้นเพื่อแก้ Pain point ของนักพัฒนาที่ต้องใช้งาน Coding Agents อย่างต่อเนื่อง แต่เจอปัญหาการโหลดโมเดลใหม่หรือบริบทหาย (Context Loss) ทำให้ Workflow สะดุดบ่อยครั้ง โดยผู้สร้างเน้นการทำ Local Server ที่จัดการทุกอย่างจบในที่เดียวผ่านแถบเมนูบาร์บน Mac เพื่อลด friction ระหว่างการทำงานจริง",
-        "หัวใจสำคัญอยู่ที่การออกแบบ Tiered KV Caching ที่ยอมให้ข้อมูลบริบทค้างอยู่ใน SSD แทนที่จะลบออกทั้งหมดเมื่อสลับโมเดล ทำให้ Agent กลับมาทำงานต่อได้โดยไม่ต้องเสียเวลา Prefill ใหม่ทั้งหมด โครงสร้างโค้ดส่วนใหญ่ใช้ Python เชื่อมต่อกับ Apple MLX ซึ่งเป็นหัวใจสำคัญในการทำ Inference บน Apple Silicon โดยมีเลเยอร์จัดการ Custom Kernels ที่ถูกเขียนขึ้นเพื่อรีดประสิทธิภาพให้ถึงขีดสุด",
-        "ในเชิงวิศวกรรม โปรเจกต์นี้มีความทะเยอทะยานสูงมากในการปรับจูนฮาร์ดแวร์ระดับต่ำ แต่ก็มาพร้อมกับความเสี่ยงเรื่องเสถียรภาพ ดังที่เห็นจาก Issue เรื่อง Kernel Panic หากคุณต้องการใช้เพื่อศึกษาหรือทดลองทำ Local Agent ถือว่าน่าสนใจและคุ้มค่าที่จะเรียนรู้กลไกการจัดการ Memory ของมัน แต่หากจะใช้ในงานที่ Critical มากๆ ในตอนนี้ยังต้องระมัดระวังเรื่องความเสถียรเป็นพิเศษ"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เป็น Inference Server สำหรับ Apple Silicon ที่เน้นความเร็วและการทำ Persistent Cache เพื่อการทำงานที่ต่อเนื่อง",
-          "prerequisite_level": "ต้องเข้าใจพื้นฐาน Python และโครงสร้างการรันโมเดล LLM ในเครื่อง (Local Inference)",
-          "worth_deep_dive": "คุ้มค่าหากต้องการเรียนรู้วิธีการทำ KV Caching ในระดับต่ำบนเครื่อง Mac",
-          "context_lineage": "เป็นหนึ่งในเครื่องมือในระบบนิเวศ MLX ของ Apple ที่เน้นการนำโมเดลมาใช้จริงบนอุปกรณ์ Apple"
-        },
-        "glossary": [
-          {
-            "term": "KV Cache",
-            "meaning": "การเก็บผลการคำนวณ Attention ของโทเค็นก่อนหน้าไว้ เพื่อไม่ต้องคำนวณใหม่เมื่อเจนเนอเรทโทเค็นถัดไป",
-            "analogy": "เหมือนการจดบันทึกหน้าเก่าๆ ไว้แทนที่จะอ่านหนังสือใหม่ตั้งแต่ต้นทุกครั้งที่เปิดหน้าถัดไป"
-          },
-          {
-            "term": "Continuous Batching",
-            "meaning": "เทคนิคการรันหลายคำขอไปพร้อมกันโดยไม่ต้องรอให้คำขอแรกจบก่อน",
-            "analogy": "เหมือนเชฟที่ทำอาหารหลายจานพร้อมกันบนกระทะใบเดียว แทนที่จะทำทีละจาน"
-          },
-          {
-            "term": "Custom Kernels",
-            "meaning": "โค้ดระดับต่ำที่ถูกปรับแต่งมาให้ทำงานเฉพาะเจาะจงกับ Hardware สถาปัตยกรรมนั้นๆ",
-            "analogy": "เหมือนการเขียนภาษา Assembly เฉพาะเพื่อสั่งงานชิปประมวลผลให้ทำงานเร็วกว่าใช้ภาษาทั่วไป"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Model Detection",
-            "detail": "เซิร์ฟเวอร์สแกนไดเรกทอรีที่กำหนดเพื่อระบุโมเดลที่รองรับและโหลดเข้าสู่ Memory ตามลำดับ"
-          },
-          {
-            "step": "Tiered Caching",
-            "detail": "ใช้หน่วยความจำ RAM สำหรับคำขอปัจจุบัน และใช้ SSD เป็นหน่วยเก็บสำรองสำหรับ Context ของงานเก่า"
-          },
-          {
-            "step": "Inference Execution",
-            "detail": "ประมวลผลผ่าน Apple MLX โดยใช้ Custom Kernels ที่เตรียมไว้เพื่อเร่งความเร็วในการ Prefill และ Decoding"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "GLM-5.2 Fused DSA prefill speed (M3 Ultra)",
-            "value": "845 tok/s (เทียบกับ fallback ~29 tok/s)",
-            "context": "การรันบน native kernels เทียบกับ generic paths ปกติ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "macOS 15.0+ (Sequoia)",
-            "Python 3.11–3.13",
-            "Apple Silicon (M1/M2/M3/M4/M5)"
-          ],
-          "try_it_steps": [
-            "รัน 'omlx serve --model-dir ~/models' ใน Terminal เพื่อตรวจสอบว่าระบบสามารถค้นพบโมเดลได้ตามปกติหรือไม่",
-            "ใช้คำสั่ง 'python -c \"from omlx.custom_kernels import native_kernel_status; print(native_kernel_status())\"' เพื่อตรวจสอบว่า Native Kernels โหลดได้สำเร็จหรือไม่",
-            "เชื่อมต่อ Client เช่น Claude Code เข้ากับ localhost:8000 เพื่อทดสอบการใช้งานจริง"
-          ],
-          "next_to_learn": [
-            "MLX Framework (เพื่อเข้าใจว่า oMLX ทำ Inference บน Apple Hardware อย่างไร)",
-            "Metal Performance Shaders (เพื่อเข้าใจที่มาของการปรับแต่ง Kernel สำหรับงาน ML)"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่ใช้เครื่อง Mac แล้วรำคาญเวลาสั่ง LLM รันงานในเครื่องแล้วช้า หรือบริบทหายบ่อยๆ ต้องรู้จัก 'oMLX' ครับ\n\nตัวนี้เป็น Local LLM Server ที่ออกแบบมาเพื่อ Apple Silicon โดยเฉพาะ จุดเด่นที่ผมว่าเจ๋งคือ:\n✅ Persistent KV Cache: ช่วยให้ Context ของงานเดิมไม่หายแม้จะสลับไปมา ทำให้งานต่อได้ยาวๆ\n✅ รองรับ Tiered Cache: ย้ายบริบทที่ไม่ใช้ไปเก็บที่ SSD ทำให้ประหยัด RAM ในเครื่องได้ดี\n✅ ปรับแต่งมาเพื่อ Mac: มี Custom Kernels ที่รีดประสิทธิภาพได้สูงกว่าปกติ (เช่น GLM-5.2 เร็วขึ้นเป็น 30 เท่า!)\n✅ จัดการง่าย: มีเมนูบาร์ให้กดเปิด-ปิด เหมือนแอปทั่วไป\n\nเหมาะมากสำหรับคนสาย Coding Agent ที่รันโมเดลหนักๆ บนเครื่องตัวเองแล้วอยากได้ความเร็วที่นิ่งขึ้น แต่ก็มีข้อควรระวังคือตัวนี้ยังอยู่ในช่วง Experimental ถ้าจะใช้จริงจังอาจต้องรอให้เสถียรกว่านี้ หรือต้องหมั่นเช็ก Issue ใน GitHub ดีๆ ครับ\n\nลองไปดูต่อที่: https://github.com/jundot/omlx\n\n#LocalLLM #AppleSilicon #MLX #MacDeveloper #TechReview"
-    },
-    {
-      "id": "1407972121",
-      "name": "basalt",
-      "owner": "jesdga95",
-      "url": "https://github.com/jesdga95/basalt",
-      "stars": 3478,
-      "stars_today": 304,
-      "language": "C++",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 312,
-      "one_liner": "Basalt คือ Inference Engine ประสิทธิภาพสูงเขียนด้วย C++ สำหรับรัน LLM ระดับเรือธง (SOTA) บนฮาร์ดแวร์ NVIDIA Blackwell และสถาปัตยกรรมกลุ่ม GB10",
-      "problem_solved": "เครื่องมือ Inference ทั่วไปมักมีคอขวดเมื่อเจอกับโมเดลขนาดใหญ่ที่มี Mixture-of-Experts (MoE) ซึ่งต้องการ VRAM มหาศาลเกินกว่า GPU ตัวเดียวจะรับไหว Basalt เข้ามาแก้ด้วยการจัดการ Offloading โมเดลระหว่าง VRAM และ System RAM อย่างชาญฉลาด อีกทั้งยังรองรับการทำงานข้าม GPU หลายตัวเพื่อลด Latency ในการประมวลผล",
-      "alternative_comparison": "หากเทียบกับ llama.cpp ตัว Basalt จะเน้นไปที่ Hardware-specific optimization ของ Blackwell GPU โดยเฉพาะ หากงานของคุณต้องการประสิทธิภาพระดับ Production บนฮาร์ดแวร์ใหม่ล่าสุด Basalt จะได้เปรียบกว่า แต่ถ้าต้องการความยืดหยุ่นใน Hardware ที่หลากหลาย (CPU/GPU เก่า) llama.cpp ยังคงเป็นตัวเลือกที่กว้างขวางกว่า",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "มีการระบุว่าต้องการการทดสอบจากผู้ใช้ที่มี Blackwell GPU และมีการอัปเดตโครงสร้างจากโมเดลเดี่ยวเป็นแบบ Multi-model ในช่วงนี้ ซึ่งบ่งบอกว่าโค้ดเบสยังคงอยู่ในระหว่างการพัฒนาฟีเจอร์หลัก (Active Development).",
-      "ai_opportunity": {
-        "monetization_idea": "สร้าง Local Private AI Server ที่รองรับการประมวลผลโมเดลขนาดใหญ่โดยไม่พึ่งพา Cloud API ช่วยประหยัดค่า Token cost ในระยะยาวสำหรับบริษัทที่มีความลับทางธุรกิจสูง",
-        "stack_synergy": "เข้าคู่กับ NVIDIA Blackwell/GB10, CUDA 13, CMake, และการรันผ่าน Docker เพื่อทำ Containerization สำหรับ Deploy ใน Data center หรือ Workstation ส่วนตัว"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการทำงานร่วมกับโมเดลตระกูล Flash-Next และ DeepSeek-V4.1 ได้โดยตรง",
-          "รองรับการทำ Offloading ส่วนประกอบของ MoE ไปไว้ใน System RAM กรณี VRAM เต็ม"
-        ],
-        "gotchas_and_traps": [
-          "ฮาร์ดแวร์เฉพาะทางสูงมาก (ต้องใช้ NVIDIA Blackwell ที่มี Compute Capability 12.0+ เท่านั้น)",
-          "ไม่รองรับระบบปฏิบัติการ Linux รุ่นเก่าบางตัว (เช่น Ubuntu 22.04 เนื่องจากข้อจำกัดเรื่อง Glibc version)"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=all && cmake --build build -j",
-      "updated_at": "2026-12-07T02:40:47.258Z",
-      "first_seen_at": "2026-12-07T02:40:47.258Z",
-      "deep_dive_paragraphs": [
-        "ในโลกที่โมเดล LLM มีขนาดใหญ่ขึ้นเรื่อยๆ การรันโมเดลเหล่านั้นในเครื่อง local กลายเป็นความท้าทายที่ VRAM มักจะเป็นคอขวดเสมอ Basalt เกิดมาเพื่อแก้ปัญหานี้สำหรับกลุ่มผู้ใช้ระดับ Pro ที่มีฮาร์ดแวร์ระดับ Blackwell อยู่ในมือ มันไม่ได้พยายามจะเป็น SaaS สำหรับทุกคน แต่เป็น Engine ที่รีดประสิทธิภาพของ Hardware รุ่นใหม่มาใช้ให้ได้มากที่สุดโดยเฉพาะการจัดการ Expert offloading ของโมเดล MoE",
-        "ภายใต้โครงสร้างโปรเจกต์ที่เป็น C++ ล้วนๆ Basalt ใช้สถาปัตยกรรมแบบ Server ที่แยก Layer ของการรับ Request ผ่าน OpenAI/Anthropic API และส่วนของการประมวลผล (Inference) ที่ถูกเขียนขึ้นใหม่เพื่อรองรับการทำ Peer GPU communication ผ่าน configuration file (`basalt_config.json`) โดยผู้ใช้สามารถกำหนดค่า GPU, KV Cache Precision และการจัดการหน่วยความจำได้อย่างละเอียด",
-        "คำแนะนำสำหรับคนจะลองคือ 'ถ้าไม่มีฮาร์ดแวร์ที่ตรงตาม Spec ก็อาจจะเสียเวลา' แต่ถ้าคุณมีเครื่องที่พร้อมหรือกำลังศึกษาการทำโมเดล Inference ระดับ Hardware-level นี่คือหนึ่งใน Repository ที่น่าสนใจที่สุดในตอนนี้ เพราะมันแสดงให้เห็นวิธีการจัดการ Memory แบบขั้นสูงและการเขียน Engine ที่ไม่ได้ใช้แค่ Lib มาครอบ แต่เป็นการจัดการ Tensor flow ด้วยตัวเอง"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Engine ประสิทธิภาพสูงสำหรับการรันโมเดล LLM รุ่นใหม่บน NVIDIA Blackwell โดยจัดการ VRAM/RAM แบบ Tiered memory",
-          "prerequisite_level": "เข้าใจภาษา C++, การคอมไพล์ด้วย CMake, และการจัดการ Driver/CUDA 13",
-          "worth_deep_dive": "คุ้มค่ามากหากต้องการศึกษาการเขียน Inference Engine ระดับ Low-level",
-          "context_lineage": "เป็นทางเลือกใหม่ที่เน้น Hardware ใหม่ล่าสุด (Blackwell/GB10) ต่างจากเครื่องมือตลาดที่เน้นความแมส"
-        },
-        "glossary": [
-          {
-            "term": "Mixture-of-Experts (MoE)",
-            "meaning": "สถาปัตยกรรมโมเดลที่ไม่ได้ใช้ Parameter ทั้งหมดในทุกครั้งที่ตอบคำถาม แต่จะเลือกใช้เฉพาะกลุ่ม Expert ที่เกี่ยวข้อง",
-            "analogy": "เหมือนทีมผู้เชี่ยวชาญที่มีหลายคน เราจะเลือกถามเฉพาะคนที่เก่งเรื่องนั้นๆ ไม่ใช่ถามทุกคนพร้อมกัน"
-          },
-          {
-            "term": "Blackwell",
-            "meaning": "สถาปัตยกรรม GPU รุ่นล่าสุดจาก NVIDIA ที่มีเทคโนโลยี Core สำหรับประมวลผล AI โดยเฉพาะ",
-            "analogy": "เหมือนกับเครื่องยนต์รถรุ่นใหม่ที่ปรับจูนมาเพื่อวิ่งบนทางด่วน AI โดยเฉพาะ"
-          },
-          {
-            "term": "KV Cache",
-            "meaning": "หน่วยความจำที่เก็บสถานะการสนทนาของ LLM เพื่อให้ไม่ต้องประมวลผลคำตอบใหม่ทั้งหมดทุกครั้ง",
-            "analogy": "เหมือนสมุดจดบันทึกของโมเดลที่จะช่วยให้คุยต่อได้เร็วขึ้นโดยไม่ต้องเริ่มนับหนึ่งใหม่"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Model Loading & Allocation",
-            "detail": "Engine อ่าน Weight ไฟล์ `.basalt` แล้วจัดสรรโหลดของ Experts ลงใน VRAM และ System RAM ตามที่กำหนดใน config"
-          },
-          {
-            "step": "Inference Request Processing",
-            "detail": "Server รับ Request ผ่านมาตรฐาน API (OpenAI/Anthropic) และส่งต่องานไปยัง Engine ที่รันอยู่บน CUDA"
-          },
-          {
-            "step": "Dynamic Offloading",
-            "detail": "ระหว่างการรัน Engine จะทำการสลับข้อมูล Expert ระหว่าง RAM/VRAM แบบเรียลไทม์เพื่อให้ Latency ต่ำที่สุด"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "NVIDIA Blackwell Compute Capability",
-            "value": "12.0",
-            "context": "ข้อกำหนดขั้นต่ำที่ฮาร์ดแวร์ต้องรองรับในการรัน Engine นี้"
-          },
-          {
-            "metric": "Context Window (DeepSeek-V4.1-Flash)",
-            "value": "1M",
-            "context": "ขนาด Context สูงสุดที่รองรับโดยโมเดลนี้"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "NVIDIA Blackwell GPU, CUDA 13, CMake 3.24+, GCC 13+"
-          ],
-          "try_it_steps": [
-            "รัน git clone และ build ด้วย cmake เพื่อเตรียม Binary",
-            "สร้างไฟล์ basalt_config.json โดยระบุพารามิเตอร์การใช้ GPU และ Memory ตาม RAM ในเครื่อง",
-            "รันด้วยคำสั่ง `bin/basalt serve --config basalt_config.json` เพื่อเปิด HTTP API สำหรับทดสอบ"
-          ],
-          "next_to_learn": [
-            "การเขียน CUDA Kernel เบื้องต้น เพื่อเข้าใจว่า Engine ทำงานกับ GPU อย่างไร",
-            "การทำ Quantization ของโมเดล LLM เพื่อให้เข้าใจว่าไฟล์ .basalt ถูกสร้างมาอย่างไร"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังทำโปรเจกต์รัน LLM บนฮาร์ดแวร์ NVIDIA รุ่นใหม่ (Blackwell/GB10) ต้องรู้จัก repo นี้ครับ: 'Basalt'\n\nBasalt ไม่ใช่แค่ UI แต่เป็น Local Inference Engine ที่เขียนด้วย C++ เพื่อรีดประสิทธิภาพการทำงานของโมเดลระดับ SOTA อย่าง Qwen3.8-Flash-Next และ DeepSeek-V4.1-Flash โดยเฉพาะ\n\nทำไมมันถึงน่าสนใจสำหรับสาย Engineering:\n- จัดการ memory แบบ Tiered: ถ้าโมเดลใหญ่เกิน VRAM มันจะเกลี่ยข้อมูลไปที่ System RAM ให้อัตโนมัติ (แก้คอขวดเรื่อง VRAM)\n- รองรับมาตรฐาน API: คุยผ่าน OpenAI/Anthropic format ได้ทันที\n- Native Hardware Acceleration: ใช้ความแรงของ Blackwell ได้เต็มสูบ\n\nข้อควรระวัง: นี่ไม่ใช่ของสำหรับคอมพิวเตอร์ทั่วไป ตัว Engine ต้องการสถาปัตยกรรมระดับ NVIDIA Compute Capability 12.0+ เท่านั้น และถ้าใช้ Linux ต้องเช็ค Glibc version ให้ดีครับ\n\nใครที่มี Workstation/Server แรงๆ แล้วอยากลองรันโมเดลใหญ่ๆ แบบไม่ต้องง้อคลาวด์ แนะนำให้ไปส่องโค้ดเบสใน repo นี้เลยครับ เขียนดีและตรงไปตรงมามาก\n\n#AI #LLM #Cplusplus #DeepLearning #NVIDIA #Engineering"
-    },
-    {
-      "id": "1304957651",
-      "name": "icm-architect",
-      "owner": "RinDig",
-      "url": "https://github.com/RinDig/icm-architect",
-      "stars": 7419,
-      "stars_today": 2723,
-      "language": "Python",
-      "topics": [],
-      "license": "MIT",
-      "open_issues": 17,
-      "one_liner": "เครื่องมือจัดระเบียบไฟล์โปรเจกต์ให้เป็น 'ICM Workspace' เพื่อให้ AI Agent ทำงานข้ามบริบทและเข้าใจโครงสร้างโปรเจกต์ได้แม่นยำขึ้นโดยไม่ต้องพึ่ง Orchestration code",
-      "problem_solved": "นักพัฒนาส่วนใหญ่มักเก็บไฟล์กระจัดกระจายทำให้ Agent งงกับบริบทของโปรเจกต์, โค้ดที่กระจัดกระจายทำให้ Agent สับสนว่าไฟล์ไหนคือสัญญาหรือผลลัพธ์, และ ICM เข้ามาแก้ด้วยการบังคับใช้โครงสร้างโฟลเดอร์ที่เป็นมาตรฐานเพื่อให้ Agent เข้าใจสถานะของระบบได้โดยตรงจาก Hierarchy",
-      "alternative_comparison": "ต่างจากโปรเจกต์อย่าง AutoGPT หรือ LangGraph ที่พึ่งพาโค้ดในการกำกับ Agent, ICM Architect ใช้โครงสร้างระบบไฟล์ (File-system structure) เป็นสถาปัตยกรรมแทน ทำให้ย้ายข้าม Agent ได้ง่ายและไม่ติด Vendor Lock-in",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้มีแนวคิดที่แข็งแรงและมีการถกเถียงใน Issues เรื่องการตรวจสอบความถูกต้องของไฟล์ แต่โค้ดและกระบวนการยังอยู่ในช่วงเริ่มต้นของการวางมาตรฐานโครงสร้างที่เข้มงวด",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้สำหรับจัดระเบียบโปรเจกต์เก่าที่ซับซ้อนให้กลายเป็น Workspace ที่ Agent สามารถเข้ามาทำความเข้าใจและบำรุงรักษาได้ทันทีโดยไม่ต้องใช้เวลา Setup นาน",
-        "stack_synergy": "ใช้ร่วมกับ LLM ที่รองรับ Context Window ใหญ่ๆ เช่น Claude 3.5 Sonnet หรือ Gemini 1.5 Pro ที่สามารถอ่านโครงสร้าง Directory ทั้งหมดแล้วสรุปผลผ่าน `AGENTS.md` ได้"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ลดภาระของ Agent ในการไล่หาความสัมพันธ์ของไฟล์เพราะใช้ระบบโฟลเดอร์บอกความหมายโดยตรง",
-          "มีความเป็น Platform Agnostic สูงมาก ใช้กับเครื่องมือตัวไหนก็ได้ที่อ่านไฟล์ Markdown ได้"
-        ],
-        "gotchas_and_traps": [
-          "ความเสี่ยงเรื่องไฟล์ทับกันถ้าไม่ระวังเรื่อง case-insensitive destination (ตามที่ระบุใน Issues)",
-          "ต้องมีการเรียนรู้ Syntax ของ 'ICM primitives' (Sequence, Shelf, Catalog) ซึ่งอาจเป็น Overhead สำหรับโปรเจกต์ขนาดเล็ก"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "gemini skills install https://github.com/RinDig/icm-architect",
-      "updated_at": "2026-12-07T02:40:59.556Z",
-      "first_seen_at": "2026-12-07T02:40:59.556Z",
-      "deep_dive_paragraphs": [
-        "ICM Architect เกิดขึ้นจากคอขวดที่ว่า Agent ในปัจจุบันมักจะหลงทางในโปรเจกต์ที่มีความซับซ้อนสูง เพราะขาดโครงสร้างพื้นฐานที่บอกว่าไฟล์ไหนมีความสัมพันธ์กันยังไง การต้องเขียน Prompt กำกับหรือสร้าง Orchestration layer ให้ Agent ทุกครั้งเป็นสิ่งที่กินแรงมาก โปรเจกต์นี้จึงเปลี่ยนวิธีคิดจากการใช้ Code นำทาง มาเป็นการใช้ 'โครงสร้างของโฟลเดอร์' เป็นสถาปัตยกรรมหลักแทน",
-        "กลไกการทำงานของมันคือการเปลี่ยน Repo ให้เป็น Workspace ที่มีเลขลำดับกำกับโฟลเดอร์ (Sequence) เพื่อระบุลำดับงาน, มีโฟลเดอร์รวมไฟล์รูปแบบเดียวกัน (Shelf), และมีไฟล์ Catalog ที่บอกความเชื่อมโยง โดยทุกอย่างจะมาจบที่การตรวจสอบ (Check) ในทุก Step เพื่อไม่ให้ความผิดพลาดขยายตัว โค้ดในส่วนของ `scripts/` จะช่วยทำหน้าที่ตรวจสอบ Link และสร้างแผนผังการทำงานของ Workspace ให้อัตโนมัติ",
-        "ในแง่ของวิศวกรรม ถือว่าเป็นโปรเจกต์ที่น่าศึกษาในแง่ของ 'System Design' มากกว่าที่จะมองหา Library มาติดตั้ง การเอาไปใช้จริงเหมาะสำหรับคนที่ทำงานกับ Agent เป็นหลักและต้องการความเป็นระเบียบระดับโครงสร้าง ข้อควรระวังคือมันเป็นแนวคิดที่ค่อนข้าง 'Opinionated' สูง หากทีมไม่ยอมรับวิธีการจัดโฟลเดอร์แบบนี้ การเอามาใช้จะกลายเป็นภาระมากกว่าความสะดวก"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยนโฟลเดอร์โปรเจกต์ให้เป็นโครงสร้างที่ Agent อ่านแล้วเข้าใจสถานะระบบได้ทันทีตามหลักการ Interpretable Context Methodology",
-          "prerequisite_level": "เข้าใจการใช้ CLI พื้นฐานและการอ่านโครงสร้าง Directory ของ Linux/macOS",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับคนที่สนใจวิธีออกแบบโครงสร้างสำหรับ Agent-driven development",
-          "context_lineage": "ต่อยอดจากงานวิจัย ICM ของ Van Clief & McDermott (อ้างอิงจาก arXiv 2603.16021)"
-        },
-        "glossary": [
-          {
-            "term": "ICM (Interpretable Context Methodology)",
-            "meaning": "หลักการจัดระเบียบข้อมูลให้คนและ AI อ่านแล้วเข้าใจลำดับความสำคัญและบริบทได้ทันที",
-            "analogy": "เหมือนการเก็บเอกสารในตู้ที่จัดหมวดหมู่และลำดับมาอย่างดีจนคนใหม่เดินมาก็รู้ว่าหยิบใบไหนก่อน"
-          },
-          {
-            "term": "Walk Test",
-            "meaning": "การทดสอบว่า Agent ที่ไม่มีความจำระยะยาวสามารถทำงานได้สำเร็จหรือไม่โดยดูจากโครงสร้างไฟล์อย่างเดียว",
-            "analogy": "เหมือนการโยนคนไปกลางป่าพร้อมแผนที่แล้วดูว่าจะเดินกลับบ้านถูกไหม"
-          },
-          {
-            "term": "Shelf",
-            "meaning": "กลุ่มโฟลเดอร์หรือไฟล์ที่มีโครงสร้างเหมือนกันเพื่อจัดระเบียบข้อมูลชนิดเดียวกัน",
-            "analogy": "เหมือนชั้นวางหนังสือในห้องสมุดที่แยกหมวดหมู่ตามประเภท"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Classification",
-            "detail": "Agent ทำการสำรวจโฟลเดอร์ที่มีอยู่และจัดกลุ่มไฟล์เป็น Catalog, Contract, Factory, หรือ Product ตามเนื้อหาของไฟล์นั้นๆ"
-          },
-          {
-            "step": "Migration Mapping",
-            "detail": "เสนอแผนผังการย้ายไฟล์ไปสู่โครงสร้างใหม่แบบ ICM เพื่อให้ได้ตามเงื่อนไขของ primitives"
-          },
-          {
-            "step": "Walk Test Validation",
-            "detail": "การตรวจสอบขั้นสุดท้ายด้วย Agent ที่ไม่มี memory เพื่อยืนยันว่าการจัดโครงสร้างใหม่ทำให้มันเข้าใจลำดับงานได้ถูกต้อง"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Repo ที่ใช้ทดสอบใน field report",
-            "value": "15 repos",
-            "context": "เป็นผลทดสอบการรัน restructure ในสภาพแวดล้อมการทำงานจริง"
-          },
-          {
-            "metric": "การเปลี่ยนแปลงในโปรเจกต์",
-            "value": "6 changed lines, +0 net",
-            "context": "จำนวนการแก้ไขโค้ดจากการ Reconcile กฎใน SKILL.md กับ Templates"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.x",
-            "เครื่องมือ Agent ที่รองรับการอ่านไฟล์ในเครื่อง เช่น Claude Code หรือ Gemini CLI"
-          ],
-          "try_it_steps": [
-            "Clone โปรเจกต์ลงในเครื่องและวางไว้ในโฟลเดอร์ที่เป็นมาตรฐานของ Agent",
-            "ลองรันคำสั่งโครงสร้างไฟล์ในโปรเจกต์ขนาดเล็กที่มีอยู่ด้วยโหมด 'Restructure' เพื่อดูวิธีที่มัน classify ไฟล์",
-            "ตรวจสอบ `AGENTS.md` ที่เครื่องมือสร้างขึ้นว่ามันสามารถอธิบายสิ่งที่เกิดขึ้นในโฟลเดอร์ได้จริงไหม"
-          ],
-          "next_to_learn": [
-            "arXiv 2603.16021 เพื่อทำความเข้าใจเบื้องหลังของ ICM",
-            "หลักการ Agent-centric file systems เพื่อต่อยอดความเข้าใจเรื่องการทำงานร่วมกับ LLM"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครใช้ Agent ทำงานบ่อยๆ แล้วเจอปัญหา 'Agent หลงทาง' หรือ 'หา context ไม่เจอ' ในโปรเจกต์บ้าง? วันนี้ขอแนะนำ icm-architect ครับ\n\nเครื่องมือนี้ไม่ใช่แค่โครงสร้างโฟลเดอร์ธรรมดา แต่มันคือโปรโตคอลการจัดโครงสร้างไฟล์เพื่อให้ AI Agent ทำงานข้ามบริบทได้แม่นยำขึ้น โดยใช้หลักการที่เรียกว่า 'Interpretable Context Methodology' (ICM)\n\nจุดที่น่าสนใจ:\n- ไม่ต้องพึ่ง Orchestration code: ใช้โครงสร้างไฟล์เป็นสถาปัตยกรรม (เลขลำดับโฟลเดอร์คือ Sequence)\n- Platform Agnostic: ใช้กับ Claude Code, Gemini CLI, หรือแม้แต่ Copilot ได้หมด\n- เน้นความโปร่งใส: มี Walk Test เพื่อเช็กว่า AI ที่ไม่มี Memory ก็ยังทำงานได้ถ้ามีระบบนี้\n\nโปรเจกต์นี้ไม่ได้แก้แค่เรื่องความสะอาด แต่แก้เรื่อง 'ความเข้าใจบริบท' ของ AI ที่กำลังโตมากในตอนนี้ ใครกำลังทำสาย Agentic Workflow ต้องลองเข้าไปอ่านดูครับ โดยเฉพาะในส่วน SKILL.md ที่เขาแจกแจงไว้ละเอียดมาก\n\n#AI #AgenticWorkflow #Python #DevOps #SoftwareEngineering"
-    },
-    {
-      "id": "725205304",
-      "name": "unsloth",
-      "owner": "unslothai",
-      "url": "https://github.com/unslothai/unsloth",
-      "stars": 81702,
-      "stars_today": 476,
-      "language": "Python",
-      "topics": [
-        "agent",
-        "ai",
-        "chatgpt",
-        "deepseek",
-        "fine-tuning",
-        "gemma",
-        "image-generation",
-        "llama",
-        "llm",
-        "llms",
-        "openai",
-        "python",
-        "qwen",
-        "reinforcement-learning",
-        "self-hosted",
-        "stable-diffusion",
-        "text-to-speech",
-        "tts",
-        "ui",
-        "unsloth"
-      ],
-      "license": "Apache-2.0",
-      "open_issues": 805,
-      "one_liner": "Unsloth คือแพลตฟอร์มแบบครบวงจรสำหรับนักพัฒนาในการรัน, ฝึกฝน (Fine-tuning) และเชื่อมต่อ LLMs เข้ากับ Agent ภายในเครื่องด้วยประสิทธิภาพที่สูงขึ้น",
-      "problem_solved": "ปัญหาหลักของนักพัฒนาคือการรัน LLM ขนาดใหญ่ต้องใช้ VRAM มหาศาลและเครื่องมือที่กระจัดกระจายในการทำ Fine-tuning หรือเชื่อมต่อ Agent ทำให้ยากต่อการทดลอง Unsloth แก้ไขด้วยการปรับจูนอัลกอริทึมให้ประหยัด VRAM มากขึ้นสูงสุด 70% และทำลายกำแพงการตั้งค่าซับซ้อนด้วย Desktop App ที่จัดการทุกอย่างให้จบในตัว",
-      "alternative_comparison": "ต่างจาก Ollama ตรงที่ Unsloth เน้นหนักที่การทำ Fine-tuning ประสิทธิภาพสูงร่วมกับการรัน Agent และต่างจาก Hugging Face CLI ตรงที่มี UI สำเร็จรูปและเน้นการทำ Localized Sandboxing สำหรับ Agent ให้ปลอดภัยกว่าเดิม",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "ได้รับความนิยมสูงมากในชุมชน Open Source พร้อมรองรับการใช้งานผ่านไฟล์ติดตั้งมาตรฐานสำหรับทุก OS และมี Issue tracker ที่มีการแก้ไขปัญหาเชิงลึกอย่างต่อเนื่อง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็น Local AI Agent Platform เพื่อสร้างระบบ Automation ภายในองค์กรที่ต้องการความเป็นส่วนตัวของข้อมูลสูง (Data Privacy) โดยรันโมเดลหลังบ้านผ่านเครื่องของลูกค้าเอง",
-        "stack_synergy": "ใช้งานคู่กับ Python, PyTorch และ Hugging Face Ecosystem ได้เป็นอย่างดี โดยเฉพาะการทำ Data Recipes เพื่อทำ Fine-tuning บนชุดข้อมูลเฉพาะทาง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ประสิทธิภาพสูง: ฝึกฝนโมเดลเร็วขึ้น 2 เท่าและใช้ VRAM น้อยลง 70% โดยไม่เสียความแม่นยำ",
-          "ครบจบในที่เดียว: ตั้งแต่การรันโมเดล, Fine-tuning ไปจนถึงการทำ RAG และเชื่อมต่อกับ Tool ต่างๆ ผ่าน Desktop App"
-        ],
-        "gotchas_and_traps": [
-          "การตั้งค่า Sandbox สำหรับ Agent ยังอยู่ในช่วงพัฒนา (ยังมีการปรับปรุงเรื่อง Taint gate อยู่บ่อยครั้ง)",
-          "แม้จะมี Desktop App ช่วย แต่อาจต้องมีความเข้าใจเรื่อง GPU Memory Management พื้นฐานหากต้องการ Fine-tune โมเดลขนาดใหญ่มาก"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "curl -fsSL https://unsloth.ai/install.sh | sh",
-      "updated_at": "2026-12-07T02:40:59.557Z",
-      "first_seen_at": "2026-12-06T02:26:55.862Z",
-      "deep_dive_paragraphs": [
-        "Unsloth เกิดมาเพื่อทลายกำแพงของนักพัฒนาที่ต้องการใช้ LLM ในเครื่องตัวเองแต่ติดปัญหาเรื่องสเปก Hardware และความซับซ้อนในการ Setup หลายคนมักจะยอมแพ้ไปใช้ API ราคาแพงบน Cloud เพราะการ Fine-tuning โมเดลให้ได้ประสิทธิภาพนั้นยาก แต่ Unsloth เข้ามาแก้ Pain point นี้โดยการปรับจูน Kernel ระดับลึกเพื่อลด Overhead ของการคำนวณ",
-        "ภายใต้เครื่องยนต์ของ Unsloth มีการออกแบบโครงสร้างไฟล์ที่แยกส่วนชัดเจนระหว่างตัวรัน (Studio) และ Library หลักสำหรับการเทรน กลไกสำคัญคือการทำ Optimize Memory ผ่านการลดการสำรองข้อมูลชั่วคราวระหว่าง Forward/Backward pass ในเลเยอร์ของ Transformer ทำให้ประหยัดทรัพยากรได้มหาศาล และยังมีการเพิ่มกลไก Security 'Taint gate' ในส่วนของ Python tool sandbox เพื่อให้การรัน Agent สั่งงานผ่าน CLI หรือ UI มีความปลอดภัยมากขึ้น",
-        "สำหรับ Developer ที่ต้องการศึกษาโค้ด โปรเจกต์นี้คุ้มค่ามาก เพราะเป็นตัวอย่างการทำ 'Performance-oriented Engineering' ที่เห็นได้ชัดจากการใช้ Python ร่วมกับ C++ optimizations ถ้าคุณต้องการสร้างแอปฯ ที่รัน LLM บนเครื่องลูกค้าหรือทำ Fine-tuning เอง Unsloth คือจุดเริ่มต้นที่ดีที่สุด แต่ควรระวังเรื่องการอัปเดตเวอร์ชันที่รวดเร็วมากจนบางครั้งอาจเกิด Dependency Conflict ในสภาพแวดล้อมที่ซับซ้อน"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือที่ทำให้การรันและเทรน LLM บน GPU ทั่วไปทำได้เร็วและกินทรัพยากรน้อยลงอย่างเห็นได้ชัด",
-          "prerequisite_level": "เข้าใจ Python เบื้องต้น และมีความรู้เรื่องการทำงานของโมเดลกลุ่ม Transformer/LLM",
-          "worth_deep_dive": "คุ้มค่ามาก โดยเฉพาะส่วนของ Engine และการจัดการ Tool calling ของ Agent",
-          "context_lineage": "ต่อยอดจากแนวคิดการทำ Quantization และ Memory-efficient Training ในสายงานวิจัย LLM"
-        },
-        "glossary": [
-          {
-            "term": "VRAM",
-            "meaning": "หน่วยความจำที่อยู่บนการ์ดจอ สำหรับใช้เก็บ Weight ของโมเดลขณะทำงาน",
-            "analogy": "เปรียบเหมือนพื้นที่โต๊ะทำงาน ยิ่งมีพื้นที่กว้าง ยิ่งวางหนังสือเล่มใหญ่ๆ (โมเดล) ได้หลายเล่มพร้อมกัน"
-          },
-          {
-            "term": "Fine-tuning",
-            "meaning": "การนำโมเดลที่ฝึกมาแล้วมาเทรนต่อด้วยชุดข้อมูลเฉพาะทางเพื่อให้ทำงานเฉพาะอย่างได้ดีขึ้น",
-            "analogy": "เปรียบเหมือนการส่งเด็กที่เรียนจบพื้นฐานมาแล้ว ไปติวเข้มวิชาเฉพาะทางเพิ่มเติม"
-          },
-          {
-            "term": "GGUF",
-            "meaning": "รูปแบบไฟล์ของโมเดลที่ปรับจูนมาเพื่อรันบน Hardware ทั่วไปได้ดีและรวดเร็ว",
-            "analogy": "เปรียบเหมือนไฟล์บีบอัดที่ออกแบบมาให้เปิดดูได้ในทุกอุปกรณ์โดยไม่เสียรายละเอียด"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Model Loading & Optimization",
-            "detail": "โหลดโมเดลผ่าน Library ของ Unsloth ที่ทำหน้าที่ Optimize Memory ตั้งแต่ขั้นตอน Load เข้าสู่ VRAM"
-          },
-          {
-            "step": "Compute Engine Execution",
-            "detail": "รันการคำนวณผ่าน Kernel ที่เขียนมาเฉพาะเพื่อลดขั้นตอนที่ไม่จำเป็นในขั้นตอน Forward/Backward pass"
-          },
-          {
-            "step": "Agent Sandbox & Tool Call",
-            "detail": "เมื่อ Agent ต้องการสั่งงานผ่าน Tool ระบบจะผ่าน 'Taint gate' เพื่อตรวจสอบความปลอดภัยของ Code ก่อนรันจริง"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ประสิทธิภาพการฝึกฝนโมเดล",
-            "value": "2× เร็วขึ้น และใช้ VRAM น้อยลง 70%",
-            "context": "เทียบกับการฝึกฝนมาตรฐาน (Baseline) ในขณะที่รักษาความแม่นยำเอาไว้ได้"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.10+",
-            "NVIDIA GPU (แนะนำให้มี VRAM 8GB ขึ้นไปสำหรับการเทรนเบื้องต้น)"
-          ],
-          "try_it_steps": [
-            "ติดตั้งผ่าน Homebrew หรือคำสั่งติดตั้งที่ให้ไว้เพื่อทดลองใช้ Unsloth Desktop",
-            "ลองเปิดโปรแกรมและเลือกโหลดโมเดลที่แนะนำจาก UI เช่น Qwen4 เพื่อทดสอบ Inference เบื้องต้น",
-            "ลองใช้คำสั่ง CLI ผ่านเทอร์มินัลเพื่อเชื่อมต่อ Agent เช่น `unsloth start claude` ตามที่คู่มือแนะนำ"
-          ],
-          "next_to_learn": [
-            "การศึกษาโครงสร้างของ `lint_exec_literals.py` เพื่อทำความเข้าใจการทำ Sandboxing ของ Python Code",
-            "ศึกษาเรื่อง Memory Mapping สำหรับการโหลด GGUF ใน `unsloth/` เพื่อเข้าใจการจัดการไฟล์โมเดลขนาดใหญ่"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังทำโปรเจกต์ AI แล้วเจอปัญหา 'เครื่องค้าง', 'VRAM ไม่พอ' หรือ 'เทรนโมเดลไม่ไปไหน' ต้องมาดู Unsloth ครับ! 🚀\n\nโปรเจกต์นี้คือพระเอกใหม่ในสาย Local AI ที่รวมทั้งที่รัน, ที่เทรน (Fine-tuning) และที่คุม Agent ไว้ในตัวเดียวแบบจบๆ\n\nจุดเด่นที่น่าสนใจ:\n✅ เทรนโมเดลเร็วขึ้น 2 เท่า แต่ใช้ VRAM ลดลงไปถึง 70%!\n✅ รองรับทุกค่าย GPU ทั้ง NVIDIA, AMD, Intel หรือจะรันบน Mac ก็ได้\n✅ มี Desktop App ที่ช่วยให้การเชื่อมต่อกับ Agent ต่างๆ อย่าง Claude Code หรือ Codex ทำได้ผ่านคำสั่งเดียว\n✅ มีระบบ Sandboxing ที่ปลอดภัยให้ตัว AI รันโค้ดในเครื่องได้อย่างมั่นใจ\n\nใครเป็นสาย Python แล้วอยากลองเล่น LLM แบบ Private ในเครื่อง ไม่ต้องง้อ Cloud API ราคาแพง ตัวนี้คือเครื่องมือที่ต้องมีติดเครื่องไว้เลยครับ\n\nไปลองเล่นกันได้ที่: https://github.com/unslothai/unsloth\n\n#Unsloth #LocalAI #LLM #FineTuning #DeveloperLife #OpenSource"
-    },
-    {
-      "id": "1382782510",
-      "name": "Editkin",
-      "owner": "Hao0321",
-      "url": "https://github.com/Hao0321/Editkin",
-      "stars": 1247,
-      "stars_today": 269,
-      "language": "TypeScript",
-      "topics": [
-        "ai-video-editing",
-        "local-first",
-        "open-source",
-        "tauri",
-        "typescript",
-        "video-editor"
-      ],
-      "license": "GPL-3.0",
-      "open_issues": 61,
-      "one_liner": "Editkin คือ Local-first Video Editor ที่เน้นการทำงานร่วมกับ AI Agents ผ่านระบบ EditGraph และโครงสร้างคำสั่งแบบ MCP",
-      "problem_solved": "นักพัฒนาส่วนใหญ่ไม่สามารถใช้ AI มาแก้ไข Timeline ของวิดีโอได้โดยตรงเพราะขาดมาตรฐานกลาง Editkin จึงเข้ามาแก้ปัญหานี้ด้วยการสร้าง Schema มาตรฐาน (EditGraph) ที่ให้ Agent อ่านและสั่งการได้แม่นยำ ต่างจากเครื่องมือทั่วไปที่ทำได้แค่สั่งให้ AI เจนวิดีโอให้ใหม่ทั้งคลิป",
-      "alternative_comparison": "ต่างจาก Adobe Premiere หรือ DaVinci Resolve ที่เป็นระบบปิดและต้องทำผ่าน GUI เท่านั้น Editkin เน้นความเป็น Open-source, Local-first และมี API/Agent-first workflow สำหรับสาย Dev ที่ต้องการทำ Video Automation แบบโปรแกรมได้จริง",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ปัจจุบันโปรเจกต์หยุดการอัปเดต Source code ตั้งแต่เวอร์ชัน 0.15.0-preview และเปลี่ยนสถานะเป็น Free proprietary software ในรุ่นถัดไป รวมถึงมี Open Issues ถึง 61 รายการที่ยังค้างอยู่",
-      "ai_opportunity": {
-        "monetization_idea": "สร้าง Workflow อัตโนมัติสำหรับ Content Creator เช่น ทำระบบตัดต่อคลิปสั้นจาก Streaming ยาวๆ โดยใช้ Agent คัดเลือกไฮไลท์ตาม Script ที่เรากำหนดไว้ล่วงหน้าผ่าน EditGraph",
-        "stack_synergy": "ใช้งานคู่กับ Claude Code หรือ MCP-compatible agents เพื่อสั่งการผ่านคำสั่งภาษาธรรมชาติให้ AI เข้ามาจัดการ Timeline ของ Editkin ได้โดยตรงโดยไม่ต้องสลับหน้าจอไปมา"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการทำงานแบบ Local-first ปลอดภัยต่อข้อมูลวิดีโอส่วนตัว",
-          "มีสถาปัตยกรรม EditGraph ที่ชัดเจน เหมาะสำหรับการทำ Automation pipeline"
-        ],
-        "gotchas_and_traps": [
-          "Source code หยุดพัฒนาแล้ว ต้องระวังเรื่องการหา Support หรือ Patch อัปเดตในอนาคต",
-          "การทำ Desktop build ต้องพึ่งพาทักษะ Rust และ Native media runtimes ที่ซับซ้อนสำหรับมือใหม่"
-        ],
-        "hype_vs_reality": 6
-      },
-      "quick_start": "npm ci && npm run build && npm run dev",
-      "updated_at": "2026-12-07T02:41:11.997Z",
-      "first_seen_at": "2026-12-07T02:41:11.997Z",
-      "deep_dive_paragraphs": [
-        "ในโลกของการตัดต่อวิดีโอ คอขวดที่ใหญ่ที่สุดไม่ใช่พลังของ AI ที่จะเจนวิดีโอ แต่คือการที่ AI ไม่สามารถ 'แก้ไข' หรือ 'ปรับแต่ง' Timeline ที่ซับซ้อนได้อย่างแม่นยำ Editkin พยายามทะลายกำแพงนี้โดยการนำเสนอแนวคิด EditGraph ซึ่งเป็นโครงสร้างข้อมูลที่ใช้สื่อสารกับ AI Agent ให้เข้าใจถึงวัตถุ, ช่วงเวลา และการเคลื่อนไหวในวิดีโอ แทนที่จะแค่โยนไฟล์ไปให้ LLM แล้วหวังว่ามันจะตัดต่อให้เอง",
-        "ภายใต้ฝากระโปรง Editkin ใช้สถาปัตยกรรมที่ผสมผสานระหว่าง Electron สำหรับ UI และ Rust-based media engine เพื่อรีดประสิทธิภาพในการจัดการ Timeline ภายในโปรเจกต์จะแยกส่วนระหว่างตัว Editor (Editkin) และตัวกฎการตัดต่อ (Video Autopilot Kit) ออกจากกัน วิธีนี้ทำให้ตัว Engine มีความเป็นกลาง และให้ Agent เป็นคนตัดสินใจเชิงสร้างสรรค์ (Creative decisions) ผ่านคำสั่ง MCP (Model Context Protocol)",
-        "ข้อสรุปแบบตรงไปตรงมาสำหรับสาย Dev คือ Editkin เป็นโปรเจกต์ที่น่าศึกษาในแง่ของ 'Architecture ของ Local Video Engine' มากกว่าจะเป็น Tool สำหรับตัดต่อจริงจังในระดับ Production เนื่องจากตัว Source code หลักหยุดพัฒนาแล้ว การจะนำมาใช้งานจริงในระดับธุรกิจมีความเสี่ยงสูง แต่ถ้าคุณกำลังสนใจการทำ Workflow Automation สำหรับวิดีโอ โค้ดชุดนี้คือตำราเรียนชั้นดีว่าเขาเชื่อมต่อ LLM เข้ากับ Timeline-based application อย่างไร"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยน Timeline การตัดต่อให้เป็น Data Structure ที่ AI สามารถอ่านและเขียนโปรแกรมสั่งการได้",
-          "prerequisite_level": "เข้าใจ TypeScript พื้นฐาน และควรคุ้นเคยกับแนวคิดของ MCP (Model Context Protocol) หรือ Agentic workflow",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture แต่ไม่แนะนำสำหรับงาน Production ที่ต้องการความเสถียรในระยะยาว",
-          "context_lineage": "ต่อยอดจากแนวคิด Local-first application และการประยุกต์ใช้ AI Agent ในงานด้าน Creative Tools"
-        },
-        "glossary": [
-          {
-            "term": "EditGraph",
-            "meaning": "รูปแบบข้อมูลโครงสร้างของ Editkin ที่ระบุว่าคลิปไหนอยู่ตำแหน่งใดและมีเอฟเฟกต์อะไรบ้าง",
-            "analogy": "เปรียบเสมือนไฟล์ .prproj ของ Premiere ที่ AI สามารถอ่านและแก้ไขโค้ดได้โดยตรง"
-          },
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "มาตรฐานที่อนุญาตให้ AI Agent เชื่อมต่อกับข้อมูลและเครื่องมือในเครื่องคอมพิวเตอร์เราได้โดยตรง",
-            "analogy": "เหมือนปลั๊กไฟที่ทำให้ AI เข้าถึง 'ฟังก์ชันตัดต่อ' ในเครื่องเราได้โดยไม่ต้องเปิดหน้าจอ UI"
-          },
-          {
-            "term": "Video Autopilot Kit",
-            "meaning": "ชุดคำสั่งและกฎเกณฑ์การตัดต่อที่เขียนไว้เพื่อให้ Agent นำไปใช้ตามแนวทางที่กำหนด",
-            "analogy": "คือตำราหรือคู่มือการตัดต่อที่ส่งต่อให้ 'ผู้ช่วยอัจฉริยะ' อ่านเพื่อให้ทำงานได้ตรงตามใจเรา"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "เชื่อมต่อ MCP",
-            "detail": "ตั้งค่าคอนฟิกให้ Agent อ่านไฟล์ SKILL.md ใน Kit เพื่อทำความเข้าใจวิธีการตัดต่อและคำสั่งที่รองรับ"
-          },
-          {
-            "step": "ตรวจสอบและแก้ไข",
-            "detail": "Agent จะตรวจสอบเนื้อหาต้นฉบับผ่าน MCP แล้วสร้าง EditGraph Plan ตามกฎของ Kit ที่วางไว้"
-          },
-          {
-            "step": "ประมวลผล Timeline",
-            "detail": "Editkin รับค่าจาก Agent มา Binding เข้ากับTimeline จริงและทำการ Rendering/Preview ผลลัพธ์ในเครื่อง"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Node.js version",
-            "value": "22.13 หรือใหม่กว่า",
-            "context": "ข้อกำหนดขั้นต่ำสำหรับการ build source code จากต้นฉบับ"
-          },
-          {
-            "metric": "Supported Version",
-            "value": "0.15.0-preview.20261029",
-            "context": "เวอร์ชันล่าสุดที่มีการเปิดเผย Source code สู่สาธารณะ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js 22.13+",
-            "Rust (สำหรับ native desktop build)",
-            "ความรู้พื้นฐานเรื่อง GitHub Actions"
-          ],
-          "try_it_steps": [
-            "Clone repo ลงมาแล้วรัน npm ci เพื่อติดตั้ง dependency ตามมาตรฐาน",
-            "รัน npm run dev เพื่อทดลองเล่น UI เบื้องต้นใน Browser ดูก่อนว่าโครงสร้าง Timeline ของเขาเป็นยังไง",
-            "ลองศึกษาไฟล์ในโฟลเดอร์ plugins เพื่อดูวิธีการเขียนคำสั่ง MCP สั่งงานการตัดต่อ"
-          ],
-          "next_to_learn": [
-            "Model Context Protocol (MCP) เพื่อดูว่าระบบสื่อสารระหว่าง AI กับ Desktop app ทำงานอย่างไร",
-            "FFmpeg command line interface เพราะงานวิดีโอระดับ Low-level ส่วนใหญ่ยังต้องพึ่งพา FFmpeg"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สายตัดต่อสาย Dev ต้องดู! วันนี้จะพาไปรู้จัก Editkin: โปรเจกต์ Open-source ที่ท้าทายวงการตัดต่อวิดีโอด้วยแนวคิด 'Local-first' และ 'AI Agent-first'\n\nทำไมมันถึงน่าสนใจ?\nปกติเราตัดวิดีโอผ่าน GUI ใช่ไหมครับ แต่ Editkin เปลี่ยน Timeline ให้กลายเป็น 'EditGraph' ซึ่งเป็นโครงสร้างข้อมูลที่ AI Agent สามารถเข้ามาเขียนคำสั่งสั่งการตัดต่อได้โดยตรงผ่านมาตรฐาน MCP\n\nจุดเด่น:\n✅ ทำงานแบบ Local-first: ไฟล์อยู่กับเรา ปลอดภัย ไม่ต้องอัปโหลดขึ้น Cloud\n✅ Automation Pipeline: ไม่ต้องลากวางเองทุกช็อต ถ้าเราเขียน Script หรือมี Agent ที่ฉลาดพอ มันจัดการ Timeline ให้เราได้\n✅ โครงสร้างแบบมาตรฐาน: มีการแยกส่วนระหว่าง 'ตัว Editor' กับ 'กฎการตัดต่อ' (Video Autopilot Kit) ทำให้ยืดหยุ่นมาก\n\nข้อควรระวัง:\n⚠️ โปรเจกต์นี้หยุดอัปเดต Source code แล้ว และเปลี่ยนไปเป็นแบบ Proprietary (ปิดซอร์สในรุ่นถัดไป) ใครจะศึกษาต้องรีบดูเวอร์ชัน 0.15.0 ไว้ก่อน!\n⚠️ การจะ Build ตัว Desktop App ต้องอาศัยทักษะ Rust และ Native media runtime พอสมควร ไม่ใช่แค่กด npm run build จบ\n\nใครอยากเรียนรู้เรื่อง Video Automation และสถาปัตยกรรมแบบ Agentic แนะนำให้ไปส่องโค้ดเก็บความรู้ไว้ครับ เป็นบทเรียนที่ดีมาก!\n\n#Editkin #VideoEditing #AI #LocalFirst #Programming #DevLife"
-    },
-    {
-      "id": "1179388779",
-      "name": "sellbird",
-      "owner": "ethanplusai",
-      "url": "https://github.com/ethanplusai/sellbird",
-      "stars": 8784,
-      "stars_today": 242,
-      "language": "Python",
-      "topics": [
-        "ai-agent",
-        "autonomous-agent",
-        "claude",
-        "claude-code",
-        "codex",
-        "cold-email",
-        "email-verification",
-        "grok",
-        "grok-bot",
-        "harvey",
-        "lead-generation",
-        "outreach",
-        "prospecting",
-        "python",
-        "sales-agent",
-        "sales-automation",
-        "sellbird"
-      ],
-      "license": "AGPL-3.0",
-      "open_issues": 135,
-      "one_liner": "Sellbird เป็น AI Agent สำหรับทำ Cold Outreach ที่ทำงานอยู่ภายใน IDE ของคุณ เพื่อค้นหา Lead ตรวจสอบอีเมล และร่างข้อความขายแบบอัตโนมัติ",
-      "problem_solved": "การทำ Cold Email ในปัจจุบันกระจัดกระจายอยู่ระหว่างหน้าเว็บ CRM หลายตัวที่ไม่ได้เชื่อมโยงกับ Context ของธุรกิจจริงๆ Sellbird จึงแก้ด้วยการสร้าง Agent ที่นั่งอยู่ใน IDE หรือ Claude Desktop เพื่ออ่านเว็บไซต์บริษัทแล้ววิเคราะห์ความต้องการเชิงลึกได้ทันที ทุกขั้นตอนต้องผ่านการยืนยันจากมนุษย์ก่อนเสมอเพื่อป้องกันการส่งอีเมลมั่วหรือโดนแบน",
-      "alternative_comparison": "ต่างจากเครื่องมืออย่าง Apollo.io ตรงที่ Sellbird เน้นการทำงานแบบ Local-first และมีตัว Agent คอยทำหน้าที่เป็นผู้ช่วยวางแผนการส่งให้ ไม่ใช่แค่แพลตฟอร์ม Database ขนาดใหญ่ เหมาะสำหรับนักพัฒนาที่ต้องการควบคุม Flow งานด้วยตนเองมากกว่าการพึ่งพา SaaS ปิด",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "แม้จะมีฟีเจอร์ครบถ้วนและรองรับการใช้งานผ่าน Claude Code แต่อายุของโปรเจกต์และการจัดการ Issues ที่ยังมีความซับซ้อนในการทำ Integration บ่งบอกว่าเป็นซอฟต์แวร์ที่ยังต้องอาศัยการปรับแต่งสูง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้สร้างระบบ Lead Generation ส่วนตัวเพื่อหาลูกค้าให้โปรเจกต์ Side Project หรือ Freelance ของตัวเองโดยใช้ AI วิเคราะห์ความต้องการในตลาดแทนการซื้อรายชื่อ Lead",
-        "stack_synergy": "เข้าคู่กับ Claude Code หรือ IDE ที่รองรับ MCP (Model Context Protocol) เพื่อให้ AI สามารถรันคำสั่ง terminal และอ่านไฟล์คอนฟิกในเครื่องได้โดยตรง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "การทำงานแบบเน้น Privacy โดยที่ Agent มี Key จำกัดและมีสวิตช์ปิดการเชื่อมต่อได้",
-          "มี Dashboard ที่ออกแบบมาให้ fit กับหน้าต่างด้านข้างของ IDE หรือจอมือถืออย่างลงตัว"
-        ],
-        "gotchas_and_traps": [
-          "การส่ง Cold Email มีความเสี่ยงเรื่อง Domain Reputation สูงหากไม่เชี่ยวชาญการตั้งค่า DNS",
-          "ข้อมูลที่ใช้ในการประมวลผล (เช่น Sitemap) มีความอ่อนไหวสูง หาก Parser ทำงานพลาดอาจได้ข้อมูลที่ไม่ถูกต้อง"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "sellbird connect",
-      "updated_at": "2026-12-07T02:41:22.607Z",
-      "first_seen_at": "2026-12-07T02:41:22.607Z",
-      "deep_dive_paragraphs": [
-        "ในโลกของการทำ Sales Outreach ปัญหาคอขวดไม่ใช่แค่เรื่องของการหาชื่อคน แต่คือ 'Context' ของธุรกิจที่ซับซ้อนเกินกว่า AI ทั่วไปจะเข้าใจ Sellbird เข้ามาแก้ปัญหาตรงนี้ด้วยการให้ Agent เข้าไปอ่านหน้าเว็บจริงๆ ของบริษัทเป้าหมาย เพื่อหาเหตุผลว่าทำไมเขาถึงต้องซื้อสินค้าเรา แทนการยิงอีเมลแบบหว่านแหที่ไร้ความหมาย",
-        "สถาปัตยกรรมของ Sellbird ถูกออกแบบมาให้ทำงานเป็น Pipeline ตั้งแต่การ Discovery, Signals, Enrich, ไปจนถึง Verify โดยทุกอย่างถูกจัดการภายใต้ระบบของ Agent ที่ทำงานร่วมกับ Claude หรือ Codex ภายในโค้ดมีการแบ่ง module ชัดเจนในไดเรกทอรี /sellbird และ /skills ทำให้การขยายฟีเจอร์เพิ่มอย่าง API ภายนอกหรือ Logic การกรองข้อมูลทำได้เป็นสัดส่วน",
-        "สำหรับนักพัฒนา โปรเจกต์นี้คุ้มค่าที่จะอ่านโค้ดเพื่อเรียนรู้เรื่องการเขียน AI Agent ให้ทำงานประสานกับ User interface ของ IDE แต่อย่าเพิ่งคาดหวังว่ามันจะแทนที่พนักงานขายได้ทันทีโดยไม่ต้องตั้งค่า ข้อจำกัดคือการจัดการ Deliverability ของอีเมลและคุณภาพของ Lead ซึ่งต้องใช้ฝีมือของผู้ใช้ในการคัดกรองอยู่ดี"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือช่วยทำ Sales Outreach อัตโนมัติที่รันในเครื่องและควบคุมโดย Agent ใน IDE",
-          "prerequisite_level": "เข้าใจพื้นฐาน Python 3.11+, การจัดการ API Key และพื้นฐานเรื่องการทำ Cold Email",
-          "worth_deep_dive": "คุ้มค่ามากหากต้องการเห็นโครงสร้างการสร้าง Agent ที่ทำงานประสานกับ IDE",
-          "context_lineage": "พัฒนาต่อมาจากโปรเจกต์เดิมชื่อ Harvey มุ่งเน้นการใช้งานในรูปแบบ AI Agent ที่เป็นผู้ช่วยจริงๆ"
-        },
-        "glossary": [
-          {
-            "term": "Cold Outreach",
-            "meaning": "การติดต่อบุคคลที่ยังไม่เคยรู้จักกันมาก่อนเพื่อเสนอขายสินค้า",
-            "analogy": "เปรียบเหมือนการเดินเคาะประตูบ้านคนแปลกหน้าเพื่อแนะนำตัว"
-          },
-          {
-            "term": "Enrich",
-            "meaning": "กระบวนการค้นหาข้อมูลเพิ่มเติมของบุคคลหรือบริษัทจากฐานข้อมูลที่มีอยู่",
-            "analogy": "เหมือนการหาเบอร์โทรศัพท์เพิ่มจากชื่อคนที่เรามีอยู่แล้ว"
-          },
-          {
-            "term": "Sitemap Index",
-            "meaning": "ไฟล์ XML ที่รวม Sitemap ย่อยๆ ของเว็บไซต์ไว้ด้วยกัน",
-            "analogy": "เหมือนสารบัญของสารบัญที่บอกว่าเว็บนี้มีหน้าอะไรบ้าง"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Discovery",
-            "detail": "ค้นหาบริษัทจากแหล่งข้อมูล เช่น OpenStreetMap เพื่อหาลูกค้าที่ตรงตามกลุ่มเป้าหมาย"
-          },
-          {
-            "step": "Signals & Enrichment",
-            "detail": "Agent จะอ่านเนื้อหาหน้าเว็บเพื่อหา Buying Signals และค้นหาชื่อผู้ตัดสินใจในบริษัทนั้นๆ"
-          },
-          {
-            "step": "Verification & Execution",
-            "detail": "ตรวจสอบความถูกต้องของอีเมลก่อนส่ง และรอการอนุมัติขั้นสุดท้ายจากมนุษย์ผ่าน UI"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Python Version",
-            "value": "3.11+",
-            "context": "เป็นเวอร์ชันที่รองรับการพัฒนาหลักของโปรเจกต์"
-          },
-          {
-            "metric": "คนต่อบริษัท",
-            "value": "สูงสุด 2 คน",
-            "context": "จำนวนสูงสุดที่ Agent จะค้นหาต่อหนึ่งบริษัทเพื่อป้องกันความซ้ำซ้อน"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.11+, ติดตั้ง Claude Code หรือเครื่องมือที่รองรับตาม README"
-          ],
-          "try_it_steps": [
-            "Clone โปรเจกต์ลงเครื่องและอ่านไฟล์ requirements.txt เพื่อเตรียม Environment",
-            "ลองใช้คำสั่ง `sellbird connect` เพื่อเชื่อมต่อ Agent เข้ากับเครื่องมือของคุณ",
-            "ทดลองใช้คำสั่งในแชทเช่น 'What needs me?' เพื่อดูการตอบสนองของ Agent ต่องานที่รอดำเนินการ"
-          ],
-          "next_to_learn": [
-            "Model Context Protocol (MCP) เพื่อเข้าใจวิธีการที่ Agent เชื่อมต่อกับ IDE",
-            "การทำ Email Deliverability เพื่อศึกษาวิธีไม่ให้เมลที่เราส่งไปกลายเป็น Spam"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครเป็น Solo Dev ที่อยากทำ Marketing เองแต่ไม่มีเวลาบ้าง? ลองดู Sellbird (เดิมคือ Harvey) โปรเจกต์ Open Source ที่น่าสนใจมากครับ\n\nSellbird ไม่ใช่แค่ SaaS ทั่วไป แต่มันคือ AI Agent ที่เข้าไป 'สิง' อยู่ใน IDE หรือ Claude Desktop ของเราเลย\n\nจุดเด่นที่น่าสนใจ:\n- ค้นหาบริษัทเป้าหมายและอ่านเว็บไซต์เพื่อวิเคราะห์ความต้องการให้เราเสร็จสรรพ\n- ทำงานแบบ Local-first: ข้อมูลสำคัญอยู่ในเครื่องเราและต้องกดอนุมัติก่อนส่งเสมอ\n- ทำงานร่วมกับ Claude/Codex ได้แบบเนียนๆ สั่งงานผ่านแชทได้ว่า 'วันนี้มีใครที่ต้องติดต่อบ้าง'\n\nเหมาะมากสำหรับ Dev ที่ต้องการ automate งานขายแบบควบคุมได้เอง ไม่ชอบพึ่งพาแพลตฟอร์มปิด\n\n⚠️ ข้อควรระวัง: แม้เครื่องมือจะเทพ แต่การทำ Cold Email ต้องระวังเรื่อง Domain Reputation นะครับ และโปรเจกต์นี้ยังอยู่ในช่วง Experimental ต้องหมั่นตามอัปเดตใน GitHub กันหน่อย\n\nใครลองแล้วเป็นยังไง มาแลกเปลี่ยนกันได้ครับ!\n\n#AI #Python #DeveloperTools #OpenSource #SalesAutomation"
-    },
-    {
-      "id": "1157102282",
-      "name": "OmniRoute",
-      "owner": "cheaper-inference",
-      "url": "https://github.com/cheaper-inference/OmniRoute",
-      "stars": 92645,
-      "stars_today": 221,
-      "language": "TypeScript",
-      "topics": [
-        "a2a",
-        "ai-agents",
-        "ai-gateway",
-        "anthropic",
-        "claude",
-        "claude-code",
-        "cline",
-        "codex",
-        "copilot",
-        "cursor",
-        "deepseek",
-        "free-ai",
-        "gemini",
-        "kimi",
-        "llm-gateway",
-        "mcp",
-        "openai",
-        "openai-proxy",
-        "qwen",
-        "token-saver"
-      ],
-      "license": "MIT",
-      "open_issues": 1144,
-      "one_liner": "OmniRoute คือ AI Gateway ที่รวบรวมฟรีเทียร์ของ AI Providers กว่า 412 รายมาไว้ภายใต้ Endpoint เดียวแบบ OpenAI-compatible พร้อมระบบสลับโมเดลอัตโนมัติเมื่อโควตาเต็ม",
-      "problem_solved": "นักพัฒนาต้องจัดการกับ API Key และ Rate Limit ของผู้ให้บริการ AI จำนวนมหาศาลด้วยตนเองซึ่งเสียเวลาและซับซ้อนมาก, OmniRoute จึงทำหน้าที่เป็นตัวกลางในการกระจาย Request ไปยัง Providers ที่ยังมีโควตาเหลืออยู่โดยอัตโนมัติ, นอกจากนี้ยังมีระบบบีบอัด Prompt (Token-saver) เพื่อยืดอายุโควตาให้ใช้ได้นานขึ้นโดยไม่ต้องจ่ายเงินเพิ่ม",
-      "alternative_comparison": "หากเทียบกับ LiteLLM ซึ่งเน้นความครบถ้วนของ API, OmniRoute โดดเด่นกว่าที่การรวมเอา Catalog ของแหล่งใช้งานฟรี (Free Tiers) มาให้พร้อมใช้งานทันที, เหมาะสำหรับคนที่ต้องการลดต้นทุนการพัฒนา AI Agent แบบสุดทางโดยไม่ยึดติดกับเจ้าใดเจ้าหนึ่ง",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "มีการระบุเวอร์ชันผ่าน npm อย่างชัดเจน, มีการใช้งาน CI/CD pipeline ที่ซับซ้อน (GitHub Actions, Mergify) รวมถึงระบบตรวจสอบ Release-green และ Quality Gates ที่เข้มงวด",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็น Proxy หลังบ้านสำหรับ AI Agent ส่วนตัวเพื่อให้ใช้งานโมเดลระดับ SOTA ได้โดยไม่ติดขัดเรื่องโควตา และลดค่าใช้จ่ายรายเดือนจากการซื้อ API Key หลายเจ้า",
-        "stack_synergy": "เหมาะมากสำหรับโปรเจกต์ที่ใช้ TypeScript/Node.js, คล่องตัวเมื่อใช้งานคู่กับเครื่องมือประเภท AI Coding Agent อย่าง Cline หรือ Cursor เพื่อสลับโมเดลไปมาโดยอัตโนมัติ"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "รองรับการรวม API หลายเจ้าผ่าน OpenAI-compatible endpoint มาตรฐาน",
-          "มีระบบบริหารจัดการโควตาที่ช่วยประหยัดเงินได้จริงผ่านการสลับ Provider อัตโนมัติ"
-        ],
-        "gotchas_and_traps": [
-          "ต้องสมัครและจัดการ Account ของ Provider เองทั้งหมด (BYOA - Bring Your Own Account)",
-          "จำนวน free tier ของแต่ละเจ้าเปลี่ยนแปลงบ่อยตามนโยบายบริษัท ต้องคอยตรวจสอบสถานะใน dashboard"
-        ],
-        "hype_vs_reality": 8
-      },
-      "quick_start": "npm install -g omniroute && omniroute",
-      "updated_at": "2026-12-07T02:41:34.511Z",
-      "first_seen_at": "2026-12-07T02:41:34.511Z",
-      "deep_dive_paragraphs": [
-        "ในโลกที่ AI Providers ผุดขึ้นเป็นดอกเห็ด ปัญหาใหญ่ของ Solo Developer คือการติด Rate Limit ในช่วงที่กำลังพัฒนาโปรเจกต์ หรือการที่ต้องเขียน Logic ในการ Switch Model เอง OmniRoute เข้ามาแก้คอขวดนี้ด้วยการเป็นเลเยอร์ขั้นกลางที่ทำหน้าที่ 'Load Balancer' ให้กับ AI Models ทำให้คุณโฟกัสกับการเขียน Code ได้โดยไม่ต้องห่วงเรื่อง Quota ที่กำลังจะหมดไป",
-        "สถาปัตยกรรมของ OmniRoute ขับเคลื่อนด้วยระบบ Routing Strategy ที่ซับซ้อน ซึ่งไม่ได้แค่ส่งต่อ Request แต่ยังมีการคำนวณ Token-saver (RTK + Caveman compression) เข้าไปใน Request Pipeline เพื่อลดปริมาณ Token ที่ใช้ไปโดยไม่จำเป็น รวมถึงมีการเข้ารหัส Key ไว้ในเครื่องของผู้ใช้ (Local-first security) ทำให้ข้อมูล Credential ไม่หลุดออกไปสู่ Cloud ของตัว Gateway เอง",
-        "ในเชิงวิศวกรรม โปรเจกต์นี้มีความเป็นมืออาชีพสูงจากการจัดการ Issues และ CI/CD ที่เข้มงวด แม้ว่าจะเป็นโปรเจกต์ Open Source แต่การบำรุงรักษา Catalog ของ 412 Providers เป็นงานหนักที่ต้องติดตามสถานะตลอดเวลา ดังนั้นหากคุณเป็นสายลุยที่ต้องการความประหยัดและประสิทธิภาพ นี่คือเครื่องมือที่คุ้มค่าแก่การศึกษา Source Code เพราะคุณจะได้เห็นวิธีการทำ Proxy Layer และการจัดการ State ของ Token แบบ real-time"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ใช้ API เดียวเรียก AI ได้ทุกเจ้า และสลับ Provider อัตโนมัติเมื่อของฟรีเต็ม",
-          "prerequisite_level": "เข้าใจพื้นฐาน HTTP Request (REST), JSON, และการทำงานของ API Key/Environment Variables",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโครงสร้าง Gateway และแนวทางการทำ Load Balancing สำหรับ AI",
-          "context_lineage": "ต่อยอดจากแนวคิด AI Gateway ยุคใหม่คล้ายกับ LiteLLM แต่เน้นที่การรวบรวมแหล่งใช้งานฟรีและลดต้นทุนเป็นหลัก"
-        },
-        "glossary": [
-          {
-            "term": "AI Gateway",
-            "meaning": "ตัวกลางที่ทำหน้าที่เป็นจุดเชื่อมต่อเดียวสำหรับเรียก API หลายๆ เจ้า",
-            "analogy": "เหมือนกับปลั๊กพ่วงที่แปลงหัวปลั๊กจากทั่วโลกให้เสียบกับคอมพิวเตอร์ตัวเดียวได้"
-          },
-          {
-            "term": "Token-saver",
-            "meaning": "กระบวนการลดปริมาณ Token ที่ส่งไปประมวลผล เพื่อประหยัดโควตาและลดค่าใช้จ่าย",
-            "analogy": "เหมือนการบีบอัดไฟล์ ZIP ก่อนส่งอีเมลเพื่อให้ส่งผ่านได้ไวขึ้นและไม่เกินลิมิต"
-          },
-          {
-            "term": "OpenAI-compatible",
-            "meaning": "การออกแบบ API ให้มีโครงสร้างรับ-ส่งข้อมูลเหมือนกับ OpenAI ทำให้ใช้กับ library เดิมได้เลย",
-            "analogy": "เหมือนหัวชาร์จ USB-C ที่ไม่ว่าคุณจะใช้เครื่องรุ่นไหนก็เสียบได้เหมือนกัน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "รับ Request",
-            "detail": "Application ส่ง Request มาที่ OmniRoute ผ่านมาตรฐาน OpenAI-compatible endpoint"
-          },
-          {
-            "step": "ประมวลผลและบีบอัด",
-            "detail": "ระบบทำการบีบอัดข้อมูล (Token-saver) ตาม Logic ที่ตั้งไว้เพื่อลดการใช้ Token"
-          },
-          {
-            "step": "Routing และ Fallback",
-            "detail": "เลือก Provider ที่มีโควตาเหลืออยู่ หากเจ้าแรกเต็มจะสลับไปเจ้าถัดไปโดยอัตโนมัติ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Provider ทั้งหมด",
-            "value": "412",
-            "context": "จำนวนผู้ให้บริการ AI ที่ถูกรวบรวมไว้ใน catalog ของโปรเจกต์"
-          },
-          {
-            "metric": "จำนวน Token ฟรีต่อเดือนโดยประมาณ",
-            "value": "~11.7B",
-            "context": "ผลรวมการคำนวณโควตาจากทุก Catalog Row"
-          },
-          {
-            "metric": "ประสิทธิภาพการประหยัด Token",
-            "value": "15-95% (เฉลี่ย 89%)",
-            "context": "ผลลัพธ์จากการใช้งานเทคโนโลยี RTK + Caveman compression"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Node.js, Docker หรือระบบ macOS/Windows/Linux, และ API Key ของ Provider ที่คุณต้องการใช้งาน"
-          ],
-          "try_it_steps": [
-            "ติดตั้ง OmniRoute ผ่าน npm หรือใช้ Docker เพื่อรัน Instance ในเครื่องตนเอง",
-            "ตั้งค่า Environment Variables หรือใช้ GUI Dashboard เพื่อเพิ่ม API Key ของแต่ละ Provider เข้าไป",
-            "เปลี่ยน Endpoint ในโค้ดหรือเครื่องมือ AI ของคุณ (เช่น Cursor) ให้ชี้มาที่ Localhost ของ OmniRoute แทน"
-          ],
-          "next_to_learn": [
-            "การจัดการ State ของ Quota เพื่อทำความเข้าใจว่าโปรเจกต์นี้เก็บประวัติการใช้ Token อย่างไร",
-            "หลักการ Load Balancing สำหรับ API เพื่อทำความเข้าใจเบื้องหลังการเลือก Route ของโมเดล"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สายประหยัดงบทำ AI ห้ามพลาด! 🚀\n\nใครที่กำลังปวดหัวกับการจ่ายค่า API ยิบย่อย หรือเบื่อการสลับ Model ไปมา OmniRoute คือทางออกครับ นี่คือ AI Gateway ที่รวบรวมฟรีเทียร์ของ AI Providers ไว้กว่า 412 รายภายใต้ Endpoint เดียว!\n\nทำไมต้องลอง?\n✅ รองรับ OpenAI-compatible endpoint: เอาไปต่อกับ Cursor, Cline, หรือ App อื่นได้ทันที\n✅ ระบบสลับโมเดลอัตโนมัติ: ถ้าเจ้าไหนเต็ม ก็สลับไปเจ้าอื่นให้แบบเนียนๆ\n✅ ประหยัด Token: มีระบบบีบอัดข้อมูลที่ช่วยประหยัด Token ได้สูงสุดถึง 95%\n✅ ไม่ต้องกังวลเรื่องติดลิมิต: มี Dashboard ให้เช็คโควตาที่เหลืออยู่ตลอด\n\nโปรเจกต์นี้เป็น Open Source แบบ 100% เหมาะมากสำหรับ Solo Dev ที่อยากลองเล่นโมเดลเทพๆ อย่าง Claude, GPT, หรือ Gemini โดยใช้งบศูนย์บาท!\n\nไปลองดูโค้ดและวิธีติดตั้งได้ที่นี่เลย:\nhttps://github.com/cheaper-inference/OmniRoute\n\n#AI #Developer #OmniRoute #FreeAI #CodingTips #TechCommunity"
-    },
-    {
-      "id": "992424531",
-      "name": "donutbrowser",
-      "owner": "donutbrowser",
-      "url": "https://github.com/donutbrowser/donutbrowser",
-      "stars": 4820,
-      "stars_today": 213,
-      "language": "Rust",
-      "topics": [
-        "anti-detect",
-        "anti-detect-browser",
-        "anti-detection",
-        "browser",
-        "browser-automation",
-        "browser-fingerprint-bypass",
-        "browser-fingerprinting",
-        "browser-management",
-        "chromium",
-        "management",
-        "manager",
-        "orchestration",
-        "orchestrator",
-        "privacy",
-        "profile-management"
-      ],
-      "license": "AGPL-3.0",
-      "open_issues": 28,
-      "one_liner": "Donut Browser คือเบราว์เซอร์ Open Source ที่เน้นความเป็นส่วนตัวและการจัดการหลายโปรไฟล์ (Anti-detect) สำหรับการรันงานอัตโนมัติหลายบัญชีพร้อมกัน",
-      "problem_solved": "ปัญหาคือเว็บไซต์ยุคใหม่มักเก็บ Fingerprint เพื่อแบนบัญชีที่ใช้งานบนเครื่องเดียวกัน ทำให้การทำ Automation หรือจัดการหลายบัญชีทำได้ยาก Donut แก้ด้วยการแยกโปรไฟล์ที่มี Fingerprint, Cookies และ Proxy แยกอิสระจากกันในระดับ Chromium engine โดยตรง ช่วยให้นักพัฒนาสามารถรันหลาย Workload ได้โดยไม่ถูกเว็บไซต์ตรวจจับว่ามาจากอุปกรณ์เดียวกัน",
-      "alternative_comparison": "เทียบกับเบราว์เซอร์ทั่วไปคือเครื่องมือนี้ออกแบบมาเพื่อทำ Fingerprint isolation โดยเฉพาะ ต่างจากเบราว์เซอร์หลักตรงที่เน้นการทำ Orchestration และรองรับการทำ Automation ข้ามบัญชีโดยไม่ต้องใช้ปลั๊กอินเสริม",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ยังอยู่ในช่วงการพัฒนาที่ค่อนข้างเร็ว (v0.37.1) และยังมี Issue เกี่ยวกับบั๊กในการติดตั้งหรือการเชื่อมต่อเครือข่ายบนบาง Linux Distro ทำให้ยังไม่ใช่โปรเจกต์ที่นิ่งพอสำหรับงานสาย Critical",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็นฐานในการรัน AI Agent หลายตัวให้ทำงานเลียนแบบพฤติกรรมมนุษย์บนเว็บไซต์ต่างๆ เพื่อเก็บข้อมูลหรือทดสอบระบบโดยไม่ให้ถูกบล็อก IP หรือ Fingerprint",
-        "stack_synergy": "Rust สำหรับตัว Core เบราว์เซอร์, Node.js/TypeScript สำหรับตัวจัดการ UI และการเขียนสคริปต์ควบคุมผ่าน Automation"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ใช้ Chromium fork (Wayfern) ที่ปรับจูน Fingerprint ในระดับ Engine ทำให้เนียนกว่าการใช้ Script ปลอมแปลงหน้าเว็บ",
-          "มีระบบการจัดการ Profile ที่ชัดเจน รองรับการตั้ง Proxy รายโปรไฟล์ และใช้งานง่ายสำหรับงาน Automation"
-        ],
-        "gotchas_and_traps": [
-          "มีปัญหาเรื่องความเสถียรบนบางสภาพแวดล้อม เช่น AppImage ที่อาจเกิด Segmentation fault ใน Debian",
-          "กระบวนการอัปเดตและจัดการไฟล์ Data ในเวอร์ชัน Portable อาจมีความซับซ้อนสำหรับมือใหม่"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "brew install --cask donut",
-      "updated_at": "2026-12-07T02:41:46.016Z",
-      "first_seen_at": "2026-12-07T02:41:46.016Z",
-      "deep_dive_paragraphs": [
-        "Donut Browser เกิดขึ้นมาเพื่อตอบโจทย์สาย Automation ที่ต้องการความรวดเร็วและแม่นยำในการแยกตัวตนของแต่ละโปรไฟล์ออกจากกัน ปัญหาที่นักพัฒนาเจอในปัจจุบันคือการทำ Browser Automation ด้วยเบราว์เซอร์ปกติจะเจอกับ Anti-bot ระดับสูงที่ตรวจจับจาก Hardware Fingerprint ทำให้บัญชีถูกแบนโดยง่าย Donut จึงเข้ามาเป็นโซลูชันที่จัดการตั้งแต่ระดับ Network ไปจนถึง Engine ให้แยกกันโดยเด็ดขาด",
-        "ในแง่ของสถาปัตยกรรม Donut ใช้ Rust เป็นหัวใจหลักในการคุม Engine (Chromium fork) ซึ่งให้ความปลอดภัยและ Performance สูง ตัวโปรเจกต์เน้นไปที่การทำ Orchestration โดยจัดการผ่าน Profile-based approach แต่ละโปรไฟล์จะมีพื้นที่การเก็บ Cookies และ Proxy config ของตัวเอง นอกจากนี้ยังมีแนวคิดการใช้ Wayfern เพื่อจัดการ Fingerprint ลึกถึงระดับ Engine ทำให้เว็บไซต์มองเห็นเป็นอุปกรณ์ที่ต่างกันจริงๆ โดยไม่มีการฉีด Script ปลอมแปลงไปบนหน้าเว็บให้เครื่องมือตรวจสอบจับพิรุธได้",
-        "สำหรับการใช้งานจริง ต้องยอมรับว่านี่คือเครื่องมือระดับ Experimental ที่เน้นการนำไปใช้งานเพื่อทดลองหรือโปรเจกต์ส่วนตัวที่ต้องการความเร็วในการทำ Automation เป็นหลัก ใครที่จะเอาไปใช้ในงาน Production ต้องระวังเรื่องความเสถียรและการจัดการ Dependency บน Linux หรือ Windows ที่อาจพบปัญหาเฉพาะตัว (เช่น Issues เรื่อง AppImage หรือการเชื่อมต่อเครือข่าย) โค้ด Rust ของโปรเจกต์นี้ถือเป็นแหล่งเรียนรู้ที่ดีมากหากคุณอยากเข้าใจวิธีควบคุม Browser Engine ในระดับลึก"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เบราว์เซอร์ที่สร้างมาเพื่อแยก Fingerprint ของโปรไฟล์ออกจากกันเพื่อรันหลาย Account ในเวลาเดียวกัน",
-          "prerequisite_level": "เข้าใจคอนเซปต์ Browser Fingerprinting, Proxy, และพื้นฐานการรันโปรเจกต์ด้วย Nix หรือ Rust",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษาโค้ดสาย Rust และ Browser Orchestration แต่ถ้าจะใช้งานจริงแนะนำให้ทดสอบใน VM ก่อน",
-          "context_lineage": "ต่อยอดมาจาก Chromium fork (Wayfern) พัฒนาขึ้นมาเป็น Anti-detect browser ยุคใหม่"
-        },
-        "glossary": [
-          {
-            "term": "Anti-detect browser",
-            "meaning": "เบราว์เซอร์ที่ถูกปรับแต่งมาเพื่อซ่อนหรือปลอมแปลงข้อมูลอุปกรณ์เพื่อให้เว็บไซต์ตรวจจับไม่ได้ว่าเป็นคนเดียวกัน",
-            "analogy": "เหมือนกับการปลอมตัวเปลี่ยนหน้ากากไปเดินเข้าคาสิโนหลายๆ ครั้งโดยที่ยามจำไม่ได้"
-          },
-          {
-            "term": "Browser Fingerprint",
-            "meaning": "ข้อมูลจำเพาะของเครื่องผู้ใช้ (เช่น ความละเอียดจอ, Font, Hardware info) ที่เว็บเอาไว้ใช้ระบุตัวตน",
-            "analogy": "เหมือนลายนิ้วมือดิจิทัลที่ระบุตัวตนเราได้แม่นยำกว่า IP Address"
-          },
-          {
-            "term": "Orchestrator",
-            "meaning": "ระบบที่ทำหน้าที่จัดการและควบคุมการทำงานของเบราว์เซอร์หลายๆ ตัวพร้อมกัน",
-            "analogy": "เหมือนวาทยกรที่คอยคุมวงออเคสตราให้เล่นไปพร้อมๆ กัน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Profile Separation",
-            "detail": "สร้างโฟลเดอร์แยกสำหรับ Cookies และ Local storage ของแต่ละโปรไฟล์ เพื่อป้องกันการรั่วไหลของข้อมูลระหว่างกัน"
-          },
-          {
-            "step": "Fingerprint Injection",
-            "detail": "ใช้ Chromium fork (Wayfern) เพื่อปรับค่า Fingerprint ในระดับ Engine ทำให้ค่าที่ส่งไปยัง Website ดูสมจริงโดยไม่ต้องรัน Javascript"
-          },
-          {
-            "step": "Proxy Routing",
-            "detail": "กำหนด Proxy รายโปรไฟล์ที่ระดับชั้น Network ของเบราว์เซอร์ เพื่อให้แต่ละโปรไฟล์วิ่งผ่าน IP ที่ต่างกัน"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนดาวบน GitHub",
-            "value": "4820",
-            "context": "จำนวนดาว ณ วันที่อ่านข้อมูล"
-          },
-          {
-            "metric": "เวอร์ชันซอฟต์แวร์",
-            "value": "0.37.1",
-            "context": "เวอร์ชันปัจจุบันที่ระบุใน README"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "macOS / Windows / Linux (x64/ARM64)",
-            "ถ้าใช้ Linux ต้องติดตั้ง libfuse2 หรือพิจารณาเลือกใช้ .deb/.rpm ตามความเหมาะสม"
-          ],
-          "try_it_steps": [
-            "ดาวน์โหลดไฟล์ติดตั้งเวอร์ชันล่าสุดจาก GitHub Release ตาม OS ที่คุณใช้งาน",
-            "เปิดเบราว์เซอร์และกดสร้าง Profile ใหม่เพื่อตรวจสอบว่า Fingerprint และ Proxy ทำงานแยกกันจริงหรือไม่",
-            "หากเจอปัญหาในการรัน AppImage ให้ตรวจสอบ Log ของระบบและลองใช้การติดตั้งผ่าน .deb หรือ .rpm แทน"
-          ],
-          "next_to_learn": [
-            "การจัดการ Proxy แบบ Dynamic เพื่อทำ Automation ในวงกว้าง",
-            "ศึกษากลไกการปรับแต่ง Chromium Engine ในโปรเจกต์ Wayfern เพื่อเข้าใจวิธีจัดการ Fingerprint ในระดับต่ำ"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่กำลังเจอปัญหาเรื่องการทำ Browser Automation แล้วโดนแบนหรือโดนจับ Fingerprint ต้องลองดูโปรเจกต์นี้ครับ Donut Browser เป็น Anti-detect browser ที่น่าจับตามองมาก!\n\nจุดเด่นของตัวนี้คือ:\n- ใช้พื้นฐาน Chromium fork ที่ตั้งค่า Fingerprint ในระดับ Engine เลย ไม่ใช่การยัด Script ปลอมๆ ไปบนเว็บ ซึ่งเนียนกว่ามาก\n- จัดการโปรไฟล์แยกกันอิสระ ทั้ง Cookies และ Proxy ในตัว\n- เป็น Open Source พัฒนาด้วย Rust\n\nเหมาะมากสำหรับสาย Automation ที่ต้องเปิดหลายบัญชีพร้อมกันแล้วไม่อยากให้เว็บรู้ว่าเราคือคนเดียวกัน แต่เตือนก่อนว่าตอนนี้โปรเจกต์ยังค่อนข้างใหม่ (v0.37.1) ใครจะเอาไปใช้ในงานใหญ่แนะนำให้ลองเทสบนเครื่อง VM ก่อนครับ\n\nใครเป็นสาย Rust หรือสนใจเรื่อง Browser Internals แนะนำให้ลองไปดู Source Code ครับ เห็นสถาปัตยกรรมแล้วน่าศึกษามาก!\n\nดูรายละเอียดเพิ่มเติมได้ที่: https://github.com/donutbrowser/donutbrowser\n\n#DonutBrowser #AntiDetect #Automation #RustLang #BrowserAutomation"
-    },
-    {
-      "id": "1168753718",
-      "name": "open-seo",
-      "owner": "every-app",
-      "url": "https://github.com/every-app/open-seo",
-      "stars": 29904,
-      "stars_today": 161,
-      "language": "TypeScript",
-      "topics": [
-        "backlink-analysis",
-        "google-search-console-mcp",
-        "keyword-research",
-        "mcp",
-        "seo",
-        "seo-agent",
-        "seo-audit",
-        "seo-automation",
-        "seo-skills",
-        "seo-tools",
-        "site-audit"
-      ],
-      "license": "MIT",
-      "open_issues": 67,
-      "one_liner": "OpenSEO คือเครื่องมือจัดการ SEO แบบ Self-hosted ที่รวมเอา AI Agent เข้ากับ workflow การวิเคราะห์ข้อมูล โดยตัดระบบ Subscription รายเดือนที่แพงเกินจริงออกไป",
-      "problem_solved": "นักพัฒนาต้องเจอกับเครื่องมือ SEO ระดับ Enterprise ที่มีราคาแพงและฟีเจอร์ที่เกินความจำเป็น โปรเจกต์นี้แก้ปัญหาโดยการให้เราเลือกจ่ายเฉพาะ DataForSEO API ตามการใช้งานจริง และเปลี่ยนวิธีการทำงานให้ AI Agent สามารถเข้าถึงข้อมูล SEO ผ่านโปรโตคอล MCP ได้โดยตรง",
-      "alternative_comparison": "ต่างจาก Semrush/Ahrefs ที่เป็น SaaS ปิดตายและราคาแพง แต่ OpenSEO เน้นความโปร่งใสและให้ผู้ใช้ควบคุม Infrastucture เองได้ผ่าน Docker หรือ Cloudflare โดยเน้นการสั่งงานผ่าน LLM มากกว่า UI แดชบอร์ดทั่วไป",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ยังมี Issue เปิดอยู่ถึง 67 รายการ และมีการพัฒนาระบบใหม่ๆ เช่น Google Trends และ PageSpeed integration อยู่ตลอดเวลา ซึ่งบ่งบอกว่าฟีเจอร์ยังไม่นิ่งและเป็นช่วงของการเพิ่มความสามารถต่อเนื่อง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้สร้าง SEO Content Pipeline ส่วนตัวที่ประหยัดต้นทุน โดยให้ AI ทำงาน Audit เว็บไซต์ตัวเองอัตโนมัติแล้วเขียนบทความเพื่อดึง Organic Traffic แทนการจ้าง Outsource",
-        "stack_synergy": "เข้าคู่กันได้ดีกับเครื่องมือในระบบนิเวศ AI Agent เช่น Claude Code, Cursor หรือ OpenClaw เพื่อเปลี่ยนงาน SEO Routine ให้เป็นชุดคำสั่ง Automation ใน Terminal ของเราเอง"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "สถาปัตยกรรมรองรับ MCP (Model Context Protocol) ทำให้เชื่อมต่อกับ AI หลายตัวได้ยืดหยุ่น",
-          "โปร่งใสเรื่องราคา ไม่มีค่าใช้จ่ายแอบแฝงรายเดือนนอกจาก API ที่เราจ่ายเองตามจริง"
-        ],
-        "gotchas_and_traps": [
-          "มี Dependency สูงกับ DataForSEO API ซึ่งถ้าขาด API Key นี้ไป ตัวเครื่องมือจะทำอะไรไม่ได้เลย",
-          "การ Deployment บน Cloudflare หรือ Docker ต้องมีความรู้เรื่อง Infrastructure ระดับหนึ่ง ไม่ใช่แค่กดคลิกแล้วจบ"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "npm install -g everyapp && everyapp install https://github.com/every-app/open-seo",
-      "updated_at": "2026-12-07T02:41:57.592Z",
-      "first_seen_at": "2026-12-07T02:41:57.592Z",
-      "deep_dive_paragraphs": [
-        "ในโลกที่ SEO Tool มักผูกขาดด้วยโมเดล Subscription รายเดือนที่แพงระยับ OpenSEO เกิดมาเพื่อทำลายกำแพงนั้นโดยเปลี่ยนไปใช้โมเดล 'Pay-as-you-go' ผ่านการเชื่อมต่อกับ DataForSEO โดยตรง ปัญหาคอขวดของนักพัฒนาไม่ใช่แค่เรื่องเงิน แต่เป็นความยากในการดึงข้อมูลจาก Dashboard มาทำ Automation ซึ่ง OpenSEO แก้ด้วยการสร้างโปรโตคอลกลางเพื่อให้ AI สามารถ Query ข้อมูลได้เอง",
-        "โครงสร้างโปรเจกต์นี้ใช้ TypeScript เป็นแกนหลัก โดยมีการแบ่งส่วนของ Agent Skills ไว้อย่างเป็นสัดส่วน ในโฟลเดอร์ .agents และ plugins มีการทำตัวเป็น MCP Server ที่ช่วยให้ LLM (เช่น Claude) มองเห็นความสามารถในการดึงข้อมูล SEO เป็น 'Tools' ชุดหนึ่ง ทำให้เกิด Pipeline การทำงานที่เรียกว่า Agentic SEO คือคุณสั่งงานผ่าน Chat Interface แล้ว Agent จะไปเรียก API เหล่านี้กลับมาประมวลผลให้โดยไม่ต้องสลับหน้าจอ",
-        "สำหรับ Developer การแกะโค้ดตัวนี้คุ้มค่ามากเพราะมันเป็นบทเรียนชั้นดีเรื่องการทำ 'Wrapper' ที่ดีให้กับ API ภายนอก รวมถึงการออกแบบระบบ Plugin ที่ยืดหยุ่น แต่ข้อควรระวังคือมันยังไม่ได้ผลิตมาเพื่อรองรับผู้ใช้ทั่วไปในลักษณะ Home Lab แบบง่ายที่สุด (Raspberry Pi ยังมีปัญหาในการติดตั้ง) หากคุณมองหาความเสถียรแบบ Enterprise อาจต้องชั่งใจ แต่ถ้ามองหาการเรียนรู้ระบบ Automation ของ AI นี่คือโปรเจกต์ที่น่าจับตาที่สุดในตอนนี้"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ทำ SEO Tool ให้กลายเป็นเครื่องมือที่ AI Agent คุยด้วยได้ผ่านโปรโตคอลมาตรฐาน",
-          "prerequisite_level": "เข้าใจ TypeScript พื้นฐาน และมีพื้นฐานการใช้ Docker หรือ Cloudflare ในการ Deploy",
-          "worth_deep_dive": "คุ้มค่ามากหากคุณต้องการสร้าง AI Agent เพื่อทำ SEO Automation หรือต้องการเข้าใจการใช้งาน MCP ในโปรเจกต์จริง",
-          "context_lineage": "เป็นหนึ่งในคลื่นลูกใหม่ของ AI Agentic Workflows ที่พยายามเปลี่ยน UI-centric apps ให้กลายเป็น API/Agent-first apps"
-        },
-        "glossary": [
-          {
-            "term": "MCP (Model Context Protocol)",
-            "meaning": "มาตรฐานกลางที่ช่วยให้ AI Agent เชื่อมต่อกับข้อมูลและเครื่องมือภายนอกได้โดยตรง",
-            "analogy": "เหมือนปลั๊กไฟมาตรฐานที่เสียบเข้ากับเครื่องใช้ไฟฟ้าอะไรก็ได้โดยไม่ต้องกังวลเรื่องระบบไฟ"
-          },
-          {
-            "term": "DataForSEO API",
-            "meaning": "แหล่งข้อมูล SEO ขนาดใหญ่ที่เปิดให้ Developer เรียกใช้ข้อมูล Ranking, Keyword ได้ผ่าน API",
-            "analogy": "คือคลังข้อมูลดิบที่คุณต้องจ่ายเงินเพื่อเบิกของออกมาใช้งาน"
-          },
-          {
-            "term": "Self-hosted",
-            "meaning": "การนำโค้ดไปรันบน Server ของตัวเองแทนที่จะใช้บริการ SaaS บน Cloud ของผู้ให้บริการ",
-            "analogy": "เหมือนการทำกับข้าวทานเองที่บ้าน แทนที่จะสั่ง Grab มาส่ง"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Authentication",
-            "detail": "ผู้ใช้ตั้งค่า API Key จาก DataForSEO แล้วระบบจะเก็บไว้ในสภาพแวดล้อมที่ปลอดภัยเพื่อใช้ในการทำ Request"
-          },
-          {
-            "step": "MCP Execution",
-            "detail": "AI Agent (เช่น Claude) จะส่งคำสั่งผ่านโปรโตคอล MCP ไปยังตัว OpenSEO Server เพื่อร้องขอข้อมูล SEO"
-          },
-          {
-            "step": "Data Processing",
-            "detail": "OpenSEO รับคำสั่ง ไปดึงข้อมูลจาก API ต้นทาง ประมวลผลเป็น JSON แล้วส่งกลับให้ Agent สรุปผลหรือตัดสินใจ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ค่าใช้จ่าย DataForSEO OnPage",
-            "value": "0.00425 USD ต่อหน้า",
-            "context": "เป็นต้นทุนจริงที่ระบบต้องจ่ายต่อการทำ Site Audit หนึ่งหน้า"
-          },
-          {
-            "metric": "ขีดจำกัด PageSpeed Insights (Free)",
-            "value": "25,000 requests/day",
-            "context": "เป็นโควต้าฟรีที่นักพัฒนาสามารถนำมาใช้แทนการจ่ายเงิน Audit ได้"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "DataForSEO API Key",
-            "Docker หรือ Cloudflare account",
-            "Node.js 18+"
-          ],
-          "try_it_steps": [
-            "ติดตั้ง EveryApp CLI เพื่อทดสอบการ Deploy ครั้งแรกตามขั้นตอนใน README เพื่อดูว่าระบบ Self-hosted ทำงานอย่างไร",
-            "เข้าไปดูไฟล์ใน /plugins เพื่อทำความเข้าใจว่าการสร้าง Skill เพิ่มเติมให้กับ Agent ต้องเขียน Interface อย่างไร",
-            "ลองเชื่อมต่อ OpenSEO กับ Cursor หรือ Claude Desktop ผ่าน MCP URL ที่ได้จากการรันในเครื่อง เพื่อลอง Query ข้อมูล SEO ผ่าน Chat"
-          ],
-          "next_to_learn": [
-            "Model Context Protocol (MCP) Specification เพราะเป็นหัวใจสำคัญของการเชื่อมต่อ Agent",
-            "Drizzle ORM เพราะโปรเจกต์นี้ใช้ในการจัดการฐานข้อมูล และเป็นเครื่องมือที่กำลังนิยมในฝั่ง TypeScript"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "สาย SEO และ Dev ที่เบื่อค่าสมาชิกรายเดือนแพงๆ ต้องมาดูโปรเจกต์ OpenSEO ครับ! 🚀\n\nOpenSEO คือเครื่องมือ SEO แบบ Open-source ที่เปิดให้เราเอามาโฮสต์เองได้ (Self-hosted) โดยจุดเด่นที่ทำให้น่าสนใจมากคือ:\n\n✅ ใช้โมเดล Pay-as-you-go จ่ายค่า API ตามที่ใช้จริง (ผ่าน DataForSEO) ไม่มีค่าสมาชิกรายเดือนโหดๆ\n✅ รองรับ MCP (Model Context Protocol) เต็มตัว ทำให้เราสั่งให้ AI Agent อย่าง Claude หรือ Cursor ไปดึงข้อมูล SEO มาวิเคราะห์ให้เราได้ทันที!\n✅ เหมาะมากสำหรับคนที่ทำ Automation หรืออยากทำ SEO แบบ Agentic Workflow\n\nโปรเจกต์นี้ไม่ได้มีแค่ UI สวยๆ แต่เน้นการเป็น 'Server' ที่ส่งข้อมูลให้ AI ทำงานต่อได้เลย ไม่ว่าจะเป็นงาน Audit, Keyword Research หรือ Rank Tracking\n\nถ้าใครกำลังมองหาทางเลือกใหม่ในการจัดการ SEO และอยากได้ความยืดหยุ่นในการเขียนโค้ดเอง ผมแนะนำให้ลองเข้าไปแกะโค้ดดูครับ เป็นจุดเริ่มต้นที่ดีในการทำความเข้าใจการเชื่อมต่อ AI กับข้อมูลเฉพาะทาง\n\nเข้าไปดูได้ที่: https://github.com/every-app/open-seo\n\n#OpenSEO #SEOAutomation #AI #TypeScript #SelfHosted #DeveloperLife"
-    },
-    {
-      "id": "808045485",
-      "name": "ladybird",
-      "owner": "LadybirdBrowser",
-      "url": "https://github.com/LadybirdBrowser/ladybird",
-      "stars": 70790,
-      "stars_today": 159,
-      "language": "Rust",
-      "topics": [
-        "browser",
-        "browser-engine"
-      ],
-      "license": "BSD-2-Clause",
-      "open_issues": 811,
-      "one_liner": "Ladybird คือเว็บเบราว์เซอร์ที่สร้างขึ้นใหม่ตั้งแต่ศูนย์ด้วยแนวทางอิสระ (Independent Engine) ไม่ได้ Fork มาจาก Chromium หรือ WebKit",
-      "problem_solved": "เบราว์เซอร์หลักในปัจจุบันส่วนใหญ่ผูกขาดเทคโนโลยีด้วยการใช้ Engine เดียวกันคือ Blink ทำให้ขาดความหลากหลายและนวัตกรรมใหม่ๆ ในการเรนเดอร์หน้าเว็บ Ladybird จึงสร้าง Engine ของตัวเองขึ้นมาใหม่ทั้งหมดเพื่อก้าวข้ามข้อจำกัดของ Legacy Codebase และสร้างมาตรฐานเว็บที่เป็นอิสระจริง",
-      "alternative_comparison": "เทียบกับ Chromium หรือ WebKit แล้ว Ladybird เป็นคนละชั้นเพราะไม่ได้ใช้โค้ดเดิมเลย ทำให้มันเล็กกว่าและมีสถาปัตยกรรมที่ชัดเจนกว่า แต่ในแง่ความเข้ากันได้กับเว็บไซต์ (Web Compatibility) ยังถือว่าตามหลังยักษ์ใหญ่เหล่านั้นอยู่มาก",
-      "maturity_rating": "Experimental",
-      "maturity_reason": "ทีมพัฒนาระบุชัดเจนว่าเป็นซอฟต์แวร์ระดับ Alpha ที่ยังไม่เสถียรและมีโอกาส Crash สูง รวมถึงมี Issues ค้างอยู่กว่า 811 รายการที่ต้องสะสาง",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้เป็น Sandbox สำหรับศึกษาการทำ Fuzzing หรือ Automated Testing บน Browser Engine ระดับ Low-level เพื่อตรวจจับบั๊กในหน่วยความจำ",
-        "stack_synergy": "Rust สำหรับความปลอดภัยของหน่วยความจำ, C++ สำหรับ Legacy library ที่ดึงมาจาก SerenityOS, และ CMake สำหรับการจัดการ Build system"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "สถาปัตยกรรม Multi-process ที่แยกส่วนชัดเจนระหว่าง UI, WebContent และ Helper processes",
-          "โปรเจกต์มีความโปร่งใสสูงและมีแนวทางการพัฒนา (Roadmap) ที่เป็นอิสระจากบริษัท Tech ยักษ์ใหญ่"
-        ],
-        "gotchas_and_traps": [
-          "เว็บไซต์สมัยใหม่จำนวนมากอาจเปิดไม่ได้หรือแสดงผลผิดพลาดเพราะยังพัฒนาไม่สมบูรณ์",
-          "จำเป็นต้องมีความเข้าใจ C++ และ Rust ลึกซึ้งหากต้องการมีส่วนร่วมหรือ Debug ตัวโปรเจกต์เอง"
-        ],
-        "hype_vs_reality": 7
-      },
-      "quick_start": "./Meta/serenity.sh run",
-      "updated_at": "2026-12-07T02:42:08.833Z",
-      "first_seen_at": "2026-12-07T02:42:08.833Z",
-      "deep_dive_paragraphs": [
-        "ในยุคที่เบราว์เซอร์เกือบทั้งโลกกลายเป็น Blink-based ไปเสียหมด Ladybird เข้ามาตอบโจทย์นักพัฒนาที่ต้องการเห็นความเป็นไปได้ใหม่ๆ ในการสร้าง Web Engine โดยไม่ติดกับดัก Legacy code หลายทศวรรษของ Chromium หรือ WebKit ซึ่งคอขวดที่โปรเจกต์นี้แก้คือการสร้างความมั่นใจว่า 'เราสามารถสร้าง Browser จากศูนย์ได้ในยุคปัจจุบัน'",
-        "เบื้องหลังการทำงาน Ladybird ใช้สถาปัตยกรรม Multi-process ที่ทันสมัย โดยแบ่งแยกหน้าที่ชัดเจน เช่น LibWeb ทำหน้าที่ Render หน้าเว็บ, LibJS เป็นตัวรัน JavaScript, และ LibIPC จัดการการสื่อสารข้ามกระบวนการ การที่ตัว Browser ดึงเอา Component หลักมาจาก SerenityOS (เช่น LibGfx, LibCore) ทำให้มันมีรากฐานที่ค่อนข้างเป็นปึกแผ่นและจัดการ Memory ได้อย่างเป็นระบบมากกว่าโปรเจกต์ทดลองทั่วไป",
-        "มุมมองเชิงวิศวกรรม: โปรเจกต์นี้ไม่ได้เหมาะสำหรับคนทั่วไปที่จะเอามาใช้แทน Chrome แต่คือ 'ขุมทรัพย์' สำหรับคนที่อยากรู้ว่า Browser จริงๆ ทำงานอย่างไรใต้ฝากระโปรง หากคุณกำลังมองหาโปรเจกต์ระดับ Hardcore เพื่อฝึกทักษะการทำ Low-level C++/Rust การไล่โค้ดที่นี่จะทำให้คุณเข้าใจสิ่งที่อยู่หลังคำสั่ง document.querySelector() ได้ทะลุปรุโปร่ง"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "สร้าง Browser Engine อิสระที่รองรับมาตรฐานเว็บสมัยใหม่ โดยไม่พึ่งพาเครื่องมือจากค่ายใหญ่",
-          "prerequisite_level": "ต้องมีความเข้าใจ C++ (ระดับสูง), การทำงานของ IPC (Inter-Process Communication), และพื้นฐานการทำงานของ Web Standards",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการศึกษา Architecture แต่ยังไม่พร้อมสำหรับการนำมาใช้งานจริงในฐานะ Browser หลัก",
-          "context_lineage": "ต่อยอดแนวคิดจากโปรเจกต์ SerenityOS มาสู่เบราว์เซอร์ที่ใช้งานได้จริงข้ามแพลตฟอร์ม"
-        },
-        "glossary": [
-          {
-            "term": "LibWeb",
-            "meaning": "Component หลักที่ใช้ในการทำ Rendering และประมวลผล HTML/CSS",
-            "analogy": "เหมือนกับ 'หัวใจ' ที่คอยแปลงรหัสเว็บให้ออกมาเป็นหน้าจอที่ตาเห็น"
-          },
-          {
-            "term": "IPC (Inter-Process Communication)",
-            "meaning": "กลไกที่ทำให้ Process ต่างๆ ในระบบคุยกันได้โดยไม่ต้องแชร์ Memory ตรงๆ",
-            "analogy": "เหมือนกับ 'ไปรษณีย์' ที่รับส่งจดหมายระหว่างหน่วยงานเพื่อความปลอดภัย"
-          },
-          {
-            "term": "WebContent",
-            "meaning": "Renderer Process ที่ทำหน้าที่โหลดและรันหน้าเว็บแยกจากตัว UI หลัก",
-            "analogy": "เหมือนกับ 'คุกส่วนตัว' ที่เอาไว้ขังโค้ดจากเว็บไซต์ไม่ให้มาระรานระบบหลัก"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Process Separation",
-            "detail": "แยก UI ออกจาก WebContent Process เพื่อป้องกันไม่ให้เว็บหนึ่งเว็บใดทำ Browser ล่มทั้งหมด"
-          },
-          {
-            "step": "IPC Communication",
-            "detail": "ใช้ LibIPC ในการสื่อสารข้อมูลระหว่าง Process อย่างปลอดภัยผ่านข้อความที่ถูกกำหนดโครงสร้างไว้"
-          },
-          {
-            "step": "Resource Rendering",
-            "detail": "LibGfx และ LibWeb ทำงานร่วมกันเพื่อเปลี่ยน DOM Tree และ Style ให้ออกมาเป็นรูปภาพที่แสดงผลได้"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Issues ใน GitHub",
-            "value": "811",
-            "context": "สถานะการทำงานปัจจุบันที่รอการแก้ไขและพัฒนาต่อในโปรเจกต์"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Git, CMake, C++ compiler (Clang/GCC), และ Rust toolchain"
-          ],
-          "try_it_steps": [
-            "ดาวน์โหลดไฟล์ Build จากหน้าเว็บ ladybird.org เพื่อดู UI เบื้องต้นและลองเข้าเว็บง่ายๆ",
-            "ศึกษาโฟลเดอร์ Documentation/BuildInstructionsLadybird.md เพื่อลอง Build ตัวโปรเจกต์จากซอร์สโค้ดในเครื่องตัวเอง",
-            "ลองเปิดไฟล์ใน Library/LibWeb/ เพื่อทำความเข้าใจว่าเขามีการ Implement มาตรฐาน HTML/CSS อย่างไร"
-          ],
-          "next_to_learn": [
-            "ศึกษาการทำ Sandboxing ใน Browser เพื่อเข้าใจว่าเขาป้องกันเว็บอันตรายอย่างไร",
-            "อ่านเรื่อง Memory Safety in C++/Rust เพื่อดูว่าโปรเจกต์นี้เปลี่ยนผ่านจาก C++ ไป Rust อย่างไร"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครที่เบื่อ Chrome หรือ WebKit แล้วอยากเห็นเบราว์เซอร์ทางเลือกที่ 'สร้างใหม่จริง' ไม่ใช่แค่การเอาโค้ดเดิมมาเปลี่ยน UI ต้องลองดู Ladybird ครับ! \n\nโปรเจกต์นี้เป็น Browser Engine ตัวใหม่ที่น่าสนใจมาก เพราะเขาตั้งใจทำ Engine ขึ้นมาเองใหม่หมด ไม่ได้พึ่งพา Blink (Chromium) หรือ WebKit เลย ทำให้สถาปัตยกรรมมีความคลีนและแยกส่วน (Multi-process) ได้ชัดเจนมาก \n\nจุดที่น่าสนใจสำหรับ Dev:\n✅ สถาปัตยกรรมแบบแยก Process ทำให้ Browser มีความปลอดภัยสูงขึ้น\n✅ ใช้ Rust ร่วมกับ C++ ในการสร้าง Engine รุ่นใหม่\n✅ เป็นแหล่งเรียนรู้ชั้นยอดว่า Browser ในระดับต่ำทำงานอย่างไร\n\n⚠️ ต้องย้ำว่าตอนนี้เป็น Alpha นะครับ เว็บส่วนใหญ่ยังเปิดไม่ได้หรือ Crash ได้ง่ายๆ เหมาะสำหรับคนอยากศึกษา Source Code หรืออยากช่วย contribute มากกว่าจะเอามาใช้แทน Browser หลักในชีวิตประจำวัน\n\nใครเป็นสาย Systems Programming หรือชอบแกะดูว่า browser engine ทำงานยังไง บอกเลยว่าคลังโค้ดนี้คือสมบัติล้ำค่าครับ \n\nลองเข้าไปส่องได้ที่: https://github.com/LadybirdBrowser/ladybird\n\n#LadybirdBrowser #BrowserEngine #SystemsProgramming #RustLang #WebDevelopment"
-    },
-    {
-      "id": "658928958",
-      "name": "ollama",
-      "owner": "ollama",
-      "url": "https://github.com/ollama/ollama",
-      "stars": 189399,
-      "stars_today": 146,
-      "language": "Go",
-      "topics": [
-        "deepseek",
-        "gemma",
-        "glm",
-        "go",
-        "golang",
-        "gpt-oss",
-        "llama",
-        "llm",
-        "llms",
-        "minimax",
-        "mistral",
-        "muse",
-        "ollama",
-        "qwen"
-      ],
-      "license": "MIT",
-      "open_issues": 5001,
-      "one_liner": "Ollama คือ CLI tool ที่ทำให้การรันและจัดการ Large Language Models (LLMs) บนเครื่องตัวเองกลายเป็นเรื่องง่ายเหมือนการสั่งติดตั้งโปรแกรมทั่วไป",
-      "problem_solved": "นักพัฒนาทั่วไปมักติดปัญหาการจัดการสภาพแวดล้อม Python/CUDA ที่ซับซ้อนและการตั้งค่า Inference Engine ที่กินทรัพยากรเครื่องมหาศาล ทำให้การรัน Local LLM เป็นเรื่องยากสำหรับมือใหม่ Ollama จึงเข้ามาจัดการการดาวน์โหลด การทำ Quantization อัตโนมัติ และการเสิร์ฟโมเดลผ่าน API ให้อยู่ในชุดเดียวที่พร้อมใช้ทันที",
-      "alternative_comparison": "หากเทียบกับ llama.cpp ตัวดั้งเดิม Ollama จะเน้น User Experience (UX) ที่เป็นมิตรและเป็น Service มากกว่า เหมาะกับคนที่ต้องการ 'แค่รันให้ติด' ในขณะที่ถ้าต้องการปรับแต่งระดับลึกถึง Parameter ของโมเดลหรือต้องการบีบอัด Latency ให้สุดขีดแบบ Manual อาจจะยังต้องใช้ llama.cpp โดยตรง",
-      "maturity_rating": "Production-Ready",
-      "maturity_reason": "มีการรองรับ Multi-platform ทั้ง macOS, Windows, Linux และมี Ecosystem ของเครื่องมือภายนอก (Integrations) จำนวนมากที่นำไปใช้ใน Production จริง ประกอบกับมีการ Maintain โค้ดผ่าน Go และรองรับ Hardware Backend หลากหลาย (Apple Metal, CUDA, ROCm)",
-      "ai_opportunity": {
-        "monetization_idea": "ใช้สร้าง Private AI Backend สำหรับแอปพลิเคชันองค์กรที่ต้องการเก็บข้อมูลไว้ในเครื่อง (On-premise) หรือทำระบบ RAG (Retrieval Augmented Generation) บนข้อมูลภายในบริษัทโดยไม่ต้องส่งข้อมูลขึ้น Cloud",
-        "stack_synergy": "เข้าคู่กันได้ดีกับ Go (สำหรับเขียนแอปเสริม), Python (ผ่าน ollama-python library) และเครื่องมืออย่าง LangChain หรือ LlamaIndex ที่มี Native support ให้กับ Ollama อยู่แล้ว"
-      },
-      "human_vibe_check": {
-        "pros": [
-          "ติดตั้งง่ายและรองรับเกือบทุกระบบปฏิบัติการ",
-          "มี REST API ที่มาตรฐาน ทำให้เชื่อมต่อกับแอปอื่นได้สะดวกมาก"
-        ],
-        "gotchas_and_traps": [
-          "การรันโมเดลขนาดใหญ่ต้องใช้ RAM/VRAM สูงมาก ซึ่งอาจทำให้เครื่องค้างถ้าสเปกไม่ถึง",
-          "การอัปเดตเวอร์ชันและ Support ฟีเจอร์ใหม่ๆ ของ GPU บางรุ่นอาจมีความล่าช้าหรือต้องรอคอมมูนิตี้แก้ไข"
-        ],
-        "hype_vs_reality": 9
-      },
-      "quick_start": "curl -fsSL https://ollama.com/install.sh | sh",
-      "updated_at": "2026-12-07T02:42:20.619Z",
-      "first_seen_at": "2026-12-07T02:42:20.619Z",
-      "deep_dive_paragraphs": [
-        "Ollama เกิดขึ้นมาเพื่อทลายกำแพงของ 'Entry Barrier' สำหรับนักพัฒนาที่อยากจะรัน LLM บนเครื่องตัวเองโดยไม่ต้องเป็น AI Engineer ความยุ่งยากแต่เดิมคือการตั้งค่า CUDA, การจัดการ Weights ของโมเดลที่ไฟล์ใหญ่โต และการเขียน Service มาครอบเพื่อใช้งานผ่าน API ซึ่ง Ollama ทำทั้งหมดนี้ให้เป็นแบบ Zero-config ผ่านการทำงานของ Binary ไฟล์เดียวที่ห่อหุ้มทุกอย่างไว้",
-        "โครงสร้างภายในของมันใช้ Go เป็นตัวขับเคลื่อน (Orchestrator) โดยมีการเชื่อมต่อไปยัง llama.cpp ซึ่งเป็นหัวใจหลักในการทำ Inference ส่วนการทำงานมีลักษณะเป็น Service daemon ที่รอรับคำสั่งผ่าน REST API เมื่อเราสั่ง `ollama run` ระบบจะทำการตรวจสอบ Hardware (GPU/Metal) จากนั้นจะโหลดโมเดลที่อยู่ในรูปแบบของ Modelfile ลงสู่หน่วยความจำและเริ่มให้บริการ Inference แบบสตรีมมิ่ง",
-        "ในแง่ของวิศวกรรม นี่คือโปรเจกต์ที่น่าศึกษามากสำหรับการทำ 'Abstraction Layer' เหนือเครื่องมือที่ซับซ้อน อย่างไรก็ตาม ข้อควรระวังคือมันเป็นแนวทางแบบ 'Black Box' ในหลายๆ ส่วน หากคุณต้องการปรับจูนระดับ Kernel หรือ CUDA flags แบบละเอียดยิบ การใช้ Ollama อาจจะมีข้อจำกัด แต่ถ้าเป้าหมายคือการสร้างแอปพลิเคชันที่ต้องเชื่อมต่อกับ Local LLM อย่างรวดเร็วและเสถียร นี่คือเครื่องมือที่คุ้มค่าแก่การลงทุนเวลาที่สุด"
-      ],
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เปลี่ยนการรันโมเดล AI ให้เป็นเรื่องของการเรียกใช้ Service ผ่าน API หรือ CLI",
-          "prerequisite_level": "เข้าใจพื้นฐานการรันคำสั่งใน Terminal และคอนเซปต์ของ HTTP REST API",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับการเข้าใจโครงสร้างการทำ Local Inference และการจัดทำ Library/Wrapper",
-          "context_lineage": "เป็นส่วนหนึ่งของยุค Local AI ที่พยายามดึง AI ออกจาก Cloud ไปไว้ในเครื่อง (Edge AI)"
-        },
-        "glossary": [
-          {
-            "term": "Quantization",
-            "meaning": "กระบวนการลดขนาดของโมเดลโดยลดความละเอียดของตัวเลข (Weights) จาก Float16 เป็น Int4/Int8 เพื่อให้ใช้ VRAM น้อยลง",
-            "analogy": "เหมือนการลดความละเอียดของภาพถ่ายเพื่อประหยัดพื้นที่เก็บข้อมูลแต่ยังมองออกว่าคืออะไร"
-          },
-          {
-            "term": "VRAM",
-            "meaning": "Video RAM ที่อยู่บนการ์ดจอ ซึ่งใช้เป็นที่พักข้อมูลหลักในการประมวลผล LLM ให้รวดเร็ว",
-            "analogy": "เปรียบเหมือนโต๊ะทำงาน ถ้าโต๊ะใหญ่ (VRAM เยอะ) ก็วางเอกสาร (Model) ได้เยอะและทำงานไว"
-          },
-          {
-            "term": "Inference",
-            "meaning": "กระบวนการนำโมเดลที่เทรนเสร็จแล้วมาประมวลผลข้อมูล (Prompt) เพื่อให้ได้ผลลัพธ์",
-            "analogy": "เหมือนการส่งโจทย์เลขให้เครื่องคิดเลขที่จดจำวิธีการแก้โจทย์ไว้แล้ว"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Model Loading",
-            "detail": "Ollama จะอ่าน Modelfile เพื่อดึงไฟล์ GGUF ของโมเดลจาก Registry เข้าสู่ระบบ"
-          },
-          {
-            "step": "Compute Mapping",
-            "detail": "ระบบจะตรวจหา Hardware Accelerator (CUDA/Metal) และแบ่งส่วนการทำงานของ Layers ระหว่าง CPU และ GPU"
-          },
-          {
-            "step": "API Serving",
-            "detail": "เปิด Local Server (พอร์ต 11434) เพื่อรับ HTTP Request และส่งผลลัพธ์ผ่าน JSON Stream"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "KV Cache Quantization",
-            "value": "ใช้ VRAM น้อยลง 50%",
-            "context": "เมื่อตั้งค่าเป็น Q8_0 (จากการทดสอบใน Issue)"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Windows/macOS/Linux ที่มี GPU รองรับ (แนะนำ NVIDIA หรือ Apple Silicon)",
-            "พื้นที่ว่างใน Disk สำหรับโหลดโมเดล (หลาย GB ขึ้นไป)"
-          ],
-          "try_it_steps": [
-            "รันติดตั้งตาม OS ของคุณเพื่อให้ตัว Daemon พร้อมทำงานใน Background",
-            "รันคำสั่ง `ollama run gemma4` เพื่อโหลดโมเดลเข้าเครื่องและทดสอบการ Chat",
-            "ใช้ `curl` หรือเขียน Python สั้นๆ เรียก API `http://localhost:11434/api/chat` เพื่อทำความเข้าใจการเชื่อมต่อแบบโปรแกรม"
-          ],
-          "next_to_learn": [
-            "Modelfile syntax: เพื่อเรียนรู้ว่าเราสามารถ Custom System Prompt หรือเปลี่ยน Parameters (Temperature) ได้อย่างไร",
-            "llama.cpp: เพื่อเข้าใจว่าในระดับล่าง (C++) การจัดการ Tensor และ Memory เขาทำกันอย่างไร"
-          ]
-        },
-        "source_depth": "readme_and_issues"
-      },
-      "facebook_post": "ใครอยากรัน LLM บนเครื่องตัวเองแบบไม่ต้องปวดหัวกับการตั้งค่า Python/CUDA/Docker มามุงตรงนี้ครับ! 🤖💻\n\nวันนี้แนะนำ 'Ollama' พระเอกของวงการ Local LLM ที่เปลี่ยนเรื่องยากๆ ให้กลายเป็นเรื่องง่ายเหมือนการพิมพ์คำสั่งแค่บรรทัดเดียว\n\nทำไมถึงน่าสนใจ:\n✅ รันโมเดลยอดนิยมอย่าง DeepSeek, Gemma, Mistral ได้ในเครื่องตัวเอง\n✅ ไม่ต้องกลัวข้อมูลรั่วไหล เพราะทำงานแบบ Private 100% ไม่ส่งขึ้น Cloud\n✅ มี REST API ให้เรียกใช้ต่อยอดทำแอปต่อได้ง่ายๆ (เชื่อมได้ทั้ง Python/JS)\n✅ ประหยัด VRAM ได้มากด้วยฟีเจอร์ Quantization ช่วยให้การ์ดจอทั่วไปรันโมเดลใหญ่ๆ ได้\n\nถ้าคุณเป็น Dev ที่อยากทำ RAG หรืออยากมี AI ผู้ช่วยส่วนตัวที่ทำงาน Offline ได้ Ollama คือคำตอบที่เร็วที่สุดตอนนี้ครับ\n\nวิธีเริ่มก็แค่:\n1. โหลดจาก ollama.com\n2. พิมพ์ `ollama run gemma4` ในเทอร์มินัล\n3. สนุกกับการใช้งานได้ทันที!\n\nใครลองแล้วติดขัดตรงไหน หรือมีเคสการใช้งานเจ๋งๆ มาแลกเปลี่ยนกันได้นะครับ! 👇\n\n#Ollama #LocalLLM #AI #DeveloperTools #TechDeepDive"
-    }
-  ],
   "seen_history": {
     "elementalsouls/claude-bughunter": {
       "first_seen_date": "2026-11-18",
@@ -3394,8 +3379,8 @@
     },
     "magnitudedev/magnitude": {
       "first_seen_date": "2026-12-08",
-      "last_seen_date": "2026-12-08",
-      "appearances": 1
+      "last_seen_date": "2026-12-09",
+      "appearances": 2
     },
     "flectar/mail": {
       "first_seen_date": "2026-12-08",
@@ -3435,6 +3420,61 @@
     "storytold/photocraft": {
       "first_seen_date": "2026-12-08",
       "last_seen_date": "2026-12-08",
+      "appearances": 1
+    },
+    "helm/helm": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "ruvnet/ruflo": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "prettier/prettier": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "fluxcd/flux2": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "rohitg00/ai-engineering-from-scratch": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "elastic/elasticsearch": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "nodejs/node": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "rancher/rancher": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "goharbor/harbor": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "zeux/meshoptimizer": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
+      "appearances": 1
+    },
+    "prometheus/prometheus": {
+      "first_seen_date": "2026-12-09",
+      "last_seen_date": "2026-12-09",
       "appearances": 1
     }
   }
