@@ -1,6 +1,258 @@
 {
-  "updated_at": "2026-12-11T15:37:38.448Z",
+  "updated_at": "2026-12-12T11:17:05.127Z",
   "articles": [
+    {
+      "id": "gemini-nano-banana-trends-2026-4c58a7",
+      "title": "14 of the top Nano Banana trends of 2026",
+      "url": "https://blog.google/products-and-platforms/products/gemini/nano-banana-trends-2026/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-11",
+      "published_at": "2026-12-11T17:00:00.000Z",
+      "updated_at": "2026-12-12T11:17:05.118Z",
+      "first_seen_at": "2026-12-12T11:17:05.118Z",
+      "authors": [
+        "Lindsey Lanquist"
+      ],
+      "rss_categories": [
+        "Gemini"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/unnamed_2_ssSgq1S.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "เปิดตัว Nano Banana 3: โมเดลปรับแต่งภาพเน้นความแม่นยำและการคุม Object ในเลเยอร์",
+      "short_teaser": "Google อัปเดต Nano Banana 3 เน้นความแม่นยำในการปรับแต่งรายละเอียดภาพ เช่น การแยก Layer และการคุมตัวละครให้คงที่",
+      "tldr_takeaways": [
+        "Nano Banana 3 รองรับการแก้ไขแบบแยกส่วน เช่น เลือกเฉพาะวัตถุหรือข้อความ, ทำพื้นหลังโปร่งใส และจัดการ Layer",
+        "เน้นการคุม Character consistency ในการสร้างภาพชุด (Series) ให้มีความต่อเนื่องในทุกมุม",
+        "พร้อมให้ใช้งานแล้วผ่าน Gemini App, Google Pics, Google Flow, Gemini Notebook และ Google Search"
+      ],
+      "layman_story": [
+        "Nano Banana 3 คือการอัปเดตโมเดล Image Generation ของ Google ที่เน้นเรื่อง Precision (ความแม่นยำ) ในการแก้ไขภาพรายจุด ซึ่งแก้ปัญหาที่โมเดลรุ่นเก่ามักจะทำได้แค่สร้างภาพใหม่ทั้งใบโดยควบคุมส่วนประกอบย่อยยาก",
+        "กลไกสำคัญคือความสามารถในการทำ 'Layer splitting' และการจัดการ 'Character consistency' ซึ่งช่วยให้ Dev หรือ Content Creator สามารถสร้างภาพที่มีความต่อเนื่องของตัวละครข้ามซีน หรือปรับเปลี่ยนองค์ประกอบในภาพได้โดยไม่กระทบภาพรวม",
+        "เปรียบเทียบกับรุ่นก่อน ถือเป็นการขยับจากการสร้างภาพเพื่อ 'ความสวยงาม' ไปสู่การสร้างเพื่อ 'การใช้งานจริง' (Professional workflow) มากขึ้น โดยเฉพาะงานที่มี Storyboard หรือการคุมธีมงานออกแบบที่ซับซ้อน"
+      ],
+      "impact_comparison": {
+        "before": "การปรับแต่งภาพแบบแยก Layer ทำได้ลำบาก หรือขาดความแม่นยำในจุดเล็กๆ",
+        "after": "สามารถระบุเจาะจงที่ Object หรือ Text ได้ รวมถึงทำพื้นหลังแบบ Transparent",
+        "why_it_matters": "เป็นเครื่องมือสำคัญสำหรับงานออกแบบสื่อ ที่ต้องการความต่อเนื่องและ Workflow ที่ไม่ใช่แค่การ Prompt สุ่มๆ"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ลองใช้งานผ่าน Gemini",
+          "role": "ทดสอบฟีเจอร์",
+          "description": "ลองสั่ง Generate ภาพตามโจทย์ตัวละครเดิมในมุมมองใหม่ๆ",
+          "example": "ลองใช้ Prompt สร้างตัวละครเดิมในอิริยาบถต่างกันเพื่อดูความคงที่"
+        },
+        {
+          "title": "ทดสอบ Layering",
+          "role": "ทดลองประสิทธิภาพ",
+          "description": "สั่งตัดพื้นหลังหรือดึงวัตถุออกจากฉาก",
+          "example": "Prompt ให้สร้างพื้นหลังแบบโปร่งใส (Transparent background)"
+        },
+        {
+          "title": "ศึกษาตัวอย่าง Trend ปี 2026",
+          "role": "เรียนรู้เทคนิค",
+          "description": "ดู Prompt ตัวอย่างที่ทาง Google แนะนำ",
+          "example": "ลอง Copy สไตล์การเขียน Prompt แบบ exploded-view หรือ multi-panel"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ความสามารถในการแยก Layer และปรับแต่งข้อความ/วัตถุได้โดยตรง",
+          "รองรับ Character Consistency ที่แม่นยำขึ้น"
+        ],
+        "watchouts": [
+          "งานผลิตซ้ำของ AI ยังเป็นงานทดลอง (Experimental)",
+          "ไม่มีรายละเอียดเรื่องสเปก Hardware ที่ต้องการระบุชัดเจน"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Nano Banana 3 เป็นโมเดลสร้างภาพที่เน้น Creative Control ระดับสูงกว่ารุ่นก่อน",
+          "prerequisite_level": "เข้าใจแนวคิด Generative AI เบื้องต้น",
+          "worth_deep_dive": "เหมาะสำหรับสายงาน Visual Arts ที่ใช้เครื่องมือ Google",
+          "context_lineage": "พัฒนาต่อยอดมาจากโมเดล Nano Banana เดิม เพื่อเพิ่มความแม่นยำในการคุมงานออกแบบ"
+        },
+        "glossary": [
+          {
+            "term": "Character consistency",
+            "meaning": "การรักษาเอกลักษณ์ตัวละครเดิมให้เหมือนเดิมในทุกๆ ภาพที่สร้างใหม่",
+            "analogy": "เหมือนการถ่ายหนังที่นักแสดงคนเดิมต้องแต่งหน้าชุดเดิมตลอดการถ่ายทำ"
+          },
+          {
+            "term": "Layer splitting",
+            "meaning": "ความสามารถในการแยกองค์ประกอบของภาพออกเป็นชั้นๆ",
+            "analogy": "เหมือนการใช้ Photoshop ที่แยกเลเยอร์วัตถุออกจากพื้นหลัง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การวิเคราะห์โครงสร้าง (Structural Analysis)",
+            "detail": "โมเดลระบุพิกัดและ Object ภายในภาพเพื่อเตรียมแยก Layer"
+          },
+          {
+            "step": "การรักษาความต่อเนื่อง (Consistency Enforcement)",
+            "detail": "ใช้ข้อมูลอ้างอิงของวัตถุ/ตัวละครเดิมมาคุมน้ำหนักพิกเซลในภาพใหม่"
+          },
+          {
+            "step": "การจัดการเลเยอร์ (Layer Manipulation)",
+            "detail": "ระบบทำการปรับแต่งเฉพาะพิกเซลที่ถูกเลือก (Masked area) โดยไม่ยุ่งกับส่วนอื่น"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนฟีเจอร์การปรับแต่ง",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "เน้นฟีเจอร์การควบคุมภาพเป็นหลัก"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ใช้งานผ่าน Gemini App หรือบริการที่รองรับ"
+          ],
+          "try_it_steps": [
+            "ลองสร้าง Character ขึ้นมา 1 ตัวด้วย Prompt",
+            "สั่งแก้ไขภาพเดิมด้วยการเปลี่ยนท่าทางหรือสภาพแวดล้อมโดยระบุให้เหมือนเดิม",
+            "ลองสั่งให้โมเดลแยกส่วนวัตถุในภาพเป็น Layer เพื่อการนำไปใช้งานต่อ"
+          ],
+          "next_to_learn": [
+            "การเขียน Prompt สำหรับงานออกแบบเชิงซ้อน",
+            "เทคนิคการคุม Art Style ในโมเดล Image generation"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สายกราฟิกและสาย Prompt ต้องดู! Google เปิดตัว Nano Banana 3 แล้ว ความสามารถที่เพิ่มขึ้นคือ 'ความแม่นยำ' ครับ \n\nNano Banana 3 ไม่ใช่แค่สร้างภาพสวยๆ ได้เหมือนเดิม แต่รอบนี้คุม Object ได้ละเอียดขึ้น แยก Layer ได้ และคุมตัวละครให้เหมือนเดิมเป๊ะๆ ได้ง่ายขึ้น\n\n- แก้ไขรายส่วนได้: เลือก Object หรือ Text ได้เลย\n- Character Consistency: รักษาหน้าตาตัวละครให้คงที่\n- พร้อมใช้งานแล้ว: ทั้งใน Gemini, Google Pics และอื่นๆ\n\nใครลองแล้วผลลัพธ์เป็นยังไง มาแลกเปลี่ยนกันครับ!\n\n#GoogleAI #Gemini #NanoBanana3 #AIArt #CreativeTech"
+    },
+    {
+      "id": "health-10-years-health-ai-research-ae8520",
+      "title": "10 years of showing our work in health and AI",
+      "url": "https://blog.google/innovation-and-ai/technology/health/10-years-health-ai-research/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-11",
+      "published_at": "2026-12-11T17:00:00.000Z",
+      "updated_at": "2026-12-12T11:17:05.125Z",
+      "first_seen_at": "2026-12-12T11:17:05.125Z",
+      "authors": [
+        "Dr. Michael Howell",
+        "Yossi Matias"
+      ],
+      "rss_categories": [
+        "Health"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/10_Years_Health_Research_hero.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "สรุป 10 ปีวิจัย AI ทางการแพทย์: จาก Deep Learning เฉพาะทาง สู่โมเดลการแพทย์แบบ Generalist",
+      "short_teaser": "Google ย้อนรอย 10 ปีวิจัย AI สุขภาพ รวมกว่า 300 งานตีพิมพ์ ย้ำความสำคัญของ Peer-reviewed และความโปร่งใสในข้อมูล",
+      "tldr_takeaways": [
+        "เปลี่ยนผ่านจาก Single-task (เช่น ตรวจเบาหวานเข้าจอประสาทตา) ไปสู่ Generalist medical models (เช่น Med-PaLM)",
+        "เน้นความโปร่งใสผ่าน Peer review และงานวิจัยที่จับต้องได้จริงในระดับการแพทย์ (JAMA, Science, Nature)",
+        "หัวใจสำคัญคือความปลอดภัยและการทดสอบในทุกขั้นตอน ก่อนนำไปใช้ในคลินิกจริง"
+      ],
+      "layman_story": [
+        "นี่คือสรุปพัฒนาการ 10 ปีของ Google ในงานวิจัย AI ทางการแพทย์ เริ่มจากงานเล็กๆ อย่างการตรวจหาโรคเบาหวานขึ้นจอประสาทตาในปี 2016 ซึ่งได้รับการตีพิมพ์ใน JAMA และกลายเป็นจุดเริ่มต้นของการสร้าง Trust ในวงการการแพทย์",
+        "สิ่งที่น่าสนใจคือการเปลี่ยนผ่านจาก AI ที่เก่งแค่ด้านเดียว (Task-specific) มาสู่โมเดลที่ฉลาดครอบคลุมหลายงาน (Generalist) รวมถึงความก้าวหน้าอย่าง AlphaFold ที่ได้รับรางวัล Nobel ซึ่งเปลี่ยนโฉมงานวิจัยโปรตีนไปอย่างสิ้นเชิง",
+        "สิ่งที่นักพัฒนาควรตระหนักคือ 'ความเข้มงวดของงานวิจัยทางการแพทย์' Google เน้นมากเรื่องการพิสูจน์ (Evidence-based) และการผ่านการตรวจสอบโดยผู้เชี่ยวชาญ (Peer-review) เพราะการตัดสินใจของ AI ในงานนี้คือชีวิตคน"
+      ],
+      "impact_comparison": {
+        "before": "งานวิจัยจำกัดเฉพาะเรื่อง (Task-specific), ความโปร่งใสน้อย",
+        "after": "มีงานตีพิมพ์กว่า 300 ชิ้น, มีโมเดลการแพทย์เชิง Generalist ที่ใช้งานได้กว้างขึ้น",
+        "why_it_matters": "ช่วยยกระดับความเชื่อมั่นให้กับการใช้ AI มาประยุกต์ร่วมกับการวินิจฉัยทางการแพทย์"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ศึกษางานวิจัย",
+          "role": "เรียนรู้มาตรฐาน",
+          "description": "เข้าไปดูคลังงานวิจัยใน Google Health",
+          "example": "อ่านกรณีศึกษาของ Med-PaLM ในเชิงเทคนิค"
+        },
+        {
+          "title": "ประเมิน Model Evaluation",
+          "role": "วางแผนโปรเจกต์",
+          "description": "เรียนรู้วิธีการทำ Evaluation ในระบบที่มีความเสี่ยงสูง",
+          "example": "ดูแนวทางการเปรียบเทียบ AI กับแพทย์ในสถานการณ์จำลอง (OSCEs)"
+        },
+        {
+          "title": "ตรวจสอบ Ethical AI",
+          "role": "จริยธรรม",
+          "description": "ทำความเข้าใจความรับผิดชอบของโมเดล",
+          "example": "ศึกษาเรื่อง failure modes และการเปิดเผยข้อจำกัดของโมเดล"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "งานวิจัยกว่า 300 publications ในช่วง 10 ปีที่ผ่านมา",
+          "การเติบโตของ AMIE ที่ประเมินโดยแพทย์ในสถานการณ์จำลอง"
+        ],
+        "watchouts": [
+          "การประยุกต์ใช้ในคลินิกจริงต้องมีการทดสอบที่ซับซ้อนกว่า static benchmark",
+          "ความสามารถของ AI พัฒนาเร็วมาก แต่การวัดคุณภาพแพทย์ยังทำได้ยาก"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "บทสรุปและหลักการทำงานของ Google ในสาขา Health AI ตลอด 10 ปี",
+          "prerequisite_level": "เข้าใจพื้นฐาน Data Science และมีความสนใจในแนวทางการทำ AI ในอุตสาหกรรม Healthcare",
+          "worth_deep_dive": "เหมาะสำหรับสาย Research หรือคนที่จะพัฒนา AI ในระบบที่ต้องใช้ความน่าเชื่อถือสูง",
+          "context_lineage": "ต่อยอดจากความสำเร็จในงานวินิจฉัยโรคเบาหวานขึ้นจอประสาทตาปี 2016"
+        },
+        "glossary": [
+          {
+            "term": "Peer-reviewed",
+            "meaning": "งานวิจัยที่ถูกตรวจสอบความถูกต้องโดยผู้เชี่ยวชาญในสาขานั้นๆ ก่อนตีพิมพ์",
+            "analogy": "เหมือนการทำ Code Review จาก Senior ที่เก่งที่สุดในสาขานั้นก่อนส่งมอบ"
+          },
+          {
+            "term": "Generalist medical models",
+            "meaning": "โมเดลที่ไม่ได้ฝึกมาเพื่องานเดียว แต่สามารถวินิจฉัยหรือช่วยเหลือได้หลายด้าน",
+            "analogy": "เหมือนแพทย์เวชศาสตร์ทั่วไปที่รักษาได้หลายโรค แทนที่จะเป็นแพทย์เฉพาะทางจุดเดียว"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การเก็บรวบรวมข้อมูลอย่างเป็นระบบ",
+            "detail": "การได้มาซึ่ง Dataset ที่ได้รับการยอมรับและมีคุณภาพสูงในทางการแพทย์"
+          },
+          {
+            "step": "การผ่านการตรวจสอบ (Peer-review pipeline)",
+            "detail": "ส่งงานไปให้วงการการแพทย์ตรวจสอบ dataset และผลลัพธ์เพื่อยืนยันความโปร่งใส"
+          },
+          {
+            "step": "การทดสอบในสภาพแวดล้อมคลินิก (Clinical Simulation)",
+            "detail": "ทดสอบ AI ร่วมกับแพทย์หรือสถานการณ์จำลองเหมือน OSCEs ก่อนใช้จริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนงานตีพิมพ์",
+            "value": "มากกว่า 300 publications",
+            "context": "ครอบคลุมระยะเวลา 10 ปี"
+          },
+          {
+            "metric": "จำนวน Citations",
+            "value": "10,000 ครั้ง (สำหรับงาน 2016)",
+            "context": "อ้างอิงจาก JAMA paper"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ทักษะการอ่านเอกสารทางวิทยาศาสตร์และเข้าใจกระบวนการทางสถิติ"
+          ],
+          "try_it_steps": [
+            "เข้าเว็บไซต์ Google Health Research",
+            "อ่านบทคัดย่อ (Abstract) ของหัวข้อที่คุณสนใจ เช่น Med-PaLM หรือ AlphaFold",
+            "สังเกตวิธีการที่เขาวาง Evaluation Methodology (การทดสอบความแม่นยำ)"
+          ],
+          "next_to_learn": [
+            "แนวทางการทำ Clinical validation สำหรับซอฟต์แวร์การแพทย์",
+            "ความเข้าใจเรื่อง Model Failure Modes และการจัดการความเสี่ยง"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google ย้อนรอย 10 ปี งานวิจัย AI สุขภาพ! จากจุดเริ่มต้นที่ JAMA paper ในปี 2016 สู่การเป็นผู้นำด้าน Generalist Medical AI\n\nสรุปสิ่งที่ Google เรียนรู้ในทศวรรษนี้:\n1. ความโปร่งใสสำคัญกว่าความเร็ว: ต้องผ่าน Peer-review เสมอ\n2. Shift จาก Single-task สู่ Generalist: โมเดลการแพทย์ยุคใหม่ทำงานได้หลากหลายขึ้น\n3. ต้องมี Evidence-based: ห้ามใช้ Guesswork เด็ดขาด\n\nหัวใจสำคัญคือการทดสอบในสภาพแวดล้อมที่เข้มงวด ทั้งในระดับงานวิจัยและสถานการณ์จำลองทางการแพทย์ เพื่อความปลอดภัยสูงสุด\n\n#HealthAI #GoogleHealth #AIResearch #MedicalAI #AlphaFold"
+    },
     {
       "id": "chrome-gemini-chrome-skills-update-e44053",
       "title": "Get more done in Chrome with 3 updates to skills",
@@ -8,7 +260,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T18:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.442Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.442Z",
       "authors": [
         "Hafsah Ismail"
@@ -142,7 +394,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.446Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -278,7 +530,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.446Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -409,7 +661,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.446Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -535,7 +787,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -659,7 +911,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Mai Lowe"
@@ -782,7 +1034,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -919,7 +1171,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Laurie Richardson"
@@ -1053,7 +1305,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T14:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Juston Payne"
@@ -1187,7 +1439,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -1329,7 +1581,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T23:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Anuja Agrawal",
@@ -1469,7 +1721,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.447Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -1593,7 +1845,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -1718,7 +1970,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-09T06:10:12.053Z",
       "authors": [
         "News from Google Team"
@@ -1852,7 +2104,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [
         "Bea Alessio",
@@ -1981,7 +2233,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -2104,7 +2356,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -2226,7 +2478,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Kate Trono",
@@ -2355,13 +2607,134 @@
       "facebook_post": "Google อัปเดต Gemini ครั้งใหญ่ด้วยโมเดล 'Nano Banana 3'! รอบนี้เน้นการแก้ไขภาพที่ละเอียดขึ้นแบบ Object-level editing เลือกแก้เป็นชิ้นได้โดยไม่ต้องสร้างใหม่ทั้งภาพ แถมทำภาพพื้นหลังใสได้เลย!\n\nไฮไลต์เด็ด:\n- ปรับแต่งภาพด้วย Custom Styles อัปโหลดเรฟไปคุมโทนสี/ฟอนต์ได้\n- แก้ไขภาพได้แม่นยำขึ้น เลือกวัตถุแยก Layer ได้\n- มั่นใจด้วย SynthID & C2PA ยืนยันต้นทางจาก AI\n- สร้างได้สูงสุด 10 ภาพต่อรอบ (สำหรับสมาชิก Pro/Ultra)\n\nใครสายงาน Visual งานกราฟิก ลองเข้าไปเทสต์ฟีเจอร์ใหม่ในแอป Gemini ได้ตั้งแต่วันนี้ครับ\n\n#GoogleAI #Gemini #NanoBanana3 #AIArt #DeveloperUpdates"
     },
     {
+      "id": "workspace-nano-banana-google-pics-23022d",
+      "title": "Nano Banana 3 comes to Google Pics, bringing layer-based editing and sharper visuals.",
+      "url": "https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-08",
+      "published_at": "2026-12-08T17:00:00.000Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
+      "first_seen_at": "2026-12-12T11:17:05.126Z",
+      "authors": [],
+      "rss_categories": [
+        "Google Workspace"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Snippet_Thumbnail_2784_x_1566px.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Google Pics อัปเดต Nano Banana 3 รองรับ Layer-based editing และเครื่องมือแก้รูปด้วยคลิกเดียว",
+      "short_teaser": "Google นำโมเดล Nano Banana 3 มาใส่ใน Google Pics เพื่อเพิ่มขีดความสามารถในการแก้ไขรูปภาพแบบแยกเลเยอร์และปรับแต่งรายละเอียดได้แม่นยำขึ้น",
+      "tldr_takeaways": [
+        "รองรับการแยก Layer ในการแก้ไข ช่วยให้จัดการ Object ในภาพได้อิสระโดยไม่กระทบส่วนอื่น",
+        "มีฟีเจอร์ One-click edit เช่น การลบพื้นหลัง หรือการสลับ Object ในภาพ",
+        "ใช้งานได้ใน Google Docs, Slides, Drive และ Pics โดยจำกัดกลุ่มผู้ใช้ระดับ Business และ Enterprise หรือผู้สมัคร Google AI Pro"
+      ],
+      "layman_story": [
+        "Nano Banana 3 คือการอัปเกรดโมเดลประมวลผลภาพล่าสุดของ Google ใน Google Pics ซึ่งออกแบบมาเพื่อแก้ปัญหาคอขวดของการแก้ไขภาพด้วย AI ที่แต่เดิมมักทำได้แค่ปรับแต่งทั้งภาพ แต่ตอนนี้คุณสามารถจัดการเป็นส่วนๆ ได้แล้ว",
+        "ในเชิงเทคนิค ระบบนี้ใช้การประมวลผลแบบแยกเลเยอร์ (Layer-based editing) ทำให้การแก้ไข Object หรือการนำภาพอ้างอิง (Reference images) มา Blend เข้ากับภาพต้นฉบับมีความแม่นยำสูงขึ้นมาก ช่วยลดเวลาในการแต่งภาพที่ต้องทำซ้ำซ้อน",
+        "หากเปรียบเทียบกับเครื่องมือเดิม นี่คือการก้าวกระโดดจาก 'AI สร้างภาพ' ไปสู่ 'AI ช่วยตัดต่อ' อย่างไรก็ตามยังมีข้อจำกัดเรื่องสิทธิ์การใช้งานที่ผูกกับแพ็กเกจ Google AI Pro และ Workspace กลุ่มองค์กรเท่านั้น ไม่ได้เปิดให้ผู้ใช้ทั่วไป"
+      ],
+      "impact_comparison": {
+        "before": "การปรับแต่งภาพผ่าน AI เดิมมักเป็นการแก้ไขเหมาเข่งทั้งรูป ทำให้คุมรายละเอียดเฉพาะจุดได้ยาก",
+        "after": "สามารถแยก Layer แก้ไขเฉพาะจุด เพิ่ม/ลบ/สลับวัตถุได้แม่นยำขึ้น",
+        "why_it_matters": "ช่วยให้ Developer หรือผู้ใช้สายงานสร้างสรรค์ทำงาน Workflow ใน Google Workspace ได้จบในที่เดียวโดยไม่ต้องพึ่งโปรแกรมตัดต่อแยก"
+      },
+      "actionable_playbook": [
+        {
+          "title": "เข้าใช้งานผ่าน pics.new",
+          "role": "ทดลองใช้เครื่องมือ",
+          "description": "ลองสร้างภาพหรือแก้ไขภาพด้วยฟีเจอร์ Layering ใน Google Pics",
+          "example": "ทดสอบฟีเจอร์ลบวัตถุในรูปที่มีความซับซ้อนของฉากหลัง"
+        },
+        {
+          "title": "ตรวจสอบสิทธิ์บัญชี",
+          "role": "เช็กสถานะการเข้าถึง",
+          "description": "เช็กว่าบัญชีของคุณเข้าเงื่อนไข Google AI Pro หรือ Enterprise หรือไม่",
+          "example": "ดูในหน้าจัดการ Workspace หรือสถานะ subscription"
+        },
+        {
+          "title": "ทดลองใช้งานข้าม Product",
+          "role": "ทดสอบ integration",
+          "description": "ลองใช้งานฟีเจอร์นี้ผ่าน Google Docs หรือ Slides",
+          "example": "นำรูปที่เจนด้วย Nano Banana 3 ไปแปะใน Slides เพื่อดูความเนียนของผลลัพธ์"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Layer-based editing แยกองค์ประกอบในภาพได้อิสระ",
+          "ระบบ Reference images สำหรับการนำภาพอื่นมา Blend เข้ากับงาน"
+        ],
+        "watchouts": [
+          "จำกัดเฉพาะผู้ใช้ Google AI Pro, Ultra และ Workspace Business/Enterprise",
+          "ต้นฉบับไม่ระบุตัวเลข Benchmark ความละเอียดภาพที่ทำได้จริง"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "การอัปเกรดโมเดล Nano Banana 3 เพื่อเพิ่มความแม่นยำในการแต่งภาพแบบเลเยอร์ใน Google Ecosystem",
+          "prerequisite_level": "เข้าใจการทำงานของ Generative AI พื้นฐานและการจัดการเลเยอร์ในโปรแกรมกราฟิก",
+          "worth_deep_dive": "เหมาะสำหรับผู้ที่ทำงานในองค์กรที่ใช้ Google Workspace อยู่แล้ว ส่วน Developer สาย Open Source ข้ามไปได้",
+          "context_lineage": "เป็นวิวัฒนาการต่อจากเครื่องมือ AI Generation เดิมของ Google Pics"
+        },
+        "glossary": [
+          {
+            "term": "Layer-based editing",
+            "meaning": "การแก้ไขภาพโดยแบ่งส่วนประกอบออกเป็นแผ่นใสซ้อนกัน",
+            "analogy": "เหมือน Photoshop ที่มีเลเยอร์แยกกันให้แก้ไขเฉพาะส่วน"
+          },
+          {
+            "term": "Nano Banana 3",
+            "meaning": "โมเดลรุ่นที่ 3 ที่ Google พัฒนาเพื่อการประมวลผลภาพโดยเฉพาะ",
+            "analogy": "เหมือนการอัปเกรด Engine ของรถที่แรงขึ้นและควบคุมได้ละเอียดขึ้น"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การวิเคราะห์โครงสร้าง",
+            "detail": "โมเดลแตกภาพต้นฉบับออกเป็น Segmentation masks เพื่อแยก Object ออกจากกัน"
+          },
+          {
+            "step": "การประมวลผลระดับเลเยอร์",
+            "detail": "ปรับปรุงความคมชัดในเฉพาะเลเยอร์ที่เลือกโดยไม่ทำลาย Data ในเลเยอร์อื่น"
+          },
+          {
+            "step": "การรวมภาพ (Composite)",
+            "detail": "ผสานเลเยอร์กลับเข้าด้วยกันโดยคงความสอดคล้องของแสงและเงา"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Model Version",
+            "value": "Nano Banana 3",
+            "context": "เป็นรุ่นล่าสุดที่ระบุในประกาศ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "บัญชี Google Workspace ที่รองรับหรือ Google AI Pro"
+          ],
+          "try_it_steps": [
+            "เข้า pics.new เพื่อเริ่มโปรเจกต์ใหม่",
+            "ลองใช้เครื่องมือ 'Remove object' บนภาพที่มีรายละเอียดซับซ้อน",
+            "ทดสอบการ Upload Reference image เข้าไป Blend กับชิ้นงานเดิม"
+          ],
+          "next_to_learn": [
+            "การจัดการ Prompt สำหรับ Image Editing เพื่อความแม่นยำในระดับเลเยอร์",
+            "นโยบายความเป็นส่วนตัวของภาพที่ Upload ใน Workspace"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google Pics อัปเกรดใหญ่! ส่ง Nano Banana 3 มายกระดับการแต่งรูปด้วย AI ให้ทำงานแบบ 'Layer-based' ได้แล้ว\n\nสิ่งที่ได้จากอัปเดตนี้:\n✅ แยกเลเยอร์แก้ไขภาพได้ละเอียดขึ้น ไม่ต้องแก้ใหม่ทั้งภาพ\n✅ One-click edits: ลบพื้นหลัง หรือสลับวัตถุได้ในคลิกเดียว\n✅ รองรับการ Blend ภาพผ่าน Reference images\n\nใครใช้งานได้บ้าง?\nตอนนี้เปิดให้กลุ่มผู้ใช้ Google AI Pro, AI Pro for Education และ Workspace (Business/Enterprise Standard/Plus) สามารถใช้งานผ่าน Google Docs, Slides หรือ pics.new ได้ทันทีครับ\n\n#GoogleAI #NanoBanana3 #GooglePics #AIEditing #WorkspaceUpdate"
+    },
+    {
       "id": "developers-tools-kaggle-ai-evaluation-intensive--be4a6b",
       "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
       "source": "Google DeepMind",
       "published_date": "2026-12-07",
       "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-08T07:31:23.530Z",
       "authors": [
         "Anant Nawalgaria",
@@ -2752,7 +3125,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-03T22:06:12.781Z",
       "authors": [
         "Trey Nguyen",
@@ -2878,7 +3251,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -3147,7 +3520,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T14:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -3400,7 +3773,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-02T22:02:42.724Z",
       "authors": [
         "Bo Li",
@@ -3537,7 +3910,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Lindsay Schneider"
@@ -3796,7 +4169,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Bjørn Kilburn"
@@ -4053,7 +4426,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Shekoofeh Azizi",
@@ -4443,7 +4816,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-01T10:18:56.928Z",
       "authors": [
         "Lindsay Schneider"
@@ -4574,7 +4947,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T15:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [],
       "rss_categories": [
@@ -4696,7 +5069,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-11-25T04:32:37.134Z",
       "authors": [
         "Oran Kelly"
@@ -4824,7 +5197,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [],
       "rss_categories": [
@@ -4952,7 +5325,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Zahra Thompson"
@@ -5198,7 +5571,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-23",
       "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
+      "updated_at": "2026-12-12T11:17:05.126Z",
       "first_seen_at": "2026-11-24T05:28:25.868Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -5432,373 +5805,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "เบื่อไหมที่ต้องก๊อปปี้โค้ดจากแชทไปแปะ IDE บ่อยๆ? 🎨 Gemini Canvas มาแล้วครับ! \n\nฟีเจอร์ใหม่ที่ช่วยให้คุณทำงานข้างๆ หน้าต่างแชทได้ทันที:\n✅ สร้างเว็บแอป/มินิเกมได้เร็วกว่าเดิม\n✅ ปรับแต่งเนื้อหา/เอกสารได้แบบ Real-time\n✅ เปลี่ยนตารางข้อมูลให้เป็น Sales Tracker ง่ายๆ\n\nสำหรับ Dev หรือใครที่ต้องการ Workspace ที่จัดการงานได้ทันที ต้องลองไปเล่นดูครับ!\n\n#GeminiCanvas #ProductivityTools #Gemini #GoogleAI #WebDev"
-    },
-    {
-      "id": "search-google-search-personal-intelligence-apps-c5903c",
-      "title": "A more tailored Google Search that’s uniquely yours",
-      "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-23",
-      "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
-      "first_seen_at": "2026-11-24T05:28:25.874Z",
-      "authors": [
-        "Robby Stein"
-      ],
-      "rss_categories": [
-        "Search",
-        "Gemini",
-        "Google Play",
-        "AI"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_pContext_Drive_1118.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google Search ฉลาดขึ้น: เชื่อมต่อ Google Wallet และ Drive เข้ากับ AI Mode ได้แล้ว",
-      "short_teaser": "Google ยกระดับ Personal Intelligence ในการค้นหา ช่วยให้ Search ดึงบริบทจาก Wallet และ Drive มาตอบคำถามส่วนตัวได้แม่นยำขึ้น",
-      "tldr_takeaways": [
-        "สามารถเชื่อมต่อ Google Wallet เข้ากับ AI Mode ใน Search เพื่อติดตามการใช้จ่ายและสิทธิประโยชน์จากบัตรเครดิต",
-        "การเชื่อมต่อ Google Drive จะช่วยให้ Search ค้นหาข้อมูลจากไฟล์ Doc/Sheet/PDF เพื่อตอบคำถามเชิงลึกได้",
-        "ระบบรักษาความเป็นส่วนตัว: คุณเป็นผู้เลือก (Opt-in) และสามารถเปิด/ปิดการเชื่อมต่อแอปได้เสมอ"
-      ],
-      "layman_story": [
-        "Personal Intelligence ของ Google กำลังยกระดับจากการค้นหาข้อมูลทั่วไปสู่การเป็นผู้ช่วยส่วนตัวที่ 'รู้จัก' ข้อมูลการเงินและการทำงานของคุณ โดยการเชื่อมต่อกับ Wallet และ Drive ทำให้ AI สามารถตอบคำถามที่ซับซ้อน เช่น 'ยอดรวมค่าเดินทางเดือนนี้เท่าไหร่' หรือ 'สรุปแผนงานจากไฟล์ใน Drive ให้หน่อย'",
-        "หัวใจสำคัญของฟีเจอร์นี้คือการรักษาความปลอดภัย โดยข้อมูลทั้งหมดผ่านการควบคุมโดยผู้ใช้งานเองผ่านหน้า Search Personalization คุณสามารถเลือกได้ว่าจะเชื่อมต่อแอปไหน และสามารถสั่งแก้ไขบริบทได้ทันที เช่น บอก AI ว่า 'เลิกทานมังสวิรัติแล้ว' ซึ่ง AI จะปรับปรุงผลลัพธ์ให้ทันที",
-        "ข้อจำกัดที่ควรทราบคือ AI Mode ใน Search ยังเป็นระบบทดลอง (Experimental) และเป็นฟีเจอร์ที่ต้องอาศัยการยินยอม (Opt-in) ซึ่งหมายความว่าข้อมูลส่วนตัวของคุณจะถูกนำมาใช้ประกอบการตอบคำถามเท่านั้น ไม่ได้นำไปเทรนโมเดลโดยไม่ได้รับอนุญาต (ตามที่ระบุในนโยบายส่วนบุคคล)"
-      ],
-      "impact_comparison": {
-        "before": "การค้นหาข้อมูลใน Search จำเป็นต้องเข้าแอปแยกกัน (Wallet, Drive) แล้วมาสรุปผลด้วยตัวเอง",
-        "after": "Search กลายเป็น Hub ที่รวบรวมบริบทจากหลายแหล่งมาตอบคำถามเดียวได้เลย",
-        "why_it_matters": "ช่วยประหยัดเวลาในการค้นหาข้อมูลกระจัดกระจาย และเพิ่มความแม่นยำในการวางแผนชีวิตส่วนตัวและงาน"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ตั้งค่า Personalization",
-          "role": "ผู้ใช้งานทั่วไป",
-          "description": "ไปที่ Search Personalization เพื่อเลือกเชื่อมต่อ Wallet หรือ Drive",
-          "example": "เปิดหน้า Search Settings แล้วเลือก Connected Apps"
-        },
-        {
-          "title": "สอบถามแผนการเงิน",
-          "role": "สายวางแผนการเงิน",
-          "description": "ลองถามคำถามที่อ้างอิงจากข้อมูลใน Wallet",
-          "example": "ถามว่า 'บัตรเครดิตใบไหนได้ Cash back คุ้มสุดสำหรับค่าอาหาร'"
-        },
-        {
-          "title": "เตรียมข้อมูลโครงการ",
-          "role": "พนักงานออฟฟิศ",
-          "description": "ใช้ Search เพื่อสรุปข้อมูลจากไฟล์โปรเจกต์ใน Drive",
-          "example": "ถามว่า 'สรุปงานจากไฟล์ PDF แผนการตลาดประจำไตรมาสให้หน่อย'"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "เชื่อมต่อข้อมูล Google Wallet เพื่อติดตามค่าใช้จ่ายและรางวัลบัตร",
-          "เชื่อมต่อ Google Drive เพื่อค้นหาข้อมูลจากไฟล์งาน"
-        ],
-        "watchouts": [
-          "ฟีเจอร์นี้ทยอยเปิดใช้งาน (Roll out today/coming weeks)",
-          "เป็นการค้นหาผ่าน AI Mode เท่านั้น ยังไม่ใช่ระบบหลักของ Search แบบปกติ"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "นำข้อมูลส่วนตัวจาก Wallet และ Drive มาเชื่อมกับ Search AI เพื่อผลลัพธ์ที่ตรงจุดและเป็นส่วนตัวมากขึ้น",
-          "prerequisite_level": "ผู้ใช้งาน Google Account ทั่วไป",
-          "worth_deep_dive": "เหมาะสำหรับคนที่ต้องการผู้ช่วยส่วนตัวในการจัดการชีวิตและการทำงาน",
-          "context_lineage": "การพัฒนาต่อยอดระบบ AI Overviews ของ Google Search ให้ลึกขึ้น"
-        },
-        "glossary": [
-          {
-            "term": "AI Mode",
-            "meaning": "โหมดการค้นหาที่ใช้ความสามารถของ Gemini ช่วยวิเคราะห์และสรุปคำตอบ",
-            "analogy": "เหมือนมีผู้เชี่ยวชาญมาคอยอ่านข้อมูลแล้วสรุปให้เรา แทนที่จะแค่โยนลิ้งก์บทความมาให้"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Opt-in / Connectivity",
-            "detail": "ผู้ใช้เปิดสิทธิ์เชื่อมต่อแอป (Wallet, Drive) ผ่าน Search Settings"
-          },
-          {
-            "step": "Context Retrieval",
-            "detail": "ระบบดึงบริบท (Context) จากข้อมูลส่วนตัวเมื่อมีการค้นหาที่เกี่ยวข้อง"
-          },
-          {
-            "step": "Personalized Synthesis",
-            "detail": "AI Mode ประมวลผลคำตอบโดยใช้บริบทที่เชื่อมต่อมาประกอบ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ความพร้อมใช้งาน",
-            "value": "เริ่มวันนี้ (สำหรับ Wallet) และสัปดาห์ถัดไป (Drive)",
-            "context": "ข้อมูลจากประกาศทางการ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Google",
-            "แอปที่เชื่อมต่อ (Wallet/Drive)"
-          ],
-          "try_it_steps": [
-            "ไปที่ Search Personalization Settings",
-            "เปิดการใช้งาน Connected Apps",
-            "ทดสอบคำถามเชิงบริบทส่วนตัวใน AI Mode"
-          ],
-          "next_to_learn": [
-            "นโยบายความเป็นส่วนตัวของ Google AI",
-            "การจัดการข้อมูลใน Search History และ Personalization Settings"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Search ยุคใหม่! Google อัปเกรดให้เชื่อมต่อกับ Wallet และ Drive ได้แล้วครับ 🔍\n\nใครอยากให้ Google Search เป็นผู้ช่วยส่วนตัวที่เข้าใจชีวิตคุณมากขึ้น ห้ามพลาด:\n- เชื่อม Google Wallet: เช็กค่าใช้จ่าย และวิธีใช้สิทธิประโยชน์บัตรเครดิตได้ผ่าน AI Mode\n- เชื่อม Google Drive: ค้นหาข้อมูลหรือสรุปไฟล์ Doc/PDF ได้ตรงใจในคำค้นหาเดียว\n- ความเป็นส่วนตัว: คุณคุมเอง 100% ว่าจะให้เข้าถึงข้อมูลไหนบ้าง\n\nฟีเจอร์นี้เริ่มปล่อยแล้วตั้งแต่วันนี้ ลองไปตั้งค่าใน Search ได้เลยครับ \n\n#GoogleSearch #PersonalIntelligence #GoogleWallet #GoogleDrive #AI #SmartSearch"
-    },
-    {
-      "id": "photos-google-photo-tools-holiday-season-2026-fcdc7c",
-      "title": "Organize and share your holiday memories with these five updates in Google Photos.",
-      "url": "https://blog.google/products-and-platforms/products/photos/google-photo-tools-holiday-season-2026/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-23",
-      "published_at": "2026-11-23T17:00:00.000Z",
-      "updated_at": "2026-12-01T10:18:56.934Z",
-      "first_seen_at": "2026-11-24T05:28:25.874Z",
-      "authors": [],
-      "rss_categories": [
-        "Photos"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/video_6262_wagtailvideo-cdfg3q0i_thumb.jpg",
-      "reading_time_minutes": 2,
-      "hook_headline": "Google Photos อัปเดตใหม่ต้อนรับเทศกาล เพิ่มฟีเจอร์ AI จัดการอัลบั้มและสร้างงานคราฟต์",
-      "short_teaser": "Google Photos เปิดตัว 5 ฟีเจอร์ใหม่เน้นการจัดระเบียบรูปภาพและการทำสื่อประชาสัมพันธ์ด้วย Gemini สำหรับผู้ใช้งานทั่วไปในช่วงเทศกาลปี 2026",
-      "tldr_takeaways": [
-        "เพิ่ม Gemini ช่วยงานวิดีโอและทำ Recap สรุปเรื่องราวในวันสำคัญ",
-        "มี 12 Remix templates ใหม่สำหรับเปลี่ยนรูปภาพเป็นงานแนว Scrapbook หรือภาพวาดสีพาสเทล",
-        "อัปเดต UX จัดการ Shared Albums โดยรองรับการ Filter ตามใบหน้าของคนหรือสัตว์เลี้ยง"
-      ],
-      "layman_story": [
-        "ประกาศนี้เป็นการเน้นย้ำความสามารถของ AI ในแอป Google Photos เพื่อลดความซับซ้อนในการจัดการรูปภาพช่วงเทศกาล โดยเน้นการดึง Gemini มาช่วยจัดการวิดีโอและสรุปภาพรวมของงานให้โดยอัตโนมัติ",
-        "ฟีเจอร์ใหม่ครอบคลุมตั้งแต่เครื่องมือตกแต่งรูปภาพด้วย template 12 แบบ, การคัดกรองรูปภาพใน Shared Albums ด้วยระบบจดจำใบหน้า, ไปจนถึงการปรับแต่งหน้าตาของแอป (Collections tab) ให้เข้ากับความชอบส่วนบุคคล",
-        "การอัปเดตนี้ไม่ได้เปลี่ยนโมเดลการประมวลผลหลัก แต่เป็นเครื่องมืออำนวยความสะดวกสำหรับผู้ใช้ทั่วไป ข้อจำกัดคือฟีเจอร์บางอย่างผูกกับแพลตฟอร์มเฉพาะ (เช่น Fujifilm Print Store) และต้องตรวจสอบการรองรับในแต่ละภูมิภาคอีกครั้ง"
-      ],
-      "impact_comparison": {
-        "before": "การค้นหารูปหรือจัดระเบียบอัลบั้มรวมต้องเลื่อนดูด้วยมือ และการทำวิดีโอสรุปต้องใช้เวลาเลือกคลิปเอง",
-        "after": "ใช้ Gemini ช่วยสรุปวิดีโอได้เร็วขึ้น และกรองรูปภาพในอัลบั้มรวมได้ทันทีตามใบหน้าคนหรือสัตว์เลี้ยง",
-        "why_it_matters": "สะท้อนแนวทางการนำ AI มาย่อยให้เป็นฟีเจอร์ Consumer-facing ที่ช่วยแก้ปัญหาเรื่องการจัดการ Digital clutter"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบฟีเจอร์จัดการภาพ",
-          "role": "ผู้ใช้งานทั่วไป",
-          "description": "ลองใช้หน้า Shared Albums เพื่อทดสอบระบบ Filter ตามบุคคล",
-          "example": "แตะใบหน้าใน Carousel ของอัลบั้มแชร์ เพื่อดูว่าระบบคัดแยกรูปได้แม่นยำแค่ไหน"
-        },
-        {
-          "title": "ทดลองใช้ 12 Remix templates",
-          "role": "นักสร้างคอนเทนต์",
-          "description": "เลือกรูปภาพเก่ามาใส่ Template เพื่อดูผลลัพธ์",
-          "example": "เปลี่ยนรูปทริปปีใหม่ให้เป็นงานสไตล์ Scrapbook หรือภาพวาดพาสเทล"
-        },
-        {
-          "title": "ปรับแต่งหน้า Collections",
-          "role": "ผู้ใช้งานทั่วไป",
-          "description": "ลอง Pin อัลบั้มที่ใช้บ่อยที่สุดขึ้นมาไว้ด้านบน",
-          "example": "จัดลำดับอัลบั้มความทรงจำปี 2026 ให้เข้าถึงได้ไวที่สุด"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์ Gemini สำหรับงานวิดีโอและ Recap ประจำวัน",
-          "12 รูปแบบ Remix templates สำหรับแต่งรูป"
-        ],
-        "watchouts": [
-          "ฟีเจอร์พิมพ์รูปผ่าน Fujifilm เป็นบริการเสริมภายนอก",
-          "การอัปเดตทยอยปล่อย อาจยังไม่พร้อมใช้งานในทุกบัญชีทันที"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Google เพิ่มความสามารถด้าน AI ให้แอป Photos เพื่อให้คนจัดรูปได้เร็วขึ้นและนำเสนอภาพในรูปแบบใหม่ได้ง่ายขึ้น",
-          "prerequisite_level": "ผู้ใช้งานทั่วไป",
-          "worth_deep_dive": "เหมาะสำหรับผู้ใช้ทั่วไป ส่วน Dev เก็บไว้เป็นแนวทางว่า Google นำ AI ไปใช้ใน Product ระดับ Mass อย่างไร",
-          "context_lineage": "เป็นหนึ่งในงานอัปเดตฟีเจอร์ของ Google Photos ประจำปี 2026"
-        },
-        "glossary": [
-          {
-            "term": "Remix templates",
-            "meaning": "แม่แบบที่ AI เตรียมไว้ให้เพื่อปรับสไตล์ภาพถ่ายให้เป็นแนวศิลปะหรือการ์ด",
-            "analogy": "เหมือนฟิลเตอร์แต่งรูปขั้นสูงที่เปลี่ยนโทนภาพได้ทันที"
-          },
-          {
-            "term": "Collections tab",
-            "meaning": "หน้าสำหรับจัดการอัลบั้มและพื้นที่เก็บภาพต่างๆ",
-            "analogy": "เหมือนโฟลเดอร์หลักที่รวบรวมรูปภาพในเครื่อง"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การกรองข้อมูล",
-            "detail": "ระบบใช้ Computer Vision คัดแยกใบหน้าบุคคลหรือสัตว์ใน Shared Album"
-          },
-          {
-            "step": "การทำ Generative Remix",
-            "detail": "Gemini รับข้อมูลภาพต้นฉบับไปประมวลผลเพื่อใส่สไตล์ใหม่ตามเทมเพลต"
-          },
-          {
-            "step": "การสรุปข้อมูล (Recap)",
-            "detail": "โมเดลภาษาวิเคราะห์ข้อมูลจากภาพและวิดีโอ เพื่อสร้างข้อความสรุปเรื่องราวของวัน"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Remix templates ใหม่",
-            "value": "12",
-            "context": "จำนวนเทมเพลตที่มีให้เลือกใช้แต่งภาพ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "แอป Google Photos เวอร์ชันล่าสุด"
-          ],
-          "try_it_steps": [
-            "ลองเข้าไปที่ Shared Albums แล้วดูว่ามีตัวเลือกคัดกรองใบหน้าโผล่มาไหม",
-            "เลือกรูปแล้วมองหาปุ่ม Remix เพื่อเปลี่ยนสไตล์รูปด้วย 12 เทมเพลตใหม่",
-            "ทดสอบสร้าง Highlight อัลบั้มดูว่า Gemini สามารถเขียนสรุปเรื่องราวได้ตรงใจหรือไม่"
-          ],
-          "next_to_learn": [
-            "Computer Vision 101 เพื่อเข้าใจการตรวจจับใบหน้า",
-            "การปรับแต่ง UX ในแอปมือถือ"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "สายเที่ยวห้ามพลาด! Google Photos ปล่อย 5 ฟีเจอร์ใหม่ต้อนรับเทศกาลส่งท้ายปี 2026 โดยใช้ Gemini ช่วยจัดการรูปภาพและวิดีโอให้เป็นระเบียบกว่าเดิม! \n\nสิ่งที่อัปเดตเข้ามา:\n✅ ใช้ Gemini สร้าง Recap สรุปวันสำคัญและวิดีโอไฮไลท์ได้อัตโนมัติ\n✅ สนุกกับ 12 Remix Templates ใหม่ เปลี่ยนรูปธรรมดาให้เป็น Scrapbook หรือลายเส้นพาสเทลสวยๆ\n✅ หาคนในอัลบั้มแชร์ได้ง่ายขึ้นด้วยระบบ Filter ตามใบหน้าคนและสัตว์เลี้ยง\n✅ ปรับแต่ง Collections tab ได้ตามใจชอบ พินอัลบั้มโปรดไว้ด้านหน้าได้เลย\n✅ มีบริการ FujiFilm สำหรับพิมพ์ภาพความทรงจำทำเป็นสมุดหรือของขวัญ\n\nใครอยากจัดระเบียบรูปภาพให้พร้อมต้อนรับปีใหม่ ลองไปอัปเดตและใช้งานกันดูครับ! \n\n#GooglePhotos #GeminiAI #TechUpdate #HolidayMemory #AI"
-    },
-    {
-      "id": "developers-tools-file-slicing-controls-6cdd85",
-      "title": "Introducing file slicing controls in the Gemini API",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/",
-      "source": "Google Developers",
-      "published_date": "2026-11-23",
-      "published_at": "2026-11-23T16:12:00.000Z",
-      "updated_at": "2026-12-11T15:37:38.448Z",
-      "first_seen_at": "2026-11-24T05:28:25.874Z",
-      "authors": [
-        "Rohan Doshi",
-        "Ben Caine"
-      ],
-      "rss_categories": [
-        "Developer tools"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Introducing-File-Slicing-Contro.max-600x600.format-webp.webp",
-      "reading_time_minutes": 5,
-      "hook_headline": "Gemini API รองรับการทำ File Slicing ช่วยลดค่า Token และเพิ่มประสิทธิภาพการอ่านเอกสารยาวๆ",
-      "short_teaser": "Google เปิดตัว File Slicing controls ใน Gemini API ช่วยให้นักพัฒนาเลือกอ่านเฉพาะส่วนที่ต้องการจากไฟล์ขนาดใหญ่ได้โดยไม่ต้องอัปโหลดและประมวลผลไฟล์ทั้งหมด",
-      "tldr_takeaways": [
-        "รองรับการกำหนดช่วง Page range, Spreadsheet cells, และ Media segments (Video/Audio) แบบเจาะจง",
-        "ลดต้นทุนค่า Token โดยคิดเงินเฉพาะส่วนที่โมเดลเข้าไปอ่าน (Inspect)",
-        "รองรับไฟล์ประเภท PDF, Microsoft Office (Doc/Slide/Sheet), และไฟล์มัลติมีเดีย (Video/Audio)"
-      ],
-      "layman_story": [
-        "นักพัฒนาที่เคยเจอคอขวดตอนส่งไฟล์ PDF หรือวิดีโอยาวๆ เข้า Gemini API มักจะเจอปัญหาเรื่องค่า Token ที่สูงเกินจำเป็น หรือต้องเสียเวลาทำ Pre-processing ไฟล์ในเครื่องก่อนส่ง วันนี้ Gemini แก้ปัญหานี้ด้วย 'File Slicing Controls' ซึ่งช่วยให้เรากำหนดขอบเขตข้อมูลที่ต้องการส่งให้โมเดลอ่านได้แม่นยำขึ้น",
-        "การทำงานหลักคือ แทนที่จะส่งทั้งไฟล์เข้าไปใน Context Window เราสามารถสั่งให้โมเดลอ่านแค่ 'หน้า 3', 'ตารางที่ 2', หรือ 'วิดีโอช่วงนาทีที่ 1 ถึง 2' ได้ ซึ่งนอกจากจะช่วยประหยัด Token แล้ว ยังลดภาระเครื่องมือในฝั่ง Client ที่ต้องคอยแปลงไฟล์หรือตัดแต่งวิดีโอเอง",
-        "ฟีเจอร์นี้รองรับโมเดล Gemini 4 ทุกรุ่น ทำให้ Agent ที่พัฒนาขึ้นมีประสิทธิภาพมากขึ้น โดยเปลี่ยนโมเดลจากการอ่าน 'แบบเหมาเข่ง' เป็นการเลือกอ่านเฉพาะสิ่งที่สำคัญ (Skim then Zoom) อย่างไรก็ตามผู้พัฒนายังต้องระวังเรื่องข้อจำกัดขนาดไฟล์และจำนวนหน้าตามที่ API ระบุไว้เดิม"
-      ],
-      "impact_comparison": {
-        "before": "ต้องจัดการไฟล์ด้วยเครื่องมือภายนอก (เช่น ffmpeg, PDF renderers) เพื่อตัดแบ่งข้อมูลก่อนส่งเข้า API ทำให้เสียค่า Token เยอะ",
-        "after": "ใช้ API สั่งให้โมเดลเลือกอ่านเฉพาะ Page, Sheet, หรือช่วงเวลาที่ต้องการได้ทันที และจ่ายเงินเฉพาะส่วนที่อ่าน",
-        "why_it_matters": "ช่วยให้ต้นทุนการพัฒนา Agent ที่ต้องประมวลผลไฟล์เอกสารหนักๆ ลดลงอย่างเห็นได้ชัด และลดความซับซ้อนของ Codebase"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบผ่าน Python SDK",
-          "role": "นักพัฒนา AI",
-          "description": "ทดลองใช้คำสั่ง `client.files.upload` พร้อมกับระบุ `page_options` เพื่อดึงเฉพาะเนื้อหาที่สนใจ",
-          "example": "ใช้ `skim` เพื่ออ่าน Text ก่อน แล้วค่อย `zoom` เข้าไปอ่าน Page image ในเนื้อหาที่ต้องการ"
-        },
-        {
-          "title": "ปรับจูน Token Consumption",
-          "role": "System Architect",
-          "description": "ประเมินการประหยัดต้นทุนเมื่อใช้การทำ Slicing เทียบกับแบบเดิม",
-          "example": "เปรียบเทียบราคา Token ที่จ่ายต่อไฟล์เมื่อสกัดข้อมูลแบบ Full-file vs Targeted slice"
-        },
-        {
-          "title": "ศึกษาแนวทางการทำ Agent",
-          "role": "AI Engineer",
-          "description": "อ่านเอกสารเรื่อง Multi-turn workflows ที่ระบุในบทความ",
-          "example": "ทดลองส่ง URI ไฟล์เข้า Function response เพื่อให้ Agent จัดการข้อมูลเอง"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์ File Slicing บน Server-side สำหรับไฟล์ PDF, Office และมัลติมีเดีย",
-          "การคิดค่าใช้จ่าย (Billing) เฉพาะส่วนที่โมเดลเรียกอ่าน (Inspect)"
-        ],
-        "watchouts": [
-          "ต้นฉบับไม่ระบุตัวเลขราคา Token ที่แน่นอน (ต้นฉบับระบุว่าลดต้นทุนได้ แต่ไม่บอกตัวเลขชัดเจน)",
-          "ข้อจำกัดด้านขนาดไฟล์และจำนวนหน้ายังคงยึดตามข้อกำหนดเดิมของ Gemini API"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Gemini API อัปเดตให้เลือกอ่านข้อมูลบางส่วนของไฟล์ได้ ช่วยประหยัดงบและเพิ่มความเร็วในการประมวลผล Agent",
-          "prerequisite_level": "เข้าใจการใช้งาน Python และ Gemini API พื้นฐาน",
-          "worth_deep_dive": "คุ้มมาก โดยเฉพาะคนทำ Document Processing/Agent workflow ที่ต้องรันไฟล์หนักๆ",
-          "context_lineage": "เป็นการอัปเกรดความสามารถด้าน Multimodal data handling ของ Gemini 4"
-        },
-        "glossary": [
-          {
-            "term": "File Slicing",
-            "meaning": "การตัดแบ่งไฟล์ให้เหลือเฉพาะส่วนที่เราสนใจก่อนส่งเข้าโมเดล",
-            "analogy": "เหมือนการเลือกว่าจะอ่านแค่หน้าไหนในหนังสือแทนที่จะอ่านทั้งเล่ม"
-          },
-          {
-            "term": "Files API URI",
-            "meaning": "การอ้างถึงไฟล์ที่อัปโหลดไว้บนระบบ Google ด้วย Unique Resource Identifier",
-            "analogy": "เหมือนการวาง Path ของไฟล์ไว้ในเซิร์ฟเวอร์เพื่อให้โมเดลดึงไปใช้งาน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "อัปโหลดไฟล์",
-            "detail": "อัปโหลดไฟล์ผ่าน Files API เพื่อรับ URI"
-          },
-          {
-            "step": "กำหนดเงื่อนไข (Slicing)",
-            "detail": "ส่งพารามิเตอร์ผ่าน API (เช่น start_page, sheet_index) เพื่อกำหนดขอบเขต"
-          },
-          {
-            "step": "ประมวลผลบน Server",
-            "detail": "Gemini 4 ทำการ Render และ Tokenize เฉพาะส่วนที่ระบุบนฝั่ง Server"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "โมเดลที่รองรับ",
-            "value": "Gemini 4 ทุกรุ่น",
-            "context": "โมเดลทั้งหมดในตระกูลที่เปิดให้ใช้ผ่าน API"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Gemini API Key, Google AI Studio access, Python 3.x"
-          ],
-          "try_it_steps": [
-            "อัปโหลดไฟล์เอกสาร PDF ลงใน Files API",
-            "เรียกใช้ `client.interactions.create` พร้อมระบุ `page_options` เพื่อดึงข้อมูลเฉพาะหน้าที่ต้องการ",
-            "ตรวจสอบผลลัพธ์ว่าโมเดลแสดงข้อมูลเฉพาะส่วนที่ระบุหรือไม่"
-          ],
-          "next_to_learn": [
-            "Function Calling ใน Gemini",
-            "Prompt Engineering สำหรับ Multimodal RAG"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ข่าวดีสำหรับชาว Dev! Gemini API อัปเดตใหม่ รองรับ 'File Slicing Controls' แล้ว 🚀\n\nเบื่อไหมที่ต้องส่งไฟล์ PDF หรือวิดีโอยาวๆ เข้า API แล้วเปลือง Token แถมต้องรันเครื่องมือตัดไฟล์เองบนเครื่อง? ต่อไปนี้ทำผ่าน Server ได้เลย!\n\nสิ่งที่เจ๋งคือ:\n✅ เลือกอ่านได้เจาะจง: ไม่ว่าจะเป็นหน้า PDF, เซลล์ใน Excel, หรือช่วงเวลาในวิดีโอ (Video/Audio)\n✅ ประหยัด Token: จ่ายเงินเฉพาะส่วนที่โมเดลเข้าไปอ่าน (Inspect) เท่านั้น\n✅ ลดภาระฝั่ง Client: ไม่ต้องเสียเวลารัน ffmpeg หรือ PDF library เอง\n✅ รองรับไฟล์ครอบคลุม: PDF, Office (Docs/Slides/Sheets), และไฟล์มัลติมีเดีย\n\nใครทำระบบ AI Agent หรือ RAG ที่ต้องอ่านเอกสารเยอะๆ บอกเลยว่าฟีเจอร์นี้ต้องโดนครับ ช่วยประหยัดต้นทุนและทำให้ Agent ทำงานเร็วขึ้นแน่นอน\n\n#GeminiAPI #GoogleAI #DevTool #AIagent #CloudDevelopment"
     }
   ]
 }
