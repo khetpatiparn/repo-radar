@@ -105,6 +105,7 @@ export const PAPER_CATEGORIES = [
   "Infra, Speed & Quantization",
   "Coding, Data & Benchmarks",
   "Applied AI & Science",
+  "AIoT, IoT & Frontier Tech",
 ] as const;
 
 export type PaperCategory = (typeof PAPER_CATEGORIES)[number];
@@ -121,6 +122,7 @@ export const PaperSchema = z.object({
   title: z.string(),
   authors: z.array(z.string()),
   organization: z.string().nullable(),
+  source: z.enum(["huggingface", "arxiv_frontier"]).optional(),
   upvotes: z.number(),
   num_comments: z.number(),
   published_date: z.string(), // YYYY-MM-DD (daily paper date)

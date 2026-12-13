@@ -44,10 +44,15 @@ export function buildPaperFacebookPost(paper: PaperData): string {
 
   const orgLine = paper.organization ? ` จากทีม ${paper.organization}` : "";
 
+  const isArxivFrontier = paper.source === "arxiv_frontier" && paper.upvotes === 0;
+  const sourceBadge = isArxivFrontier
+    ? "งานวิจัยสาย AIoT / Frontier Tech จาก arXiv"
+    : `${paper.upvotes} Upvotes บน Hugging Face`;
+
   return [
     `🔥 ${paper.hook_headline}`,
     "",
-    `งานวิจัย AI มาแรงประจำวัน${orgLine} (${paper.upvotes} Upvotes บน Hugging Face) — "${paper.title}"`,
+    `งานวิจัย AI & Tech มาแรงประจำวัน${orgLine} (${sourceBadge}) — "${paper.title}"`,
     "",
     paper.short_teaser,
     "",

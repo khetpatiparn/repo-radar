@@ -632,10 +632,14 @@ export function ArticleReader({
                     )}
                     <div>
                       <dt className="text-muted text-xs font-editorial-label inline">
-                        คะแนนโหวตชุมชน:{" "}
+                        {paper.source === "arxiv_frontier" && paper.upvotes === 0
+                          ? "แหล่งที่มา: "
+                          : "คะแนนโหวตชุมชน: "}
                       </dt>
                       <dd className="inline font-medium text-ink num">
-                        {paper.upvotes} Upvotes
+                        {paper.source === "arxiv_frontier" && paper.upvotes === 0
+                          ? "arXiv AIoT & Frontier"
+                          : `${paper.upvotes} Upvotes`}
                       </dd>
                     </div>
                     <div>
@@ -709,7 +713,11 @@ export function ArticleReader({
                   <div className="flex items-center gap-4 text-ink num">
                     <span className="inline-flex items-center gap-1.5">
                       <ThumbsUp className="w-3.5 h-3.5 text-accent-hi shrink-0" />
-                      <span>{paper.upvotes} โหวตบน HF</span>
+                      <span>
+                        {paper.source === "arxiv_frontier" && paper.upvotes === 0
+                          ? "arXiv Frontier"
+                          : `${paper.upvotes} โหวตบน HF`}
+                      </span>
                     </span>
                     <span className="border-l border-rule pl-4">
                       {paper.published_date}

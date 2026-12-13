@@ -381,7 +381,12 @@ export default function Home() {
         }
       }
     }
-    return list.sort((a, b) => b.upvotes - a.upvotes);
+    return list.sort(
+      (a, b) =>
+        b.upvotes - a.upvotes ||
+        b.community_pulse.hype_score - a.community_pulse.hype_score ||
+        b.published_date.localeCompare(a.published_date)
+    );
   }, []);
 
   const activePapersPool =
