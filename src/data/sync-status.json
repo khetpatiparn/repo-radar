@@ -1,11 +1,11 @@
 {
-  "last_sync_at": "2026-12-12T11:17:05.597Z",
-  "last_sync_date_ict": "2026-12-12",
+  "last_sync_at": "2026-12-13T09:11:38.683Z",
+  "last_sync_date_ict": "2026-12-13",
   "new_counts": {
     "repos": 0,
-    "papers": 5,
-    "news": 3,
-    "total": 8
+    "papers": 0,
+    "news": 0,
+    "total": 0
   },
   "total_counts": {
     "repos_today": 12,
@@ -14,24 +14,14 @@
   },
   "new_ids": {
     "repos": [],
-    "papers": [
-      "2611.38678",
-      "2612.17284",
-      "2612.08451",
-      "2612.14114",
-      "2612.09231"
-    ],
-    "news": [
-      "gemini-nano-banana-trends-2026-4c58a7",
-      "health-10-years-health-ai-research-ae8520",
-      "workspace-nano-banana-google-pics-23022d"
-    ]
+    "papers": [],
+    "news": []
   },
   "highlights": {
-    "top_paper": "Causal Self Forcing: แก้ปัญหาการสอน AI วิดีโอให้เก่งขึ้นด้วยการเลิกทำตามครูที่ผิดพลาด",
+    "top_paper": "จบยุค 3D มั่วซั่ว: เปลี่ยนโมเดล 3D ให้เป็น 'Code' ที่แก้ไขและจำลองผลได้จริง",
     "top_repo": "helm/helm: Helm คือโปรเจกต์โอเพนซอร์สมาตรฐานอุตสาหกรรมที่ทำหน้าที่เป็น Package Manager สำหรับแอปพลิเคชันบน Kubernetes",
     "top_news": "เปิดตัว Nano Banana 3: โมเดลปรับแต่งภาพเน้นความแม่นยำและการคุม Object ในเลเยอร์"
   },
-  "telegram_sent_at": "2026-12-12T11:17:06.395Z",
+  "telegram_sent_at": "2026-12-13T09:11:39.494Z",
   "run_source": "github-actions"
 }
