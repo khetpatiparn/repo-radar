@@ -37,6 +37,8 @@ function inferPaperPrerequisite(category: PaperData["category"]): string {
       return "พื้นฐานการประเมินผลโมเดล (Evaluation/Benchmark) และ Data Pipeline";
     case "Applied AI & Science":
       return "พื้นฐาน Machine Learning และการประยุกต์ใช้งานในโดเมนเฉพาะทาง";
+    case "AIoT, IoT & Frontier Tech":
+      return "พื้นฐานระบบ IoT / Edge AI, ฮาร์ดแวร์เซนเซอร์, Embedded หรือเทคโนโลยีล้ำสมัยที่เกี่ยวข้อง";
     default:
       return "พื้นฐาน LLM, Training/Fine-tuning และแนวคิด Reasoning เบื้องต้น";
   }

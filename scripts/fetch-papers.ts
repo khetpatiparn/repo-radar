@@ -19,6 +19,11 @@ import {
   hasRefreshLatestFlag,
   sanitizeReadingGuide,
 } from "./lib/deep-reading";
+import {
+  fetchArxivFrontierPapers,
+  MAX_ARXIV_FRONTIER_PAPERS,
+  type ArxivRawPaper,
+} from "./lib/arxiv-frontier";
 
 dotenv.config({ path: ".env.local" });
 
@@ -32,6 +37,7 @@ interface HFDailyPaperItem {
   title: string;
   summary: string;
   publishedAt: string;
+  source?: "huggingface" | "arxiv_frontier";
   thumbnail?: string;
   mediaUrls?: string[];
   numComments?: number;
@@ -57,8 +63,22 @@ interface PaperSourceContext {
   sourceDepth: DeepReadingGuide["source_depth"];
 }
 
-function inferCategoryFromText(title: string, summary: string): PaperCategory {
+function inferCategoryFromText(
+  title: string,
+  summary: string,
+  source?: "huggingface" | "arxiv_frontier"
+): PaperCategory {
+  if (source === "arxiv_frontier") {
+    return "AIoT, IoT & Frontier Tech";
+  }
   const text = `${title} ${summary}`.toLowerCase();
+  if (
+    /\b(aiot|iot|iiot|internet of things|tinyml|edge ai|microcontroller|esp32|sensor network|smart sensor|wearable|imu|neuromorphic|brain-computer interface|6g|photonic|quantum computing|digital twin)\b/i.test(
+      text
+    )
+  ) {
+    return "AIoT, IoT & Frontier Tech";
+  }
   if (
     text.includes("agent") ||
     text.includes("memory") ||
@@ -265,6 +285,7 @@ async function processBatchWithGemini(
         item.organization?.fullname ||
         null,
       upvotes: item.paper.upvotes || 0,
+      source: item.source || "huggingface",
       github_url: item.paper.githubRepo || null,
       source_depth: ctx?.sourceDepth || "abstract_only",
       abstract: (item.summary || item.paper.summary || "").slice(0, 2000),
@@ -274,22 +295,23 @@ async function processBatchWithGemini(
   });
 
   const prompt = `
-You are a senior Thai ML/AI research mentor explaining cutting-edge arXiv / Hugging Face papers to a solo Thai developer who wants to genuinely understand how the paper works (mental model, real benchmark numbers, jargon decoded, honest limitations, and what to try or learn next) — NOT hype or generic SaaS sales fluff.
+You are a senior Thai ML/AI & Frontier Tech research mentor explaining cutting-edge arXiv / Hugging Face papers (including AIoT, IoT, Edge AI, TinyML, Robotics, 6G, BCI, Quantum, and Smart Hardware) to a solo Thai developer who wants to genuinely understand how the paper works (mental model, real benchmark numbers, jargon decoded, honest limitations, and what to try or learn next) — NOT hype or generic SaaS sales fluff.
 
-Convert the following ${papersInput.length} AI research papers into deeply grounded 3-Pass Thai technical reading guides + a collapsed ready-to-share Facebook post draft.
+Convert the following ${papersInput.length} AI & Frontier Tech research papers into deeply grounded 3-Pass Thai technical reading guides + a collapsed ready-to-share Facebook post draft.
 
 ${DEEP_READING_RULES}
 
 IMPORTANT WRITING & STYLE RULES:
-1. Write ALL descriptive text in natural, lucid, intellectually honest **Thai (ภาษาไทย)** (keep technical terms like LLM, Agent, LoRA, SFT, Quantization, Transformer, GPU, Benchmark, RAG in English).
+1. Write ALL descriptive text in natural, lucid, intellectually honest **Thai (ภาษาไทย)** (keep technical terms like LLM, Agent, LoRA, SFT, Quantization, Transformer, GPU, Benchmark, RAG, AIoT, IoT, Edge AI, TinyML, MCU, Sensor, 6G, BCI, Neuromorphic in English).
 2. Ground EVERY technical claim and metric in "abstract", "arxiv_full_excerpts", or "github_readme_excerpt". If a benchmark number or hardware requirement is stated in the excerpts, cite it accurately! If not stated, explicitly say "ต้นฉบับไม่ระบุตัวเลข".
-3. "category" MUST be strictly one of:
+3. "category" MUST be strictly one of these 7 categories:
    - "AI Agents & Memory"
    - "LLM & Reasoning"
    - "Vision, Audio & Multimodal"
    - "Infra, Speed & Quantization"
    - "Coding, Data & Benchmarks"
    - "Applied AI & Science"
+   - "AIoT, IoT & Frontier Tech" (use this for AIoT, IoT, Edge AI, TinyML, Smart Sensors, Wearables, Embedded/MCU, 6G, BCI, Quantum, Neuromorphic, Photonic, Digital Twin, and Frontier Hardware — especially items with source="arxiv_frontier")
 4. "layman_story" MUST be an array of 3-4 clear, deep editorial paragraphs in Thai (each 3-4 sentences):
    - Paragraph 1 (Problem & Why Existing Approaches Fail): คอขวดเดิมคืออะไร ทำไมวิธีเก่าถึงพัง ช้า หรือแพง
    - Paragraph 2 (Core Idea & Mental Model): เปเปอร์นี้แก้ยังไง อธิบายแก่นไอเดียด้วยภาพจำ/อนาโลยีที่นักพัฒนาเข้าใจทันที
@@ -305,7 +327,7 @@ Return a JSON array where each element matches this exact structure:
 [
   {
     "id": "<paper id>",
-    "category": "<one of the 6 categories>",
+    "category": "<one of the 7 categories>",
     "reading_time_minutes": 5,
     "hook_headline": "พาดหัวภาษาไทยที่คมชัด บอกปัญหาและวิธีแก้หลักของเปเปอร์นี้ทันที (ไม่เวอร์เกินจริง)",
     "short_teaser": "เกริ่นนำ 2 ประโยคที่สรุปปัญหา กลไกใหม่ และผลลัพธ์จริงจากเปเปอร์ (ภาษาไทย)",
@@ -412,7 +434,8 @@ function buildPaperObject(
     item.organization?.name ||
     null;
   const authors = (item.paper.authors || []).slice(0, 6).map((a) => a.name);
-  const fallbackCategory = inferCategoryFromText(title, summary);
+  const paperSource = item.source || "huggingface";
+  const fallbackCategory = inferCategoryFromText(title, summary, paperSource);
   const category: PaperCategory = PAPER_CATEGORIES.includes(aiData?.category)
     ? aiData.category
     : fallbackCategory;
@@ -423,11 +446,13 @@ function buildPaperObject(
     sourceDepth || "abstract_only"
   );
 
+  const isArxivFrontier = paperSource === "arxiv_frontier";
   const full: PaperData = {
     id,
     title,
     authors,
     organization: org,
+    source: paperSource,
     upvotes: item.paper.upvotes || 0,
     num_comments: item.numComments || 0,
     published_date: dateStr,
@@ -450,7 +475,9 @@ function buildPaperObject(
       `เจาะลึก ${title}: นวัตกรรมใหม่ในกลุ่ม ${category}`,
     short_teaser:
       aiData?.short_teaser ||
-      `งานวิจัยบน Hugging Face (${item.paper.upvotes || 0} Upvotes) นำเสนอแนวทางใหม่ในกลุ่ม ${category}`,
+      (isArxivFrontier
+        ? `งานวิจัยสาย AIoT & Frontier Tech ล่าสุดจาก arXiv นำเสนอแนวทางใหม่ในกลุ่ม ${category}`
+        : `งานวิจัยบน Hugging Face (${item.paper.upvotes || 0} Upvotes) นำเสนอแนวทางใหม่ในกลุ่ม ${category}`),
     tldr_takeaways:
       Array.isArray(aiData?.tldr_takeaways) && aiData.tldr_takeaways.length > 0
         ? aiData.tldr_takeaways.slice(0, 3)
@@ -459,7 +486,7 @@ function buildPaperObject(
             `ผ่านการทดสอบและเทียบวัดผลบน Benchmark มาตรฐาน`,
             item.paper.githubRepo
               ? `มีซอร์สโค้ดเปิดให้ทดลองใช้งานจริงบน GitHub`
-              : `เผยแพร่รายละเอียดการทดลองครบถ้วนบน arXiv และ Hugging Face`,
+              : `เผยแพร่รายละเอียดการทดลองครบถ้วนบน arXiv`,
           ],
     layman_story:
       Array.isArray(aiData?.layman_story) && aiData.layman_story.length > 0
@@ -471,26 +498,28 @@ function buildPaperObject(
         "วิธีเดิมมีข้อจำกัดด้านความแม่นยำและใช้ทรัพยากรในการประมวลผลสูงเมื่อเจองานที่ซับซ้อน",
       after:
         aiData?.impact_comparison?.after ||
-        "ลดข้อจำกัดเดิมด้วยวิธีคิดใหม่ที่ช่วยให้โมเดลทำงานได้มีประสิทธิภาพและเสถียรขึ้น",
+        "ลดข้อจำกัดเดิมด้วยวิธีคิดใหม่ที่ช่วยให้ระบบทำงานได้มีประสิทธิภาพและเสถียรขึ้น",
       why_it_matters:
         aiData?.impact_comparison?.why_it_matters ||
-        "ช่วยให้เข้าใจทิศทางการแก้คอขวดสำคัญในระบบ AI ยุคใหม่",
+        "ช่วยให้เข้าใจทิศทางการแก้คอขวดสำคัญในระบบ AI และเทคโนโลยีล้ำยุค",
     },
     use_cases:
       Array.isArray(aiData?.use_cases) && aiData.use_cases.length > 0
         ? aiData.use_cases.slice(0, 3)
         : [
             {
-              title: "ยกระดับประสิทธิภาพโมเดลในระบบจริง",
-              role: "งานด้าน AI / ML Engineering",
-              description: "นำแนวคิดจากเปเปอร์ไปปรับปรุง Pipeline การทำงานของ AI",
-              example: "ประยุกต์ใช้กับระบบ Backend ที่ต้องการความแม่นยำสูง",
+              title: "ยกระดับประสิทธิภาพระบบในงานจริง",
+              role: "งานด้าน AI / AIoT Engineering",
+              description: "นำแนวคิดจากเปเปอร์ไปปรับปรุงสถาปัตยกรรมหรือ Pipeline ของระบบ",
+              example: "ประยุกต์ใช้กับระบบ Edge / IoT หรือ Backend ที่ต้องการความแม่นยำสูง",
             },
           ],
     community_pulse: {
       summary:
         aiData?.community_pulse?.summary ||
-        `ได้รับความสนใจจากคอมมูนิตี้นักวิจัยบน Hugging Face ด้วยคะแนนโหวต ${item.paper.upvotes || 0} Upvotes`,
+        (isArxivFrontier
+          ? `งานวิจัยคัดพิเศษสาย AIoT / IoT & Frontier Tech จาก arXiv (${dateStr})`
+          : `ได้รับความสนใจจากคอมมูนิตี้นักวิจัยบน Hugging Face ด้วยคะแนนโหวต ${item.paper.upvotes || 0} Upvotes`),
       praises:
         Array.isArray(aiData?.community_pulse?.praises) &&
         aiData.community_pulse.praises.length > 0
@@ -504,8 +533,8 @@ function buildPaperObject(
         aiData.community_pulse.critiques.length > 0
           ? aiData.community_pulse.critiques.slice(0, 2)
           : [
-              "ต้องทดสอบเพิ่มเติมเมื่อนำไปใช้กับข้อมูลภาษาอื่นหรือโดเมนเฉพาะทาง",
-              "อาจต้องใช้ทรัพยากร GPU ในการปรับจูนเข้ากับงานจริง",
+              "ต้องทดสอบเพิ่มเติมเมื่อนำไปใช้กับฮาร์ดแวร์หรือสภาพแวดล้อมจริง",
+              "อาจต้องปรับจูนทรัพยากรให้เหมาะกับข้อจำกัดของอุปกรณ์ปลายทาง",
             ],
       hype_score:
         typeof aiData?.community_pulse?.hype_score === "number"
@@ -536,6 +565,7 @@ function cachedPaperToHfItem(paper: PaperData): HFDailyPaperItem {
     title: paper.title,
     summary: paper.layman_story[0] || paper.short_teaser || paper.title,
     publishedAt: `${paper.published_date}T00:00:00.000Z`,
+    source: paper.source || "huggingface",
     thumbnail: paper.thumbnail_url,
     mediaUrls: paper.media_urls,
     numComments: paper.num_comments,
@@ -556,6 +586,27 @@ function cachedPaperToHfItem(paper: PaperData): HFDailyPaperItem {
   };
 }
 
+function arxivPaperToHfItem(raw: ArxivRawPaper, assignedDate: string): HFDailyPaperItem {
+  return {
+    title: raw.title,
+    summary: raw.summary,
+    publishedAt: raw.publishedAt || `${assignedDate}T00:00:00.000Z`,
+    source: "arxiv_frontier",
+    numComments: 0,
+    paper: {
+      id: raw.id,
+      title: raw.title,
+      summary: raw.summary,
+      upvotes: 0,
+      publishedAt: raw.publishedAt || `${assignedDate}T00:00:00.000Z`,
+      submittedOnDailyAt: `${assignedDate}T00:00:00.000Z`,
+      githubRepo: raw.githubRepo,
+      projectPage: raw.projectPage,
+      authors: raw.authors.map((name) => ({ name })),
+    },
+  };
+}
+
 async function main() {
   const refreshLatest = hasRefreshLatestFlag();
   const backfill3Pass = hasBackfill3PassFlag();
@@ -572,20 +623,17 @@ async function main() {
   const { existingDays, cachedById } = await loadExistingPapers();
   const hfItems = await fetchHFDailyPapers();
 
-  if (hfItems.length === 0 && !backfill3Pass) {
-    console.log("No papers fetched from Hugging Face API. Exiting.");
-    return;
-  }
-
-  // Group fetched items by date (YYYY-MM-DD of submittedOnDailyAt or publishedAt)
+  // Group fetched Hugging Face items by date (YYYY-MM-DD of submittedOnDailyAt or publishedAt)
   const groupedByDate = new Map<string, HFDailyPaperItem[]>();
+  const hfIdSet = new Set<string>();
   for (const item of hfItems) {
     if (!item?.paper?.id) continue;
+    hfIdSet.add(item.paper.id);
     const rawDate =
       item.paper.submittedOnDailyAt || item.publishedAt || new Date().toISOString();
     const dateStr = rawDate.slice(0, 10);
     const list = groupedByDate.get(dateStr) || [];
-    list.push(item);
+    list.push({ ...item, source: "huggingface" });
     groupedByDate.set(dateStr, list);
   }
 
@@ -593,12 +641,62 @@ async function main() {
   const apiDates = Array.from(groupedByDate.keys()).sort((a, b) =>
     b.localeCompare(a)
   );
-  const datesToProcess = apiDates.slice(0, 2);
+  const datesToProcess =
+    apiDates.length > 0 ? apiDates.slice(0, 2) : [new Date().toISOString().slice(0, 10)];
   const latestDateStr = datesToProcess[0];
 
   const updatedDaysMap = new Map<string, PaperData[]>();
   for (const oldDay of existingDays) {
     updatedDaysMap.set(oldDay.date, oldDay.papers);
+  }
+
+  // Preserve already-cached arXiv Frontier papers on active dates so re-runs don't drop them
+  const existingArxivOnLatest: PaperData[] = [];
+  for (const dateStr of datesToProcess) {
+    const prevDayPapers = updatedDaysMap.get(dateStr) || [];
+    const list = groupedByDate.get(dateStr) || [];
+    const presentIds = new Set(list.map((i) => i.paper.id));
+    for (const prev of prevDayPapers) {
+      if (prev.source === "arxiv_frontier" && !presentIds.has(prev.id)) {
+        list.push(cachedPaperToHfItem(prev));
+        presentIds.add(prev.id);
+        if (dateStr === latestDateStr) {
+          existingArxivOnLatest.push(prev);
+        }
+      }
+    }
+    if (list.length > 0) {
+      groupedByDate.set(dateStr, list);
+    }
+  }
+
+  // Fetch curated AIoT / IoT / Edge AI & Frontier Tech papers from arXiv for latestDateStr
+  const remainingArxivSlots = Math.max(
+    0,
+    MAX_ARXIV_FRONTIER_PAPERS - existingArxivOnLatest.length
+  );
+  let newArxivItems: ArxivRawPaper[] = [];
+  if (remainingArxivSlots > 0 && !backfill3Pass) {
+    const excludeIds = new Set<string>([...hfIdSet, ...cachedById.keys()]);
+    console.log(
+      `Fetching up to ${remainingArxivSlots} curated AIoT / IoT / Frontier Tech papers from arXiv...`
+    );
+    newArxivItems = await fetchArxivFrontierPapers(excludeIds, remainingArxivSlots);
+    console.log(
+      `  -> Selected ${newArxivItems.length} new AIoT/Frontier papers from arXiv for ${latestDateStr}.`
+    );
+    if (newArxivItems.length > 0) {
+      const latestList = groupedByDate.get(latestDateStr) || [];
+      for (const raw of newArxivItems) {
+        latestList.push(arxivPaperToHfItem(raw, latestDateStr));
+      }
+      groupedByDate.set(latestDateStr, latestList);
+    }
+  }
+
+  if (hfItems.length === 0 && newArxivItems.length === 0 && !backfill3Pass) {
+    console.log("No papers fetched from Hugging Face or arXiv API. Exiting.");
+    return;
   }
 
   for (const dateStr of datesToProcess) {
@@ -752,7 +850,11 @@ async function main() {
     .slice(0, MAX_ROLLING_DAYS)
     .map(([date, papers]) => ({
       date,
-      papers: papers.sort((a, b) => b.upvotes - a.upvotes),
+      papers: papers.sort(
+        (a, b) =>
+          b.upvotes - a.upvotes ||
+          b.community_pulse.hype_score - a.community_pulse.hype_score
+      ),
     }));
 
   if (finalDays.length > 0) {
