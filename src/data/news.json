@@ -1,6 +1,405 @@
 {
-  "updated_at": "2026-12-15T15:47:36.635Z",
+  "updated_at": "2026-12-15T19:41:25.839Z",
   "articles": [
+    {
+      "id": "google-labs-google-flow-agent-preview-cfa097",
+      "title": "A more helpful creative agent in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "source": "Google Labs",
+      "published_date": "2026-12-15",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "updated_at": "2026-12-15T19:41:25.832Z",
+      "first_seen_at": "2026-12-15T19:41:25.832Z",
+      "authors": [
+        "Anika Ahluwalia"
+      ],
+      "rss_categories": [
+        "Google Labs",
+        "AI",
+        "Gemini"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google Flow อัปเดตใหม่: AI Agent ช่วยทำวิดีโอ 60 วินาทีใน Thread เดียว",
+      "short_teaser": "Google เปิดพรีวิว AI Agent ตัวใหม่ใน Flow ที่รองรับงานตัดต่อวิดีโอหลายช็อต ตั้งแต่การวางแผนจนถึงการส่งออกไฟล์งานจริง โดยเน้นการแก้ไขเฉพาะจุดโดยไม่ต้องเริ่มทำใหม่ทั้งหมด",
+      "tldr_takeaways": [
+        "รองรับการสร้างวิดีโอความยาวสูงสุด 60 วินาที ผ่านการสั่งงานด้วยข้อความใน Chat Thread เดียว",
+        "มีโหมด Standard และ Deep Thinking รองรับขั้นตอนการทำงานที่ซับซ้อน เช่น การใส่ Voiceover, Motion Graphics และการซิงค์เสียง",
+        "เปิด Early Access สำหรับสมาชิก Google AI Ultra บน Desktop Web แล้ววันนี้ ส่วนการเปิดใช้งานวงกว้างคาดว่าเป็นต้นปี 2027"
+      ],
+      "layman_story": [
+        "ประกาศนี้คือการยกระดับ Google Flow ให้กลายเป็น Creative Agent ที่ไม่ใช่แค่เจนภาพหรือข้อความ แต่ทำหน้าที่เหมือนโปรดิวเซอร์วิดีโอที่ช่วยจัดการ Workflow ทั้งหมด ตั้งแต่การวาง Shot list ไปจนถึงงาน Export ไฟล์สุดท้ายในพื้นที่ทำงานเดียว",
+        "ในเชิงเทคนิค AI ตัวนี้ใช้ความสามารถในการทำความเข้าใจบริบทที่ซับซ้อนผ่าน Thread เดียว ช่วยให้เราอัปโหลดรูปภาพอ้างอิงหรือ Logo แล้วนำมาประกอบกับฟุตเทจที่สร้างขึ้นมาใหม่ โดยรองรับการแก้ไขเจาะจงเฉพาะเฟรมหรือแก้ไขจังหวะเสียง (Audio timing) โดยไม่ต้องเรนเดอร์งานใหม่ทั้งหมด",
+        "เมื่อเทียบกับเครื่องมือรุ่นก่อน การแก้ไขงานที่ผ่านมามักจะทำได้ยากหากไม่เริ่มทำใหม่ตั้งแต่ต้น แต่ Google Flow ตัวนี้ให้ความสำคัญกับการ Iteration ที่แม่นยำและการรองรับฟอร์แมต 16:9, 9:16, 1:1 เหมาะกับนักพัฒนาหรือครีเอเตอร์ที่ต้องการความเร็วในการทำคอนเทนต์"
+      ],
+      "impact_comparison": {
+        "before": "การทำวิดีโอผ่าน AI มักเป็นแบบ One-shot หรือแยกเครื่องมือกัน ทำให้คุมโทนและแก้ไขเฉพาะส่วนได้ยาก",
+        "after": "จัดการ Flow ทั้งหมดในที่เดียวพร้อมความสามารถในการ In-painting และแก้จังหวะวิดีโอโดยคงโครงสร้างเดิมไว้",
+        "why_it_matters": "เป็นเครื่องมือที่ช่วยลด Latency ในการผลิตงานสื่อสำหรับนักพัฒนาที่ต้องการสร้าง Demo หรือ Explainers แบบเร่งด่วน"
+      },
+      "actionable_playbook": [
+        {
+          "title": "เข้าถึงพรีวิวใน Flow",
+          "role": "ทดสอบใช้งาน",
+          "description": "หากคุณเป็นสมาชิก Google AI Ultra ให้ไปที่ flow.google.com บน Desktop",
+          "example": "ทดลองสร้างวิดีโอแนะนำโปรเจกต์ 60 วินาที โดยอัปโหลด Logo และลองใช้คำสั่งแก้ไข Voiceover ในบางช่วง"
+        },
+        {
+          "title": "ทดสอบฟีเจอร์ Multi-shot",
+          "role": "ประเมินคุณภาพ",
+          "description": "ลองสั่งแผนงาน (Shot list) ที่มีมากกว่า 3 ฉาก",
+          "example": "สั่งให้ AI วางโครงสร้างวิดีโอที่มีทั้งฉาก Intro, Product Mockup และ Conclusion แล้วตรวจเช็คความสอดคล้องของ Visual"
+        },
+        {
+          "title": "ศึกษาแนวทางการทำ Prompting",
+          "role": "ต่อยอด",
+          "description": "เรียนรู้วิธีการคุมงานด้วย Plain Language",
+          "example": "อ่าน Help Center เพื่อดูวิธีการเตรียม Input Imagery ให้เหมาะสมกับความต้องการของ Agent"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "สามารถแก้ไขงานเฉพาะจุดได้โดยไม่กระทบชิ้นงานส่วนที่เหลือ",
+          "รองรับการ Import โลโก้และข้อมูลอ้างอิงจาก Google Maps เข้าสู่ Workflow"
+        ],
+        "watchouts": [
+          "จำกัดเฉพาะสมาชิก Google AI Ultra เท่านั้น",
+          "สถานะปัจจุบันเป็น Early Access อาจพบข้อผิดพลาดหรือข้อจำกัดในฟีเจอร์บางประการ"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Creative AI Agent ที่ช่วยโปรดิวซ์วิดีโอ 60 วินาทีในแชทเดียวพร้อมเครื่องมือแก้ไขงานละเอียด",
+          "prerequisite_level": "เข้าใจพื้นฐาน Generative AI Workflow",
+          "worth_deep_dive": "ควรศึกษาถ้าต้องการทำสื่อวิดีโอแบบ Automated",
+          "context_lineage": "เป็นหนึ่งในโปรเจกต์ของ Google Labs ที่เน้น Productive Creative Workflow"
+        },
+        "glossary": [
+          {
+            "term": "Multi-shot",
+            "meaning": "วิดีโอที่ประกอบด้วยฉากย่อยหลายฉากต่อเนื่องกัน",
+            "analogy": "เหมือนการตัดต่อฟิล์มหลายม้วนเข้าด้วยกัน"
+          },
+          {
+            "term": "Shot list",
+            "meaning": "รายการฉากที่ต้องถ่ายหรือสร้างขึ้น",
+            "analogy": "คือ List of tasks ในการผลิตวิดีโอ"
+          },
+          {
+            "term": "Workflow",
+            "meaning": "ลำดับขั้นตอนการทำงานที่ต่อเนื่อง",
+            "analogy": "เหมือน Pipeline ในการเขียนโค้ด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การทำโครงสร้าง",
+            "detail": "AI สร้างแผนงานและ Shot list ตามความต้องการของผู้ใช้ในแชท"
+          },
+          {
+            "step": "การสร้างเนื้อหา",
+            "detail": "สร้าง Visual, Voiceover และซิงค์เพลงให้ตรงกับจังหวะของแต่ละช็อต"
+          },
+          {
+            "step": "การแก้ไขงาน",
+            "detail": "ปรับแก้เฉพาะจุด (เช่น แก้ข้อความหรือเวลา) โดยคงโครงสร้างวิดีโอที่เหลือไว้เหมือนเดิม"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ความยาววิดีโอสูงสุด",
+            "value": "60 วินาที",
+            "context": "ข้อจำกัดของโมเดลในการประมวลผลต่อหนึ่ง Thread"
+          },
+          {
+            "metric": "สถานะการเปิดใช้งาน",
+            "value": "ต้นฉบับไม่ระบุตัวเลข",
+            "context": "เป็นการเข้าถึงผ่าน Early Access สำหรับสมาชิก Ultra"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Desktop Web Browser",
+            "Google AI Ultra Subscription"
+          ],
+          "try_it_steps": [
+            "เข้า flow.google.com และลงทะเบียนให้เรียบร้อย",
+            "ใช้ Prompt แบบละเอียดเพื่อกำหนด Shot list และ Style",
+            "ลองใช้เครื่องมือ In-painting เพื่อปรับแก้จุดเล็กน้อยในวิดีโอที่เจนออกมาแล้ว"
+          ],
+          "next_to_learn": [
+            "Prompt Engineering สำหรับ Video Generation เพื่อให้ได้ผลลัพธ์ที่ตรงใจที่สุด",
+            "การใช้ Lyria (โมเดลเสียง) เพื่อปรับแต่ง Soundscape ให้เข้ากับวิดีโอ"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สายครีเอเตอร์และ Dev ต้องดู! Google เปิดตัว Google Flow Agent ใหม่ใน Labs ที่ช่วยให้เราสร้างวิดีโอ 60 วินาทีได้แบบมืออาชีพจบในแชทเดียว 🎥✨\n\nจุดเด่นที่น่าสนใจ:\n✅ วางโครงสร้าง Shot list และ Sync เสียงได้ในที่เดียว\n✅ ไม่ต้องเรนเดอร์ใหม่ทั้งโปรเจกต์ แค่แก้เฉพาะช็อตที่ต้องการ\n✅ รองรับการ Import โลโก้และภาพอ้างอิง ช่วยให้งานดูเป็น Brand-ready มากขึ้น\n\nใครเป็นสมาชิก Google AI Ultra ลองไปเล่นได้ที่ flow.google.com ได้เลย งานนี้ช่วยลดเวลาโปรดักชั่นไปได้เยอะสำหรับคนทำคอนเทนต์สายเร็ว\n\n#GoogleFlow #AIAgent #CreativeAI #GoogleLabs #VideoProduction"
+    },
+    {
+      "id": "google-deepmind-lyria-4-48433b",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-15",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "updated_at": "2026-12-15T19:41:25.837Z",
+      "first_seen_at": "2026-12-15T19:41:25.837Z",
+      "authors": [
+        "The Lyria Team"
+      ],
+      "rss_categories": [
+        "Google DeepMind"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_thumbnail.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "Lyria 4 เปิดตัว! โมเดล AI เพลงระดับสตูดิโอ ที่ทำงานเป็น Co-producer ให้คุณได้",
+      "short_teaser": "Google DeepMind เปิดตัว Lyria 4 โมเดลเพลงรุ่นใหม่ที่รองรับการแก้ไขเฉพาะส่วน (Stem editing) และการใช้เสียงส่วนตัวเป็นต้นแบบ เพื่อการสร้างเพลงที่ซับซ้อนยิ่งขึ้น",
+      "tldr_takeaways": [
+        "รองรับการแก้ไขเพลงรายชิ้น (Stem Editing) และการทำ In-painting เพื่อแก้เฉพาะท่อนเพลงโดยไม่เสียโครงสร้างเดิม",
+        "สามารถนำเสียงฮัมหรือคลิปเพลงส่วนตัวมาเป็น Anchor เพื่อสร้าง Arrangement ใหม่ในสไตล์ที่ต้องการได้",
+        "ใช้งานได้แล้วผ่าน Google Flow Music, Gemini API, AI Studio และ Gemini App สำหรับสมาชิก Ultra"
+      ],
+      "layman_story": [
+        "Lyria 4 ถูกออกแบบมาเพื่อแก้ปัญหาของ AI ทำเพลงในอดีตที่มักจะเป็นแบบ 'พิมพ์แล้วจบ' (Black box) โดยครั้งนี้ Lyria 4 ทำตัวเป็นผู้ช่วยในสตูดิโอที่เข้าใจโครงสร้างเพลงก่อนจะลงมือสร้างโน้ตตัวแรก",
+        "ด้วยขีดความสามารถในการวิเคราะห์ Tempo, Instruments และ Lyrics ทำให้มันสามารถช่วยวางโครงสร้างเพลงยาวสูงสุด 5 นาที โดยที่ผู้ใช้สามารถเข้ามาปรับแก้เครื่องดนตรีชิ้นใดชิ้นหนึ่ง หรือเปลี่ยนแนวเพลง (Genre flip) ได้โดยที่เมโลดี้หลักยังคงเดิม",
+        "สำหรับนักพัฒนา การนำ Lyria 4 ผ่าน API ไปใช้งานถือเป็นก้าวกระโดด เพราะมันมีระบบทำเครื่องหมาย SynthID เพื่อความโปร่งใส และรองรับการทำ Lyric translation ในหลายภาษาโดยคง Vocal timbre เดิมไว้ได้ ซึ่งเป็นจุดที่โมเดลอื่นยังทำได้ไม่สมบูรณ์เท่าที่ควร"
+      ],
+      "impact_comparison": {
+        "before": "AI ทำเพลงแบบสุ่มผลลัพธ์ แก้ไขยาก และมักไม่ได้ทำเป็นชิ้นงานดนตรีที่ใช้งานในสตูดิโอได้จริง",
+        "after": "จัดการดนตรีแบบเป็นระบบ (Stem-based) ปรับแก้เฉพาะท่อนได้ และมีโครงสร้างเพลงที่ชัดเจน",
+        "why_it_matters": "เป็นเครื่องมือที่มีประสิทธิภาพสูงสำหรับคนทำเพลงหรือนักพัฒนาที่ต้องการสร้างระบบ Audio generation ที่ควบคุมได้จริง"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน Music Playground",
+          "role": "ทดลองใช้",
+          "description": "เข้า Google AI Studio เพื่อใช้ Music Playground",
+          "example": "อัปโหลดไฟล์เสียงสั้นๆ ของตัวเอง แล้วลองสั่งให้ Lyria 4 สร้างเครื่องดนตรีประกอบเข้ากับทำนองนั้น"
+        },
+        {
+          "title": "ตรวจสอบความเป็นไปได้ผ่าน API",
+          "role": "ประเมินโปรเจกต์",
+          "description": "ศึกษา Gemini API สำหรับงานดนตรี",
+          "example": "ทดลองส่งโครงสร้างเพลงแบบระบุ BPM และเครื่องดนตรีผ่าน API เพื่อดูการจัดการของโมเดล"
+        },
+        {
+          "title": "อ่านเรื่อง SynthID",
+          "role": "ความเข้าใจด้านกฎหมาย/ความปลอดภัย",
+          "description": "ทำความเข้าใจระบบลายน้ำเสียง",
+          "example": "ตรวจสอบว่าเพลงที่เจนออกมามีลายน้ำฝังอยู่หรือไม่ด้วย SynthID detection portal"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Stem generation and replacement: แยกหรือแทนที่เครื่องดนตรีได้แม่นยำ",
+          "Lyric translation: แปลเพลงเป็นภาษาอื่นโดยเสียงร้องยังเหมือนเดิม"
+        ],
+        "watchouts": [
+          "ข้อมูลเพลงที่นำมาใช้ต้องไม่ละเมิดลิขสิทธิ์คนอื่น",
+          "การเข้าถึงบางฟีเจอร์ยังจำกัดเฉพาะกลุ่มผู้ใช้งานในช่วงเริ่มต้น"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "โมเดล AI เพลงรุ่นใหม่ที่เน้นการทำงานแบบร่วมมือ (Co-production) และแก้ไขงานละเอียดได้",
+          "prerequisite_level": "เข้าใจพื้นฐานการทำงานของโมเดล Audio Generation",
+          "worth_deep_dive": "คุ้มมากสำหรับสาย Music Technology",
+          "context_lineage": "ต่อยอดจากโมเดลตระกูล Lyria เดิม แต่เน้นการแก้ไขเชิงโครงสร้างมากขึ้น"
+        },
+        "glossary": [
+          {
+            "term": "Stem",
+            "meaning": "เสียงของเครื่องดนตรีหรือเสียงร้องที่แยกเป็นแทร็กเดี่ยวๆ",
+            "analogy": "เหมือนการแยก Layer ใน Photoshop แต่นี่คือแยกเสียงเครื่องดนตรี"
+          },
+          {
+            "term": "BPM (Beats Per Minute)",
+            "meaning": "หน่วยความเร็วของจังหวะเพลง",
+            "analogy": "เหมือนความเร็วของ Clock speed ใน CPU"
+          },
+          {
+            "term": "In-painting",
+            "meaning": "การแก้ไขเนื้อหาเฉพาะส่วนในไฟล์ที่สมบูรณ์แล้ว",
+            "analogy": "เหมือนการลบและเติมสีเฉพาะจุดในภาพวาด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การวิเคราะห์โครงสร้าง",
+            "detail": "วิเคราะห์จังหวะและทำนองเพื่อวางโครงสร้างเพลงก่อนลงมือทำ"
+          },
+          {
+            "step": "การ Anchor เสียง",
+            "detail": "ใช้ไฟล์เสียงของผู้ใช้เป็นแกนกลางในการสร้างดนตรีหรือเสียงร้องรอบๆ"
+          },
+          {
+            "step": "การแก้ไขงาน",
+            "detail": "ปรับแก้เฉพาะท่อน (In-painting) หรือเปลี่ยนเฉพาะเครื่องดนตรี (Stem swap)"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ความยาวเพลงสูงสุด",
+            "value": "5 นาที",
+            "context": "ความยาวที่โมเดลสามารถสร้างได้ต่อการรัน"
+          },
+          {
+            "metric": "ความละเอียดเสียง",
+            "value": "48kHz",
+            "context": "คุณภาพเสียงมาตรฐานระดับสตูดิโอ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google AI Studio Account",
+            "ไฟล์เสียงต้นฉบับ (WAV/MP3)"
+          ],
+          "try_it_steps": [
+            "เปิด Music Playground ใน Google AI Studio",
+            "อัปโหลดไฟล์เสียงสั้นๆ ของตัวเองเพื่อใช้เป็น Style reference",
+            "ทดลองใช้คำสั่ง 'Rewrite lyrics' ในบางช่วงท่อนของเพลงที่เจนเสร็จแล้ว"
+          ],
+          "next_to_learn": [
+            "Music Arrangement fundamentals เพื่อการควบคุม AI ให้ได้ผลลัพธ์ที่ดียิ่งขึ้น",
+            "SynthID detection และการบริหารจัดการไฟล์เสียงในเชิงจริยธรรม AI"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Lyria 4 มาแล้ว! 🎵 นี่ไม่ใช่แค่ AI ทำเพลง แต่เป็น 'Co-producer' ส่วนตัวของคุณเลย\n\nทำไม Lyria 4 ถึงล้ำกว่าตัวอื่น?\n✅ แก้ไขเฉพาะท่อนได้ (Stem editing) ไม่ต้องเริ่มทำใหม่หมด\n✅ เอาเสียงฮัมหรือดนตรีของคุณมาเป็นต้นแบบ แล้วให้ AI ช่วยเรียบเรียงต่อได้\n✅ รองรับการแปลเนื้อเพลงข้ามภาษาโดยที่เสียงร้องเดิมยังอยู่ครบ\n✅ คุณภาพเสียง 48kHz ระดับสตูดิโอ\n\nใครอยากลองเข้าไปที่ Google Flow Music หรือใช้ผ่าน Gemini API ได้เลยครับ ของจริงคือเปลี่ยน Genre เพลงได้ด้วยนะ! 🎧\n\n#Lyria4 #GoogleDeepMind #MusicAI #GenerativeMusic #AIStudio"
+    },
+    {
+      "id": "quantum-computing-first-research-projects-select-429205",
+      "title": "Announcing the first research projects selected for REPLIQA",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/first-research-projects-selected-repliqa/",
+      "source": "Google Research",
+      "published_date": "2026-12-15",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "updated_at": "2026-12-15T19:41:25.837Z",
+      "first_seen_at": "2026-12-15T19:41:25.837Z",
+      "authors": [
+        "Hartmut Neven"
+      ],
+      "rss_categories": [
+        "Quantum computing",
+        "Google Research"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GQAI_REPLIQA_Blog_Hero.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Google เปิดรายชื่อโปรเจกต์แรกภายใต้ REPLIQA ผสาน Quantum AI กับชีววิทยา",
+      "short_teaser": "Google Quantum AI ร่วมกับ Google.org ให้เงินทุน 10 ล้านดอลลาร์แก่ 5 มหาวิทยาลัยชั้นนำ เพื่อวิจัยการใช้ Quantum Computing แก้โจทย์ชีววิทยาและฟิสิกส์ระดับนาโน",
+      "tldr_takeaways": [
+        "สนับสนุนเงินทุน 10 ล้านดอลลาร์แบบไม่มีเงื่อนไขผ่าน Google.org ให้แก่ 5 สถาบันระดับโลก (Harvard, MIT, Arizona, UC San Diego, UC Santa Barbara)",
+        "เน้นการใช้ Quantum Sensing และ Simulation เพื่อศึกษาการซ่อมแซมเซลล์, กลไกจุลชีพดื้อยา และการวัดสนามแม่เหล็กสมอง",
+        "มีเงินทุนเพิ่มเติมอีก 1 ล้านดอลลาร์สำหรับ Fellowship เพื่อสร้างบุคลากรรุ่นใหม่ที่เชี่ยวชาญทั้งฟิสิกส์ การแพทย์ และวิทยาการคอมพิวเตอร์"
+      ],
+      "layman_story": [
+        "REPLIQA คือโปรแกรมที่ต้องการดึงจุดแข็งของ Quantum AI มาช่วยแก้ปมที่คอมพิวเตอร์ปัจจุบันทำได้ยาก เช่น การจำลองระดับโมเลกุลในสิ่งมีชีวิต หรือการตรวจวัดสัญญาณในสมองด้วยความละเอียดสูง",
+        "โปรเจกต์ที่ได้รับเลือกครอบคลุมตั้งแต่การใช้ Quantum Imaging เพื่อติดตามการซ่อมแซมเนื้อเยื่อ ไปจนถึงการตรวจวัดผลของไอโซโทปซีนอนในสมองจำลอง (Brain Organoids) เพื่อหานัยสำคัญของ Quantum Effect",
+        "งานนี้เป็นขั้นเริ่มต้น (Early-stage) ของการผสานฟิสิกส์ควอนตัมเข้ากับชีวิตศาสตร์ ซึ่งอาจเป็นฐานรากสำคัญในการออกแบบยารักษาโรคในอนาคต แต่ยังไม่ใช่ผลิตภัณฑ์ที่ Dev ทั่วไปจะดึง API มาใช้ได้ในตอนนี้"
+      ],
+      "impact_comparison": {
+        "before": "การจำลองทางชีววิทยาและฟิสิกส์ระดับนาโนต้องใช้พลังคำนวณสูงมากและมีความแม่นยำจำกัด",
+        "after": "ใช้ Quantum Sensing และ AI จำลองกลไกเมตาโลเอนไซม์ (Metalloenzyme) เพื่อวางรากฐานการยับยั้งเชื้อดื้อยา",
+        "why_it_matters": "เป็นสัญญาณว่าเทคโนโลยี Quantum กำลังขยับจากแล็บฟิสิกส์เข้าสู่สาย Life Sciences อย่างเต็มตัว"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ศึกษาแนวคิด Quantum Sensing",
+          "role": "นักพัฒนาสาย Deep Tech",
+          "description": "ทำความเข้าใจว่า Quantum Sensing เปลี่ยนวิธีการวัดสัญญาณไฟฟ้าในสมองอย่างไร",
+          "example": "ลองอ่าน Paper เรื่อง Magnetoencephalography (MEG) แบบ Quantum"
+        },
+        {
+          "title": "ติดตามโครงการวิจัยของมหาลัย",
+          "role": "ผู้ติดตามเทรนด์",
+          "description": "ติดตามการตีพิมพ์ผลงานจากทีมวิจัยที่ MIT และ Harvard ที่ร่วมโครงการ",
+          "example": "ค้นหาผลงานของ Principal Investigators ที่ระบุไว้เพื่อดูแนวทาง Algorithm"
+        },
+        {
+          "title": "เตรียมทักษะด้าน Simulation",
+          "role": "นักพัฒนา AI",
+          "description": "ฝึกเขียนโปรแกรมจำลองระบบเชิงฟิสิกส์ที่ใช้ AI เป็นตัวเสริม",
+          "example": "ใช้เครื่องมืออย่าง JAX ในการทำ Simulation ระดับพื้นฐาน"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "จัดตั้งโครงการ REPLIQA เพื่อเชื่อมต่อ Quantum AI และชีววิทยา",
+          "เงินทุนสนับสนุน 11 ล้านดอลลาร์รวมโครงการวิจัยและทุนวิจัย (Fellowship)"
+        ],
+        "watchouts": [
+          "งานวิจัยอยู่ในขั้นเริ่มต้นและเป็นการร่วมมือระดับมหาวิทยาลัย",
+          "ยังไม่มีเครื่องมือหรือ API เปิดเผยให้บุคคลภายนอกใช้งานในขณะนี้"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google ลงทุน 11 ล้านดอลลาร์ผลักดันงานวิจัยที่ใช้ Quantum AI มาแก้ปัญหาด้านชีววิทยาและฟิสิกส์ระดับสูง",
+          "prerequisite_level": "เข้าใจพื้นฐานฟิสิกส์และวิทยาการคอมพิวเตอร์ระดับมหาวิทยาลัย",
+          "worth_deep_dive": "เหมาะกับสาย Academic หรือ Deep Tech R&D ถ้าเน้นเขียน App ทั่วไปสามารถผ่านได้เลย",
+          "context_lineage": "ต่อยอดจากโครงการ Google Quantum AI เดิม ไปสู่การเน้นด้าน Life Sciences"
+        },
+        "glossary": [
+          {
+            "term": "Quantum Sensing",
+            "meaning": "การใช้อนุภาคควอนตัมเพื่อตรวจวัดสัญญาณที่มีขนาดเล็กหรือละเอียดสูงมาก",
+            "analogy": "เหมือนการใช้กล้องจุลทรรศน์พลังสูงพิเศษที่ตรวจจับถึงระดับอะตอมได้"
+          },
+          {
+            "term": "Metalloenzyme",
+            "meaning": "เอนไซม์ที่มีโลหะเป็นส่วนประกอบหลัก ทำหน้าที่เร่งปฏิกิริยาเคมี",
+            "analogy": "เหมือนตัวช่วยเร่งปฏิกิริยาในโรงงานเคมีที่ซับซ้อนภายในร่างกาย"
+          },
+          {
+            "term": "Brain Organoids",
+            "meaning": "เนื้อเยื่อสมองจำลองที่เพาะเลี้ยงขึ้นในห้องแล็บเพื่อศึกษาการทำงานของสมอง",
+            "analogy": "เหมือนเป็น Sandbox ของเซลล์ประสาทที่จำลองมาจากสมองจริง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "คัดเลือกโครงการวิจัย",
+            "detail": "เลือกโปรเจกต์จาก 5 มหาวิทยาลัยที่มีความพร้อมด้านฟิสิกส์และการแพทย์"
+          },
+          {
+            "step": "ผสานงานวิจัย 3 ศาสตร์",
+            "detail": "รวมพลังนักวิจัยสาย Physics, Biology และ Computer Science เข้าด้วยกัน"
+          },
+          {
+            "step": "สร้างระบบตรวจวัดและจำลอง",
+            "detail": "ใช้เทคนิค Quantum Sensing วัดผลจริงและใช้ Quantum Simulation ประมวลผล"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "เงินทุนสนับสนุน Google.org",
+            "value": "11 ล้านดอลลาร์ (10 ล้านสำหรับงานวิจัย + 1 ล้านสำหรับ Fellowships)",
+            "context": "เงินทุนแบบไม่มีเงื่อนไขสำหรับมหาวิทยาลัย 5 แห่ง"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "พื้นฐานด้านวิทยาศาสตร์ข้อมูล (Data Science) และความสนใจในวิชาฟิสิกส์ขั้นสูง"
+          ],
+          "try_it_steps": [
+            "ศึกษางานวิจัยของกลุ่ม Soonwon Choi (MIT) เกี่ยวกับ Quantum Imaging",
+            "ติดตามความคืบหน้าของโปรเจกต์ Brain Observatory ผ่าน Google Research",
+            "อ่านเอกสารเบื้องต้นเรื่อง Quantum Biology พื้นฐานเพื่อเข้าใจนิยามของโครงการ"
+          ],
+          "next_to_learn": [
+            "Quantum Computing Foundations: เพื่อให้เข้าใจขีดจำกัดการคำนวณ",
+            "Computational Biology: เพื่อเข้าใจวิธีที่ AI ช่วยทำนายโปรตีน"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "ข่าวใหญ่สาย Deep Tech! Google ทุ่ม 11 ล้านดอลลาร์เปิดโครงการ REPLIQA จับมือ 5 มหาวิทยาลัยระดับโลก (MIT, Harvard, ฯลฯ) นำ Quantum AI มาแก้โจทย์ชีววิทยาและฟิสิกส์ที่เคยทำไม่ได้ เช่น:\n\n🔬 ทำความเข้าใจจุลชีพดื้อยาผ่าน Quantum Simulation\n🧠 วัดสัญญาณสนามแม่เหล็กสมองด้วย Quantum Sensor\n🧬 ตามหาความลับของกลไกการซ่อมแซมเซลล์\n\nนี่ไม่ใช่เรื่องของแอปทั่วไป แต่เป็นงานระดับฐานรากที่จะเปลี่ยนทิศทางการแพทย์และงานวิจัยเชิงฟิสิกส์ในอนาคตครับ\n\n#GoogleQuantumAI #REPLIQA #QuantumComputing #DeepScience #GoogleResearch"
+    },
     {
       "id": "ai-ai-science-research-december-2026-a4534d",
       "title": "How scientists really use AI, according to new data",
@@ -8,7 +407,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.625Z",
+      "updated_at": "2026-12-15T19:41:25.837Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -145,7 +544,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-14",
       "published_at": "2026-12-14T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.632Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-15T15:47:36.632Z",
       "authors": [
         "Pulkit Kapur"
@@ -267,13 +666,136 @@
       "facebook_post": "Gemini Live ก้าวข้ามความเป็นแค่ AI แชทบอทแล้ว! วันนี้ Google อัปเกรดให้กลายเป็น 'Agent' เต็มตัวที่จัดการงานให้เราได้จริงๆ\n\nสิ่งที่ทำได้ตอนนี้:\n✅ สั่งงานซับซ้อนหลายขั้นตอนพร้อมกัน (Multi-step) เช่น จองร้านอาหาร + ลง Calendar + ส่งอีเมลรวดเดียว\n✅ ทำงานต่อให้เองแม้เราจะวางสายหรือล็อกหน้าจอไปแล้ว\n✅ แชร์หน้าจอหรือกล้องให้ช่วยสรุปงานลง Sheets หรือ Docs ได้เลย\n✅ เร็วขึ้นกว่าเดิม 30% คุยต่อเนื่องลื่นไหลกว่าเก่า\n\nใครใช้งาน Gemini Live อยู่ ลองทดสอบคำสั่งซ้อนดูได้เลยครับ ตอนนี้เปิดให้ใช้ฟรีบน Android และ iOS แล้วใน 70+ ภาษา\n\n#GeminiLive #GoogleAI #AIUpdate #DeveloperLife #Productivity"
     },
     {
+      "id": "gemini-app-new-gemini-agent-ce206d",
+      "title": "Meet the new Gemini agent, built to stay steps ahead",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-14",
+      "published_at": "2026-12-14T17:00:00.000Z",
+      "updated_at": "2026-12-15T19:41:25.837Z",
+      "first_seen_at": "2026-12-15T19:41:25.837Z",
+      "authors": [
+        "Josh Woodward"
+      ],
+      "rss_categories": [
+        "Gemini App"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-ac.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "Google เปิดตัว Gemini Agent: ขยับจากแชทบอทสู่ระบบจัดการงานแบบเบ็ดเสร็จ",
+      "short_teaser": "Google ยกระดับ Gemini ให้เป็น Agent ที่สามารถจัดการงานข้ามแอปใน Google Ecosystem ได้ในบทสนทนาเดียว เปิดให้ใช้งานแล้วในสหรัฐฯ แคนาดา ออสเตรเลีย และเกาหลีใต้",
+      "tldr_takeaways": [
+        "Gemini Agent รองรับการทำงานแบบ 'Continuous Conversation' โดยจำบริบทเดิมได้แม้จะสลับงานไปมา",
+        "ทำงานแบบ Proactive ได้เอง เช่น การเช็กตารางงาน แจ้งเตือนอีเมลเร่งด่วน หรือจัดการตารางนัดหมาย",
+        "ระบบรักษาความปลอดภัยใช้ 'Hardware-isolated virtual machines' ผ่าน Google Cloud Agent Compute Engine"
+      ],
+      "layman_story": [
+        "Gemini กำลังเปลี่ยนผ่านจากการเป็นเพียงแชทบอทถาม-ตอบ ไปสู่การเป็น Agent ที่ช่วยจัดการงานจุกจิกในชีวิตประจำวัน โดยแก้ปัญหาเรื่องการที่ผู้ใช้ต้องเสียเวลาสลับแอปไปมาเพื่อเช็กข้อมูลหรือทำงานซ้ำซาก",
+        "กลไกหลักคือ 'Personal Intelligence' ที่เชื่อมต่อข้อมูลจาก Gmail, Calendar, Drive และ Photos ของผู้ใช้เข้าด้วยกัน ทำให้ระบบเข้าใจความสัมพันธ์ของงานแต่ละอย่างและดำเนินการแทนผู้ใช้ได้โดยไม่ต้องตั้งค่าใหม่ทุกครั้ง",
+        "แม้จะมีศักยภาพสูง แต่บริการนี้ยังจำกัดเฉพาะบางประเทศ และการทำงานที่ต้องจัดการข้อมูลส่วนตัวยังคงยึดหลัก Privacy โดยผู้ใช้ต้องเป็นคนกดอนุมัติ (1-tap approval) สำหรับการดำเนินการที่มีความเสี่ยง เช่น การส่งข้อความหรือซื้อสินค้า"
+      ],
+      "impact_comparison": {
+        "before": "Gemini แยกส่วนกันระหว่างการตอบคำถาม การวิเคราะห์ไฟล์ และการจัดการตารางงานในแต่ละแอป",
+        "after": "รวมทุกอย่างเป็น 'Agent tab' เดียวที่มีบริบท (Context) ต่อเนื่อง เชื่อมโยงงานข้ามแอปได้เองอัตโนมัติ",
+        "why_it_matters": "นี่คือจุดเริ่มต้นของการย้ายจาก LLM ที่ 'รู้เรื่อง' ไปสู่ LLM ที่ 'ลงมือทำ' (Agentic Workflows) บนระดับผู้ใช้งานทั่วไป"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน Gemini App",
+          "role": "ผู้ใช้งานทั่วไป/Developer",
+          "description": "ลองใช้งาน Agent tab เพื่อสั่งงานข้ามแอป",
+          "example": "ลองสั่งว่า 'เช็กตารางงานวันพรุ่งนี้ ถ้ามีอีเมลนัดประชุมด่วนให้ร่างคำตอบตอบรับ'"
+        },
+        {
+          "title": "ศึกษาแนวคิด Personal Intelligence",
+          "role": "นักพัฒนา",
+          "description": "ศึกษาการสร้าง Application ที่เข้าถึง Context ของผู้ใช้ผ่าน API",
+          "example": "ลองอ่าน Document เรื่องการเชื่อมต่อ Google API กับระบบการจัดการงานส่วนบุคคล"
+        },
+        {
+          "title": "ตรวจสอบการตั้งค่าความปลอดภัย",
+          "role": "ผู้ใช้งาน",
+          "description": "ตั้งค่า Activity และการแชร์ข้อมูลในหน้า Security",
+          "example": "ตรวจสอบว่าแอปใดบ้างที่มีสิทธิ์เข้าถึง Google Account ของคุณในเมนู Privacy"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "เปิดตัว Agent tab ที่รวมงานเข้าไว้ในบทสนทนาเดียว",
+          "การทำงาน Proactive พร้อมแจ้งเตือนเหตุการณ์สำคัญโดยที่ผู้ใช้ไม่ต้องร้องขอ"
+        ],
+        "watchouts": [
+          "จำกัดพื้นที่ให้บริการ (สหรัฐฯ, แคนาดา, ออสเตรเลีย, เกาหลีใต้)",
+          "ต้นฉบับไม่ระบุรายละเอียดเชิงลึกของ Architecture ภายในนอกเหนือจากชื่อ Agent Compute Engine"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยน Gemini จากแชทบอทให้กลายเป็นระบบผู้ช่วยที่ทำงานข้ามแอปได้จริงในบทสนทนาเดียว",
+          "prerequisite_level": "เข้าใจพื้นฐานการทำงานของ LLM และการใช้งาน Google Workspace",
+          "worth_deep_dive": "เหมาะสำหรับผู้ที่สนใจเทรนด์ Agentic Workflow เพื่อนำมาปรับใช้ในโปรเจกต์งานซอฟต์แวร์",
+          "context_lineage": "ต่อยอดจากความสามารถด้าน Multimodal และ Personalization ของตระกูล Gemini เดิม"
+        },
+        "glossary": [
+          {
+            "term": "Agentic Capabilities",
+            "meaning": "ความสามารถของ AI ในการวางแผนและดำเนินการให้บรรลุเป้าหมายแทนมนุษย์",
+            "analogy": "เหมือนเลขาที่มีอำนาจตัดสินใจแทนในกรอบที่เรากำหนดไว้"
+          },
+          {
+            "term": "Continuous Conversation",
+            "meaning": "การที่ AI รักษาบริบทของการสนทนาในหลายหัวข้อและหลายแอปไว้ในที่เดียว",
+            "analogy": "เปรียบเสมือนสมุดจดเล่มเดียวที่บันทึกทุกอย่างไว้ ไม่ต้องเปิดสมุดแยกเล่ม"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Connecting Apps",
+            "detail": "เชื่อมต่อ Gemini เข้ากับแหล่งข้อมูลผ่าน Google Account ของผู้ใช้"
+          },
+          {
+            "step": "Proactive Monitoring",
+            "detail": "Gemini คอยตรวจสอบอีเมลและตารางงานเพื่อหาจุดที่ควรแจ้งเตือน"
+          },
+          {
+            "step": "Execution",
+            "detail": "AI ใช้เครื่องมือภายในจัดการงานตามคำสั่งหลังจากได้รับอนุมัติจากผู้ใช้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนประเทศที่รองรับ",
+            "value": "190+ ประเทศสำหรับงานพื้นฐาน, ส่วน Agent tab เริ่มต้นที่ 4 ประเทศ",
+            "context": "สถานะการเปิดตัวจำกัดเฉพาะกลุ่มประเทศ"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google Account, อุปกรณ์ที่รองรับ (Mobile/Desktop)"
+          ],
+          "try_it_steps": [
+            "1. อัปเดตแอป Gemini เป็นเวอร์ชันล่าสุด",
+            "2. ตรวจสอบในแอปว่ามีแท็บ 'Agent' ปรากฏหรือไม่",
+            "3. ลองทดสอบการจัดการ Task ข้ามแอป เช่น การเช็กปฏิทินควบคู่กับงานใน Gmail"
+          ],
+          "next_to_learn": [
+            "Agentic Workflow Design: เพื่อเรียนรู้วิธีออกแบบระบบให้ AI ตัดสินใจเอง",
+            "Privacy in AI: ศึกษาเรื่องการจัดการข้อมูลในยุคที่ AI เข้าถึง Data ส่วนบุคคล"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Gemini ไม่ใช่แค่ Chatbot อีกต่อไป! 🤖\n\nGoogle ปล่อยอัปเดตใหม่ 'Gemini Agent' ที่ยกระดับให้เป็นผู้ช่วยส่วนตัวที่ทำงานข้ามแอปในเครือ Google ได้แบบเบ็ดเสร็จในบทสนทนาเดียว\n\nจุดเด่น:\n✅ ทำงานต่อเนื่อง (Continuous Conversation) ไม่ต้องเริ่มต้นใหม่ทุกครั้งที่สลับงาน\n✅ Proactive ช่วยเตือนนัดหมาย และจัดการอีเมลให้โดยอัตโนมัติ\n✅ ปลอดภัยด้วยการทำงานบน Hardware-isolated VM\n\nตอนนี้เปิดให้ลองแล้วในสหรัฐฯ, แคนาดา, ออสเตรเลีย และเกาหลีใต้ ใครที่อยากเห็นว่า AI จะเปลี่ยน Workflow การทำงานเราได้แค่ไหน ตัวนี้คือตัวเต็งที่น่าจับตาครับ\n\n#GoogleAI #Gemini #AgenticAI #DeveloperTech #Innovation"
+    },
+    {
       "id": "gemini-nano-banana-trends-2026-4c58a7",
       "title": "14 of the top Nano Banana trends of 2026",
       "url": "https://blog.google/products-and-platforms/products/gemini/nano-banana-trends-2026/",
       "source": "Google Official Blog",
       "published_date": "2026-12-11",
       "published_at": "2026-12-11T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-12T11:17:05.118Z",
       "authors": [
         "Lindsey Lanquist"
@@ -396,7 +918,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-11",
       "published_at": "2026-12-11T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-12T11:17:05.125Z",
       "authors": [
         "Dr. Michael Howell",
@@ -525,7 +1047,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T18:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.442Z",
       "authors": [
         "Hafsah Ismail"
@@ -659,7 +1181,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -795,7 +1317,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -926,7 +1448,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -1052,7 +1574,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -1176,7 +1698,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Mai Lowe"
@@ -1299,7 +1821,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -1704,7 +2226,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -1986,7 +2508,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -2110,7 +2632,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -2235,7 +2757,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-09T06:10:12.053Z",
       "authors": [
         "News from Google Team"
@@ -2369,7 +2891,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [
         "Bea Alessio",
@@ -2498,7 +3020,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -2621,7 +3143,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -2743,7 +3265,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Kate Trono",
@@ -2878,7 +3400,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-12T11:17:05.126Z",
       "authors": [],
       "rss_categories": [
@@ -2999,7 +3521,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-07",
       "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-08T07:31:23.530Z",
       "authors": [
         "Anant Nawalgaria",
@@ -3390,7 +3912,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-03T22:06:12.781Z",
       "authors": [
         "Trey Nguyen",
@@ -3516,7 +4038,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -3785,7 +4307,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T14:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -4038,7 +4560,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-02T22:02:42.724Z",
       "authors": [
         "Bo Li",
@@ -4175,7 +4697,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Lindsay Schneider"
@@ -4434,7 +4956,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Bjørn Kilburn"
@@ -4691,7 +5213,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Shekoofeh Azizi",
@@ -5081,7 +5603,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T17:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-01T10:18:56.928Z",
       "authors": [
         "Lindsay Schneider"
@@ -5212,7 +5734,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T15:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
+      "updated_at": "2026-12-15T19:41:25.838Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [],
       "rss_categories": [
@@ -5326,508 +5848,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google เพิ่มปุ่มปิด! เลือกได้แล้วว่าจะให้ข้อมูลเราไปเทรน AI หรือไม่\n\nใครกังวลว่ากิจกรรมการค้นหาบน Search, Maps หรือ Shopping จะถูกแอบนำไปเทรน Generative AI ของ Google ตอนนี้มีตัวเลือกใหม่แล้วครับ\n\nสิ่งที่เปลี่ยนไป:\n✅ แยกการตั้งค่า: เราสามารถเก็บประวัติไว้ดูเองได้ตามปกติ แต่ 'สั่งปิด' ไม่ให้ Google นำไปสอน AI ได้\n✅ ครอบคลุมหลายบริการหลัก: ทั้ง Search, Maps และ Shopping\n✅ ทยอยปล่อยอัปเดต: ถ้ายังไม่เห็นเมนูในตอนนี้ คาดว่าจะอัปเดตให้เร็วๆ นี้ครับ\n\nใครอยากเช็กหรือปิดการทำงานส่วนนี้ เข้าไปที่หน้า 'Search Services History' ในบัญชี Google ได้เลยครับ\n\n#Google #Privacy #AI #DataSecurity #GoogleSearch"
-    },
-    {
-      "id": "google-deepmind-humanitys-first-exam-18e10c",
-      "title": "We’re launching Humanity’s First Exam and a Kaggle hackathon to test LLM reliability.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
-      "source": "Google DeepMind",
-      "published_date": "2026-11-24",
-      "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
-      "first_seen_at": "2026-11-25T04:32:37.134Z",
-      "authors": [
-        "Oran Kelly"
-      ],
-      "rss_categories": [
-        "Google DeepMind"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Neon_Sign.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google DeepMind เปิดตัว Humanity’s First Exam (HFE) เกณฑ์วัด LLM ใหม่ที่เน้นความน่าเชื่อถือในงานทั่วไป",
-      "short_teaser": "เลิกวัดแต่เรื่องคณิตศาสตร์ยากๆ แล้วหันมาทดสอบ LLM ด้วยโจทย์ชีวิตประจำวัน 544 ข้อ เพื่อวัดความสม่ำเสมอ (Consistency) ของโมเดล",
-      "tldr_takeaways": [
-        "HFE เน้นวัดผลความสามารถในโจทย์ง่ายๆ ที่ต้องทำซ้ำได้ถูกต้องทุกครั้ง (Reliability) ไม่ใช่แค่ทำได้ครั้งเดียว",
-        "ใช้ชุดข้อมูลทดสอบ 544 prompts ครอบคลุม 20 ด้านพื้นฐาน ทั้งข้อความและรูปภาพ",
-        "เปิดให้ Community มีส่วนร่วมใน Kaggle Hackathon จนถึงวันที่ 15 ธันวาคม 2026 เพื่อร่วมระบุคำถามที่โมเดลปัจจุบันยังสอบตก"
-      ],
-      "layman_story": [
-        "นักพัฒนาส่วนใหญ่มักหลงระเริงกับ Benchmark วัดความยากระดับเทพ แต่ในงานโปรดักชั่นจริง ปัญหาคอขวดมักเกิดจากโมเดลทำงานพลาดในคำสั่งง่ายๆ ซ้ำๆ Humanity’s First Exam (HFE) จึงถูกสร้างมาเพื่อทดสอบความ 'น่าเชื่อถือ' ของโมเดลเป็นหลัก",
-        "สถาปัตยกรรมของ HFE คือการวัดความสม่ำเสมอในชุดข้อมูล 544 ข้อ ซึ่งครอบคลุมความสามารถพื้นฐาน 20 ประเภท โดยเน้นไปที่การวัดว่าโมเดลจะแก้โจทย์เดิมและโจทย์ที่ดัดแปลงเล็กน้อยได้ถูกต้องทุกครั้งหรือไม่",
-        "ต่างจาก Benchmark เดิมที่วัดเพดานความฉลาด HFE วัด 'ความเสถียร' ซึ่งเป็นสิ่งสำคัญที่สุดหากคุณกำลังทำแอปฯ ที่ต้องคุยกับคนทั่วไป ข้อจำกัดคือปัจจุบันยังคงเน้นโจทย์เชิง Text และ Image พื้นฐานเป็นหลัก"
-      ],
-      "impact_comparison": {
-        "before": "การวัดผลเน้นแต่ความยาก (Coding, Math) ทำให้โมเดลอาจเก่งเลขแต่เอ๋อในงานทั่วไป",
-        "after": "มี Benchmark มาตรฐานใหม่ช่วยวัดว่าโมเดลตอบงานทั่วไปได้แม่นยำแค่ไหนในระยะยาว",
-        "why_it_matters": "ช่วยให้นักพัฒนาเลือกใช้โมเดลที่ทำงานได้เสถียรจริง ไม่ใช่แค่เก่งเฉพาะทางแต่ไว้ใจไม่ได้"
-      },
-      "actionable_playbook": [
-        {
-          "title": "สำรวจ Leaderboard",
-          "role": "วิจัย",
-          "description": "เข้าไปดูผลการทดสอบของโมเดลที่ Google นำมาเทียบใน HFE",
-          "example": "เช็กดูว่าโมเดลที่คุณใช้อยู่มีชื่อในตารางคะแนนหรือไม่ และได้คะแนนความสม่ำเสมอเท่าไหร่"
-        },
-        {
-          "title": "เข้าร่วม Hackathon",
-          "role": "Contribution",
-          "description": "ช่วยส่งเคสคำถามที่ LLM มักจะตอบผิดผ่าน Kaggle",
-          "example": "ระบุคำถามที่ดูเหมือนง่าย แต่โมเดลตอบมั่ว (เช่น การคำนวณตัวอักษรในภาพ)"
-        },
-        {
-          "title": "ศึกษาแนวคิด Reliability",
-          "role": "เรียนรู้",
-          "description": "อ่าน Technical Report ที่ Google แนบมาในประกาศ",
-          "example": "ลองทำ Unit Test ให้กับ Prompt ของตัวเองโดยใช้แนวทาง HFE"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Humanity’s First Exam (HFE) Benchmark ใหม่",
-          "Kaggle Hackathon เพื่อระดมสมองชุดข้อมูลทดสอบความสม่ำเสมอ"
-        ],
-        "watchouts": [
-          "กิจกรรม Hackathon สิ้นสุดวันที่ 15 ธันวาคม 2026",
-          "Benchmark นี้เน้นความสม่ำเสมอ ไม่ได้เน้นการแก้โจทย์ที่ซับซ้อนเกินจริง"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "HFE คือมาตรฐานใหม่ที่วัดความสม่ำเสมอและความแม่นยำของ LLM ในงานพื้นฐานประจำวัน",
-          "prerequisite_level": "เข้าใจพื้นฐานการทำ AI Evaluation",
-          "worth_deep_dive": "เหมาะสำหรับ Dev ที่ซีเรียสเรื่องความเสถียรของแอปฯ ตัวเอง",
-          "context_lineage": "เป็นหนึ่งในความพยายามลด Hallucination และเพิ่มความน่าเชื่อถือในโมเดลยุคหน้า"
-        },
-        "glossary": [
-          {
-            "term": "Reliability",
-            "meaning": "ความสม่ำเสมอในการตอบโจทย์เดิมให้ถูกต้องทุกครั้ง",
-            "analogy": "เหมือนพนักงานที่ทำงานเป๊ะทุกวันไม่ว่าจะเหนื่อยหรือไม่"
-          },
-          {
-            "term": "Frontier Models",
-            "meaning": "โมเดลระดับแนวหน้าที่ทรงพลังที่สุดในปัจจุบัน",
-            "analogy": "ตัวท็อปในตลาดที่มี Benchmark สูงสุด"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "คัดเลือกโจทย์",
-            "detail": "เลือกคำถาม 544 ข้อที่ดูเหมือนง่าย แต่ทดสอบทักษะพื้นฐาน 20 ประเภท"
-          },
-          {
-            "step": "ทดสอบซ้ำ",
-            "detail": "รันชุดคำถามเดียวกันซ้ำหลายรอบเพื่อดูความสม่ำเสมอของผลลัพธ์"
-          },
-          {
-            "step": "วัดผลความสำเร็จ",
-            "detail": "คำนวณสัดส่วนการตอบถูกในโจทย์ดัดแปลง (Variations)"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Prompt",
-            "value": "544",
-            "context": "จำนวนโจทย์ในชุดข้อมูล HFE"
-          },
-          {
-            "metric": "ระยะเวลาการแข่งขัน",
-            "value": "3 สัปดาห์ (สิ้นสุด 15 ธันวาคม 2026)",
-            "context": "ระยะเวลา Kaggle Hackathon"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Kaggle เพื่อเข้าดู Dataset"
-          ],
-          "try_it_steps": [
-            "เข้าไปที่ลิงก์ Kaggle ในประกาศ",
-            "ดาวน์โหลดตัวอย่าง Dataset มาวิเคราะห์รูปแบบ Prompt",
-            "นำคำถามตัวอย่างไปลองรันกับโมเดลใน AI Studio แล้วดูความแตกต่างในแต่ละรอบ"
-          ],
-          "next_to_learn": [
-            "Robustness in LLMs",
-            "Benchmark design for LLM Reliability"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google DeepMind เปิดตัว HFE (Humanity’s First Exam) เปลี่ยนการวัดผล AI จากแค่ 'โมเดลทำเลขเก่งไหม' มาเป็น 'โมเดลน่าเชื่อถือแค่ไหนในงานทั่วไป' 🤖\n\nหัวใจสำคัญคือการวัดความสม่ำเสมอ (Reliability) ของโมเดลผ่าน 544 โจทย์พื้นฐาน ใครอยากร่วมพิสูจน์หรือมีคำถามที่โมเดลชอบตอบผิด ไปจัดกันได้ที่ Kaggle Hackathon ครับ\n\nใครทำสาย Agent หรือแอปที่ต้องคุยกับคน นี่คือสิ่งที่ต้องดูเลย เพราะความแม่นยำ 99% อาจไม่พอถ้ามันเอ๋อในจุดที่ง่ายที่สุด\n\n#GoogleDeepMind #LLM #HFE #AI #DataScience"
-    },
-    {
-      "id": "gemini-gemini-golden-state-8d6c7c",
-      "title": "How Gemini is changing the game for Golden State's organization and fans.",
-      "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-24",
-      "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
-      "first_seen_at": "2026-11-25T04:32:37.142Z",
-      "authors": [],
-      "rss_categories": [
-        "Gemini App",
-        "Gemini",
-        "AI"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Google_Gemini_1.max-600x600.format-webp.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "Google Gemini กลายเป็นพาร์ทเนอร์ AI หลักของทีม Golden State Warriors และ Valkyries",
-      "short_teaser": "การร่วมมือครั้งใหญ่ที่นำ Gemini ไปใช้ทั้งในสนาม Chase Center และการจัดการองค์กรของทีมกีฬา",
-      "tldr_takeaways": [
-        "Gemini เข้าเป็น Official AI Assistant Partner ของ Golden State Warriors และ Valkyries",
-        "ใช้ Gemini เพิ่มประสบการณ์ Interactive ให้แฟนๆ ทั้งในสนามและผ่านสื่อดิจิทัล",
-        "ทีมบริหารใช้ Gemini for business เพื่อสร้าง AI Agent มาช่วยงาน Business และ Basketball operations"
-      ],
-      "layman_story": [
-        "นี่คือการขยายขอบเขตการใช้งาน Generative AI ไปสู่ธุรกิจกีฬาเต็มตัว โดย Google Gemini ถูกนำมาเป็น Official AI Assistant Partner ของ Golden State Warriors และ Valkyries",
-        "ในแง่เทคนิคคือการนำ Enterprise LLM เข้าไปอยู่ในระบบหลังบ้าน (Operations) เพื่อทำระบบอัตโนมัติ และใช้ Generative AI สร้างประสบการณ์แบบ Interactive ให้กับแฟนๆ ใน Chase Center ผ่าน videoboard",
-        "เป้าหมายหลักคือการใช้ Gemini ทำหน้าที่เป็น AI Agent ช่วยลดภาระงานรูทีนของทีมงานทั้งฝั่งธุรกิจและฝั่งวิเคราะห์เกมบาสเกตบอล"
-      ],
-      "impact_comparison": {
-        "before": "การใช้เครื่องมือ AI แบบแยกส่วน (Silo) ในการจัดการงานกีฬา",
-        "after": "รวมศูนย์ด้วย Gemini เพื่อเป็น AI Assistant หลักของทั้งองค์กร",
-        "why_it_matters": "เป็นตัวอย่างการทำ Enterprise AI ในธุรกิจกีฬาและไลฟ์สไตล์ที่น่าจับตามอง"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ศึกษาการสร้าง AI Agents",
-          "role": "นักพัฒนาองค์กร",
-          "description": "ดูแนวทางการใช้ Gemini for business เพื่อแก้โจทย์ธุรกิจ",
-          "example": "ลองออกแบบ Agent ภายในบริษัทที่สรุปข้อมูลจากฐานข้อมูล"
-        },
-        {
-          "title": "ประเมิน Use Case",
-          "role": "วางกลยุทธ์",
-          "description": "มองหาช่องทางนำ AI เข้าไปใช้ใน Operations ของตนเอง",
-          "example": "ใช้ Gemini วิเคราะห์ Data หลังบ้านที่ซับซ้อน"
-        },
-        {
-          "title": "ติดตามข่าวสาร",
-          "role": "ทั่วไป",
-          "description": "ดูการใช้งานของแฟนๆ ในอนาคต",
-          "example": "สังเกตความต่างของประสบการณ์ผ่าน Digital channels ของทีม"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Gemini ได้รับเลือกเป็น AI Partner หลักของ Golden State",
-          "การบูรณาการระบบ AI เข้ากับประสบการณ์แฟนบาสเกตบอล"
-        ],
-        "watchouts": [
-          "รายละเอียดทางเทคนิคของระบบที่ใช้ภายในไม่ได้เปิดเผย",
-          "เป็นการร่วมมือเชิงธุรกิจ (Partnership) ไม่ใช่เครื่องมือใหม่สำหรับ Dev ทั่วไป"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Google ผนึกกำลังกับ Golden State Warriors นำ Gemini เข้ามาเปลี่ยนวิธีการบริหารและประสบการณ์แฟนบาสเกตบอล",
-          "prerequisite_level": "เข้าใจคอนเซปต์ AI Agent เบื้องต้น",
-          "worth_deep_dive": "เหมาะสำหรับคนสนใจ Case Study การทำธุรกิจด้วย AI",
-          "context_lineage": "เป็นการนำ Gemini ไปใช้ในระดับ Enterprise จริง"
-        },
-        "glossary": [
-          {
-            "term": "Enterprise LLM",
-            "meaning": "การนำโมเดลภาษาขนาดใหญ่มาปรับใช้ในองค์กรธุรกิจที่มีความปลอดภัยสูง",
-            "analogy": "เหมือนเอารถถังมาบริหารงานออฟฟิศให้แม่นยำและรวดเร็วขึ้น"
-          },
-          {
-            "term": "AI Agents",
-            "meaning": "ระบบ AI ที่สามารถทำภารกิจหรือขั้นตอนงานแทนมนุษย์ได้",
-            "analogy": "เหมือนเลขาที่มีความสามารถรอบด้าน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การบูรณาการข้อมูล",
-            "detail": "เชื่อมต่อ Gemini เข้ากับ Data ขององค์กร"
-          },
-          {
-            "step": "สร้าง AI Agents",
-            "detail": "ปรับแต่ง Gemini ให้ทำงานเฉพาะทางตามคำสั่ง Business/Basketball"
-          },
-          {
-            "step": "Interactive Layer",
-            "detail": "เชื่อม Gemini กับระบบ Videoboard และ Digital Channel"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ชื่อทีม",
-            "value": "Warriors, Valkyries, Chase Center",
-            "context": "ผู้ร่วมใช้เทคโนโลยี"
-          },
-          {
-            "metric": "ระยะเวลาเป็นพาร์ทเนอร์",
-            "value": "ตั้งแต่ปี 2019 (Founding Partner)",
-            "context": "ระยะเวลาความสัมพันธ์กับ Chase Center"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "ไม่มี (เป็นข่าวประชาสัมพันธ์)"
-          ],
-          "try_it_steps": [
-            "ศึกษาแนวทางการใช้ Vertex AI Agent ใน Google Cloud",
-            "ลองสร้าง Workflow ง่ายๆ ใน AI Studio",
-            "เปรียบเทียบความสามารถของ Gemini 1.5 Pro กับการจัดการ Data องค์กร"
-          ],
-          "next_to_learn": [
-            "Enterprise AI Strategy",
-            "Vertex AI Agent Builder"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Golden State Warriors จับมือ Google Gemini อย่างเป็นทางการ! 🏀🤖\n\nไม่ใช่แค่เรื่องบาสฯ แต่เป็นการยกระดับงานหลังบ้านด้วย Enterprise LLM และสร้างประสบการณ์แฟนกีฬาแบบ Interactive ทั้งใน Chase Center และออนไลน์\n\nจุดที่น่าสนใจคือการใช้ AI Agents มาช่วยดูแลงานธุรกิจและงานวางแผนการเล่น นี่คือเทรนด์ขององค์กรใหญ่ที่เอา AI ไปรัน Operations จริงๆ ไม่ใช่แค่เอาไว้ทำคอนเทนต์\n\n#GoogleGemini #GoldenStateWarriors #AI #EnterpriseAI #NBA"
-    },
-    {
-      "id": "gemini-models-gemini-4-neon-builders-22e762",
-      "title": "See what 5 builders are making with Gemini 4 Neon",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-24",
-      "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-15T15:47:36.633Z",
-      "first_seen_at": "2026-11-25T04:32:37.142Z",
-      "authors": [
-        "Zahra Thompson"
-      ],
-      "rss_categories": [
-        "Gemini models"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/5_Builders_Neon_herosocial.max-600x600.format-webp.webp",
-      "reading_time_minutes": 5,
-      "hook_headline": "Gemini 4 Neon เปิดตัวแล้ว! โมเดลที่เน้น 'Thinking' ในงาน Coding และงานสร้างสรรค์เชิงวิศวกรรม",
-      "short_teaser": "โมเดลใหม่ที่ปรับสมดุลความลึก (Depth) และประสิทธิภาพ (Efficiency) พร้อมฟีเจอร์ Thinking สำหรับสายงานซอฟต์แวร์",
-      "tldr_takeaways": [
-        "Gemini 4 Neon ถูกออกแบบมาเพื่องาน Coding เชิงซ้อน งาน Knowledge Work และวิทยาศาสตร์",
-        "มีฟีเจอร์ระดับ Thinking เช่น /swarm หรือโหมด High Thinking ให้ปรับใช้",
-        "ใช้งานได้ผ่าน Gemini API (Paid Tier) ใน AI Studio และ Android Studio รวมถึงแพลตฟอร์ม Google Antigravity"
-      ],
-      "layman_story": [
-        "Gemini 4 Neon คือก้าวต่อไปที่ Google พยายามจะบาลานซ์ระหว่างความฉลาดระดับ frontier กับความเร็วในการทำงานจบ (Fast end-to-end task completion) โมเดลนี้โดดเด่นเรื่องการทำ Coding เชิงซ้อนและการสร้างงาน 3D",
-        "ในเชิงสถาปัตยกรรม Neon มีจุดเด่นที่ความสามารถในการ 'คิด' (Thinking) ที่ผู้ใช้สามารถปรับระดับได้ ตั้งแต่ระดับความลึกในการคิดไปจนถึงการใช้งานคำสั่ง /swarm ซึ่งช่วยให้การสร้าง Code หรือ Shader ซับซ้อนทำได้เร็วขึ้นมาก",
-        "ตัวอย่างโปรเจกต์ที่เห็นได้ชัดคือการใช้ Neon ใน Google Antigravity เพื่อสร้างงาน Three.js หรือ Shader 3D ที่ซับซ้อน ซึ่งแสดงให้เห็นว่ามันไม่ได้เก่งแค่พิมพ์ข้อความ แต่เก่งด้านการวางแผน (Reasoning) ในเชิงโปรแกรมมิ่งด้วย"
-      ],
-      "impact_comparison": {
-        "before": "การเขียน Shader หรือ Code ซับซ้อนอาจต้องใช้เวลานานและมีการทวนคำสั่งบ่อย",
-        "after": "ใช้คำสั่ง Thinking/Swarm ร่วมกับ Neon ช่วยลดขั้นตอนการทำงานให้จบในเวลาไม่กี่นาที",
-        "why_it_matters": "เป็นโมเดลที่เหมาะสำหรับนักพัฒนาสาย Code และสาย Creative Engineer"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ลองใช้งานใน AI Studio",
-          "role": "นักพัฒนา",
-          "description": "เลือกโมเดล Gemini 4 Neon ใน drop-down แล้วใส่ Prompt งาน Coding",
-          "example": "ลองสั่งให้เขียน Three.js shader หรือ 3D wave simulation"
-        },
-        {
-          "title": "ทดสอบฟีเจอร์ Thinking",
-          "role": "นักพัฒนา",
-          "description": "ปรับระดับการคิด (High/xhigh) ในโหมด Thinking ของโมเดล",
-          "example": "สังเกตความแม่นยำของ Code เมื่อเพิ่ม Thinking level"
-        },
-        {
-          "title": "ทดลองใช้ /swarm",
-          "role": "นักพัฒนา",
-          "description": "ใช้คำสั่ง /swarm เพื่อทำโปรเจกต์รวดเร็ว",
-          "example": "ทดสอบสร้าง Web component หรือ Flame shader แบบโต้ตอบได้"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "โมเดล Gemini 4 Neon",
-          "คำสั่ง /swarm และระบบปรับระดับ Thinking"
-        ],
-        "watchouts": [
-          "ใช้งานได้เฉพาะใน Paid Tier เท่านั้น",
-          "การรันโมเดลที่ระดับ Thinking สูงอาจส่งผลต่อ Latency"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Gemini 4 Neon คือโมเดลสำหรับ Coding/Creative ที่ปรับแต่งกระบวนการคิดให้เหมาะกับงานซับซ้อนได้",
-          "prerequisite_level": "เข้าใจการใช้งาน Gemini API และ AI Studio",
-          "worth_deep_dive": "คุ้มมาก สำหรับใครที่ทำงานสาย Code หรือ Visualization",
-          "context_lineage": "ต่อยอดจากโมเดลตระกูล Gemini โดยเน้น Optimization สำหรับงานวิศวกรรม"
-        },
-        "glossary": [
-          {
-            "term": "Thinking Levels",
-            "meaning": "ระบบปรับแต่งระดับการวิเคราะห์เชิงลึกของโมเดลก่อนตอบ",
-            "analogy": "เหมือนเลือกโหมดคิดเลขในใจหรือคิดเลขกระดาษ"
-          },
-          {
-            "term": "Google Antigravity",
-            "meaning": "แพลตฟอร์มเฉพาะสำหรับผู้ใช้ Paid Subscriptions เพื่อทดสอบโมเดลรุ่นใหม่",
-            "analogy": "สนามเด็กเล่นสำหรับ Dev รุ่นทดลอง"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การเลือก Thinking Level",
-            "detail": "ผู้ใช้กำหนดความลึกในการคิดเพื่อให้โมเดลวางแผนงานซับซ้อน"
-          },
-          {
-            "step": "คำสั่ง /swarm",
-            "detail": "ใช้ AI แบบกระจายงาน (Agent-based) เพื่อสร้างผลลัพธ์ในเวลาสั้นๆ"
-          },
-          {
-            "step": "การเรนเดอร์/แสดงผล",
-            "detail": "นำเอาท์พุตไปใช้ใน DOM ของเบราว์เซอร์เพื่อแสดงผลแบบเรียลไทม์"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "เวลาในการ build",
-            "value": "ภายใต้ 5 นาที",
-            "context": "การ build interactive hexagon flame shader"
-          },
-          {
-            "metric": "แพลตฟอร์มที่ใช้",
-            "value": "AI Studio, Android Studio, Google Antigravity",
-            "context": "ช่องทางการใช้งาน Gemini 4 Neon"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "สมาชิก Google AI Pro หรือ Ultra, API Key"
-          ],
-          "try_it_steps": [
-            "Login เข้า Google AI Studio",
-            "เลือกโมเดล Gemini 4 Neon จากเมนู",
-            "ทดสอบสร้าง 3D Shader สั้นๆ ด้วย Prompt ระดับ High Thinking"
-          ],
-          "next_to_learn": [
-            "Three.js กับ LLM integration",
-            "Reasoning-based prompting"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Gemini 4 Neon มาแล้วครับ! ใครเป็นสาย Coding หรือ Creative Engineer ต้องลองตัวนี้เลย\n\nจุดเด่นคือ Gemini 4 Neon มาพร้อมระบบ 'Thinking' ที่เราปรับระดับได้ (High/xhigh) ทำให้มันวางแผนงานเขียน Code ซับซ้อนได้ฉลาดขึ้นมาก แถมมีคำสั่ง /swarm สำหรับสร้างโปรเจกต์เร็วๆ ในเวลาไม่กี่นาที\n\nใครเป็นสมาชิก Pro หรือ Ultra ใน AI Studio เข้าไปกดลองเล่นได้เลยครับ ลองเอาไปสร้าง Shader หรือ 3D Simulation ดู งานออกมาเนียนมาก\n\n#Gemini4Neon #GoogleAI #Coding #GenerativeAI #WebDev"
-    },
-    {
-      "id": "google-labs-women-in-film-india-google-flow-793067",
-      "title": "Independent filmmakers in India bring big-screen stories to life with Google Flow.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/women-in-film-india-google-flow/",
-      "source": "Google Labs",
-      "published_date": "2026-11-24",
-      "published_at": "2026-11-24T14:00:00.000Z",
-      "updated_at": "2026-12-01T10:18:56.934Z",
-      "first_seen_at": "2026-11-25T04:32:37.142Z",
-      "authors": [
-        "Prashant Paulose"
-      ],
-      "rss_categories": [
-        "Google Labs"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/resized_WIF_x_Google_Flow.max-600x600.format-webp.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "Google Flow: เครื่องมือ AI Creative Studio ที่พาผู้กำกับอิสระอินเดียสู่เทศกาลภาพยนตร์ระดับโลก",
-      "short_teaser": "การใช้ Google Flow ช่วยให้ผู้สร้างหนังอิสระในอินเดียสามารถสร้างภาพยนตร์จากไอเดียสู่จอภาพยนตร์โดยใช้ AI เป็นตัวขับเคลื่อนหลัก",
-      "tldr_takeaways": [
-        "Google Flow เป็นแพลตฟอร์ม AI Creative Studio ที่เน้นการสร้างสรรค์งานภาพยนตร์จากจินตนาการของผู้กำกับ",
-        "โปรเจกต์นี้ร่วมมือกับ Women in Film India (WIF India) เพื่อสร้างภาพยนตร์สั้น 5 เรื่องที่ฉายในเทศกาล International Film Festival of India",
-        "เน้นการทำเรื่องราวแนวทดลอง เช่น ภาพยนตร์แอนิเมชันไร้บทพูด (Nazar) และแนวสารคดีอาหาร (Bombay Mumbai - Vada Pav)"
-      ],
-      "layman_story": [
-        "ประกาศนี้คือความสำเร็จของเครื่องมือที่ชื่อว่า 'Google Flow' ซึ่งถูกวางตัวให้เป็น AI Creative Studio สำหรับคนทำหนัง โดยแก้ปัญหาคอขวดด้านงบประมาณและทรัพยากรในการผลิตงานระดับโปรดักชัน",
-        "สถาปัตยกรรมของเครื่องมือนี้ช่วยให้ผู้กำกับสามารถ Pairing จินตนาการของตนเข้ากับ AI เพื่อสร้างโลกเสมือนจริงและองค์ประกอบภาพขึ้นมาใหม่จากศูนย์ แทนการถ่ายทำแบบเดิม",
-        "แม้จะเป็นเครื่องมือที่ทรงพลัง แต่นี่ยังเป็นโปรเจกต์ในเชิงการทดลอง (Research & Lab) เพื่อพิสูจน์ศักยภาพของ AI ในการเล่าเรื่อง (Storytelling) มากกว่าเป็นสินค้าเชิงพาณิชย์สำหรับบุคคลทั่วไปในขณะนี้"
-      ],
-      "impact_comparison": {
-        "before": "การทำหนังอิสระมีข้อจำกัดเรื่องต้นทุนมหาศาลและการเข้าถึงทีมเทคนิคเฉพาะทาง",
-        "after": "ใช้ AI เข้ามาเป็นตัวช่วยสร้าง Visual Elements และ World-building ที่ซับซ้อนได้ภายในเวลาอันสั้น",
-        "why_it_matters": "สะท้อนให้เห็นว่า Generative AI กำลังเปลี่ยนผ่านจากการเป็นเพียงเครื่องมือช่วยพิมพ์งาน ไปสู่การเป็น 'Co-creator' ในงานศิลปะแขนงใหม่"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ติดตามข่าวสาร Google Labs",
-          "role": "อัปเดตเทคโนโลยี",
-          "description": "ติดตามการประกาศผ่านหน้า Google Labs หากมีการเปิดให้ทดลองใช้ Public Beta ในอนาคต",
-          "example": "สมัครรับข่าวสารจากทาง Google Labs"
-        },
-        {
-          "title": "ศึกษา Workflow การสร้างงานศิลป์ด้วย AI",
-          "role": "เพิ่มทักษะ",
-          "description": "เรียนรู้วิธีการใช้ AI ในการสร้าง Storyboard หรือ Concept Art",
-          "example": "ทดลองใช้เครื่องมือที่มีอยู่แล้วอย่าง Gemini หรือ ImageFX เพื่อสร้าง Storyboard"
-        },
-        {
-          "title": "วิเคราะห์การใช้ Prompt สำหรับงาน Cinematic",
-          "role": "เชิงเทคนิค",
-          "description": "ฝึกเขียน Prompt ที่เน้นอารมณ์และองค์ประกอบภาพ (Visual Language)",
-          "example": "ทดลองสร้างภาพถ่ายตามทฤษฎีสีที่ใช้ในภาพยนตร์"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "การใช้ Google Flow เป็นโครงสร้างหลักในการผลิตภาพยนตร์สั้น",
-          "ความสำเร็จในการนำ AI-generated content ขึ้นฉายบนเทศกาลระดับนานาชาติ"
-        ],
-        "watchouts": [
-          "Google Flow ยังไม่มีการเปิดให้สาธารณะใช้งานอย่างแพร่หลายในขณะนี้",
-          "ต้นฉบับไม่ระบุข้อมูลทางเทคนิคของโมเดลที่ใช้เบื้องหลัง"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การแสดงให้เห็นว่า Google Flow สามารถเปลี่ยนไอเดียผู้สร้างหนังให้เป็นผลงานจริงได้",
-          "prerequisite_level": "ไม่มีพื้นฐานเทคนิคก็อ่านเข้าใจได้ (เน้น Case Study)",
-          "worth_deep_dive": "เหมาะสำหรับคนที่สนใจด้าน Creative AI เพื่อดูความเป็นไปได้ในอนาคต",
-          "context_lineage": "ต่อยอดจากความพยายามของ Google ในการทำ AI เพื่อวงการบันเทิง"
-        },
-        "glossary": [
-          {
-            "term": "Google Flow",
-            "meaning": "แพลตฟอร์ม AI Creative Studio ของ Google ที่ใช้สำหรับผลิตงานภาพยนตร์",
-            "analogy": "เปรียบเสมือนสตูดิโอทำหนังติดอาวุธด้วย AI"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Ideation",
-            "detail": "ผู้กำกับนำเสนอวิสัยทัศน์หรือบทภาพยนตร์เข้าสู่ระบบ"
-          },
-          {
-            "step": "Generation",
-            "detail": "Google Flow ประมวลผลและสร้างองค์ประกอบภาพ (Visuals) หรือโลกในหนังขึ้นมาตามคำสั่ง"
-          },
-          {
-            "step": "Integration",
-            "detail": "นำเอาสื่อที่ AI สร้างมาตัดต่อและประกอบเป็นภาพยนตร์ฉบับสมบูรณ์"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนภาพยนตร์ที่ได้รับรางวัล",
-            "value": "5 เรื่อง",
-            "context": "เป็นภาพยนตร์สั้นที่ถูกคัดเลือกจากโครงการ WIF India Filmathon"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "ไม่มีข้อกำหนดด้านเทคนิค เนื่องจากเป็นข่าวสารเชิงอุตสาหกรรมสร้างสรรค์"
-          ],
-          "try_it_steps": [
-            "ดูภาพยนตร์สั้นทั้ง 5 เรื่องที่เว็บไซต์หลักของ Google",
-            "วิเคราะห์จุดแข็งและจุดอ่อนของการใช้ AI ในงานภาพยนตร์จากผลงานที่ได้รับรางวัล",
-            "ลองร่าง Storyboard ของตัวเองด้วย AI Tools อื่นๆ เพื่อเปรียบเทียบ workflow"
-          ],
-          "next_to_learn": [
-            "Generative Video Workflow",
-            "AI-assisted Storytelling"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google โชว์ศักยภาพ AI ในงานภาพยนตร์ผ่านโปรเจกต์ 'Google Flow'! 🎬✨\n\nเมื่อผู้กำกับอิสระในอินเดียใช้ AI ในการสร้างผลงานสั้น 5 เรื่องจนได้เข้าฉายในงานเทศกาลหนังระดับโลก ใครบอกว่า AI ทำได้แค่เขียนโค้ด? นี่คือการพิสูจน์ว่า AI คือผู้ช่วยสร้างโลกจินตนาการได้จริง\n\nจุดที่น่าสนใจ:\n✅ Google Flow เป็น AI Creative Studio ที่ช่วยเปลี่ยน Vision ของคนทำหนังให้เป็นภาพได้\n✅ ผลงานมีความหลากหลาย ตั้งแต่หนังหลอนๆ ไปจนถึงแอนิเมชันลึกซึ้ง\n✅ เป็นก้าวสำคัญของการ democratize การผลิตหนังด้วยพลัง AI\n\nสาย Creative ที่อยากลองใช้ AI ช่วยงาน Storytelling ลองตามดูผลงานเหล่านี้เป็นแรงบันดาลใจได้เลยครับ\n\n#GoogleFlow #AIforFilm #GenerativeAI #GoogleLabs #Innovation"
     }
   ]
 }
