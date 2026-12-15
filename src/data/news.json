@@ -1,6 +1,271 @@
 {
-  "updated_at": "2026-12-14T10:21:14.521Z",
+  "updated_at": "2026-12-15T15:47:36.635Z",
   "articles": [
+    {
+      "id": "ai-ai-science-research-december-2026-a4534d",
+      "title": "How scientists really use AI, according to new data",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-15",
+      "published_at": "2026-12-15T15:00:00.000Z",
+      "updated_at": "2026-12-15T15:47:36.625Z",
+      "first_seen_at": "2026-12-15T15:47:36.625Z",
+      "authors": [
+        "Mihai Codreanu",
+        "Juan Mateos-Garcia"
+      ],
+      "rss_categories": [
+        "AI",
+        "Google Research",
+        "Google DeepMind",
+        "Gemini"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_Hero-ais-dark.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "Google เผยข้อมูลจริงจากนักวิทย์ฯ กว่า 1,600 คน: AI ช่วยเซฟเวลาทำงานได้จริง 8 ชม./สัปดาห์",
+      "short_teaser": "การวิเคราะห์การใช้งาน AI ในงานวิจัยผ่านข้อมูลกว่า 1 ล้านรายการและบทสัมภาษณ์นักวิจัยทั่วโลก พบว่า AI เข้าไปมีส่วนร่วมในงานวิจัยถึง 79% ในส่วนของการเผยแพร่ผลงาน.",
+      "tldr_takeaways": [
+        "นักวิทย์ฯ ใช้ AI ช่วยลดเวลาทำงานได้เฉลี่ย 8 ชม./สัปดาห์ และเอาเวลาไปทุ่มเทกับงานวิจัยจริงมากขึ้น",
+        "มีการใช้โมเดลแบบผสมผสาน: ใช้ Gemini เป็นตัวประสาน (Orchestrator) สั่งการโมเดลเฉพาะทาง เช่น AlphaFold 3",
+        "คอขวดเปลี่ยนจากงานวิเคราะห์ (Data Analysis) ไปอยู่ที่ขั้นตอนการทดลองจริง (Physical Experiments) และการเขียนเอกสาร"
+      ],
+      "layman_story": [
+        "รายงานฉบับนี้ไม่ได้มาขายของ แต่มาวิเคราะห์พฤติกรรมของนักวิทยาศาสตร์จริงๆ ในการใช้ AI ในกระบวนการทำงานกว่า 1 ล้าน Interaction และ 185,000 เวิร์กโฟลว์ของ Google Antigravity",
+        "ผลลัพธ์ที่น่าสนใจคือ AI เข้าไปอยู่ใน 94% ของสาขางานวิจัย โดยที่สาขาคอมพิวเตอร์และคณิตศาสตร์มีการนำไปใช้สูงสุด (ถึง 8 ใน 10 ของงานวิจัย) ในขณะที่งานในห้องแล็บอย่างเภสัชกรรมเริ่มมีการปรับใช้มากขึ้นแต่ยังตามหลังอยู่",
+        "สิ่งที่นักพัฒนาต้องระวังคือ แม้ AI จะช่วยได้มาก แต่ 50% ของเวลาก็หมดไปกับการตรวจสอบผลลัพธ์ (Validation) และ 49% ของนักวิทย์ฯ กังวลเรื่องคุณภาพของงานเขียนวิชาการที่อาจลดลง"
+      ],
+      "impact_comparison": {
+        "before": "นักวิจัยต้องใช้เวลาจำนวนมากไปกับงานเอกสารและการวิเคราะห์ข้อมูลเบื้องต้น",
+        "after": "AI กลายเป็นผู้ช่วย Orchestrator ที่เชื่อมต่อเครื่องมือเฉพาะทาง ช่วยข้ามขั้นตอนการวิเคราะห์ไปสู่การสร้างสมมติฐานได้เร็วขึ้น",
+        "why_it_matters": "เป็นข้อมูลสำคัญสำหรับ Dev ที่กำลังสร้าง Tool ให้สายงานวิจัย เพื่อแก้ปัญหา Bottleneck เรื่อง Validation และการเชื่อมต่อ Domain-specific tools"
+      },
+      "actionable_playbook": [
+        {
+          "title": "สำรวจ Tool Integration",
+          "role": "วิเคราะห์การสร้าง Agent",
+          "description": "ลองศึกษาการใช้ LLM เป็น Orchestrator เพื่อเรียกใช้โมเดลเฉพาะทาง",
+          "example": "ทดลองใช้ Gemini เรียก Python script หรือ API ของเครื่องมือวิทย์"
+        },
+        {
+          "title": "ประเมิน Pain Point",
+          "role": "วางแผน Product",
+          "description": "เน้นพัฒนาฟีเจอร์ช่วยตรวจทาน (Validation) หรือสร้างรายงานวิจัย",
+          "example": "สร้าง Pipeline ที่เน้น Fact-checking ข้อมูลจากโมเดลหลัก"
+        },
+        {
+          "title": "ศึกษาแนวทาง Agentic Workflow",
+          "role": "วิศวกรรมซอฟต์แวร์",
+          "description": "ศึกษาการไหลของงานจาก Gemini ไปยังเครื่องมือจำลองเฉพาะด้าน",
+          "example": "อ่านเปเปอร์เกี่ยวกับ Antigravity workflow"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ข้อมูลเชิงประจักษ์จากการวิเคราะห์ 185,000 เวิร์กโฟลว์งานวิจัยโดยระบบ Agentic",
+          "พบว่า 12% ของงานวิจัยที่ใช้ AI เริ่มมีการใช้งานในลักษณะ Multi-tool (เช่น AlphaFold 3 ร่วมกับ Agent)"
+        ],
+        "watchouts": [
+          "นักวิทย์ฯ มองว่าการตรวจสอบความถูกต้อง (Verification) ของผลลัพธ์ AI ยังเป็นปัญหาใหญ่",
+          "ยังไม่มีมาตรฐานการ Audit AI ในงานวิจัยที่ชัดเจน"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "บทวิเคราะห์ว่านักวิจัยในโลกความเป็นจริงใช้ AI อย่างไร และ AI เปลี่ยนคอขวดจาก 'การวิเคราะห์' ไปเป็น 'การทดลองจริง' ได้อย่างไร",
+          "prerequisite_level": "เข้าใจแนวคิด Agentic Workflow และการทำงานของโมเดลเฉพาะทาง (Specialized models)",
+          "worth_deep_dive": "คุ้มค่าสำหรับคนที่ทำเครื่องมือแนว Science AI เพื่อดูว่าตลาดต้องการอะไร (Validation & Auditing Tools)",
+          "context_lineage": "ต่อยอดจากงานวิจัย AI & Economy ATLAS 2.0 ในเชิงการประยุกต์ใช้ในระดับลึก (Scientific discovery)"
+        },
+        "glossary": [
+          {
+            "term": "Agentic scientific workflows",
+            "meaning": "ระบบงานวิจัยที่ใช้ AI เป็นตัวขับเคลื่อน (Agent) ในการรันคำสั่งและขั้นตอนงานโดยอัตโนมัติ",
+            "analogy": "เหมือนมีผู้ช่วยวิจัยที่กดรันเครื่องมือต่างๆ ให้ตามลำดับความต้องการ"
+          },
+          {
+            "term": "Orchestrator",
+            "meaning": "โมเดลหลัก (LLM) ที่ทำหน้าที่ตัดสินใจและมอบหมายงานให้เครื่องมืออื่นหรือโมเดลอื่น",
+            "analogy": "เปรียบเหมือนคอนดักเตอร์ที่คุมวงดนตรีให้เล่นเครื่องดนตรีต่างๆ ในจังหวะที่ถูกต้อง"
+          },
+          {
+            "term": "AlphaFold",
+            "meaning": "เครื่องมือเฉพาะทางด้าน AI ของ Google DeepMind ที่ใช้คาดการณ์โครงสร้างโปรตีน",
+            "analogy": "เครื่องมือเฉพาะทางที่เป็น 'ผู้เชี่ยวชาญ' ในโดเมนชีววิทยา"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Input & Orchestration",
+            "detail": "นักวิทย์ใส่โจทย์ผ่าน Gemini ซึ่งทำหน้าที่เป็นสมองหลักในการวางแผนงาน"
+          },
+          {
+            "step": "Specialized Tool Execution",
+            "detail": "Gemini ส่งต่อคำสั่ง (task) ไปยังเครื่องมือเฉพาะทาง เช่น AlphaFold หรือโมเดลพยากรณ์อากาศ"
+          },
+          {
+            "step": "Result Synthesis & Validation",
+            "detail": "ผลลัพธ์จากเครื่องมือเฉพาะถูกรวบรวมกลับมาเพื่อให้นักวิทย์ตรวจสอบความถูกต้อง (Human-in-the-loop)"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนตัวอย่างข้อมูล Interaction",
+            "value": "1 ล้านรายการ",
+            "context": "เป็นข้อมูล de-identified จาก Gemini App, AI Mode และ API"
+          },
+          {
+            "metric": "เวลาที่ประหยัดได้ต่อสัปดาห์",
+            "value": "8 ชั่วโมง",
+            "context": "รายงานโดยนักวิทย์ฯ 4 ใน 5 คนที่ใช้ AI"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "พื้นฐาน Python API, ความเข้าใจเบื้องต้นเกี่ยวกับ Gemini API, และความสนใจใน Scientific Workflow"
+          ],
+          "try_it_steps": [
+            "ลองจำลอง Workflow ของงานวิจัยโดยใช้ Gemini API เป็นตัวสั่งการ (Orchestrator)",
+            "สร้างไฟล์ JSON เพื่อเก็บ Log ขั้นตอนการดึงข้อมูลจากแหล่งต่างๆ",
+            "ทดสอบการทำ validation loop: สร้าง script ตรวจสอบ output ของโมเดลก่อนสรุปผล"
+          ],
+          "next_to_learn": [
+            "AI-driven scientific discovery: ศึกษาว่า LLM ช่วยในการ Generate สมมติฐานได้อย่างไร",
+            "Evaluation protocols: ศึกษามาตรฐานการตรวจสอบผลลัพธ์ของโมเดลในสายวิทย์"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "แชร์ผลสำรวจจาก Google & MIT: นักวิทยาศาสตร์กว่า 1,600 คนยืนยันว่า AI ช่วยประหยัดเวลาวิจัยได้ถึง 8 ชม. ต่อสัปดาห์! \n\nสิ่งที่ได้เรียนรู้จากข้อมูลกว่า 1 ล้าน Interaction:\n• AI ไม่ได้ทำแค่ 'ตอบคำถาม' แต่ทำหน้าที่ 'Orchestrator' สั่งการโมเดลเฉพาะทางอย่าง AlphaFold ได้แล้ว\n• สาขาคอมพิวเตอร์และคณิตศาสตร์มีการนำ AI มาใช้ในงานวิจัยสูงถึง 80%\n• คอขวดเปลี่ยน! ปัจจุบันนักวิจัยใช้เวลาไปกับการทำ 'Validation' ผลลัพธ์ AI มากถึง 50% ของเวลาที่ประหยัดได้\n\nสรุป: AI กำลังกลายเป็นเครื่องมือที่ช่วยให้นักวิจัยไปแตะโจทย์ที่ 'เคยคิดว่าเป็นไปไม่ได้' ได้จริงๆ ใครเป็น Dev สาย Scientific AI ลองไปส่อง Report นี้ครับ มีข้อมูลน่าสนใจเยอะมาก\n\n#AIInScience #GoogleDeepMind #Gemini #ScientificResearch #DeveloperInsights"
+    },
+    {
+      "id": "gemini-app-new-gemini-live-agent-e1b0f9",
+      "title": "The biggest upgrade to Gemini Live yet",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-14",
+      "published_at": "2026-12-14T17:00:00.000Z",
+      "updated_at": "2026-12-15T15:47:36.632Z",
+      "first_seen_at": "2026-12-15T15:47:36.632Z",
+      "authors": [
+        "Pulkit Kapur"
+      ],
+      "rss_categories": [
+        "Gemini App"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_gel-4_copy.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Gemini Live เปลี่ยนจากผู้ช่วยเสียงเป็น Agent เต็มตัว ทำงานแบบขนานและทำงานต่อเองได้หลังวางสาย",
+      "short_teaser": "Google อัปเกรด Gemini Live บน Android และ iOS ให้รองรับ Multi-step tasks ทำงานผ่านแอปอื่นได้แบบ Parallel และใช้งานได้ฟรีใน 70+ ภาษา",
+      "tldr_takeaways": [
+        "รองรับการทำงานแบบ Multi-step พร้อมกัน เช่น ค้นหาร้านอาหาร Reply อีเมล และเพิ่ม Calendar ในคราวเดียวโดยไม่ขัดจังหวะการคุย",
+        "ทำงานต่อเนื่องใน Background ได้แม้จะวางสายหรือล็อกหน้าจอ และมีการแจ้งเตือนเมื่อเสร็จสิ้นงาน",
+        "สามารถเข้าถึงข้อมูลจากกล้องหรือหน้าจอเพื่อสรุปเป็น Docs หรือ Sheets ได้โดยตรงแบบ Real-time"
+      ],
+      "layman_story": [
+        "ก่อนหน้านี้ Gemini Live ทำหน้าที่เหมือนคนฟังและตอบคำถามแบบตัวต่อตัว แต่การอัปเดตครั้งนี้เปลี่ยนให้มันเป็น Agent ที่เริ่ม 'ลงมือทำ' งานให้เราจริงๆ ผ่านการเชื่อมต่อกับ Google Apps อื่นๆ โดยไม่ต้องรอให้งานหนึ่งเสร็จก่อนถึงจะเริ่มงานถัดไป",
+        "สถาปัตยกรรมใหม่ถูกปรับปรุงให้รองรับ Parallel Requests ทำให้เราสามารถคุยเรื่องงานไปพร้อมกับให้มันจดบันทึกหรือค้นหาข้อมูลได้ ความเร็วในการตอบโต้เพิ่มขึ้นกว่า 30% จากรุ่นก่อน และมีการเพิ่มระบบ Memory เพื่อให้มันจดจำบริบทเดิมได้เมื่อกลับมาคุยใหม่",
+        "ถึงจะฉลาดขึ้นแต่ข้อจำกัดคือความเป็น 'Agent' ยังอยู่ในขอบเขตของ Google Apps (Gmail, Calendar, Drive, Docs, Sheets) และต้องให้สิทธิ์การเข้าถึงข้อมูล รวมถึงการตัดสินใจสำคัญบางอย่าง Gemini จะยังคงขออนุญาตผู้ใช้ก่อนเสมอ ไม่ใช่การทำงานอัตโนมัติแบบ 100% โดยไม่มีการตรวจสอบ"
+      ],
+      "impact_comparison": {
+        "before": "Gemini Live ทำงานแบบ Single-task ต้องรอให้ตอบจบก่อนถึงจะสั่งงานใหม่ได้และทำงานต่อหลังวางสายไม่ได้",
+        "after": "รองรับ Multi-step background processing, สามารถแชร์หน้าจอ/กล้องเพื่อสรุปงานเข้า Sheets/Docs ได้ทันที",
+        "why_it_matters": "นี่คือจุดเปลี่ยนที่ทำให้ AI กลายเป็นเครื่องมือเพิ่มผลผลิตจริงจัง (Productivity) มากกว่าแค่ Chatbot ไว้คุยเล่น"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบ Multi-tasking",
+          "role": "ผู้ใช้ทั่วไป",
+          "description": "ลองสั่งงาน 2 อย่างพร้อมกันขณะสนทนา",
+          "example": "พูดว่า 'จองร้านอาหารใกล้ที่ประชุมพรุ่งนี้ให้หน่อย แล้วเพิ่มเข้า Calendar ด้วย'"
+        },
+        {
+          "title": "ใช้ Screen/Camera Sharing",
+          "role": "ผู้ใช้ทั่วไป",
+          "description": "ทดลองแชร์หน้าจอเพื่อจัดระเบียบข้อมูล",
+          "example": "แชร์หน้าจอเปรียบเทียบเที่ยวบิน แล้วให้ Gemini รวบรวมข้อมูลลง Google Doc"
+        },
+        {
+          "title": "ตรวจสอบ Activity Manager",
+          "role": "ผู้ใช้ทั่วไป",
+          "description": "เรียนรู้การติดตามสถานะงานที่สั่ง",
+          "example": "แตะที่ Activity manager ด้านบนเพื่อดูว่างานที่สั่งไปถึงขั้นตอนไหนแล้ว"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ระบบทำงานแบบ Parallel (หลายงานพร้อมกัน)",
+          "ทำงานเบื้องหลังได้แม้จะล็อกหน้าจอหรือวางสายไปแล้ว"
+        ],
+        "watchouts": [
+          "จำกัดการทำงานแค่แอปในเครือ Google เท่านั้น",
+          "ต้องเปิด Memory setting เพื่อให้มันจำบริบทการคุยต่อได้"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "เปลี่ยน Gemini Live จาก Voice Assistant เป็น Agent ที่ทำงาน Multi-task ข้ามแอปได้จริง",
+          "prerequisite_level": "เข้าใจการใช้งานพื้นฐานของ Google Workspace และแอป Gemini",
+          "worth_deep_dive": "คุ้มค่าสำหรับคนที่ต้องการใช้ AI เป็นผู้ช่วยส่วนตัวในการจัดการตารางงาน",
+          "context_lineage": "ต่อยอดจากแนวคิด Agentic Workflow ที่ทำงานแทนมนุษย์ในฝั่ง Client-side"
+        },
+        "glossary": [
+          {
+            "term": "Parallel Requests",
+            "meaning": "การส่งคำสั่งหลายอย่างพร้อมกันให้ AI จัดการโดยไม่ต้องรอทีละขั้นตอน",
+            "analogy": "เหมือนสั่งอาหาร 3 จานพร้อมกันแทนที่จะสั่งทีละจาน"
+          },
+          {
+            "term": "Activity Manager",
+            "meaning": "หน้าต่างที่แสดงสถานะการทำงานของ AI แบบ Step-by-step",
+            "analogy": "เหมือน Task Manager ใน Windows ที่ดูว่าโปรแกรมไหนกำลังทำงานอยู่"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Input Processing",
+            "detail": "รับคำสั่งเสียงและวิเคราะห์เจตนา (Intent) ที่ซับซ้อนและมีหลายขั้นตอนในประโยคเดียว"
+          },
+          {
+            "step": "Task Offloading",
+            "detail": "กระจายงานไปยัง API ของ Google Apps (Docs, Sheets, Calendar) เพื่อดำเนินการในพื้นหลัง"
+          },
+          {
+            "step": "Background Execution",
+            "detail": "ระบบรันงานต่อไปเรื่อยๆ แม้ User จะปิดหน้าจอหรือวางสาย และแจ้งเตือนเมื่อเสร็จ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "อัตราการใช้งาน",
+            "value": "เพิ่มขึ้นเป็น 2 เท่าในช่วง 6 เดือนที่ผ่านมา",
+            "context": "เทียบกับปริมาณผู้ใช้งานรายวัน"
+          },
+          {
+            "metric": "ความเร็วในการตอบโต้",
+            "value": "เพิ่มขึ้นกว่า 30 เปอร์เซ็นต์",
+            "context": "เทียบกับ Gemini Live เวอร์ชันก่อนหน้า"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "แอป Gemini บน Android หรือ iOS"
+          ],
+          "try_it_steps": [
+            "เปิดแอป Gemini กดปุ่ม Live",
+            "ลองสั่งงานที่มีลำดับขั้นตอน (Multi-step plan)",
+            "ออกจากแอปแล้วรอรับการแจ้งเตือนจาก Activity Manager"
+          ],
+          "next_to_learn": [
+            "การเชื่อมต่อ Extension ใน Google Workspace เพื่อขยายขอบเขตการทำงานของ AI",
+            "ความเป็นส่วนตัวและการจัดการสิทธิ์การเข้าถึงข้อมูลผ่าน Activity Settings"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Gemini Live ก้าวข้ามความเป็นแค่ AI แชทบอทแล้ว! วันนี้ Google อัปเกรดให้กลายเป็น 'Agent' เต็มตัวที่จัดการงานให้เราได้จริงๆ\n\nสิ่งที่ทำได้ตอนนี้:\n✅ สั่งงานซับซ้อนหลายขั้นตอนพร้อมกัน (Multi-step) เช่น จองร้านอาหาร + ลง Calendar + ส่งอีเมลรวดเดียว\n✅ ทำงานต่อให้เองแม้เราจะวางสายหรือล็อกหน้าจอไปแล้ว\n✅ แชร์หน้าจอหรือกล้องให้ช่วยสรุปงานลง Sheets หรือ Docs ได้เลย\n✅ เร็วขึ้นกว่าเดิม 30% คุยต่อเนื่องลื่นไหลกว่าเก่า\n\nใครใช้งาน Gemini Live อยู่ ลองทดสอบคำสั่งซ้อนดูได้เลยครับ ตอนนี้เปิดให้ใช้ฟรีบน Android และ iOS แล้วใน 70+ ภาษา\n\n#GeminiLive #GoogleAI #AIUpdate #DeveloperLife #Productivity"
+    },
     {
       "id": "gemini-nano-banana-trends-2026-4c58a7",
       "title": "14 of the top Nano Banana trends of 2026",
@@ -8,7 +273,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-11",
       "published_at": "2026-12-11T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-12T11:17:05.118Z",
       "authors": [
         "Lindsey Lanquist"
@@ -131,7 +396,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-11",
       "published_at": "2026-12-11T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-12T11:17:05.125Z",
       "authors": [
         "Dr. Michael Howell",
@@ -260,7 +525,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T18:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.442Z",
       "authors": [
         "Hafsah Ismail"
@@ -394,7 +659,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -530,7 +795,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -661,7 +926,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -787,7 +1052,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -911,7 +1176,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Mai Lowe"
@@ -1034,7 +1299,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -1439,7 +1704,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -1721,7 +1986,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -1845,7 +2110,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -1970,7 +2235,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-09T06:10:12.053Z",
       "authors": [
         "News from Google Team"
@@ -2104,7 +2369,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [
         "Bea Alessio",
@@ -2233,7 +2498,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -2356,7 +2621,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -2478,7 +2743,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Kate Trono",
@@ -2613,7 +2878,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-12T11:17:05.126Z",
       "authors": [],
       "rss_categories": [
@@ -2734,7 +2999,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-07",
       "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-08T07:31:23.530Z",
       "authors": [
         "Anant Nawalgaria",
@@ -3125,7 +3390,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-03T22:06:12.781Z",
       "authors": [
         "Trey Nguyen",
@@ -3251,7 +3516,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -3520,7 +3785,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T14:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.511Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -3773,7 +4038,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-02T22:02:42.724Z",
       "authors": [
         "Bo Li",
@@ -3910,7 +4175,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-02",
       "published_at": "2026-12-02T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-03T22:06:12.783Z",
       "authors": [
         "Lindsay Schneider"
@@ -4169,7 +4434,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T19:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Bjørn Kilburn"
@@ -4426,7 +4691,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-01",
       "published_at": "2026-12-01T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [
         "Shekoofeh Azizi",
@@ -4816,7 +5081,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T17:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-01T10:18:56.928Z",
       "authors": [
         "Lindsay Schneider"
@@ -4947,7 +5212,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-30",
       "published_at": "2026-11-30T15:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-12-02T22:02:42.732Z",
       "authors": [],
       "rss_categories": [
@@ -5069,7 +5334,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T19:30:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-11-25T04:32:37.134Z",
       "authors": [
         "Oran Kelly"
@@ -5197,7 +5462,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [],
       "rss_categories": [
@@ -5325,7 +5590,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-11-24",
       "published_at": "2026-11-24T16:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
+      "updated_at": "2026-12-15T15:47:36.633Z",
       "first_seen_at": "2026-11-25T04:32:37.142Z",
       "authors": [
         "Zahra Thompson"
@@ -5563,248 +5828,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google โชว์ศักยภาพ AI ในงานภาพยนตร์ผ่านโปรเจกต์ 'Google Flow'! 🎬✨\n\nเมื่อผู้กำกับอิสระในอินเดียใช้ AI ในการสร้างผลงานสั้น 5 เรื่องจนได้เข้าฉายในงานเทศกาลหนังระดับโลก ใครบอกว่า AI ทำได้แค่เขียนโค้ด? นี่คือการพิสูจน์ว่า AI คือผู้ช่วยสร้างโลกจินตนาการได้จริง\n\nจุดที่น่าสนใจ:\n✅ Google Flow เป็น AI Creative Studio ที่ช่วยเปลี่ยน Vision ของคนทำหนังให้เป็นภาพได้\n✅ ผลงานมีความหลากหลาย ตั้งแต่หนังหลอนๆ ไปจนถึงแอนิเมชันลึกซึ้ง\n✅ เป็นก้าวสำคัญของการ democratize การผลิตหนังด้วยพลัง AI\n\nสาย Creative ที่อยากลองใช้ AI ช่วยงาน Storytelling ลองตามดูผลงานเหล่านี้เป็นแรงบันดาลใจได้เลยครับ\n\n#GoogleFlow #AIforFilm #GenerativeAI #GoogleLabs #Innovation"
-    },
-    {
-      "id": "gemini-models-gemini-4-hydrogen-builders-ea7cf6",
-      "title": "See what 6 builders are making with Gemini 4 Hydrogen",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-hydrogen-builders/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-23",
-      "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-12-14T10:21:14.512Z",
-      "first_seen_at": "2026-11-24T05:28:25.868Z",
-      "authors": [
-        "Molly McHugh-Johnson"
-      ],
-      "rss_categories": [
-        "Gemini models"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/6_Builders_Hydrogen_herosocial_.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "เปิดตัว Gemini 4 Hydrogen: โมเดลใหม่เน้น Agentic Workflows และการทำงานแบบ Multi-model",
-      "short_teaser": "Google ปล่อย Gemini 4 Hydrogen โมเดลล่าสุดที่เน้นความเร็วในการรันงาน Agentic และรองรับการทำงานประสานกับโมเดล Carbon",
-      "tldr_takeaways": [
-        "Gemini 4 Hydrogen ออกแบบมาเพื่อเน้นการประมวลผลที่รวดเร็ว (Rapid Execution) เหมาะกับงานจำพวก Agentic workflows",
-        "รองรับการใช้งานร่วมกับ Gemini 4 Carbon ในรูปแบบ Multi-model workflows โดยให้ Carbon เป็นตัว Orchestrator (สมองสั่งการ) และ Hydrogen เป็น Execution Engine (แรงงาน)",
-        "พร้อมใช้งานแล้วผ่าน Gemini API ใน Google AI Studio, Android Studio และบริการ Enterprise อื่นๆ"
-      ],
-      "layman_story": [
-        "Gemini 4 Hydrogen ถูกสร้างขึ้นมาเพื่อแก้ปัญหาคอขวดในงานประมวลผลที่ซับซ้อนและต้องการความเร็วสูง โดยมันสามารถทำงานได้ทั้งแบบเดี่ยวหรือทำงานร่วมกับ Carbon ในโครงสร้างแบบ 'หัวหน้า-ลูกน้อง' (Orchestrator-Worker) เพื่อเพิ่มประสิทธิภาพในงานที่มีความละเอียดอ่อนต่อ Latency",
-        "ในเชิงสถาปัตยกรรม Hydrogen เน้นการตอบสนองที่ฉับไว ทำให้เหมาะกับการเขียนโค้ดที่ต้องการการแสดงผลแบบ realtime เช่น Three.js หรือ 3D voxel objects ซึ่งมีตัวอย่างการทดสอบเปรียบเทียบกับรุ่นก่อนอย่าง 3.8 Flash พบว่า Hydrogen สามารถขึ้นรูปโมเดล 3D ได้ในเวลาไม่ถึง 1 นาที",
-        "ข้อควรทราบคือ Hydrogen ไม่ใช่โมเดลที่พยายามทำทุกอย่างแบบ 'All-in-one' แต่ถูกวางตัวมาให้เป็น 'Execution Engine' ที่แม่นยำและรวดเร็ว โดยผู้ใช้ควรพิจารณาเลือกใช้ตามความเหมาะสมของงาน หากต้องการการวิเคราะห์ที่ซับซ้อนสูงอาจต้องใช้คู่กับโมเดลตระกูล Carbon"
-      ],
-      "impact_comparison": {
-        "before": "การใช้ LLM ในงานจำพวก 3D/Real-time animation มักเจอ Latency สูงจนนำไปใช้จริงไม่ได้",
-        "after": "Hydrogen ลดเวลาการประมวลผลงานกราฟิกและ Interactive workflows ได้ต่ำกว่า 1 นาที (อ้างอิงจากตัวอย่าง 3D Desert Ranch)",
-        "why_it_matters": "นักพัฒนาจะมีตัวเลือกโมเดลที่แยกชัดเจนระหว่าง 'ความเร็ว' และ 'ความซับซ้อน' ทำให้จัดการต้นทุนและ Latency ได้ดีขึ้น"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบผ่าน Google AI Studio",
-          "role": "นักพัฒนาตัวแทน",
-          "description": "ใช้ AI Studio ทดสอบโมเดล Hydrogen กับงานที่ต้อง generate code 3D หรือ animation",
-          "example": "ลองใช้ Prompt สั่งให้เขียนโค้ด 3D Voxel เพื่อเทียบกับโมเดลรุ่นก่อนหน้า"
-        },
-        {
-          "title": "ทดลองใช้คู่กับ Carbon (Orchestration)",
-          "role": "สถาปนิกซอฟต์แวร์",
-          "description": "ลองออกแบบ Pipeline ที่ใช้ Carbon เป็นตัววางแผนงานและส่งต่อให้ Hydrogen เป็นคนรันงานย่อย",
-          "example": "ใช้ Carbon วิเคราะห์โจทย์ แล้วให้ Hydrogen เขียนโค้ดตามความต้องการ"
-        },
-        {
-          "title": "ศึกษาการต่อผ่าน SDK",
-          "role": "นักพัฒนาแอปพลิเคชัน",
-          "description": "ติดตั้ง Gemini API SDK ล่าสุดใน Android Studio เพื่อเชื่อมต่อกับ Hydrogen",
-          "example": "ทดสอบเชื่อมต่อ API เข้ากับแอปฯ เพื่อเรียกใช้ Hydrogen ในฝั่งฝั่ง Client"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Gemini 4 Hydrogen ออกแบบมาเพื่อ Agentic workflows",
-          "รองรับการใช้งานผ่าน Google AI Studio และ Android Studio"
-        ],
-        "watchouts": [
-          "ประสิทธิภาพที่แน่นอนในแต่ละ Region ยังไม่ระบุในบทความ",
-          "ข้อมูลราคาต่อ Token ยังไม่เปิดเผยในเอกสารฉบับนี้ (ต้นฉบับไม่ระบุตัวเลข)"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "แนะนำโมเดล Gemini 4 Hydrogen ที่เน้นความเร็วในการรันงาน Agentic และการทำงานประสานโมเดล (Multi-model)",
-          "prerequisite_level": "เข้าใจพื้นฐาน LLM API และงานจำพวก Multi-model Agentic flow",
-          "worth_deep_dive": "ควรศึกษาหากกำลังพัฒนางานสาย Agentic ที่ต้องการ Latency ต่ำ",
-          "context_lineage": "ต่อยอดจากซีรีส์ Gemini 3.8 Flash มาสู่ยุคใหม่ที่เน้นความเร็วสูง"
-        },
-        "glossary": [
-          {
-            "term": "Agentic Workflows",
-            "meaning": "รูปแบบการสั่งงานที่ให้ AI ตัดสินใจและลงมือทำงานเป็นขั้นตอนตามโจทย์ที่ได้รับ",
-            "analogy": "เหมือนสั่งพนักงานที่สามารถคิดเองได้ว่าจะหยิบอุปกรณ์ชิ้นไหนมาทำจนจบงาน"
-          },
-          {
-            "term": "Orchestrator",
-            "meaning": "ตัวควบคุมหรือ 'หัวหน้า' ที่ทำหน้าที่วางแผนและแจกจ่ายงานให้โมเดลย่อย",
-            "analogy": "เหมือนวาทยกรที่ควบคุมการเล่นดนตรีของนักดนตรีแต่ละชิ้นให้เข้ากัน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Model Orchestration",
-            "detail": "ใช้ Carbon เป็นโมเดลหลักในการวางแผนและสรุปงานเชิงตรรกะ"
-          },
-          {
-            "step": "Task Decomposition",
-            "detail": "แตกงานย่อยให้ Hydrogen ประมวลผลและเขียนโค้ด/สร้าง Assets ตามเงื่อนไข"
-          },
-          {
-            "step": "Execution Loop",
-            "detail": "Hydrogen รันงานผ่านสภาพแวดล้อมจำลอง (เช่น Google Antigravity) เพื่อผลิตผลลัพธ์สุดท้าย"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Latency ในงาน 3D Desert Ranch",
-            "value": "< 1 นาที",
-            "context": "เทียบกับการรันงานเดียวกันในโมเดล Gemini 3.8 Flash"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google Cloud Project",
-            "API Key สำหรับ Gemini 4",
-            "Android Studio (สำหรับงานฝั่งโมบายล์)"
-          ],
-          "try_it_steps": [
-            "สมัครใช้งาน AI Studio และเข้าถึงโมเดล Gemini 4 Hydrogen",
-            "เลือกใช้ Prompt เกี่ยวกับ Three.js เพื่อดูความสามารถในการเขียนโค้ดของโมเดล",
-            "ทดลองรันงานเดียวกันเปรียบเทียบกับ Flash รุ่นเดิม"
-          ],
-          "next_to_learn": [
-            "Multi-model workflows: การต่อโมเดลเข้าด้วยกันเพื่อประสิทธิภาพที่ดีขึ้น",
-            "Agentic Systems: ศึกษาแนวทางสร้าง Agent ที่ทำงานได้เองจนจบ"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "🚀 เปิดตัว Gemini 4 Hydrogen! โมเดลใหม่จาก Google ที่เน้นงานสาย Agentic และความเร็วเป็นหลัก! \n\nใครกำลังหาโมเดลสำหรับงานที่ต้องการ Response รวดเร็วหรืองานแนว Multi-model ต้องห้ามพลาด:\n- ออกแบบมาให้ทำงานแบบคู่หู: ใช้ Carbon เป็นสมองวางแผน และ Hydrogen เป็นแรงงานรันงาน (Execution Engine)\n- พิสูจน์แล้ว: ทำงาน 3D Animation ได้เร็วกว่า Gemini 3.8 Flash (ใช้เวลา < 1 นาที!)\n- พร้อมใช้งานผ่าน: Google AI Studio และ Android Studio แล้ววันนี้\n\nสาย Dev ที่ทำงานกับ Agentic workflows หรือต้องการงาน Real-time 3D/Interactive ต้องลองไปทดสอบใน AI Studio เลยครับ \n\n#Gemini4 #GoogleAI #AIModel #Developer #AgenticAI #Hydrogen"
-    },
-    {
-      "id": "gemini-app-gemini-canvas-tasks-fb9ed0",
-      "title": "Here are 4 things you didn’t know you could do with Gemini Canvas.",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-canvas-tasks/",
-      "source": "Google Official Blog",
-      "published_date": "2026-11-23",
-      "published_at": "2026-11-23T18:00:00.000Z",
-      "updated_at": "2026-12-01T10:18:56.934Z",
-      "first_seen_at": "2026-11-24T05:28:25.873Z",
-      "authors": [],
-      "rss_categories": [
-        "Gemini App"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/02_hero_video_poster.max-600x600.format-webp.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "4 วิธีใช้งาน Gemini Canvas ช่วยเพิ่ม Productivity ให้ Developer และสายงานเอกสาร",
-      "short_teaser": "เจาะลึกฟีเจอร์ Gemini Canvas พื้นที่ทำงานแบบ Interactive ที่ช่วยคุณสร้างเว็บแอปฯ, สรุปงาน และจัดการเอกสารไปพร้อมกับการแชท",
-      "tldr_takeaways": [
-        "Gemini Canvas เป็นพื้นที่ทำงานข้างหน้าแชท (Side-by-side workspace) ที่ช่วยให้แก้ไขและจัดการงานได้โดยไม่ต้องสลับหน้าจอ",
-        "ใช้งานได้ 4 รูปแบบหลัก: สร้างเว็บแอป/มินิเกม, ทำสื่อการสอน/Quiz, จัดการตารางข้อมูล (Spreadsheet), และแก้ไขงานเขียน",
-        "เป็นเครื่องมือที่เน้น Workflow ของผู้ใช้งานที่ต้องการสร้างเนื้อหาเชิงเทคนิคหรืองานเอกสารเชิงลึก"
-      ],
-      "layman_story": [
-        "Gemini Canvas พัฒนามาเพื่อแก้ปัญหา 'หน้าต่างแชทอย่างเดียวไม่พอ' โดยเฉพาะเวลาต้องเขียนโค้ดโปรเจกต์ขนาดเล็กหรือร่างเอกสารยาวๆ ทำให้คุณไม่ต้องก๊อปปี้ไปมาแล้วต้องนั่งแก้ไขทีละจุดในโปรแกรมอื่น",
-        "ด้วยฟีเจอร์นี้ คุณสามารถสั่งงาน AI ให้สร้างมินิเกมแบบ 3D หรือทำ Sales Tracker จากตารางข้อมูลได้ทันทีผ่านพื้นที่ Canvas ด้านข้าง ซึ่งระบบจะช่วยรักษาสภาพแวดล้อมงานเอาไว้ให้คุณปรับแต่งได้แบบ real-time",
-        "ข้อจำกัดของฟีเจอร์นี้คือเป็นเครื่องมือช่วยเร่งความเร็วในการทำงาน (Productivity booster) มากกว่าจะเป็นโปรแกรม Development IDE เต็มตัว ดังนั้นจึงเหมาะกับงาน Rapid Prototyping หรือการจัดการเนื้อหาเบื้องต้นเท่านั้น"
-      ],
-      "impact_comparison": {
-        "before": "การคุยกับ AI เพื่อเขียนโปรเจกต์มักจบที่ข้อความ แล้วต้องก๊อปปี้โค้ดไปวางใน IDE หรือ Editor เอง",
-        "after": "ใช้ Canvas ช่วยสร้างเว็บและแก้ไขงานเอกสารได้โดยตรงใน UI ของแอป ทำให้ Workflow ลื่นไหลขึ้น",
-        "why_it_matters": "ลดระยะเวลาในการสลับบริบท (Context Switching) ระหว่างการคุยกับ AI และการจัดทำผลงานจริง"
-      },
-      "actionable_playbook": [
-        {
-          "title": "สร้างมินิเกมบนเว็บ",
-          "role": "นักพัฒนา",
-          "description": "ลองให้ Gemini เขียนโค้ดมินิเกมผ่าน Canvas",
-          "example": "สั่ง 'Create a 3D visualizer for sorting algorithm'"
-        },
-        {
-          "title": "จัดการเอกสารงานขาย",
-          "role": "Product Manager",
-          "description": "แปลงตารางข้อมูลดิบเป็น Task list บน Canvas",
-          "example": "อัปโหลด PDF แล้วสั่งให้สรุปเป็น Sales Tracker"
-        },
-        {
-          "title": "รีไรท์งานเขียนเชิงลึก",
-          "role": "Technical Writer",
-          "description": "ใช้เครื่องมือ highlight เพื่อปรับโทนของเนื้อหา",
-          "example": "คลุมดำส่วนที่ต้องการแล้วเลือก 'Rephrase' หรือ 'Adjust tone'"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "พื้นที่ทำงาน Side-by-side Canvas",
-          "รองรับการปรับแต่งเชิงลึกด้วยการคลิกเลือกส่วนที่ต้องการ"
-        ],
-        "watchouts": [
-          "ความซับซ้อนของเว็บแอปที่สร้างได้มีจำกัด",
-          "ฟีเจอร์นี้ถูกออกแบบมาเพื่อแอป Gemini (ไม่ใช่อุปกรณ์เสริมสำหรับ IDE ภายนอก)"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Gemini Canvas เป็นพื้นที่ทำงานแยกส่วนจากแชทเพื่อจัดการงานที่ต้องใช้การแก้ไขและปรับปรุงต่อเนื่อง",
-          "prerequisite_level": "ผู้ใช้งานทั่วไปที่ต้องการความเร็วในการจัดการเนื้อหา",
-          "worth_deep_dive": "เหมาะสำหรับผู้ใช้ Gemini ที่ต้องการความเร็วในการสร้างต้นแบบแอปหรือแก้ไขเอกสาร",
-          "context_lineage": "เป็นหนึ่งในชุดเครื่องมือพัฒนา Productivity ของ Gemini App"
-        },
-        "glossary": [
-          {
-            "term": "Canvas",
-            "meaning": "พื้นที่ทำงานแยกต่างหากที่ AI แสดงผลงานแบบ Interactive",
-            "analogy": "เหมือนมีกระดานไวท์บอร์ดส่วนตัวข้างหน้าแชทที่เราสามารถขีดเขียนหรือสั่งแก้ได้ตลอดเวลา"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Initiation",
-            "detail": "ผู้ใช้ป้อนคำสั่งให้สร้างชิ้นงานในแชท"
-          },
-          {
-            "step": "Side-by-side View",
-            "detail": "ระบบเปิดหน้าจอ Canvas ด้านข้างเพื่อแสดงผลลัพธ์แบบที่แก้ไขได้"
-          },
-          {
-            "step": "Iteration",
-            "detail": "ผู้ใช้คลิกส่วนต่างๆ เพื่อสั่งปรับแก้ หรือพิมพ์คำสั่งเพิ่มในแชทเพื่ออัปเดต Canvas"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "สถานะการใช้งาน",
-            "value": "พร้อมใช้งานแล้ว",
-            "context": "ต้นฉบับไม่ระบุข้อจำกัดระดับ VRAM หรือจำนวน Token ที่ชัดเจน"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Gemini",
-            "การเชื่อมต่ออินเทอร์เน็ต"
-          ],
-          "try_it_steps": [
-            "เปิดใช้งาน Gemini App และทดลองสั่งสร้างเว็บไซต์ง่ายๆ",
-            "ทดสอบปรับแก้ (Edit) เนื้อหาบน Canvas",
-            "ใช้งานฟีเจอร์ Quiz Generator เพื่อสร้างสื่อการเรียนจากเอกสารที่คุณมี"
-          ],
-          "next_to_learn": [
-            "Prompt Engineering สำหรับการจัดการ Canvas",
-            "การบูรณาการข้อมูลจากไฟล์ส่วนตัวมาใช้ใน Canvas"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "เบื่อไหมที่ต้องก๊อปปี้โค้ดจากแชทไปแปะ IDE บ่อยๆ? 🎨 Gemini Canvas มาแล้วครับ! \n\nฟีเจอร์ใหม่ที่ช่วยให้คุณทำงานข้างๆ หน้าต่างแชทได้ทันที:\n✅ สร้างเว็บแอป/มินิเกมได้เร็วกว่าเดิม\n✅ ปรับแต่งเนื้อหา/เอกสารได้แบบ Real-time\n✅ เปลี่ยนตารางข้อมูลให้เป็น Sales Tracker ง่ายๆ\n\nสำหรับ Dev หรือใครที่ต้องการ Workspace ที่จัดการงานได้ทันที ต้องลองไปเล่นดูครับ!\n\n#GeminiCanvas #ProductivityTools #Gemini #GoogleAI #WebDev"
     }
   ]
 }
