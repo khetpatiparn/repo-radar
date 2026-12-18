@@ -1,6 +1,405 @@
 {
-  "updated_at": "2026-12-17T02:01:27.153Z",
+  "updated_at": "2026-12-18T00:54:15.043Z",
   "articles": [
+    {
+      "id": "google-research-green-light-traffic-reduction-7414a3",
+      "title": "Inside our project to curb stop-and-go traffic",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
+      "source": "Google Research",
+      "published_date": "2026-12-17",
+      "published_at": "2026-12-17T17:00:00.000Z",
+      "updated_at": "2026-12-18T00:54:15.037Z",
+      "first_seen_at": "2026-12-18T00:54:15.037Z",
+      "authors": [
+        "Hannah Hunt"
+      ],
+      "rss_categories": [
+        "Google Research",
+        "Ask a Scientist"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/green-light-thumb-a-luminous-li.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google ใช้ AI วิเคราะห์ข้อมูลจราจรจาก Google Maps ปรับไฟจราจรลดคาร์บอนโดยไม่ต้องวางโครงสร้างพื้นฐานใหม่",
+      "short_teaser": "โครงการ Green Light ใช้ AI และข้อมูลการเดินทางจาก Google Maps ช่วยเมืองกว่า 100 แห่งปรับจังหวะไฟจราจร ลดการเบรกและเร่งเครื่องยนต์",
+      "tldr_takeaways": [
+        "ลดการจอดรถ (vehicle stops) ได้สูงสุด 30% และลดการปล่อยมลพิษที่ทางแยกได้สูงสุด 10%",
+        "ใช้งานในกว่า 100 เมืองทั่วโลก ครอบคลุมการเดินทางถึง 57 ล้านครั้งต่อวัน",
+        "ไม่ต้องติดตั้ง Hardware ใหม่ ใช้งานผ่าน Dashboard คำแนะนำที่วิศวกรจราจรสามารถปรับตามได้ทันที"
+      ],
+      "layman_story": [
+        "ปัญหาคอขวดของการจราจรในเมืองคือ 'Stop-and-go' ที่ทางแยก ซึ่งเป็นจุดที่รถยนต์ปล่อยมลพิษสูงสุดจากการเบรกและเร่งเครื่องใหม่ วิศวกรจราจรส่วนใหญ่ยังใช้แผนการเดินรถแบบคงที่ (Static) ซึ่งไม่ทันต่อปริมาณรถที่เปลี่ยนไปในแต่ละช่วงเวลา",
+        "Google ใช้ AI เข้ามาวิเคราะห์ข้อมูลจาก Google Maps แบบไม่ระบุตัวตน เพื่อสร้างแบบจำลองการไหลของรถ (Traffic dynamics) แล้วคำนวณ 'Green Wave' หรือจังหวะไฟเขียวที่ต่อเนื่องกัน เพื่อให้รถติดน้อยที่สุดโดยไม่ต้องแก้โครงสร้างถนน",
+        "ระบบนี้แตกต่างจากเดิมเพราะไม่ต้องใช้เซนเซอร์แพงๆ หรือการยืนนับรถหน้างานจริง ข้อจำกัดคือเมืองต้องมีระบบจัดการสัญญาณไฟที่รับคำแนะนำไปปรับใช้ได้จริง และตัวเลขความสำเร็จนั้นอ้างอิงจากทางแยกที่เลือกปรับจูนแล้วเท่านั้น"
+      ],
+      "impact_comparison": {
+        "before": "การปรับไฟจราจรต้องใช้การนับรถด้วยคน หรือติดตั้งเซนเซอร์ราคาแพงที่ซับซ้อนและล่าช้า",
+        "after": "ใช้ AI วิเคราะห์จากข้อมูล Google Maps พร้อมระบบ Dashboard ที่เสนอแผนการปรับเปลี่ยนให้เมืองนำไปใช้ได้ใน 5 นาที",
+        "why_it_matters": "เป็นตัวอย่างการใช้ Data-driven AI แก้ปัญหาในโลกจริง (Urban Computing) โดยเน้นความยั่งยืนโดยไม่ต้องลงทุน Hardware มหาศาล"
+      },
+      "actionable_playbook": [
+        {
+          "title": "สำรวจข้อมูลการจราจร",
+          "role": "วิเคราะห์ข้อมูล",
+          "description": "ศึกษาแนวคิดเรื่อง Urban Traffic Modeling และการใช้ข้อมูล Aggregated Data",
+          "example": "ลองศึกษาการใช้ Google Maps Platform API ในการดึงข้อมูลสถานะการจราจรเบื้องต้น"
+        },
+        {
+          "title": "เปรียบเทียบผลลัพธ์",
+          "role": "ประเมินผล",
+          "description": "วัดประสิทธิภาพการประหยัดพลังงานจากการลดจังหวะการเบรก-เร่ง",
+          "example": "ใช้ตัวเลขความสำเร็จ 30% จากบทความมาทำ Case Study เปรียบเทียบกับระบบ Traffic Signal เดิม"
+        },
+        {
+          "title": "ติดต่อความร่วมมือ",
+          "role": "Networking",
+          "description": "หากทำโปรเจกต์ Smart City ให้ติดต่อไปยังโครงการ Green Light โดยตรงผ่านช่องทางของ Google",
+          "example": "เข้าไปดูรายละเอียดในหน้า Google Research ว่าเมืองต้องมีเงื่อนไขอย่างไรในการใช้งาน"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "การใช้งานโมเดล AI ในการคำนวณจังหวะ 'Green Wave' ให้รถวิ่งผ่านไฟเขียวต่อเนื่อง",
+          "ระบบ Dashboard สำหรับวิศวกรที่ทำให้การปรับจราจรใช้เวลาเพียง 5 นาที"
+        ],
+        "watchouts": [
+          "ผลลัพธ์ 30% และ 10% คือตัวเลขในพื้นที่ที่ได้รับการปรับจูนแล้ว (ต้นฉบับไม่ระบุตัวเลขรวมของทุกเมือง)",
+          "ไม่สามารถใช้งานได้หากระบบควบคุมสัญญาณไฟของเมืองนั้นๆ มีข้อจำกัดทางเทคนิค"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "การใช้ AI วิเคราะห์ข้อมูลจราจรใน Google Maps เพื่อปรับจังหวะไฟเขียวให้สอดคล้องกับความเป็นจริงโดยไม่ต้องลงทุนเพิ่ม",
+          "prerequisite_level": "เข้าใจ Data Analytics พื้นฐาน และแนวคิดเรื่อง Optimization",
+          "worth_deep_dive": "เหมาะสำหรับสาย Civic Tech หรือ Urban Planning ที่ต้องการทราบวิธีแก้ปัญหาด้วย Data",
+          "context_lineage": "เป็นหนึ่งในโปรเจกต์ภายใต้ Google Research ด้านการใช้ AI เพื่อความยั่งยืน (Sustainability)"
+        },
+        "glossary": [
+          {
+            "term": "Green Wave",
+            "meaning": "การตั้งจังหวะไฟเขียวให้ต่อเนื่องกันหลายแยกเพื่อให้รถขับผ่านได้โดยไม่ต้องหยุด",
+            "analogy": "เหมือนการปล่อยตัวนักวิ่งให้วิ่งต่อเนื่องโดยไม่ติดสิ่งกีดขวาง"
+          },
+          {
+            "term": "Stop-and-go traffic",
+            "meaning": "สภาวะการจราจรที่รถต้องหยุดและออกตัวบ่อยๆ ซึ่งกินน้ำมันและปล่อยมลพิษสูงสุด",
+            "analogy": "เหมือนการเร่งเครื่องยนต์ทิ้งไว้แล้วเบรกเป็นระยะตลอดเวลา"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Data Aggregation",
+            "detail": "ดึงข้อมูลการเดินทางจาก Google Maps แบบไม่ระบุตัวตนมาวิเคราะห์ Pattern การไหลของรถ"
+          },
+          {
+            "step": "AI Modeling",
+            "detail": "ใช้ AI จำลองการเคลื่อนตัวของรถเพื่อหาจังหวะการเปลี่ยนไฟที่เหมาะสม"
+          },
+          {
+            "step": "Recommendation Dashboard",
+            "detail": "ส่งคำแนะนำไปให้วิศวกรจราจรผ่าน Dashboard เพื่อตัดสินใจปรับจังหวะไฟ (ใช้เวลาติดตั้ง 5 นาที)"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "อัตราการลดการจอดรถ (Vehicle stops reduction)",
+            "value": "สูงสุด 30%",
+            "context": "เปรียบเทียบกับสถานะเดิมก่อนปรับจังหวะไฟ"
+          },
+          {
+            "metric": "อัตราการลดการปล่อยมลพิษ (Emissions reduction)",
+            "value": "สูงสุด 10%",
+            "context": "วัดที่ทางแยกที่มีการปรับจูน"
+          },
+          {
+            "metric": "ขอบเขตการใช้งาน",
+            "value": "กว่า 100 เมือง",
+            "context": "ครอบคลุม 57 ล้านการเดินทางต่อวัน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ไม่ต้องการ GPU หรืองาน Hardware ซับซ้อน เพราะเป็นซอฟต์แวร์ที่ฝั่ง Google จัดการให้เมือง"
+          ],
+          "try_it_steps": [
+            "เข้าไปอ่านบทสัมภาษณ์เชิงเทคนิคใน Google Research Blog",
+            "ศึกษาความแตกต่างระหว่างการควบคุมสัญญาณไฟแบบ Static และ Dynamic",
+            "ติดตามโครงการวิจัยด้าน Smart City ของ Google Research"
+          ],
+          "next_to_learn": [
+            "Traffic Flow Optimization: ศึกษาอัลกอริทึมที่ใช้จัดการการไหลของรถ",
+            "Urban AI: ศึกษาการนำ AI มาใช้แก้ปัญหาผังเมืองและโครงสร้างพื้นฐาน"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "Google นำ AI มาแก้ปัญหาจราจรติดขัดในกว่า 100 เมืองทั่วโลก! 🚦\n\nโครงการ Green Light ของ Google Research ใช้ AI วิเคราะห์ข้อมูลการเดินทางจาก Google Maps มาปรับจังหวะไฟจราจรให้เป็น 'Green Wave' ช่วยรถวิ่งผ่านทางแยกได้ต่อเนื่องขึ้น ลดการเบรกและเร่งเครื่องบ่อยๆ\n\nผลลัพธ์ที่ได้จากการปรับจูนด้วยระบบนี้:\n✅ ลดการจอดรถที่แยกได้ถึง 30%\n✅ ลดการปล่อยมลพิษได้ถึง 10%\n✅ ไม่ต้องใช้ Hardware ใหม่ แค่ใช้คำแนะนำจาก AI ไปปรับที่ระบบเดิมได้เลยใน 5 นาที!\n\nนี่คือตัวอย่างของการใช้ Big Data และ AI มาแก้ปัญหาใกล้ตัวที่ส่งผลต่อสิ่งแวดล้อมโดยตรง ใครสนใจสาย Urban Computing หรือ Smart City ต้องลองไปอ่านรายละเอียดดูครับ \n\n#GoogleResearch #AI #GreenLight #SmartCity #Sustainability #TrafficOptimization"
+    },
+    {
+      "id": "google-play-2026-wrapped-2591a1",
+      "title": "Google Play introduced more ways to reach, build, and grow in 2026.",
+      "url": "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-17",
+      "published_at": "2026-12-17T17:00:00.000Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
+      "first_seen_at": "2026-12-18T00:54:15.042Z",
+      "authors": [
+        "Sam Bright"
+      ],
+      "rss_categories": [
+        "Google Play"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Notes_from_Google_Play_social_s.max-600x600.format-webp.webp",
+      "reading_time_minutes": 2,
+      "hook_headline": "สรุปฟีเจอร์ใหม่ Google Play ปี 2026: เน้น AI ผสาน Gemini และเครื่องมือเพิ่มคุณภาพแอปสำหรับนักพัฒนา",
+      "short_teaser": "ปี 2026 Google Play อัปเดตฟีเจอร์ฝั่งผู้ใช้ผ่าน Ask Play และ Gemini พร้อมเครื่องมือใหม่ช่วยให้นักพัฒนาปรับปรุงคุณภาพและรายได้",
+      "tldr_takeaways": [
+        "ผู้ใช้สามารถค้นหาแอปผ่านทาง Gemini ได้โดยตรง รวมถึงฟีเจอร์ Play Shorts และ Ask Play",
+        "ฝั่งเกมมีการเปิดตัว Play Games Sidekick เพื่อช่วยให้ผู้เล่นไม่พลาดความสนุกขณะใช้งานแอปอื่น",
+        "มีเครื่องมือใหม่สำหรับนักพัฒนาเพื่อช่วยบริหาร Workflow และปกป้องธุรกิจ"
+      ],
+      "layman_story": [
+        "ในปี 2026 Google Play ปรับทิศทางเน้นการใช้ AI เข้ามาช่วยในการค้นพบ (Discovery) แอปและเกมให้ง่ายขึ้น ผ่านการบูรณาการเข้ากับ Gemini เพื่อให้ผู้ใช้หาแอปที่ตอบโจทย์ชีวิตประจำวันได้ผ่านบทสนทนา แทนการกดค้นหาแบบเดิม",
+        "ฝั่งประสบการณ์ผู้ใช้มีการเพิ่มฟีเจอร์อย่าง 'Play Shorts' และ 'Ask Play' ซึ่งน่าจะช่วยเรื่องการตัดสินใจโหลดแอปใหม่ๆ รวมถึง 'Play Games Sidekick' ที่ช่วยให้เกมเมอร์เข้าถึงฟีเจอร์เสริมระหว่างเล่นเกมได้โดยไม่ต้องสลับหน้าจอ",
+        "สำหรับนักพัฒนา Google ได้เพิ่มเครื่องมือที่มุ่งเน้น 3 เรื่องหลัก คือ การยกระดับคุณภาพแอป (App Quality), การปรับปรุงเวิร์กโฟลว์ (Workflow), และการรักษาความปลอดภัยทางธุรกิจ ซึ่งเป็นกลยุทธ์สำคัญที่จะช่วยรักษาความสามารถในการทำกำไรในตลาดที่แข่งขันสูง"
+      ],
+      "impact_comparison": {
+        "before": "การค้นหาแอปบน Store เป็นการค้นหาตามคีย์เวิร์ดและ Ranking ปกติ",
+        "after": "ใช้ AI และ Gemini ช่วยนำเสนอเนื้อหาที่เฉพาะเจาะจงผ่าน Ask Play ช่วยเพิ่มโอกาสให้แอปเข้าถึงผู้ใช้ได้แม่นยำขึ้น",
+        "why_it_matters": "AI เริ่มเข้ามาเป็นหัวใจหลักในการเปลี่ยนประสบการณ์การใช้งาน Store ให้กลายเป็น Ecosystem ที่มีส่วนร่วมสูงขึ้น"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบฟีเจอร์ AI ใน Play Console",
+          "role": "นักพัฒนาแอป",
+          "description": "เข้าตรวจเช็กเครื่องมือวิเคราะห์คุณภาพใหม่ๆ ใน Console",
+          "example": "ใช้เครื่องมือใหม่ตรวจสอบเรื่อง App Quality เพื่อลดอัตรา Crash rate"
+        },
+        {
+          "title": "ศึกษาแนวทางการทำคอนเทนต์",
+          "role": "Marketing/Dev",
+          "description": "เตรียมทำสื่อสำหรับฟีเจอร์ใหม่ๆ เช่น Play Shorts",
+          "example": "ทดลองสร้างวิดีโอสั้นแนะนำฟีเจอร์เด่นของแอปเพื่อให้พร้อมแสดงผลบน Play Shorts"
+        },
+        {
+          "title": "ติดตามเอกสารนักพัฒนา",
+          "role": "Learning",
+          "description": "อัปเดตความรู้เกี่ยวกับเครื่องมือใหม่ที่ Google เพิ่งปล่อยในปลายปี 2026",
+          "example": "อ่าน Documentation ของเครื่องมือเพิ่มประสิทธิภาพรายได้ (Revenue Optimization) ใหม่"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "การค้นหาแอปโดยตรงผ่าน Gemini",
+          "ฟีเจอร์ใหม่สำหรับเกมเมอร์เช่น Play Games Sidekick"
+        ],
+        "watchouts": [
+          "ต้นฉบับไม่ระบุรายละเอียดเชิงลึกของ API หรือการปรับปรุงอัลกอริทึมการค้นหาที่ละเอียดกว่านี้",
+          "การปรับตัวของแอปให้เข้ากับ AI Discovery ต้องใช้ข้อมูลเชิงลึกที่มากขึ้น"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google Play พัฒนา Store ไปสู่การใช้ AI ช่วยค้นหาแอปและเพิ่มเครื่องมือใหม่ให้นักพัฒนาในปี 2026",
+          "prerequisite_level": "เข้าใจการใช้งาน Google Play Console และพื้นฐานการตลาดแอป",
+          "worth_deep_dive": "เหมาะสำหรับนักพัฒนาแอปบน Android ที่ต้องการอัปเดตฟีเจอร์ใหม่เพื่อทำตลาด",
+          "context_lineage": "เป็นสรุปกิจกรรมของฝั่ง Android Ecosystem ในปี 2026"
+        },
+        "glossary": [
+          {
+            "term": "Play Shorts",
+            "meaning": "ฟีเจอร์การแสดงเนื้อหาสั้นๆ บน Google Play เพื่อให้ผู้ใช้เห็นภาพรวมแอปหรือเกม",
+            "analogy": "เหมือน TikTok สำหรับแอปพลิเคชัน"
+          },
+          {
+            "term": "Ask Play",
+            "meaning": "เครื่องมือช่วยตอบคำถามหรือให้คำแนะนำเกี่ยวกับแอปผ่าน AI",
+            "analogy": "เหมือนมีผู้เชี่ยวชาญส่วนตัวคอยแนะนำแอปที่ควรโหลด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Integration",
+            "detail": "เชื่อมต่อเนื้อหาแอปเข้ากับ Gemini และระบบค้นหาใหม่"
+          },
+          {
+            "step": "Engagement",
+            "detail": "ใช้ฟีเจอร์อย่าง Play Shorts ดึงดูดผู้ใช้ผ่านวิดีโอ"
+          },
+          {
+            "step": "Quality Control",
+            "detail": "ใช้นักพัฒนาเครื่องมือใหม่ใน Console เพื่อปรับปรุงคุณภาพแอปหลังบ้าน"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "เวลาการรายงาน",
+            "value": "ปี 2026 (สิ้นปี)",
+            "context": "สรุปผลการพัฒนาตลอดทั้งปี"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "มีบัญชี Google Play Console"
+          ],
+          "try_it_steps": [
+            "เข้าไปที่ Play Console เพื่อเช็กเครื่องมือตัวใหม่ด้าน App Quality",
+            "ทดลองค้นหาแอปผ่านทาง Gemini เพื่อดูว่าผลลัพธ์ที่ได้เปลี่ยนแปลงอย่างไร",
+            "ตรวจสอบสถานะการเปิดใช้งาน Play Games Sidekick ในแอปเกมของคุณ"
+          ],
+          "next_to_learn": [
+            "AI-driven App Discovery: วิธีการเตรียม Metadata เพื่อให้ AI ค้นหาแอปเราเจอได้ง่ายขึ้น",
+            "App Quality Best Practices: อัปเดตแนวทางใหม่จาก Google เพื่อลดปัญหาแอปล่ม"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สรุปภาพรวม Google Play ปี 2026! 📱✨\n\nปีที่ผ่านมา Google Play เน้นหนักเรื่อง AI เพื่อเปลี่ยนวิธีการค้นหาและใช้งานแอปผ่านฟีเจอร์ใหม่ๆ:\n\n🚀 การค้นหาแอปผ่าน Gemini: ช่วยให้เจอแอปที่ตรงใจได้เหมือนมีคนมาแนะนำให้\n🎥 Play Shorts & Ask Play: ช่วยให้การตัดสินใจโหลดแอปง่ายขึ้นผ่านวิดีโอและ AI คำตอบ\n🎮 Play Games Sidekick: ตัวช่วยเกมเมอร์ยุคใหม่ ให้ไม่พลาดความสนุกขณะใช้งานแอปอื่น\n🛠️ เครื่องมือใหม่สำหรับนักพัฒนา: ช่วยให้จัดการ App Quality, Workflow และรายได้ได้แม่นยำขึ้น\n\nใครเป็นนักพัฒนา Android อย่าลืมเข้าไปอัปเดตเครื่องมือใน Play Console กันนะครับ เพื่อให้แอปเราเข้าถึงฟีเจอร์การมองเห็นใหม่ๆ ได้ดีขึ้น!\n\n#GooglePlay #AndroidDev #AI #Gemini #2026WrapUp #MobileDevelopment"
+    },
+    {
+      "id": "health-embeddinggemma-biomed-68b223",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-17",
+      "published_at": "2026-12-17T17:00:00.000Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
+      "first_seen_at": "2026-12-18T00:54:15.042Z",
+      "authors": [
+        "Pranav Palleti",
+        "Shanfeng Zhang"
+      ],
+      "rss_categories": [
+        "Google DeepMind",
+        "AI",
+        "Developer tools",
+        "Health"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__Embedd.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "Google เปิดตัว EmbeddingGemma for Biomedicine: โมเดล Embeddings เฉพาะทางสายสุขภาพที่รัน On-device ได้",
+      "short_teaser": "โมเดล Embeddings แบบ Multimodal ที่ออกแบบมาสำหรับข้อมูลทางการแพทย์โดยเฉพาะ รองรับทั้งภาพและข้อความ ใช้สถาปัตยกรรม Gemma 4",
+      "tldr_takeaways": [
+        "รองรับ 3 โหมดข้อมูล: ข้อมูลภาพถ่ายทางการแพทย์ (X-ray, Pathology), ข้อความทางคลินิก, และ Single-cell gene expression",
+        "ประหยัดทรัพยากร: กิน VRAM ต่ำ (550MB สำหรับข้อความ, 880MB สำหรับภาพ+ข้อความ) หรือต่ำกว่า 200MB ผ่าน LiteRT-LM",
+        "ประสิทธิภาพเหนือชั้น: ชนะ 32 จาก 33 biomedical benchmarks ใน model card และรองรับ Matryoshka Representation Learning เพื่อลดขนาด Vector Index"
+      ],
+      "layman_story": [
+        "นักพัฒนาสาย HealthTech มักเจอปัญหา 'คอขวด' ในการทำ RAG กับข้อมูลผู้ป่วยที่เป็นความลับ เพราะโมเดลทั่วไปไม่เข้าใจศัพท์เฉพาะทางแพทย์และส่งข้อมูลขึ้น Cloud ไม่ได้ EmbeddingGemma for Biomedicine จึงเข้ามาแก้ปัญหานี้โดยเป็นโมเดล Open Weights ที่สามารถรันภายใน Firewall โรงพยาบาลได้เลย",
+        "สถาปัตยกรรมใช้พื้นฐานจาก Gemma 4 โดยมี Encoder ที่รองรับข้อความและภาพ สามารถแปลงข้อมูลเหล่านี้ให้เป็น Vector ในมิติเดียวกัน (768-dimensional space) โดยมีการทดสอบความแม่นยำเทียบกับโมเดลเฉพาะทางอย่าง scFoundation และ Geneformer",
+        "ข้อจำกัดที่ควรทราบคือ นี่เป็นเครื่องมือสำหรับทำ Retrieval/Search/Classification เท่านั้น ไม่ใช่ตัวสร้างคำตอบ (Generative) โดยตัวมันเอง ต้องใช้คู่กับโมเดลอย่าง MedGemma 2 เพื่อทำ Agentic RAG"
+      ],
+      "impact_comparison": {
+        "before": "ใช้โมเดล Embeddings ทั่วไป (เช่น BERT/OpenAI) ที่ไม่เข้าใจศัพท์แพทย์และไม่สามารถจัดการข้อมูลภาพ/Single-cell ได้ดีพอ",
+        "after": "ใช้โมเดลเฉพาะทางที่เชื่อมโยงข้อมูล Medical Multimodal ได้ภายในเครื่อง ลดความเสี่ยง Privacy ข้อมูลผู้ป่วย",
+        "why_it_matters": "เป็นจุดเปลี่ยนสำหรับนักพัฒนาที่ทำระบบโรงพยาบาลหรือระบบตรวจวิเคราะห์ที่ต้องการความปลอดภัยสูงและทำงาน Offline ได้"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดลองผ่าน Demos",
+          "role": "สำรวจความสามารถ",
+          "description": "ลองเล่น Interactive Demos ในหน้า Model Card เพื่อดูการทำ CXR Classification หรือ Clinical Guideline Search",
+          "example": "ทดสอบอัปโหลด X-ray เข้าไปเพื่อดูว่าโมเดลทำ Clustering ได้แม่นยำแค่ไหน"
+        },
+        {
+          "title": "ศึกษา Matryoshka Representation Learning",
+          "role": "ปรับแต่งการใช้งาน",
+          "description": "เรียนรู้วิธีการ Truncate Embeddings จาก 768 เพื่อลดขนาด Index ลง 3 เท่าโดยไม่เสียความแม่นยำ",
+          "example": "ลองปรับ dimensions เป็น 512 หรือ 256 เพื่อลดค่า storage และเพิ่ม Latency ในการค้นหา"
+        },
+        {
+          "title": "ออกแบบ Workflow ด้วย RAG",
+          "role": "วางสถาปัตยกรรม",
+          "description": "นำไปใช้เป็น Embedding Layer เพื่อสร้างระบบ RAG ร่วมกับ MedGemma 2",
+          "example": "สร้างระบบค้นหาผลวินิจฉัยเก่าโดยใช้ EmbeddingGemma และให้ MedGemma 2 สรุปผลจากเอกสารที่ค้นเจอ"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "สถาปัตยกรรมแบบ Modular: เลือกโหลดเฉพาะ Text Encoder (270M) หรือ Image Encoder (440M) ได้",
+          "Context Window ขนาด 8,192 token รองรับรายงานทางการแพทย์ฉบับเต็ม"
+        ],
+        "watchouts": [
+          "แม้จะเป็นโมเดล Open Weights แต่ต้องตรวจสอบเงื่อนไขการใช้งานของ Google เพิ่มเติม",
+          "ประสิทธิภาพสูงสุดขึ้นอยู่กับการจัดการ Vector Store ภายในระบบของนักพัฒนาเอง"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "โมเดล Embeddings เฉพาะทางสายการแพทย์ที่รันในเครื่องได้ (On-prem/Offline) เพื่อความเป็นส่วนตัวสูงสุด",
+          "prerequisite_level": "เข้าใจคอนเซปต์ของ RAG และ Embeddings, มีความรู้พื้นฐานเรื่อง Python และ Vector Database",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev สาย HealthTech หรือระบบที่ต้องรักษาความลับผู้ป่วยสูงสุด",
+          "context_lineage": "ต่อยอดจาก Gemma 2 และ EmbeddingGemma 2 เข้าสู่กลุ่ม Biomedicine"
+        },
+        "glossary": [
+          {
+            "term": "Matryoshka Representation Learning",
+            "meaning": "เทคนิคการเก็บข้อมูลใน Embedding ให้สามารถตัดความยาว (truncate) ลงได้โดยไม่กระทบความแม่นยำมากนัก",
+            "analogy": "เหมือนการพับกระดาษที่ยังคงอ่านเนื้อหาหลักได้แม้จะเหลือพื้นที่น้อยลง"
+          },
+          {
+            "term": "Single-cell gene expression",
+            "meaning": "ข้อมูลการแสดงออกของยีนในระดับเซลล์เดี่ยวๆ ซึ่งเป็นข้อมูลสำคัญในการวิจัยโรคมะเร็งหรือชีววิทยา",
+            "analogy": "เหมือนรหัสพันธุกรรมของสิ่งมีชีวิตในระดับละเอียดที่สุด"
+          },
+          {
+            "term": "LiteRT-LM",
+            "meaning": "ชุดเครื่องมือของ Google สำหรับบีบอัดและรันโมเดลบนอุปกรณ์ขนาดเล็กหรือมือถือ",
+            "analogy": "เหมือนตัวบีบอัดไฟล์ที่ทำให้โมเดลใหญ่ๆ ใส่ลงในมือถือได้"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Multimodal Input",
+            "detail": "รับ Input จากไฟล์ภาพทางการแพทย์, ข้อความ clinical notes และข้อมูลยีนส์เข้าสู่โมเดล"
+          },
+          {
+            "step": "Shared Embedding Space",
+            "detail": "โมเดลแปลงข้อมูลที่ต่างรูปแบบกันให้กลายเป็นจุดใน Vector Space 768 มิติเดียวกัน"
+          },
+          {
+            "step": "Local Retrieval",
+            "detail": "ใช้ Vector ที่ได้ทำ Indexing ภายในเครื่องเพื่อค้นหาข้อมูลที่สัมพันธ์กันโดยไม่ต้องส่งข้อมูลออกไปภายนอก"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "VRAM usage (Text)",
+            "value": "550 MB",
+            "context": "สำหรับการใช้งานโหมดข้อความเท่านั้น"
+          },
+          {
+            "metric": "VRAM usage (Text + Image)",
+            "value": "880 MB",
+            "context": "สำหรับการใช้งานแบบ Multimodal"
+          },
+          {
+            "metric": "Benchmark performance",
+            "value": "32/33",
+            "context": "ชนะ 32 จาก 33 รายการใน Biomedicine benchmarks"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Python 3.10+, 1GB RAM สำหรับตัวโมเดล, และ Vector Database เช่น FAISS หรือ ChromaDB"
+          ],
+          "try_it_steps": [
+            "1. ดาวน์โหลดโมเดลจากหน้า Model Card เพื่อเตรียมใช้งานบน Local workstation",
+            "2. เขียน script โหลดข้อมูล Radiology Report ของตัวอย่างผ่าน EmbeddingGemma Encoder",
+            "3. สร้าง Vector Index และทดสอบ Query ด้วยข้อมูล Clinical text สั้นๆ"
+          ],
+          "next_to_learn": [
+            "Retrieval-Augmented Generation (RAG) สำหรับการเชื่อมต่อโมเดล LLM",
+            "การทำ Fine-tuning สำหรับงานเฉพาะทางในโรงพยาบาล"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สาย HealthTech ห้ามพลาด! Google ปล่อย 'EmbeddingGemma for Biomedicine' โมเดล Embeddings เฉพาะทางที่เข้าใจทั้งภาพ X-ray, Clinical notes และยีนส์! \n\nทำไมตัวนี้ถึงน่าสนใจสำหรับ Developer:\n✅ ความเป็นส่วนตัว: รัน Offline ในเครื่องได้เลย ข้อมูลผู้ป่วยไม่หลุดออกข้างนอก\n✅ สเปกเทพ: กินแรมแค่ 550MB-880MB รันบน Server ทั่วไปหรือ Workstation ได้สบายๆ\n✅ แม่นยำ: ทุบสถิติ 32/33 Benchmark ทางการแพทย์\n\nตัวนี้ออกแบบมาเพื่อทำระบบ Search/Classification/RAG โดยเฉพาะ เหมาะมากถ้าใครกำลังพัฒนาระบบโรงพยาบาลที่ต้องการทั้งความปลอดภัยและความเร็วสูง \n\nรายละเอียดเพิ่มเติม: [link]\n\n#GoogleAI #HealthTech #Gemma #BioMed #AIForGood"
+    },
     {
       "id": "gemini-models-gemini-live-duplex-1-05865f",
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
@@ -8,7 +407,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.143Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -149,7 +548,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.150Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -275,7 +674,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.150Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -401,7 +800,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.150Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Kelly Lau-Kee"
@@ -524,7 +923,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:16:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.150Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Chris Phillips"
@@ -647,7 +1046,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -781,7 +1180,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T14:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [],
       "rss_categories": [
@@ -901,7 +1300,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -1039,7 +1438,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -1175,7 +1574,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -1309,7 +1708,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -1438,7 +1837,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -1568,7 +1967,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.151Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -1703,7 +2102,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -2477,7 +2876,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -2613,7 +3012,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -2744,7 +3143,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -2870,7 +3269,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -3117,7 +3516,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -3522,7 +3921,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -3804,7 +4203,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -3928,7 +4327,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -4316,7 +4715,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -4439,7 +4838,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -4696,7 +5095,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-12T11:17:05.126Z",
       "authors": [],
       "rss_categories": [
@@ -4817,7 +5216,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-07",
       "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-08T07:31:23.530Z",
       "authors": [
         "Anant Nawalgaria",
@@ -5208,7 +5607,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-03T22:06:12.781Z",
       "authors": [
         "Trey Nguyen",
@@ -5334,7 +5733,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-03",
       "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
+      "updated_at": "2026-12-18T00:54:15.042Z",
       "first_seen_at": "2026-12-03T22:06:12.782Z",
       "authors": [
         "News from Google Team"
@@ -5461,393 +5860,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google อัปเดตครั้งใหญ่พฤศจิกายน 2026! เปิดตัว Gemini 4 ซีรีส์ใหม่ที่ออกแบบมาเฉพาะตัว:\n\n🔥 Neon: เร็ว แรง สมดุล พร้อม Context 1M\n💎 Carbon: ตัวท็อปสุด สำหรับงานวิจัยยากๆ\n⚡️ Hydrogen: ตัวเน้นความเร็ว สำหรับงาน Coding และ Agent\n\nไฮไลต์เด็ด:\n- Genie 4: สร้างโลก 2D/3D ได้แบบ Real-time (24 FPS) โหดจัด\n- Omni 1.2 Flash: งานวิดีโอถูกลง 30% \n\nใครเป็นสาย Dev ที่ต้องการโมเดลที่ตอบโจทย์งานเฉพาะทางมากกว่าเดิม ต้องรีบไปลองใน AI Studio แล้วครับ\n\n#Gemini4 #GoogleAI #Developer #AIResearch #TechUpdate"
-    },
-    {
-      "id": "health-medgemma-2-bebb00",
-      "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
-      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-03",
-      "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-09T06:10:12.061Z",
-      "first_seen_at": "2026-12-03T22:06:12.782Z",
-      "authors": [
-        "Gaurav Mohta",
-        "Daniel Golden"
-      ],
-      "rss_categories": [
-        "Health"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/V3_Hero_Image.max-600x600.format-webp.webp",
-      "reading_time_minutes": 5,
-      "hook_headline": "Google เปิดตัว MedGemma 2 โมเดล Open สำหรับสาย Health เน้นรัน Offline และงานคลินิก",
-      "short_teaser": "MedGemma 2 คือโมเดลโอเพนซอร์สสายการแพทย์รุ่นใหม่ที่ปรับแต่งให้รันบนเซิร์ฟเวอร์หรืออุปกรณ์พกพาได้โดยไม่ต้องต่อเน็ต พร้อมความสามารถในการดึงข้อมูลจาก EHR และอ้างอิงแนวทางการรักษา.",
-      "tldr_takeaways": [
-        "มี 2 ขนาดหลัก: รุ่น 26B (MoE) ใช้งาน 4B parameters ต่อ Inference และรุ่น E4B สำหรับงาน On-device บนมือถือหรือแท็บเล็ต",
-        "รองรับการทำงานกับ FHIR (มาตรฐานข้อมูลสุขภาพ) และการดึงข้อมูลจากฐานความรู้เช่น PubMed มาใช้ตอบคำถามทางการแพทย์พร้อมแหล่งอ้างอิง",
-        "เปิดให้ดาวน์โหลดแล้วบน Hugging Face, Ollama, และ Unsloth พร้อมรองรับการทำ Quantization ผ่าน LiteRT-LM"
-      ],
-      "layman_story": [
-        "MedGemma 2 ถูกออกแบบมาแก้ปัญหาคอขวดของการนำ AI มาใช้ในงานการแพทย์จริง คือข้อจำกัดเรื่องความเป็นส่วนตัวของข้อมูลผู้ป่วยและ Latency ของการเชื่อมต่ออินเทอร์เน็ตในโรงพยาบาล ทำให้มันรันแบบ Local 100% ได้",
-        "สถาปัตยกรรมใช้เทคนิค Mixture-of-Experts (MoE) ในรุ่น 26B ที่ประหยัดทรัพยากรมาก โดยใช้ Parameter จริงเพียง 4B ในขณะที่รุ่น E4B ถูกบีบขนาดให้เล็กพอจะรันบนมือถือ ช่วยให้แพทย์ใช้งานในจุดที่ไม่มีเครือข่ายได้ทันที",
-        "แม้จะมีศักยภาพสูง แต่หัวใจสำคัญคือ 'Clinician Oversight' หรือต้องมีแพทย์คอยตรวจสอบผลลัพธ์เสมอ รวมถึงต้องระวังเรื่องข้อกำหนดด้าน Privacy ตามกฎหมายท้องถิ่นที่แต่ละประเทศไม่เหมือนกัน"
-      ],
-      "impact_comparison": {
-        "before": "โมเดลการแพทย์ส่วนใหญ่เป็น Closed-source บนคลาวด์ ไม่เหมาะกับการรันในจุดที่เน็ตช้าหรือต้องการ Privacy สูง",
-        "after": "นักพัฒนาสามารถเลือกใช้โมเดลที่มีขนาดเหมาะสมกับ Hardware ตั้งแต่ระดับ Server จนถึงมือถือ โดยไม่ต้องส่งข้อมูลผู้ป่วยออกไปข้างนอก",
-        "why_it_matters": "เป็นทางเลือกสำคัญสำหรับแอปพลิเคชันที่ต้องทำงานในสถานการณ์ฉุกเฉินหรือพื้นที่ห่างไกลที่ระบบคลาวด์เข้าไม่ถึง"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบผ่าน Ollama / Hugging Face",
-          "role": "ทดสอบ Performance",
-          "description": "ลองโหลดโมเดลตัวเล็ก E4B ไปรันในเครื่องเพื่อดู Latency ในการตอบคำถามทางการแพทย์เบื้องต้น",
-          "example": "ใช้ ollama run medgemma2-e4b แล้วลองป้อนคำถามเชิง Clinical Scenarios"
-        },
-        {
-          "title": "ทดลองต่อเชื่อมกับ FHIR Data",
-          "role": "ทดสอบ Tool-use",
-          "description": "ศึกษาการทำ Function Calling ของโมเดลให้ดึงข้อมูลจากฐานข้อมูลจำลองที่เป็นรูปแบบ FHIR",
-          "example": "เขียน Python script เพื่อให้โมเดลประมวลผล Patient Record ที่อยู่ในรูปแบบ JSON มาตรฐาน"
-        },
-        {
-          "title": "อ่านงานวิจัยต้นฉบับ",
-          "role": "ทำความเข้าใจ Architecture",
-          "description": "ศึกษาผลลัพธ์จากงานวิจัยที่ตีพิมพ์ใน Nature Medicine ที่อ้างถึงในบทความ",
-          "example": "เจาะลึกวิธีการ Fine-tuning ข้อมูลการแพทย์ของ Google ในงาน Nature Medicine"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "เปิดตัว MedGemma 2 ทั้งรุ่น 26B (MoE) และ E4B (On-device)",
-          "รองรับการใช้งานผ่าน Framework โอเพนซอร์สยอดนิยมเช่น Llama.cpp, Unsloth, และ MLX"
-        ],
-        "watchouts": [
-          "จำเป็นต้องมีการตรวจสอบโดยบุคลากรทางการแพทย์ (Clinician Oversight) เสมอ",
-          "ต้นฉบับไม่ระบุตัวเลขความแม่นยำ (Accuracy) หรือ Benchmark คะแนนแบบเจาะจงเทียบกับโมเดลอื่น"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือระดับโปรสำหรับการสร้างแอปการแพทย์ที่รันแบบ Offline ได้อย่างปลอดภัยและมีประสิทธิภาพ",
-          "prerequisite_level": "เข้าใจพื้นฐาน LLM Inference, การทำ Fine-tuning, และมาตรฐานข้อมูลสุขภาพเบื้องต้น",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev สาย HealthTech ที่ต้องจัดการเรื่อง Privacy ของข้อมูลคนไข้",
-          "context_lineage": "เป็นภาคต่อของโปรเจกต์ MedGemma ปี 2025 โดยอัปเกรดมาบนฐานของ Gemma 4"
-        },
-        "glossary": [
-          {
-            "term": "FHIR",
-            "meaning": "มาตรฐานการแลกเปลี่ยนข้อมูลสุขภาพระดับสากลที่เป็นภาษาหลักของโรงพยาบาล",
-            "analogy": "เปรียบเสมือน SQL Query แต่สำหรับข้อมูลคนไข้โดยเฉพาะ"
-          },
-          {
-            "term": "MoE (Mixture of Experts)",
-            "meaning": "สถาปัตยกรรมโมเดลที่แยกส่วนการทำงานเป็นกลุ่มย่อย ทำให้รันเร็วแต่ฉลาดเทียบเท่าโมเดลใหญ่",
-            "analogy": "เหมือนบริษัทที่มีแผนกเฉพาะทางหลายแผนก แต่ละครั้งงานจะถูกส่งไปให้ผู้เชี่ยวชาญที่เกี่ยวข้องทำเท่านั้น"
-          },
-          {
-            "term": "LiteRT-LM",
-            "meaning": "เครื่องมือรันโมเดลบนอุปกรณ์พกพาของ Google ที่รองรับการทำ Quantization",
-            "analogy": "เหมือนการบีบอัดไฟล์ ZIP เพื่อให้แอปมือถือรับข้อมูลได้ไวขึ้น"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Input & Requirement Analysis",
-            "detail": "โมเดลประมวลผลข้อมูลคนไข้จาก EHR และตรวจจับว่าต้องการข้อมูลเพิ่มจากฐานความรู้ทางการแพทย์หรือไม่"
-          },
-          {
-            "step": "Tool Integration & Reasoning",
-            "detail": "โมเดลเรียกใช้ Tool ที่กำหนดเพื่อดึงข้อมูลจาก FHIR หรือ PubMed เพื่อมาประกอบการตัดสินใจ"
-          },
-          {
-            "step": "Output Generation with Citation",
-            "detail": "โมเดลตอบกลับพร้อมระบุแหล่งที่มาของแนวทางการรักษาเพื่อให้แพทย์ตรวจสอบความถูกต้องได้"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "MedGemma 2 26B (MoE) Inference",
-            "value": "4B Active Parameters",
-            "context": "เป็นสัดส่วนที่ลดการใช้ทรัพยากรลงมากเมื่อเทียบกับโมเดลขนาด 26B ปกติ"
-          },
-          {
-            "metric": "Community Adoption",
-            "value": "10 ล้านดาวน์โหลด",
-            "context": "ยอดดาวน์โหลดสะสมของ MedGemma รุ่นแรกในช่วง 18 เดือนที่ผ่านมา"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Python 3.x, Hugging Face Hub library, และ GPU ที่มี VRAM อย่างน้อย 6-8GB สำหรับรุ่น 4B"
-          ],
-          "try_it_steps": [
-            "เข้า Hugging Face ค้นหา medgemma-2 เพื่อดูรายการ Weights ล่าสุด",
-            "ดาวน์โหลดตัวโมเดลและรันผ่าน Ollama เพื่อประหยัดเวลา Setup",
-            "ทดสอบ Prompt สั้นๆ ในเชิงการให้เหตุผลทางการแพทย์ (Clinical Reasoning) เพื่อประเมินความแม่นยำ"
-          ],
-          "next_to_learn": [
-            "FHIR API Development เพื่อให้เข้าใจโครงสร้างข้อมูลที่โมเดลต้องดึงไปใช้",
-            "Quantization techniques (GGUF, AWQ) เพื่อช่วยให้โมเดลที่ใหญ่ขึ้นรันบน GPU ของเราได้"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "สาย HealthTech ห้ามพลาด! Google ปล่อย MedGemma 2 โมเดล Open source ตัวใหม่ล่าสุดสำหรับงานทางการแพทย์โดยเฉพาะครับ 🏥🤖\n\nจุดเด่นคือออกแบบมาให้ใช้งาน 'Offline' ได้เต็มรูปแบบ เหมาะมากสำหรับหน้างานที่ต้องการ Privacy สูง หรือพื้นที่ที่การเชื่อมต่อไม่เสถียร โดยมีให้เลือก 2 รุ่น:\n✅ รุ่น 26B (MoE): ใช้ความสามารถแค่ 4B พารามิเตอร์ต่อครั้ง ทำให้รันเร็วและประหยัดงบ\n✅ รุ่น E4B: ไซส์มินิ ออกแบบมาให้รันบนมือถือ/แท็บเล็ตโดยตรง\n\nความเจ๋งคือมันเข้าใจมาตรฐานข้อมูลสุขภาพอย่าง FHIR และสามารถอ้างอิงแหล่งที่มาของคำตอบได้ (Cite guidelines) ช่วยให้แพทย์ตรวจเช็กข้อมูลได้แม่นยำขึ้น\n\nถ้าใครทำโปรเจกต์เกี่ยวกับการวิเคราะห์อาการ หรือคัดกรองเบื้องต้น ลองเข้าไปดูโมเดลได้ที่ Hugging Face หรือจะลองเล่นผ่าน Ollama ก็ได้ครับ งานนี้ Google สนับสนุนให้เราเอาไป Fine-tune ตามเงื่อนไขของโรงพยาบาลหรือพื้นที่นั้นๆ ได้เลย\n\n#GoogleAI #MedGemma2 #HealthTech #LLM #OpenSource"
-    },
-    {
-      "id": "gemini-app-holiday-trends-tips-prompts-2026-726923",
-      "title": "3 Gemini holiday trends — and prompts to try",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-03",
-      "published_at": "2026-12-03T14:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
-      "first_seen_at": "2026-12-03T22:06:12.782Z",
-      "authors": [
-        "News from Google Team"
-      ],
-      "rss_categories": [
-        "Gemini App",
-        "Gemini",
-        "AI"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_Holiday_Trends.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "สรุปพฤติกรรมผู้ใช้ Gemini ช่วงเทศกาลปี 2026 พร้อมเทคนิคเขียน Prompt ให้แม่นขึ้น",
-      "short_teaser": "Google เปิดเผย Data การใช้งาน Gemini ช่วงเทศกาล เน้นเรื่องของขวัญ การวางแผนท่องเที่ยว และการแก้ปัญหาในครัวแบบเร่งด่วน.",
-      "tldr_takeaways": [
-        "คนส่วนใหญ่ถามเรื่องงบของขวัญมากที่สุด โดยงบ 50 ดอลลาร์เป็นตัวเลขยอดฮิตสำหรับครอบครัว",
-        "การวางแผนท่องเที่ยวมีการถามละเอียดถึง Route Stops และกิจกรรมสำหรับครอบครัวหลายช่วงวัย",
-        "ช่วงวันหยุดเทศกาลมีการถามเรื่อง 'การแทนที่วัตถุดิบ (Ingredient Swaps)' พุ่งสูงขึ้น 4 เท่าในช่วงพีค"
-      ],
-      "layman_story": [
-        "ข้อมูลจาก Gemini App ช่วงเทศกาลเผยให้เห็นว่า ผู้ใช้ไม่ได้แค่ถามคำถามทั่วไป แต่ใช้ AI เป็น 'ผู้ช่วยส่วนตัว' ในการแก้ปัญหาเฉพาะหน้าและวางแผนชีวิตจริง",
-        "สถาปัตยกรรมของ Gemini ที่สามารถเชื่อมโยงข้อมูลหลายด้าน ทั้งการคำนวณงบประมาณ การจัดลำดับความสำคัญ และการคิดวิเคราะห์สูตรอาหาร ช่วยลดภาระทางสมอง (Cognitive load) ในช่วงที่วุ่นวายที่สุดของปี",
-        "ข้อสังเกตสำหรับนักพัฒนาคือ ผู้ใช้งานคาดหวังคำตอบที่ 'เฉพาะเจาะจง' (Context-rich) มากขึ้นเรื่อยๆ เช่น การขอสูตรอาหารจากของที่เหลือในตู้เย็น หรือแผนเที่ยวที่ประหยัดงบแต่ดูน่าสนใจ"
-      ],
-      "impact_comparison": {
-        "before": "การค้นหาข้อมูลแบบเดิม (Search) มักได้รายการลิงก์ยาวๆ ที่ต้องคัดเลือกเอง",
-        "after": "การใช้ Gemini ช่วยสังเคราะห์ข้อมูลพร้อมวางแผนให้เสร็จสรรพตามเงื่อนไขที่กำหนด",
-        "why_it_matters": "สะท้อนพฤติกรรมผู้ใช้ AI ในโลกจริงที่มอง AI เป็นเครื่องมือช่วยตัดสินใจมากกว่าแค่ค้นหาข้อมูล"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ลองเขียน Prompt แบบ Multi-constraint",
-          "role": "ทดสอบประสิทธิภาพ",
-          "description": "ฝึกเขียน Prompt ที่มีเงื่อนไขซ้อนกัน (เช่น งบ + ประเภทบุคคล + ความสนใจ)",
-          "example": "Give me 5 gift ideas under $50 for a person who loves gardening and is dairy-free."
-        },
-        {
-          "title": "ทดสอบการแก้ปัญหาเชิงตรรกะในสถานการณ์บีบคั้น",
-          "role": "ทดสอบ Creativity",
-          "description": "ลองจำลองเหตุการณ์ที่มีทรัพยากรจำกัดเพื่อดูว่า AI จัดการอย่างไร",
-          "example": "I have only eggs, flour, and sugar. Give me 3 recipes under 20 mins."
-        },
-        {
-          "title": "ติดตามเทรนด์การ Prompt",
-          "role": "การตลาด / UX Research",
-          "description": "ศึกษาแนวทางการเขียน Prompt ที่ได้ผลลัพธ์ดีเพื่อนำมาใช้ในโปรดักต์ตัวเอง",
-          "example": "สังเกตว่า Prompt ที่ระบุ 'งบ' และ 'ข้อจำกัด' ชัดเจน จะได้ผลลัพธ์ที่ตรงใจมากกว่า"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ข้อมูล Insight พฤติกรรมผู้ใช้จริงช่วงเทศกาลปลายปี 2026",
-          "ตัวอย่าง Prompt Template ที่ Google แนะนำให้ลองใช้"
-        ],
-        "watchouts": [
-          "ข้อมูลที่นำเสนอเป็น Aggregate data ไม่สามารถนำไปอ้างอิงเชิงลึกรายบุคคลได้",
-          "ตัวอย่าง Prompt อิงจากสถานการณ์ในสหรัฐอเมริกาเป็นหลัก อาจต้องปรับ Context ให้เข้ากับบริบทไทย"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "วิเคราะห์พฤติกรรมผู้ใช้ Gemini ช่วงเทศกาลเพื่อปรับปรุงเทคนิคการใช้งาน AI",
-          "prerequisite_level": "ทั่วไป ไม่จำเป็นต้องมีทักษะเทคนิคเชิงลึก",
-          "worth_deep_dive": "เหมาะสำหรับคนทำ Product หรือ UX ที่ต้องการเข้าใจวิธีคนทั่วไปใช้ AI",
-          "context_lineage": "ต่อยอดมาจากโครงการ Gemini Trends ที่ Google เผยแพร่เป็นระยะ"
-        },
-        "glossary": [
-          {
-            "term": "Aggregate Data",
-            "meaning": "ข้อมูลที่นำมารวมกันและทำให้เป็นนิรนาม ไม่สามารถระบุตัวตนบุคคลได้",
-            "analogy": "เหมือนการนับผลโหวตโดยไม่สนใจว่าใครโหวตบ้าง"
-          },
-          {
-            "term": "Prompt Engineering",
-            "meaning": "ศิลปะและการเขียนคำสั่งเพื่อให้ AI แสดงผลลัพธ์ได้ตามต้องการ",
-            "analogy": "เหมือนการสั่งงานพนักงานให้ทำเอกสารให้เป๊ะตามที่เราคิด"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Context Injection",
-            "detail": "ผู้ใช้ใส่เงื่อนไขเฉพาะเจาะจง (เช่น งบ, วัตถุดิบในบ้าน, สถานที่) ลงไปใน Prompt"
-          },
-          {
-            "step": "Reasoning Engine",
-            "detail": "Gemini ดึงข้อมูล Knowledge Graph และฐานความรู้มาคำนวณจัดลำดับความสำคัญให้ตรงตามเงื่อนไข"
-          },
-          {
-            "step": "Personalized Output",
-            "detail": "AI สังเคราะห์ผลลัพธ์ที่เหมาะสมกับสถานการณ์เฉพาะหน้าและตอบกลับอย่างเป็นธรรมชาติ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "อัตราการถามเรื่องการแทนที่วัตถุดิบ (Ingredient Swaps)",
-            "value": "เพิ่มขึ้น 4 เท่าในวัน Thanksgiving",
-            "context": "เทียบกับปริมาณการถามในวันปกติ"
-          },
-          {
-            "metric": "งบประมาณยอดนิยมสำหรับของขวัญ",
-            "value": "$25 - $100",
-            "context": "จัดกลุ่มตามประเภทผู้รับของขวัญที่ได้รับความนิยม"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Gemini App หรือ Web interface"
-          ],
-          "try_it_steps": [
-            "ลองคัดลอก Prompt จากบทความมาวางใน Gemini",
-            "ปรับแก้ตัวแปร เช่น เปลี่ยนจากสถานที่ท่องเที่ยวใน US เป็นสถานที่ในไทยเพื่อดูว่า AI ตอบอย่างไร",
-            "สังเกตวิธีที่ AI ลำดับความสำคัญของเหตุผล"
-          ],
-          "next_to_learn": [
-            "Prompt Frameworks (เช่น Chain-of-Thought) เพื่อเพิ่มความซับซ้อนให้ผลลัพธ์",
-            "Custom Instructions ใน Gemini เพื่อเก็บค่า Default (เช่น งบประจำ หรืออาหารที่แพ้)"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ช่วงเทศกาลที่ผ่านมาคนทั่วโลกใช้ Gemini ทำอะไรกันบ้าง? Google เผยข้อมูลน่าสนใจครับ!\n\n1️⃣ เรื่องช้อปปิ้ง: คนถามหาสเปกของขวัญเยอะมาก โดยเฉพาะงบช่วง $25-$50\n2️⃣ การเดินทาง: แทนที่จะหาแค่ที่เที่ยว คนใช้ Gemini ช่วยวางแผน Route แบบระบุงบรายวัน (Budget-per-day)\n3️⃣ งานครัว: อันนี้พีคสุดคือคนใช้ AI ช่วยแก้ขัดตอนของขาดในตู้เย็น! การถามว่า 'ถ้าไม่มีไข่ ต้องใช้อะไรแทน' พุ่งสูงขึ้นถึง 4 เท่า\n\nสิ่งที่ Dev หรือคนที่ใช้ AI ได้ประโยชน์คือการเรียนรู้ว่า 'Prompt ที่ดี' คือการให้ Context ที่ชัดเจนครับ ใครจะวางแผนทริปหรือจัดปาร์ตี้ครั้งหน้า ลองใส่เงื่อนไขให้ละเอียด Gemini จะช่วยทุ่นแรงเราไปได้เยอะเลย\n\nใครลองเอา Prompt พวกนี้ไปปรับใช้กับสถานการณ์ในไทยแล้วได้ผลยังไง มาแชร์กันได้ครับ!\n\n#GeminiApp #AIInsights #PromptEngineering #HolidayTrends"
-    },
-    {
-      "id": "safety-security-post-quantum-cryptography-statem-e0a05f",
-      "title": "Supporting the U.S. government's guidance on post-quantum cryptography",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-03",
-      "published_at": "2026-12-03T12:54:00.000Z",
-      "updated_at": "2026-12-09T06:10:12.061Z",
-      "first_seen_at": "2026-12-03T22:06:12.782Z",
-      "authors": [
-        "Heather Adkins"
-      ],
-      "rss_categories": [
-        "Safety & Security"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": null,
-      "reading_time_minutes": 2,
-      "hook_headline": "ยักษ์ใหญ่ Tech รวมพลังหนุนการเปลี่ยนผ่านสู่ Post-Quantum Cryptography ตามคำแนะนำสหรัฐฯ",
-      "short_teaser": "Google ร่วมกับพันธมิตรในอุตสาหกรรมเทคโนโลยีสนับสนุนการใช้มาตรฐานการเข้ารหัสแบบใหม่ เพื่อรับมือกับภัยคุกคามจากคอมพิวเตอร์ควอนตัม.",
-      "tldr_takeaways": [
-        "เป็นการขานรับแนวทางจาก NIST (National Institute of Standards and Technology) ในการย้ายไปใช้มาตรฐาน PQC",
-        "กลุ่มพันธมิตรประกอบด้วย Google, Amazon, Anthropic, Apple, Cloudflare, Microsoft, OpenAI และ Oracle",
-        "Google ยืนยันเป้าหมายในการทำ Transition ให้สำเร็จภายในปี 2029"
-      ],
-      "layman_story": [
-        "คอมพิวเตอร์ควอนตัมในอนาคตมีศักยภาพในการถอดรหัสความปลอดภัยที่เราใช้ในปัจจุบันได้ทั้งหมด (เช่น RSA, ECC) จึงต้องมีการเปลี่ยนไปใช้การเข้ารหัสแบบใหม่ที่เรียกว่า Post-Quantum Cryptography (PQC)",
-        "นี่คือความร่วมมือระดับโครงสร้างพื้นฐานของอินเทอร์เน็ต เพื่อให้แน่ใจว่าทั้งบริษัท Tech ยักษ์ใหญ่และรัฐบาลจะเดินหน้าไปในทิศทางเดียวกันเพื่อความปลอดภัยในระยะยาว",
-        "สำหรับนักพัฒนาทั่วไป การเปลี่ยนแปลงนี้สำคัญมาก เพราะมาตรฐานใหม่จะเริ่มถูกนำมาใช้ในไลบรารีความปลอดภัย (Security Libraries) และโปรโตคอลการสื่อสารต่างๆ ในเร็วๆ นี้"
-      ],
-      "impact_comparison": {
-        "before": "ใช้อัลกอริทึมเข้ารหัสเดิมที่เสี่ยงต่อการถูกเจาะในอนาคตเมื่อ Quantum Computer ทรงพลังถึงจุดที่ถอดรหัสได้",
-        "after": "มีมาตรฐาน PQC ที่ผ่านการรับรองจาก NIST มาช่วยอุดช่องโหว่ความมั่นคงในระดับคณิตศาสตร์",
-        "why_it_matters": "เป็นเรื่องของความอยู่รอดของข้อมูลความลับระดับชาติและระดับโลก"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ศึกษามาตรฐาน PQC ของ NIST",
-          "role": "เรียนรู้เชิงเทคนิค",
-          "description": "อ่านเอกสารพื้นฐานเกี่ยวกับอัลกอริทึม PQC ที่ NIST แนะนำ",
-          "example": "ไปที่เว็บไซต์ csrc.nist.gov เพื่อดูเอกสาร NIST PQC Standards"
-        },
-        {
-          "title": "สำรวจ Library ความปลอดภัยในโปรเจกต์",
-          "role": "ตรวจสอบความพร้อม",
-          "description": "เช็กว่า Library ที่ใช้ในโปรเจกต์รองรับมาตรฐาน PQC หรือมี Roadmap อัปเดตหรือไม่",
-          "example": "ตรวจสอบเอกสารของ OpenSSL หรือ BoringSSL สำหรับการรองรับ PQC"
-        },
-        {
-          "title": "วางแผนเปลี่ยนผ่านใน Infrastructure",
-          "role": "วางกลยุทธ์",
-          "description": "สำหรับคนทำระบบ ต้องเริ่มวางแผนว่าการเปลี่ยนอัลกอริทึมจะกระทบต่อ Latency หรือความเข้ากันได้ (Compatibility) อย่างไร",
-          "example": "ทดสอบการเชื่อมต่อแบบ Hybrid (Classic + PQC) ในสภาพแวดล้อมจำลอง"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ประกาศความร่วมมือเชิงนโยบายของกลุ่มบริษัทเทคโนโลยีระดับโลก",
-          "เน้นย้ำกำหนดการเปลี่ยนผ่านภายในปี 2029 ของ Google"
-        ],
-        "watchouts": [
-          "การเปลี่ยนแปลงนี้เป็นเรื่องเทคนิคเชิงลึกระดับโปรโตคอล ไม่ใช่ซอฟต์แวร์แอปทั่วไป",
-          "ยังไม่มีการระบุรายละเอียดทางเทคนิคในการนำไปปฏิบัติ (Implementation) ในระดับนักพัฒนาทั่วไป"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การเตรียมตัวรับมือกับการถูกถอดรหัสโดยคอมพิวเตอร์ควอนตัมด้วยมาตรฐาน PQC ใหม่",
-          "prerequisite_level": "เข้าใจพื้นฐาน Security และ Cryptography เบื้องต้น",
-          "worth_deep_dive": "รู้ไว้ประดับความรู้สำคัญ เพราะเป็นมาตรฐานใหม่ของโลก",
-          "context_lineage": "เป็นงานที่ต่อเนื่องจากการทำวิจัยเรื่อง Post-Quantum ของ Google ตั้งแต่ปี 2015"
-        },
-        "glossary": [
-          {
-            "term": "Post-Quantum Cryptography (PQC)",
-            "meaning": "อัลกอริทึมการเข้ารหัสที่ออกแบบมาให้ทนทานต่อการถอดรหัสด้วยคอมพิวเตอร์ควอนตัม",
-            "analogy": "เหมือนการสร้างแม่กุญแจที่ทำด้วยวัสดุชนิดพิเศษที่เครื่องมือตัดเหล็กธรรมดาทำลายไม่ได้"
-          },
-          {
-            "term": "NIST",
-            "meaning": "สถาบันมาตรฐานและเทคโนโลยีแห่งชาติของสหรัฐฯ ผู้กำหนดมาตรฐานความปลอดภัยไซเบอร์ระดับโลก",
-            "analogy": "คือ 'กรมมาตรฐาน' ที่เป็นคนตัดสินว่าเทคโนโลยีไหนใช้งานได้จริงและปลอดภัย"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Vulnerability Assessment",
-            "detail": "ประเมินว่าระบบสื่อสารในปัจจุบันมีความเสี่ยงเมื่อเจอกับ Quantum Computing หรือไม่"
-          },
-          {
-            "step": "Algorithmic Migration",
-            "detail": "ทยอยแทนที่อัลกอริทึมเข้ารหัสแบบดั้งเดิม (RSA/ECC) ด้วยมาตรฐาน PQC ที่ NIST รับรอง"
-          },
-          {
-            "step": "Global Standards Adoption",
-            "detail": "ทำงานร่วมกันผ่านโปรโตคอลกลางเพื่อให้แน่ใจว่าระบบทั่วโลกสื่อสารกันได้โดยปลอดภัย"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "เป้าหมายการเปลี่ยนผ่านของ Google",
-            "value": "2029",
-            "context": "เป็นกำหนดเวลาเร่งด่วนที่บริษัทประกาศไว้เพื่อรับมือภัยคุกคาม"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "พื้นฐานความเข้าใจเรื่อง Public Key Infrastructure (PKI)"
-          ],
-          "try_it_steps": [
-            "ลองใช้ไลบรารีจำลอง PQC เช่น liboqs เพื่อทดสอบการสร้างคีย์คู่",
-            "ตรวจสอบการตั้งค่า SSL/TLS ในเว็บเซิร์ฟเวอร์ว่ารองรับ PQC algorithms ในอนาคตหรือไม่",
-            "ติดตามความคืบหน้าของ BoringSSL เกี่ยวกับ NIST PQC standards"
-          ],
-          "next_to_learn": [
-            "Lattice-based cryptography (พื้นฐานของ PQC)",
-            "ความปลอดภัยของข้อมูลในยุค Quantum Computing"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "อีกหนึ่งก้าวสำคัญของวงการ Cybersecurity ครับ! 🛡️ Google ร่วมมือกับยักษ์ใหญ่เทคโนโลยีอย่าง Apple, Microsoft, OpenAI, และอีกหลายเจ้า หนุนการย้ายมาตรฐานการเข้ารหัสข้อมูลไปสู่ 'Post-Quantum Cryptography (PQC)' ตามคำแนะนำของ NIST\n\nทำไมต้องเปลี่ยน? เพราะคอมพิวเตอร์ควอนตัมในอนาคตอันใกล้มีพลังมากพอที่จะถอดรหัสการสื่อสารที่เราใช้ในปัจจุบันได้ทั้งหมด\n\nGoogle วางเป้าหมายการเปลี่ยนผ่านเรื่องนี้ไว้ในปี 2029 ครับ สำหรับใครที่ทำระบบ Backend หรือ Security นี่คือสิ่งที่ต้องติดตามอย่างใกล้ชิด เพราะมันจะเป็นมาตรฐานใหม่ของอินเทอร์เน็ตในอีกไม่กี่ปีข้างหน้า\n\nเริ่มศึกษากันไว้ได้ตั้งแต่วันนี้ที่ NIST ปล่อยเอกสารออกมาแล้วครับ!\n\n#CyberSecurity #QuantumComputing #PQC #GoogleSecurity #TechNews"
     }
   ]
 }
