@@ -71,6 +71,51 @@ function isNewSince(isoTimestamp: string | undefined, cutoffMs: number | null): 
   return !Number.isNaN(parsed) && parsed > cutoffMs;
 }
 
+export function detectFeedHealthWarnings(input: {
+  syncDate: Date;
+  reposUpdatedAt?: string | null;
+  papersUpdatedAt?: string | null;
+  newsUpdatedAt?: string | null;
+  reposTodayCount: number;
+  papersTodayCount: number;
+  newsTotalCount: number;
+}): string[] {
+  const warnings: string[] = [];
+  const nowMs = input.syncDate.getTime();
+  const checkStale = (
+    label: string,
+    updatedAt: string | null | undefined,
+    count: number,
+    maxAgeHours: number
+  ) => {
+    if (count === 0) {
+      warnings.push(`${label}: ไม่มีข้อมูล (0 รายการ) — ตรวจสอบ API/Scraper`);
+      return;
+    }
+    if (!updatedAt) {
+      warnings.push(`${label}: ไม่พบเวลาอัปเดตล่าสุด`);
+      return;
+    }
+    const parsedMs = Date.parse(updatedAt);
+    if (Number.isNaN(parsedMs)) {
+      warnings.push(`${label}: รูปแบบเวลาอัปเดตผิดปกติ`);
+      return;
+    }
+    const ageHours = (nowMs - parsedMs) / 3_600_000;
+    if (ageHours > maxAgeHours) {
+      warnings.push(
+        `${label}: ค้างไม่อัปเดตมาแล้ว ~${Math.floor(ageHours)} ชม. (อาจติด API/Scraper)`
+      );
+    }
+  };
+
+  checkStale("GitHub Trending Repos", input.reposUpdatedAt, input.reposTodayCount, 26);
+  checkStale("AI Papers", input.papersUpdatedAt, input.papersTodayCount, 36);
+  checkStale("Google AI News", input.newsUpdatedAt, input.newsTotalCount, 36);
+
+  return warnings;
+}
+
 export function buildTelegramMessage(
   status: SyncStatusData,
   options: {
@@ -79,6 +124,7 @@ export function buildTelegramMessage(
     topPaper?: PaperData;
     topRepo?: RepositoryData;
     topNews?: NewsArticleData;
+    healthWarnings?: string[];
   }
 ): string {
   const syncDate = new Date(status.last_sync_at);
@@ -131,6 +177,14 @@ export function buildTelegramMessage(
     lines.push("");
     lines.push("🔥 <b>ไฮไลต์น่าอ่านวันนี้:</b>");
     lines.push(...highlightLines);
+  }
+
+  if (options.healthWarnings && options.healthWarnings.length > 0) {
+    lines.push("");
+    lines.push("⚠️ <b>แจ้งเตือนสุขภาพระบบ:</b>");
+    for (const warning of options.healthWarnings) {
+      lines.push(`• ${escapeHtml(warning)}`);
+    }
   }
 
   lines.push("");
@@ -336,12 +390,28 @@ async function main() {
     run_source: process.env.GITHUB_ACTIONS === "true" ? "github-actions" : "local",
   };
 
+  const reposLatestUpdatedAt = todayRepos
+    .map((r) => r.updated_at)
+    .filter((v): v is string => Boolean(v))
+    .sort((a, b) => b.localeCompare(a))[0];
+
+  const healthWarnings = detectFeedHealthWarnings({
+    syncDate,
+    reposUpdatedAt: reposLatestUpdatedAt,
+    papersUpdatedAt: papersFeed?.updated_at,
+    newsUpdatedAt: newsFeed?.updated_at,
+    reposTodayCount: todayRepos.length,
+    papersTodayCount: todayPapers.length,
+    newsTotalCount: allNews.length,
+  });
+
   const message = buildTelegramMessage(statusDraft, {
     siteUrl: SITE_URL,
     isTest,
     topPaper,
     topRepo,
     topNews,
+    healthWarnings,
   });
 
   if (isDryRun) {
