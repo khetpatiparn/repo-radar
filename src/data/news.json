@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:49:51.794Z",
+  "updated_at": "2026-12-19T23:59:31.530Z",
   "articles": [
     {
       "id": "gemini-models-introducing-gemini-helium-30be57",
@@ -8,7 +8,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.785Z",
+      "updated_at": "2026-12-19T23:59:31.528Z",
       "first_seen_at": "2026-12-19T00:49:51.785Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -140,13 +140,150 @@
       "facebook_post": "สาย Dev ห้ามพลาด! Google ปล่อย 'Gemini Helium' โมเดลใหม่สายสปีดที่คุ้มกว่าเดิม\n\nใครที่กำลังมองหาโมเดลสำหรับทำ AI Agents หรืองาน Coding ที่ต้องรันซ้ำๆ และเน้นความเร็ว ต้องดูตัวนี้เลยครับ Gemini Helium ถูกออกแบบมาเพื่อ High-volume workloads โดยเฉพาะ\n\nจุดเด่นที่น่าสนใจ:\n✅ เร็วขึ้น: ทำ Coding turns ได้เร็วสูงสุด 2 เท่า\n✅ คุ้มค่า: ใช้ Output Token น้อยกว่า Hydrogen 40% และประหยัดค่าใช้จ่ายในการทำ Live coding ถึง 20-30%\n✅ ฉลาด: สกอร์บน AutomationBench v1.5 อยู่ที่ 52.0% เหมาะกับงาน Multi-step ที่ต้องการความแม่นยำ\n✅ ลดงานแก้: ลดอัตราการ Revert โค้ดลงถึง 40% เพราะโมเดลทำงานได้ Disciplined กว่าเดิมมาก\n\nราคาเริ่มต้น $1.50 (Input) และ $7.50 (Output) ต่อล้าน Token รองรับ Context Window 1 ล้านครับ\n\nลองเล่นได้แล้ววันนี้ที่ Google AI Studio ใครลองแล้วผลเป็นยังไงมาแชร์กันครับ!\n\n#GeminiHelium #GoogleAI #AIModel #DeveloperTools #AIAutomation"
     },
     {
+      "id": "ai-2026-google-year-in-review-2311d6",
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-18",
+      "published_at": "2026-12-18T16:00:00.000Z",
+      "updated_at": "2026-12-19T23:59:31.521Z",
+      "first_seen_at": "2026-12-19T23:59:31.521Z",
+      "authors": [
+        "James Manyika",
+        "Koray Kavukcuoglu",
+        "Demis Hassabis"
+      ],
+      "rss_categories": [
+        "AI",
+        "Google DeepMind",
+        "Google Research"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EOY_Wrap_up_hero.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "สรุปผลงาน Google AI ปี 2026: เปิดตัว Gemini Helium, ตระกูล TPU รุ่นที่ 8 และความก้าวหน้าสู่ยุค Agentic Era",
+      "short_teaser": "Google เผยภาพรวมความสำเร็จด้าน AI ประจำปี 2026 เปิดตัวโมเดลใหม่หลากหลายขนาดตั้งแต่ Helium, Argon, Carbon, Neon ไปจนถึงฮาร์ดแวร์ TPU 8 รุ่นใหม่ล่าสุด",
+      "tldr_takeaways": [
+        "เปิดตัว Gemini Helium สำหรับงาน High-volume, parallel subagents และงานที่ต้องการความเร็ว พร้อมตระกูล Argon, Carbon, Neon สำหรับงานระยะยาว และ Hydrogen สำหรับรันด้วยความเร็วสูง",
+        "เปิดตัว Gemini Titanium โมเดลด้าน cybersecurity สำหรับช่วยผู้พิทักษ์ระบบตรวจหาและแก้ช่องโหว่ ผ่านทาง Fairwind Beacon",
+        "เปิดตัวชิป TPU รุ่นที่ 8 แบ่งเป็น TPU 8t สำหรับการฝึกฝน (Training) และ TPU 8i สำหรับการอนุมาน (Inference) รวมถึงรุ่นพิเศษ TPU 8i Max และ TPU 8tx สำหรับ Confidential Computing"
+      ],
+      "layman_story": [
+        "ประกาศสรุปประจำปี 2026 นี้คือการแสดงโรดแมปทางวิศวกรรมครั้งใหญ่ของ Google ทั้งในฝั่งโมเดลรากฐาน (Foundation Models) ฮาร์ดแวร์ชิป TPU และระบบควบคุมความปลอดภัย เพื่อแก้ปัญหาคอขวดด้านประสิทธิภาพ ต้นทุน และความเร็วในการประมวลผลสำหรับยุค Agentic AI",
+        "ในฝั่งโมเดลมีการแตกไลน์ชื่อรุ่นย่อยชัดเจน เช่น Gemini Helium ที่เน้นความเร็วและงานปริมาณมาก, Gemini Titanium สำหรับงานเจาะระบบป้องกันภัยไซเบอร์, ตระกูล Gemma 4 (Apache 2.0) สำหรับ Open models และฮาร์ดแวร์ TPU รุ่นที่ 8 ที่แยกชิปชัดเจนระหว่างสาย Training (TPU 8t) และ Inference (TPU 8i)",
+        "เมื่อเทียบกับปีก่อนหน้า Google ขยับจากการใช้ชิปแบบสารพัดประโยชน์ มาเป็นชิปเฉพาะกิจ (Specialized TPU systems) เพื่อรองรับบริบทหน้าต่างข้อมูลขนาดใหญ่ (Massive context windows) และความหนาแน่นของการคำนวณที่สูงขึ้น โดยมีข้อจำกัดเรื่องการจำกัดสิทธิ์เข้าถึงในบางบริการ เช่น Gemini Titanium ที่เปิดให้เฉพาะพาร์ทเนอร์คัดสรรผ่าน Fairwind Beacon เท่านั้น"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนอัปเดต: ใช้ชิป TPU แบบมาตรฐานเดียว (One-chip-fits-all) และพึ่งพาโมเดลขนาดใหญ่เดี่ยวๆ ในการจัดการทุกงาน ทำให้จัดการภาระงานแบบขนาน (Parallel subagents) ได้ไม่เต็มที่",
+        "after": "หลังอัปเดต: มีตระกูลโมเดลแยกย่อยตามงาน (Helium, Argon, Carbon, Hydrogen) และชิป TPU เจเนอเรชัน 8 ที่แยกย่อยตามภารกิจ Training, Inference, และ Context ขนาดยักษ์",
+        "why_it_matters": "ช่วยให้นักพัฒนาและองค์กรเลือกใช้โมเดลและฮาร์ดแวร์ที่ตรงจุด คุมต้นทุนได้ดีขึ้น และตอบโจทย์งาน Agentic AI ที่ซับซ้อนกว่าเดิม"
+      },
+      "actionable_playbook": [
+        {
+          "title": "สำรวจโมเดลตระกูลใหม่ใน Ecosystem",
+          "role": "ทดลองใช้งานจริง",
+          "description": "ทำความเข้าใจขอบเขตของโมเดลตระกูล Gemini รุ่นใหม่ เช่น Helium และ Hydrogen เพื่อเลือกใช้ให้เหมาะกับโจทย์งาน",
+          "example": "ทดลองเปรียบเทียบ Latency ระหว่างรุ่น Hydrogen และ Helium ผ่าน Google AI Studio หากมีสิทธิ์เข้าถึง"
+        },
+        {
+          "title": "ศึกษาข้อกำหนดฮาร์ดแวร์ TPU 8",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "ดูความต่างระหว่าง TPU 8t (Training) และ TPU 8i / 8i Max (Inference / Massive Context) เพื่อวางแผนโครงสร้างพื้นฐาน",
+          "example": "ประเมินภาระงานระบบว่าควรใช้สถาปัตยกรรมชิปตัวไหนสำหรับงานประมวลผลขนาดใหญ่"
+        },
+        {
+          "title": "ติดตามสถานะ Open Models (Gemma 4)",
+          "role": "ต่อยอดความรู้",
+          "description": "ตรวจสอบเอกสารและไลเซนส์ของ Gemma 4 และ EmbeddingGemma 2 สำหรับการนำไปรันบน On-device หรือ Self-host",
+          "example": "ดาวน์โหลด Gemma 4 ภายใต้ไลเซนส์ Apache 2.0 มาทดสอบรันในเครื่องพัฒนา"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini Helium, Argon, Carbon, Neon, Hydrogen และ Titanium สำหรับงานเฉพาะทาง",
+          "ชิป TPU รุ่นที่ 8 แบ่งเป็น TPU 8t, TPU 8i, TPU 8i Max และ TPU 8tx"
+        ],
+        "watchouts": [
+          "Gemini Titanium จำกัดการเปิดให้ใช้งานเฉพาะพาร์ทเนอร์ที่ผ่านการคัดเลือกผ่าน Fairwind Beacon",
+          "ต้นฉบับไม่ระบุตัวเลขราคาค่าใช้จ่าย API หรือสเปก VRAM แน่ชัด"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "สรุปความก้าวหน้าทางวิศวกรรมของ Google ในปี 2026 ทั้งการเปิดตัวโมเดลตระกูลย่อยใหม่และการแยกสายชิป TPU เฉพาะกิจเพื่อยุค Agentic AI",
+          "prerequisite_level": "มีความเข้าใจพื้นฐานเกี่ยวกับ Machine Learning Infrastructure และโมเดลตระกูล Gemini ทั่วไป",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับนักพัฒนาที่ต้องการอัปเดตสถาปัตยกรรมฮาร์ดแวร์และโมเดลล่าสุดของ Google",
+          "context_lineage": "ต่อยอดมาจากกลยุทธ์ Full-stack AI ของ Google ที่พัฒนาทั้งชิป TPU และโมเดลตระกูล Gemini/Gemma ต่อเนื่องจากปีก่อนๆ"
+        },
+        "glossary": [
+          {
+            "term": "Agentic Era",
+            "meaning": "ยุคที่ AI สามารถทำงานต่อเนื่องหลายขั้นตอนด้วยตนเอง (Autonomous workflows) แทนที่จะตอบคำถามเป็นรายข้อ",
+            "analogy": "เปรียบเหมือนมีลูกน้องฝึกหัดคอยเดินเรื่องงานเอกสารและโค้ดให้ตั้งแต่ต้นจนจบ"
+          },
+          {
+            "term": "Tensor Processing Units (TPUs)",
+            "meaning": "ชิปประมวลผลเฉพาะทางที่ Google ออกแบบเองเพื่อเร่งความเร็วในการคำนวณ Deep Learning ทั้งการฝึกและรันโมเดล",
+            "analogy": "เปรียบเหมือนการใช้การ์ดจอแรงสูงที่ออกแบบมาเพื่อเล่นเกมภาษา AI โดยเฉพาะ"
+          },
+          {
+            "term": "Magic State Cultivation",
+            "meaning": "เทคนิคการจัดการข้อผิดพลาดในคอมพิวเตอร์ควอนตัมเพื่อลดความเสียหายและสร้างความเสถียรในการประมวลผล",
+            "analogy": "เปรียบเหมือนระบบปะยางฉุกเฉินอัตโนมัติขณะขับรถแข่งทางไกล"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การแบ่งสถาปัตยกรรมโมเดลตามประเภทงาน",
+            "detail": "Google แยกโมเดลออกเป็นซีรีส์ย่อย เช่น Helium สำหรับงานด่วนปริมาณมาก, Hydrogen สำหรับความเร็ว, และ Argon/Carbon สำหรับงานซับซ้อนระยะยาว"
+          },
+          {
+            "step": "การใช้ชิป TPU รุ่นที่ 8 แบบเฉพาะทาง",
+            "detail": "ยกเลิกแนวทางชิปเดียวครอบจักรวาล โดยแยก TPU 8t สำหรับงาน Training และ TPU 8i / 8i Max สำหรับงาน Inference และรองรับ Context ขนาดยักษ์"
+          },
+          {
+            "step": "การผสานความปลอดภัยระดับฮาร์ดแวร์",
+            "detail": "ใช้ชิปอย่าง TPU 8tx ในการสนับสนุนระบบ Confidential Computing และ Gemini Titanium สำหรับงานตรวจสอบช่องโหว่ความปลอดภัย"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "การลดข้อผิดพลาดของ Quantum AI",
+            "value": "ลดลง 40x",
+            "context": "จากการทดสอบสาธิต magic state cultivation บนฮาร์ดแวร์ Google Quantum AI"
+          },
+          {
+            "metric": "จำนวนการใช้งานโกลบอล ATLAS 2.0",
+            "value": "60 ล้านปฏิสัมพันธ์",
+            "context": "ครอบคลุม 151 ประเทศทั่วโลก (อ้างอิงจากรายงาน ATLAS 2.0)"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "บัญชี Google Cloud / Google AI Studio และความเข้าใจเรื่องการเรียกใช้งาน Gemini API"
+          ],
+          "try_it_steps": [
+            "เข้าไปสำรวจ Google AI Studio เพื่อตรวจสอบรุ่นโมเดลล่าสุดที่เปิดให้ใช้งานผ่าน API",
+            "ทดลองเขียน Prompt สำหรับงานที่มีความซับซ้อนหลายขั้นตอน (Agentic workflow) เพื่อทดสอบขีดความสามารถของโมเดลรุ่นใหม่",
+            "ติดตามเอกสารทางเทคนิคของ Gemma 4 บน Hugging Face หรือเว็บไซต์หลักเพื่อดูแนวทางการนำไปรันแบบ Local"
+          ],
+          "next_to_learn": [
+            "สถาปัตยกรรม Confidential Computing และการใช้งานชิปเฉพาะทางบน Google Cloud",
+            "แนวทางการพัฒนา Agentic Workflows ด้วย Gemini API"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🚀 สรุปไฮไลต์ Google AI ปี 2026: ก้าวสู่ยุค Agentic Era แบบเต็มตัว!\n\nGoogle ปล่อยหมัดฮุกส่งท้ายปีด้วยการอัปเดตครั้งใหญ่ทั้งฝั่งโมเดลรากฐานและฮาร์ดแวร์:\n• เปิดตัว Gemini Helium, Hydrogen, Argon, Carbon และ Neon เลือกใช้ได้ตามความเร็วและโจทย์งาน\n• เปิดตัว Gemini Titanium โมเดลเฉพาะกิจด้าน Cybersecurity สำหรับช่วยหาและแก้ช่องโหว่ระบบ\n• ชิป TPU รุ่นที่ 8 แยกสายชัดเจน: TPU 8t (Training) และ TPU 8i / 8i Max (Inference + Massive Context)\n• Gemma 4 เปิดให้ใช้งานภายใต้ไลเซนส์ Apache 2.0 พร้อม EmbeddingGemma 2 สำหรับงาน On-device search\n\nสาย Dev และ Infrastructure เตรียมอัปเดตเรดาร์กันได้เลย!\n\n#GoogleAI #Gemini #Gemma #TPU #TechNews"
+    },
+    {
       "id": "google-research-green-light-traffic-reduction-7414a3",
       "title": "Inside our project to curb stop-and-go traffic",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -280,7 +417,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Sam Bright"
@@ -403,7 +540,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -545,7 +682,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-19T00:49:51.793Z",
       "authors": [
         "Barine Tee"
@@ -663,13 +800,135 @@
       "facebook_post": "สายลงทุนที่ใช้ iPhone ห้ามพลาด! Google Finance ลง iOS อย่างเป็นทางการแล้วครับ\n\nสิ่งที่ได้จากอัปเดตนี้:\n✅ Real-time Market Data: ดูราคาหุ้นแบบนาทีต่อนาที\n✅ AI-powered Insights: ถาม-ตอบเรื่องหุ้นได้ทันที มี AI ช่วยวิเคราะห์ว่าทำไมราคาวันนี้ถึงขยับ\n✅ Portfolio Tracking: ซิงค์พอร์ตการลงทุนกับเว็บอัตโนมัติ เช็กได้ชัดเจนว่า Asset Allocation ของเราเป็นยังไง\n\nใครอยากได้ตัวช่วยตัดสินใจแบบสรุปจบในที่เดียว ลองไปโหลดมาลองกันได้เลยครับ\n\n#GoogleFinance #iOS #AI #Investing #FinTech"
     },
     {
+      "id": "google-research-green-light-ask-a-scientist-vide-9cc7c3",
+      "title": "Here’s how we help cities time traffic lights to cut emissions.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/",
+      "source": "Google Research",
+      "published_date": "2026-12-17",
+      "published_at": "2026-12-17T17:00:00.000Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
+      "first_seen_at": "2026-12-19T23:59:31.529Z",
+      "authors": [],
+      "rss_categories": [
+        "Google Research",
+        "Ask a Scientist"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ASK_TRAFFIC_Thumb.max-600x600.format-webp.webp",
+      "reading_time_minutes": 2,
+      "hook_headline": "เจาะลึกโครงการ Green Light จาก Google Research: ใช้ AI ผสานข้อมูล Google Maps ปรับรอบไฟจราจรเพื่อลดมลพิษ",
+      "short_teaser": "Google Research เผยแพร่เบื้องหลังโครงการ Green Light นำข้อมูลการขับขี่จาก Google Maps มาวิเคราะห์ร่วมกับ AI เพื่อเสนอแนะการปรับรอบไฟจราจรให้เมืองต่างๆ ทั่วโลก",
+      "tldr_takeaways": [
+        "โครงการ Green Light ใช้ข้อมูลการขับขี่ที่ถูกรวบรวมและทำให้ไม่ระบุตัวตน (Aggregated, anonymized Google Maps driving trends) ร่วมกับ AI",
+        "ระบบจะทำการคำนวณและแนะนำการเปลี่ยนแปลงจังหวะเวลาไฟจราจร (Timing changes) ให้แก่ วิศวกรจราจรในเมืองต่างๆ",
+        "เป้าหมายหลักคือการช่วยลดการหยุดรถกลางคัน (traffic stops) และลดปริมาณการปล่อยมลพิษจากยานพาหนะ"
+      ],
+      "layman_story": [
+        "ประกาศนี้คือตัวอย่างการนำ AI มาแก้ปัญหาในโลกกายภาพ (Real-world physical infrastructure) โดยเจาะจงไปที่ปัญหาคอขวดของการจราจรติดขัดในเมืองใหญ่ ซึ่งสร้างการปล่อยก๊าซเรือนกระจกมหาศาล",
+        "ทีม Google Research นำโดยซอฟต์แวร์เอนจิเนียร์ Shai Ferster อธิบายในซีรีส์ 'Ask a Scientist' ว่าระบบจะประมวลผลข้อมูลพฤติกรรมการขับขี่จาก Maps แบบไม่ระบุตัวตน เพื่อมองหารูปแบบการติดขัด จากนั้นจึงส่งคำแนะนำรอบไฟจราจรไปให้วิศวกรเมืองนำไปปรับใช้จริง",
+        "นี่เป็นการทำงานร่วมกันระหว่างเทคโนโลยีซอฟต์แวร์และการบริหารจัดการเมือง โดยไม่มีการเปิดเผยตัวเลขต้นทุนหรืออัลกอริทึมเชิงลึก แต่แสดงให้เห็นแนวทางที่ AI ขยับจากการอยู่ในหน้าจอมาช่วยจัดการโครงสร้างพื้นฐานเมือง"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนอัปเดต: การตั้งเวลาไฟจราจรอาศัยการสำรวจแบบจำกัดช่วงเวลาหรือรอบเวลาตายตัว ทำให้เกิดการหยุดรถสะสมและสิ้นเปลืองพลังงาน",
+        "after": "หลังอัปเดต: ใช้ข้อมูลขับขี่จริงมหาศาลจาก Google Maps มาประมวลผลด้วย AI เพื่อให้คำแนะนำปรับจังหวะไฟจราจรแบบอิงข้อมูลจริง",
+        "why_it_matters": "แสดงให้เห็นศักยภาพของ Data-driven urban planning ที่นักพัฒนาสามารถศึกษาโครงสร้างการประมวลผลข้อมูลพฤติกรรมผู้ใช้ในสเกลใหญ่ได้"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ศึกษาแนวคิด Urban Mobility Data",
+          "role": "ทดลองใช้งานจริง",
+          "description": "เรียนรู้วิธีการนำข้อมูลพฤติกรรมการเคลื่อนที่ (Mobility data) มาวิเคราะห์ร่วมกับโมเดลแมชชีนเลิร์นนิง",
+          "example": "ทดลองจำลองกราฟการไหลของ Traffic ผ่าน Python เพื่อดูรูปแบบจุดตัดคอขวด"
+        },
+        {
+          "title": "ติดตามซีรีส์ Ask a Scientist",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "รับชมวิดีโอและบทความ Q&A เพิ่มเติมเพื่อเข้าใจข้อจำกัดทางวิศวกรรมของการประยุกต์ AI กับโลกจริง",
+          "example": "ศึกษาแนวทางการจัดการข้อมูลแบบ Privacy-preserving (Anonymized data)"
+        },
+        {
+          "title": "ประยุกต์ใช้แนวคิด Maps API ในโปรเจกต์",
+          "role": "ต่อยอดความรู้",
+          "description": "สำรวจการดึงข้อมูลพิกัดและการจราจรผ่าน Google Maps Platform มาร่วมวิเคราะห์ในงานโลจิสติกส์ส่วนตัว",
+          "example": "เขียนสคริปต์ดึงข้อมูลการจราจรเบื้องต้นมาทำนายเวลาเดินทางในเส้นทางประจำ"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "โครงการ Green Light ขยายผลช่วยเมืองต่างๆ จัดการจราจรและลดมลพิษ",
+          "การเผยแพร่เบื้องหลังผ่านวิดีโอซีรีส์ 'Ask a Scientist' โดยนักพัฒนา Google Research"
+        ],
+        "watchouts": [
+          "ต้นฉบับไม่ระบุตัวเลขสถิติเปอร์เซ็นต์การลดมลพิษที่แน่ชัด",
+          "ระบบนี้ทำงานร่วมกับหน่วยงานเมืองและวิศวกรจราจร ไม่ใช่แอปสำหรับผู้ขับขี่ทั่วไปกดเปลี่ยนไฟเอง"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google Research นำข้อมูลขับขี่จาก Maps และ AI มาช่วยวิศวกรเมืองปรับเวลาไฟจราจรเพื่อลดรถติดและลดมลพิษ",
+          "prerequisite_level": "ความเข้าใจพื้นฐานด้าน Data Analytics และระบบประมวลผลข้อมูลพิกัด (Geolocation data)",
+          "worth_deep_dive": "อ่านเอาแนวคิดและกรณีศึกษา (Case study) การประยุกต์ใช้ AI กับสมาร์ทซิตี้ เหมาะกับผู้สนใจงานด้าน Civic Tech",
+          "context_lineage": "เป็นส่วนหนึ่งของความริเริ่ม Green Light จาก Google Research ที่เชื่อมโยงข้อมูล Geospatial เข้ากับสิ่งแวดล้อม"
+        },
+        "glossary": [
+          {
+            "term": "Aggregated, anonymized driving trends",
+            "meaning": "ข้อมูลพฤติกรรมการขับขี่ที่ถูกรวมกลุ่มและลบข้อมูลระบุตัวตนออก เพื่อรักษาความเป็นส่วนตัวของผู้ใช้",
+            "analogy": "เปรียบเหมือนการดูสถิติจำนวนคนเดินผ่านห้างโดยไม่รู้ว่าเป็นใครบ้าง"
+          },
+          {
+            "term": "Traffic stops",
+            "meaning": "การที่รถยนต์ต้องหยุดนิ่งบริเวณแยกไฟแดง ซึ่งเป็นจุดที่เผาผลาญน้ำมันและปล่อยมลพิษมากที่สุด",
+            "analogy": "เปรียบเหมือนการเบรกแล้วเร่งเครื่องใหม่บ่อยๆ เวลาขับรถในเมือง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "เก็บรวบรวมข้อมูลการขับขี่",
+            "detail": "ดึงข้อมูลเส้นรุ้งเส้นแวงและความเร็วในการเคลื่อนที่จาก Google Maps แบบไม่ระบุตัวตน"
+          },
+          {
+            "step": "ประมวลผลด้วย AI",
+            "detail": "วิเคราะห์รูปแบบการหยุดรถและความหนาแน่นของปริมาณรถในแต่ละช่วงเวลาของแยกไฟแดง"
+          },
+          {
+            "step": "ส่งออกคำแนะนำให้วิศวกร",
+            "detail": "สร้างข้อเสนอแนะการปรับเปลี่ยนจังหวะเวลา (Timing changes) ให้วิศวกรจราจรนำไปพิจารณาปรับตั้งค่าจริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนแหล่งข้อมูลหลัก",
+            "value": "ข้อมูลการขับขี่จาก Google Maps (ต้นฉบับไม่ระบุตัวเลขปริมาณดาต้าเซ็ตที่แน่ชัด)",
+            "context": "ใช้งานร่วมกับ AI เพื่อประมวลผลรูปแบบการจราจร"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "พื้นฐาน Python, Pandas และความเข้าใจพื้นฐานเกี่ยวกับ Open Data / Maps API"
+          ],
+          "try_it_steps": [
+            "ทดลองใช้ Google Maps Platform API ดึงข้อมูลระยะเวลาเดินทางในเส้นทางตัวอย่าง",
+            "เขียนโค้ดวิเคราะห์ความหนาแน่นของจุดที่รถมีความเร็วลดลงต่ำกว่าเกณฑ์เพื่อหาคอขวดจำลอง",
+            "ศึกษาเคสสตัดดี้ของโครงสร้าง Smart Traffic Light ทั่วโลกเพิ่มเติม"
+          ],
+          "next_to_learn": [
+            "Civic Tech และแนวทางการใช้ Machine Intelligence แก้ปัญหาเมือง",
+            "Privacy-preserving data aggregation techniques"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🚦 แก้รถติดด้วย AI: เบื้องหลังโครงการ Green Light จาก Google Research\n\nรู้ไหมว่า Google ช่วยเมืองต่างๆ ลดมลพิษและลดการหยุดรถบนท้องถนนได้อย่างไร?\n• ผสานข้อมูลการขับขี่จาก Google Maps แบบไม่ระบุตัวตน (Anonymized trends) เข้ากับ AI\n• วิเคราะห์รูปแบบการจราจรเพื่อคำนวณและแนะนำการปรับจังหวะเวลาไฟจราจรให้วิศวกรเมือง\n• ช่วยลดรอบการหยุดรถ (Traffic stops) ที่เป็นสาเหตุหลักของการปล่อยไอเสีย\n\nติดตามเรื่องราวสนุกๆ และสาระความรู้เชิงวิศวกรรมเพิ่มเติมได้ในซีรีส์ 'Ask a Scientist'!\n\n#GoogleResearch #GreenLight #SmartCity #AI #Traffic"
+    },
+    {
       "id": "gemini-models-gemini-live-duplex-1-05865f",
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -810,7 +1069,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -936,7 +1195,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1062,7 +1321,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Kelly Lau-Kee"
@@ -1185,7 +1444,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:16:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Chris Phillips"
@@ -1308,7 +1567,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -1442,7 +1701,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T14:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [],
       "rss_categories": [
@@ -1562,7 +1821,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -1700,7 +1959,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -1836,7 +2095,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -1970,7 +2229,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -2099,7 +2358,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -2229,7 +2488,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -2364,7 +2623,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -2493,6 +2752,135 @@
         "source_depth": "full_article"
       },
       "facebook_post": "แชร์ผลสำรวจจาก Google & MIT: นักวิทยาศาสตร์กว่า 1,600 คนยืนยันว่า AI ช่วยประหยัดเวลาวิจัยได้ถึง 8 ชม. ต่อสัปดาห์! \n\nสิ่งที่ได้เรียนรู้จากข้อมูลกว่า 1 ล้าน Interaction:\n• AI ไม่ได้ทำแค่ 'ตอบคำถาม' แต่ทำหน้าที่ 'Orchestrator' สั่งการโมเดลเฉพาะทางอย่าง AlphaFold ได้แล้ว\n• สาขาคอมพิวเตอร์และคณิตศาสตร์มีการนำ AI มาใช้ในงานวิจัยสูงถึง 80%\n• คอขวดเปลี่ยน! ปัจจุบันนักวิจัยใช้เวลาไปกับการทำ 'Validation' ผลลัพธ์ AI มากถึง 50% ของเวลาที่ประหยัดได้\n\nสรุป: AI กำลังกลายเป็นเครื่องมือที่ช่วยให้นักวิจัยไปแตะโจทย์ที่ 'เคยคิดว่าเป็นไปไม่ได้' ได้จริงๆ ใครเป็น Dev สาย Scientific AI ลองไปส่อง Report นี้ครับ มีข้อมูลน่าสนใจเยอะมาก\n\n#AIInScience #GoogleDeepMind #Gemini #ScientificResearch #DeveloperInsights"
+    },
+    {
+      "id": "ai-ai-economy-atlas-december-2026-77ed80",
+      "title": "3 things we learned from 60 million AI interactions",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "source": "Google Research",
+      "published_date": "2026-12-15",
+      "published_at": "2026-12-15T14:00:00.000Z",
+      "updated_at": "2026-12-19T23:59:31.529Z",
+      "first_seen_at": "2026-12-19T23:59:31.529Z",
+      "authors": [
+        "Zanna Iscenko",
+        "Anu Madgavkar"
+      ],
+      "rss_categories": [
+        "AI",
+        "Google Research"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Blog_Hero-atlas-2.0-dark.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "เปิดรายงาน ATLAS 2.0: วิเคราะห์ 60 ล้านปฏิสัมพันธ์ AI ชี้คนรุ่นใหม่นำโด่ง 12% ของงานครอบคลุม 73% ของการใช้จริง",
+      "short_teaser": "Google เผยผลสำรวจจากรายงาน ATLAS 2.0 วิเคราะห์ 60 ล้านปฏิสัมพันธ์ใน 151 ประเทศ พบคนหนุ่มสาวใช้งาน AI มากกว่ารุ่นอื่นเท่าตัว และ AI เข้าถึงกว่า 90% ของอาชีพทั่วโลก",
+      "tldr_takeaways": [
+        "รายงาน ATLAS 2.0 วิเคราะห์ de-identified interactions จำนวน 60 ล้านรายการ จาก 151 ประเทศ ผ่าน Gemini app, AI Mode ใน Search และ Gemini API",
+        "คนหนุ่มสาว (อายุ 18-34 ปี) ใช้งาน AI ในอัตราที่สูงกว่ากลุ่มอายุ 45-64 ปีถึง 2 เท่า (และสูงสุดถึง 3 เท่าในประเทศที่มีอัตราการใช้น้อย)",
+        "งานกว่า 90% ของการจ้างงานทั่วโลกใช้ AI แต่มีกิจกรรมร่วมเพียง 12% (เช่น การเขียนเอกสาร การสร้างภาพ หรือวิเคราะห์ข้อมูล) ที่คิดเป็น 3 ใน 4 ของการใช้งานทั้งหมด"
+      ],
+      "layman_story": [
+        "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
+        "การอัปเดตครั้งนี้จัดอยู่ในกลุ่ม AI Products & Ecosystem สามารถอ่านรายละเอียดสเปกเต็มจากประกาศต้นทาง"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนอัปเดต: การประเมินผลกระทบของ AI อิงตามผลสำรวจขนาดเล็กหรือการคาดการณ์เชิงทฤษฎี",
+        "after": "หลังอัปเดต: มีข้อมูลเชิงประจักษ์จาก 60 ล้านปฏิสัมพันธ์จริงทั่วโลก ระบุรูปแบบงานและกลุ่มประชากรที่ใช้งานชัดเจน",
+        "why_it_matters": "ช่วยให้นักพัฒนาและธุรกิจเห็นภาพจริงว่าผู้ใช้งานนำ AI ไปทำอะไรบ้าง นอกเหนือจากแค่การเขียนโค้ดหรือสร้างคอนเทนต์ทั่วไป"
+      },
+      "actionable_playbook": [
+        {
+          "title": "วิเคราะห์รูปแบบการใช้งานจาก ATLAS 2.0",
+          "role": "ทดลองใช้งานจริง",
+          "description": "สำรวจข้อมูล 12% ของกิจกรรมงานที่ครองสัดส่วนการใช้ AI สูงสุด เพื่อนำมาออกแบบฟีเจอร์แอปพลิเคชันให้ตอบโจทย์",
+          "example": "ออกแบบ UI/UX ของเครื่องมือให้รองรับงานเขียนเอกสารหรือวิเคราะห์ข้อมูลเบื้องต้นที่คนใช้งานบ่อยที่สุด"
+        },
+        {
+          "title": "ปรับตัวตามพฤติกรรม Mobile & Multimodal",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "พิจารณาพฤติกรรมผู้ใช้นอกกลุ่ม OECD ที่พึ่งพา Mobile และการอัปโหลดภาพ (Camera uploads) มากขึ้น",
+          "example": "ทดสอบฟีเจอร์ Multimodal input (ภาพ/เสียง) ในแอปพลิเคชันของตนเองเพื่อให้เข้าถึงผู้ใช้ในวงกว้าง"
+        },
+        {
+          "title": "ศึกษาโอกาสในตลาดแรงงานเฉพาะทาง",
+          "role": "ต่อยอดความรู้",
+          "description": "ดูแนวทางการใช้ AI เป็นผู้ช่วยวินิจฉัยหรือตรวจสอบงานช่าง (เช่น งานเกษตร ช่างยนต์ ช่างไฟ)",
+          "example": "พัฒนา Prompt หรือ Agent ที่ช่วยตรวจเช็กคู่มือซ่อมแซมหรือวางแผนงานช่างเบื้องต้น"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "รายงาน ATLAS 2.0 วิเคราะห์ข้อมูล 60 ล้านปฏิสัมพันธ์ จาก 151 ประเทศ (ใหญ่กว่ารุ่นแรก 4 เท่า)",
+          "ข้อมูลระบุว่าคนรุ่นใหม่อายุ 18-34 ปี เป็นผู้นำการใช้งาน AI ทั่วโลกด้วยอัตราที่สูงกว่ารุ่นอื่น 2 เท่า"
+        ],
+        "watchouts": [
+          "ช่องว่างการใช้งานหลักมาจาก 'การเข้าถึงอินเทอร์เน็ต' ไม่ใช่ความต้องการของผู้ใช้งาน",
+          "อาชีพสายเทค (เช่น โปรแกรมเมอร์) สัดส่วนการใช้เริ่มลดลงเล็กน้อยเนื่องจากอาชีพอื่นๆ เริ่มเข้ามาใช้งานตามทัน"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "รายงาน ATLAS 2.0 ของ Google วิเคราะห์ 60 ล้านปฏิสัมพันธ์ AI ทั่วโลก ชี้คนรุ่นใหม่นำการใช้งาน และการใช้งานกระจายตัวใน 90% ของอาชีพ",
+          "prerequisite_level": "ไม่มีข้อกำหนดพิเศษ อ่านเข้าใจได้ง่าย เหมาะกับนักพัฒนาและผู้สนใจเทรนด์เทคโนโลยี",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับการทำความเข้าใจพฤติกรรมผู้ใช้จริง (User behavior) ในระดับ Global scale",
+          "context_lineage": "สานต่อจากรายงาน ATLAS ฉบับแรกในเดือนกรกฎาคม โดยขยายสเกลและเพิ่มมิติการวิเคราะห์เชิงลึก"
+        },
+        "glossary": [
+          {
+            "term": "De-identified interactions",
+            "meaning": "ข้อมูลการใช้งานที่ถูกถอดข้อมูลส่วนบุคคลออกทั้งหมดเพื่อรักษาความเป็นส่วนตัวของผู้ใช้",
+            "analogy": "เปรียบเหมือนการเอาชื่อและหน้าออกจากสมุดพกก่อนนำไปวิเคราะห์คะแนนรวมของห้อง"
+          },
+          {
+            "term": "OECD",
+            "meaning": "องค์การเพื่อความร่วมมือทางเศรษฐกิจและการพัฒนา ซึ่งประกอบด้วยประเทศที่มีเศรษฐกิจพัฒนาแล้ว",
+            "analogy": "เปรียบเหมือนคลับของประเทศพัฒนาแล้วที่มีมาตรฐานเศรษฐกิจสูง"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "รวบรวมข้อมูลเชิงสถิติ",
+            "detail": "เก็บข้อมูล de-identified interactions จำนวน 60 ล้านรายการจาก Gemini app, AI Mode ใน Search และ Gemini API"
+          },
+          {
+            "step": "จำแนกหมวดหมู่และภูมิภาค",
+            "detail": "วิเคราะห์ข้อมูลกระจายตัวใน 151 ประเทศ กว่า 1,500 ภูมิภาค แยกตามอายุ อาชีพ และประเภทงาน"
+          },
+          {
+            "step": "สกัดอินไซต์พฤติกรรม",
+            "detail": "พบว่า 12% ของกิจกรรมงานครองสัดส่วน 3 ใน 4 ของการใช้ AI และคนนอกกลุ่ม OECD พึ่งพา Mobile/Multimodal มากขึ้น"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนปฏิสัมพันธ์ที่วิเคราะห์",
+            "value": "60 ล้านปฏิสัมพันธ์",
+            "context": "จาก 151 ประเทศทั่วโลก (ข้อมูลจากรายงาน ATLAS 2.0)"
+          },
+          {
+            "metric": "สัดส่วนการใช้อาชีพ",
+            "value": "ครอบคลุมอาชีพกว่า 90% ของการจ้างงานทั่วโลก",
+            "context": "เทียบกับการใช้งานในงานเขียน วิเคราะห์ข้อมูล และวางแผน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ความสนใจในด้าน Market Research, Product Strategy หรือ Data Science"
+          ],
+          "try_it_steps": [
+            "เข้าไปอ่านรายงานฉบับเต็ม 'Useful, ubiquitous, uneven' บน Google Blog เพื่อดูตัวเลขสถิติรายภูมิภาค",
+            "นำอินไซต์เรื่องการใช้ Multimodal (ภาพและเสียง) บนมือถือมาปรับใช้กับการออกแบบแอปพลิเคชันของตนเอง",
+            "สำรวจโอกาสในการพัฒนาเครื่องมือ AI สำหรับกลุ่มงานช่างฝีมือ เกษตรกร หรือบริการท้องถิ่น"
+          ],
+          "next_to_learn": [
+            "Global AI Adoption Trends",
+            "Multimodal Prompt Engineering สำหรับผู้ใช้งานทั่วไป"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "📊 เปิดสถิติ 60 ล้านปฏิสัมพันธ์! รายงาน ATLAS 2.0 ของ Google เผยเทรนด์การใช้ AI ทั่วโลก:\n\n• คนหนุ่มสาว (18-34 ปี) ใช้นำโด่งในอัตราที่สูงกว่ากลุ่มอายุ 45-64 ปีถึง 2 เท่าทั่วโลก\n• AI กระจายตัวไปสู่กลุ่มอาชีพที่คิดเป็นกว่า 90% ของการจ้างงานทั่วโลกแล้ว โดยงานเขียน วิเคราะห์ข้อมูล และวางแผนครองสัดส่วนหลัก\n• นอกเวลางาน 9 นใน 10 ของการสนทนาใช้ไปกับการเรียนรู้ภาษา การซ่อมแซมบ้าน และงานบ้านเรือน\n• ผู้ใช้นอกกลุ่มประเทศ OECD นิยมใช้ Mobile และ Multimodal prompts (อัปโหลดภาพ) มากกว่าฝั่งตะวันตก 1.2 - 1.3 เท่า\n\nAI ไม่ใช่เรื่องไกลตัวอีกต่อไป แต่กลายเป็นเครื่องมือทำมาหากินและแก้ปัญหาชีวิตประจำวันเรียบร้อยแล้ว!\n\n#GoogleResearch #AI #ATLAS2 #DataScience #TechTrends"
     },
     {
       "id": "gemini-app-new-gemini-live-agent-e1b0f9",
@@ -3138,7 +3526,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -3274,7 +3662,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3405,7 +3793,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3531,7 +3919,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -3778,7 +4166,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -4183,7 +4571,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -4459,13 +4847,156 @@
       "facebook_post": "Gemini Notebook อัปเดตใหญ่! ยกระดับงานวิจัยด้วย Gemini 4 โมเดลที่ฉลาดและแม่นยำขึ้นแบบก้าวกระโดด 🚀\n\nใครเคยใช้แล้วเจอปัญหา AI 'มโน' ข้อมูล ต้องลองตัวนี้ครับ:\n✅ Hallucination ลดลง 93% (เน้นความถูกต้องสุดๆ)\n✅ คุมการค้นหาได้! สั่งปิด Web Search เพื่อให้ AI อ่านแค่เอกสารที่เราแนบไปเท่านั้น\n✅ รองรับข้อมูลมหาศาล (สูงสุด 600 ไฟล์) พร้อม Citations ที่แม่นยำขึ้น 21%\n✅ ตอบโต้ไวขึ้นสูงสุด 33% และไม่ต้องกลัวหลุด เพราะทำงาน Background ให้แม้ปิดหน้าเว็บ\n\nนี่คือเครื่องมือช่วยอ่านและวิเคราะห์เอกสารที่ดีที่สุดตัวหนึ่งในตอนนี้ เหมาะมากสำหรับสายงานวิจัยหรือ Dev ที่ต้องทำ Knowledge Base ส่วนตัวครับ \n\n#GeminiNotebook #AI #GoogleAI #LLM #ResearchTools"
     },
     {
+      "id": "developers-tools-google-ai-ultra-eligible-coding-ede7fc",
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-09",
+      "published_at": "2026-12-09T22:30:00.000Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
+      "first_seen_at": "2026-12-19T23:59:31.530Z",
+      "authors": [
+        "Seth Odoom",
+        "Evan Otero"
+      ],
+      "rss_categories": [
+        "Developer tools",
+        "AI",
+        "Gemini",
+        "Google DeepMind"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x15.max-600x600.format-webp_EbHudC1.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google เปิดไพลอตให้สมาชิก AI Ultra ใช้ตระกูล Gemini 4 บน Coding Agents ภายนอกได้แล้ว โดยไม่กระทบโควตาหลัก",
+      "short_teaser": "ผู้ใช้ Google AI Ultra สามารถเชื่อมต่อแผนส่วนตัวเข้ากับเครื่องมือโค딩ชั้นนำ เช่น Amp, OpenCode และ Pi เพื่อใช้งานโมเดล Gemini 4 ผ่านโควตาแยกพิเศษได้ตั้งแต่วันนี้ถึง 9 มกราคม 2027",
+      "tldr_takeaways": [
+        "สมาชิก Google AI Ultra และผู้จัดการแผนครอบครัว (บัญชี @gmail.com ส่วนตัว) ได้รับโควตาพื้นที่ใช้งาน (monthly allowance) แยกต่างหากสำหรับรัน Gemini 4 ใน Amp, fx จาก Vercel, Hermes Agent, omp, OpenClaw, OpenCode และ Pi",
+        "การเชื่อมต่อนี้มอบสิทธิ์ inference-only บนแผน Ultra โดยไม่ไปลดทอนโควตารายสัปดาห์ใน Google Antigravity, Gemini app หรือ Google AI Studio",
+        "ปลดล็อก 4 โมเดลใหม่ ได้แก่ Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen และ Gemini 3.5 Flash-Lite สำหรับสเตจต่างๆ ใน agentic workflow"
+      ],
+      "layman_story": [
+        "ในมุมมองของนักพัฒนาเดี่ยว (Solo Developer) ปัญหาคอขวดเดิมคือการใช้งาน Coding Agents ภายนอกมักจะต้องผูกติดกับ API Key ส่วนตัวหรือโควตาที่จำกัดของแพลตฟอร์มนั้นๆ ประกาศนี้จึงแก้ปัญหาด้วยการเปิดให้เชื่อมต่อบัญชี Google AI Ultra เข้ากับเครื่องมือภายนอกโดยตรงผ่านระบบไพลอต (Pilot) ระยะเวลา 30 วันสิ้นสุดวันที่ 9 มกราคม 2027",
+        "ทาง Google ได้เปิดเผยตระกูลโมเดล Gemini 4 ที่เชื่อมต่อเข้ามาถึง 4 รุ่น ได้แก่ Gemini 4 Neon เน้นการใช้เหตุผลลึกและความเร็วแบบ end-to-end, Gemini 4 Carbon สำหรับงานวิจัยและงานดีบักโค้ดที่ซับซ้อนยาวนาน, Gemini 4 Hydrogen สำหรับงานโต้ตอบและเขียนโค้ดประจำวัน และ Gemini 3.5 Flash-Lite สำหรับงานค้นหาความหน่วงต่ำ",
+        "อย่างไรก็ตาม โครงการนี้ยังมีข้อจำกัดสำคัญคือรองรับเฉพาะบัญชีบุคคล (@gmail.com) ของผู้สมัคร Google AI Ultra หรือผู้จัดการแฟมิลีแพลตฟอร์มเท่านั้น บัญชีองค์กร Google Workspace, Education, หรือ Business ยังไม่รองรับในรอบไพลอตนี้ และต้องระมัดระวังเรื่องการใช้ช่องทางล็อกอินที่เป็นทางการเพื่อไม่ให้ละเมิด Terms of Service"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนอัปเดต: สมาชิก AI Ultra ต้องใช้งานโมเดลหลักผ่าน Google Antigravity เป็นหลัก และหากต้องการใช้โค้ดดิงเอเจนต์ภายนอกต้องจัดการ API Key หรือโควตาแยกเองทั้งหมด",
+        "after": "หลังอัปเดต: สมาชิก AI Ultra ได้รับโควต้ารายเดือนแยกต่างหากเพื่อนำ Gemini 4 ไปรันในเครื่องมืออย่าง Amp, OpenCode หรือ Pi ได้โดยตรงทันที",
+        "why_it_matters": "ช่วยให้เดฟสามารถใช้เอเจนต์พัฒนาซอฟต์แวร์ตัวโปรดนอกระบบนิเวศ Google ได้สะดวกลื่นไหลขึ้น โดยยังคงใช้สิทธิประโยชน์จากแพ็กเกจ Ultra ที่มีอยู่คุ้มค่าที่สุด"
+      },
+      "actionable_playbook": [
+        {
+          "title": "เชื่อมต่อบัญชี AI Ultra ใน Coding Agent",
+          "role": "ตั้งค่าใช้งานจริง",
+          "description": "เข้าไปที่การตั้งค่าโมเดล (model provider settings) ของเอเจนต์ที่รองรับ เช่น Amp หรือ OpenCode แล้วเลือก Google AI Ultra plan",
+          "example": "เลือก Google AI Ultra ในเมนูตั้งค่า -> ระบบจะเด้งเบราว์เซอร์ให้เลือกบัญชี Google ส่วนตัว -> กด Connect กลับมาเลือกโมเดล Gemini 4"
+        },
+        {
+          "title": "ประเมินรุ่นโมเดลให้ตรงกับงานโค้ด",
+          "role": "เลือกใช้โมเดลตามความเหมาะสม",
+          "description": "เลือกใช้ Gemini 4 Hydrogen สำหรับงานเขียนโค้ดทั่วไป หรือสลับไป Gemini 4 Carbon เมื่อเจอโจทย์ดีบักโค้ดยากๆ ยาวนาน",
+          "example": "ใช้ Hydrogen สำหรับงานแก้บั๊กเล็กๆ รายวัน และใช้ Neon สำหรับงานที่ต้องการการคิดวิเคราะห์เชิงลึก"
+        },
+        {
+          "title": "เตรียมสำรอง Gemini API Key เมื่อโควตาหมด",
+          "role": "จัดการทรัพยากร",
+          "description": "ศึกษาช่องทางสำรองกรณีใช้งานโควตาไพลอตหมด โดยสามารถเชื่อมต่อ Gemini API key และเคลม API credits ที่มากับแพ็กเกจ Ultra ได้",
+          "example": "ตรวจสอบโควตารายเดือนในระบบ และผูก API Key ส่วนตัวไว้สลับใช้งานต่อได้ทันทีหากโควตาไพลอตหมด"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "เปิดไพลอตให้ใช้บัญชี Google AI Ultra เข้าถึงโมเดล Gemini 4 ในเครื่องมือภายนอก เช่น Amp, fx จาก Vercel, Hermes Agent, omp, OpenClaw, OpenCode และ Pi",
+          "เพิ่ม 4 โมเดลใหม่สำหรับสายโค้ด: Gemini 4 Neon, Carbon, Hydrogen และ Gemini 3.5 Flash-Lite"
+        ],
+        "watchouts": [
+          "ไพลอตนี้รันผ่านช่วงวันที่ 9 มกราคม 2027",
+          "จำกัดเฉพาะบัญชีบุคคล @gmail.com ของผู้สมัคร Ultra หรือ family manager เท่านั้น — บัญชี Workspace, Education, AI Pro/Plus, Business และสมาชิกแฟมิลีทั่วไปยังไม่รองรับ"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google ขยายโควตา Gemini 4 สำหรับสมาชิก AI Ultra ให้สามารถใช้งานใน Coding Agents ภายนอกได้ผ่านระบบไพลอต",
+          "prerequisite_level": "เป็นสมาชิก Google AI Ultra และใช้งานเครื่องมือ Coding Agents ภายนอกที่รองรับ",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับสมาชิก Ultra ที่ต้องการทดลองใช้ Gemini 4 บนเครื่องมือ Dev นอกค่าย Google",
+          "context_lineage": "ต่อยอดจากบริการ Google AI Ultra และการผลักดันระบบ agentic workflow ร่วมกับพาร์ทเนอร์ภายนอก"
+        },
+        "glossary": [
+          {
+            "term": "Coding Agents",
+            "meaning": "เครื่องมือหรือซอฟต์แวร์ AI ที่ช่วยเขียนโค้ด แก้บั๊ก และจัดการกระบวนการพัฒนาซอฟต์แวร์แบบอัตโนมัติ",
+            "analogy": "เปรียบเสมือนเพื่อนร่วมทีมจูเนียร์ที่ช่วยเขียนและรันโค้ดตามที่เราสั่งการ"
+          },
+          {
+            "term": "Inference-only permissions",
+            "meaning": "สิทธิ์การเข้าถึงเพื่อใช้งานประมวลผลโมเดลเท่านั้น โดยไม่มีการเข้าถึงข้อมูลส่วนตัวอื่นๆ",
+            "analogy": "เหมือนการให้กุญแจห้องทดลองเพื่อเข้ามาทำงาน แต่ไม่ให้สิทธิ์เปิดตู้เซฟเอกสารส่วนตัว"
+          },
+          {
+            "term": "Agentic Workflow",
+            "meaning": "กระบวนการทำงานที่ AI ทำหน้าที่เป็นเอเจนต์วางแผนและลงมือทำเป็นขั้นตอนต่อเนื่องเพื่อแก้โจทย์ที่ซับซ้อน",
+            "analogy": "เหมือนผู้จัดการโปรเจกต์ที่รับโจทย์ใหญ่แล้วแตกย่อยเป็นงานย่อยๆ แล้วค่อยๆ ทำทีละขั้นจนจบ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "เลือกเชื่อมต่อใน Agent Settings",
+            "detail": "ไปที่การตั้งค่าโมเดลของโคดดิงเอเจนต์ที่รองรับแล้วคลิกเลือกตัวเลือก Google AI Ultra plan"
+          },
+          {
+            "step": "ยืนยันบัญชีผ่านเว็บเบราว์เซอร์",
+            "detail": "ระบบจะพาไปเปิดเบราว์เซอร์ระบบเพื่อเลือกบัญชี Google Account ส่วนตัวที่ผูกแพ็กเกจ Ultra ไว้แล้วกดเชื่อมต่อ"
+          },
+          {
+            "step": "เลือกโมเดลตระกูล Gemini 4",
+            "detail": "เมื่อกลับเข้ามาในแอปพลิเคชัน จะสามารถเลือกใช้งานโมเดลอย่าง Neon, Carbon, Hydrogen หรือ Flash-Lite ได้ทันทีผ่านโควตาแยก"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ระยะเวลาโครงการไพลอต (Pilot Period)",
+            "value": "ถึงวันที่ 9 มกราคม 2027",
+            "context": "ระยะเวลาเริ่มต้นทดสอบโครงการร่วมกับพาร์ทเนอร์ภายนอก"
+          },
+          {
+            "metric": "รายชื่อ Coding Agents ที่รองรับในระยะแรก",
+            "value": "Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, Pi",
+            "context": "พาร์ทเนอร์กลุ่มแรกที่เปิดให้เชื่อมต่อแผน Google AI Ultra ได้"
+          },
+          {
+            "metric": "โมเดลที่ปลดล็อกผ่านการเชื่อมต่อ",
+            "value": "Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite",
+            "context": "ชุดโมเดลที่ออกแบบมาเพื่อตอบโจทย์สเตจต่างๆ ใน agentic workflow"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "สมัครสมาชิกแพ็กเกจ Google AI Ultra ด้วยบัญชีส่วนตัว (@gmail.com)",
+            "ติดตั้ง Coding Agent ที่รองรับรายชื่อในโครงการ เช่น OpenCode หรือ Amp"
+          ],
+          "try_it_steps": [
+            "เปิดแอปพลิเคชัน Coding Agent ที่คุณใช้งานอยู่ และเข้าไปที่เมนู Model Settings หรือ Provider Configuration",
+            "เลือกเชื่อมต่อบัญชีผ่านตัวเลือก Google AI Ultra โดยระบบจะเปิดเบราว์เซอร์ให้ยืนยันตัวตน",
+            "เลือกโมเดลในตระกูล Gemini 4 (เช่น Gemini 4 Hydrogen สำหรับงานทั่วไป หรือ Carbon สำหรับงานดีบักลึก) แล้วเริ่มทดสอบเขียนโค้ด"
+          ],
+          "next_to_learn": [
+            "ศึกษาความแตกต่างและขีดความสามารถของ Gemini 4 รุ่นต่างๆ (Neon, Carbon, Hydrogen)",
+            "แนวทางการจัดการโควตารายเดือนและการใช้ Gemini API Key สำรอง"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🚀 ข่าวดีสำหรับสายเดฟ! Google เปิดไพลอตให้สมาชิก Google AI Ultra สามารถเชื่อมต่อแผนส่วนตัว เพื่อใช้งานตระกูลโมเดล Gemini 4 บน Coding Agents ยอดฮิตได้โดยตรงแล้ว!\n\nไฮไลต์สำคัญสำหรับนักพัฒนา:\n• รองรับเครื่องมือภายนอกชุดแรก เช่น Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode และ Pi\n• ได้โควต้ารายเดือนแยกต่างหาก ไม่กระทบโควตารายสัปดาห์ใน Google Antigravity หรือ Google AI Studio\n• ปลดล็อก 4 โมเดลใหม่สำหรับสายโค้ด: Gemini 4 Neon, Carbon, Hydrogen และ Gemini 3.5 Flash-Lite\n• ระยะเวลาไพลอตเริ่มตั้งแต่วันนี้ถึง 9 มกราคม 2027\n\n📌 เงื่อนไขที่ต้องรู้: รองรับเฉพาะบัญชีบุคคล (@gmail.com) ของผู้สมัคร Ultra หรือ family manager เท่านั้น (บัญชี Workspace, Education และ Business ยังไม่ร่วมโครงการในรอบนี้)\n\nเข้าไปตั้งค่าเชื่อมต่อผ่านแอปพลิเคชันเอเจนต์ที่รองรับได้เลยวันนี้!\n\n#GoogleAI #Gemini4 #CodingAgents #Developer #AIUltra"
+    },
+    {
       "id": "google-deepmind-cancer-research-uk-fellowship-5ac9c6",
       "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -4589,7 +5120,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -4977,7 +5508,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -5100,7 +5631,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
+      "updated_at": "2026-12-19T23:59:31.530Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -5349,518 +5880,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google อัปเดต Gemini ครั้งใหญ่ด้วยโมเดล 'Nano Banana 3'! รอบนี้เน้นการแก้ไขภาพที่ละเอียดขึ้นแบบ Object-level editing เลือกแก้เป็นชิ้นได้โดยไม่ต้องสร้างใหม่ทั้งภาพ แถมทำภาพพื้นหลังใสได้เลย!\n\nไฮไลต์เด็ด:\n- ปรับแต่งภาพด้วย Custom Styles อัปโหลดเรฟไปคุมโทนสี/ฟอนต์ได้\n- แก้ไขภาพได้แม่นยำขึ้น เลือกวัตถุแยก Layer ได้\n- มั่นใจด้วย SynthID & C2PA ยืนยันต้นทางจาก AI\n- สร้างได้สูงสุด 10 ภาพต่อรอบ (สำหรับสมาชิก Pro/Ultra)\n\nใครสายงาน Visual งานกราฟิก ลองเข้าไปเทสต์ฟีเจอร์ใหม่ในแอป Gemini ได้ตั้งแต่วันนี้ครับ\n\n#GoogleAI #Gemini #NanoBanana3 #AIArt #DeveloperUpdates"
-    },
-    {
-      "id": "workspace-nano-banana-google-pics-23022d",
-      "title": "Nano Banana 3 comes to Google Pics, bringing layer-based editing and sharper visuals.",
-      "url": "https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-08",
-      "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
-      "first_seen_at": "2026-12-12T11:17:05.126Z",
-      "authors": [],
-      "rss_categories": [
-        "Google Workspace"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Snippet_Thumbnail_2784_x_1566px.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google Pics อัปเดต Nano Banana 3 รองรับ Layer-based editing และเครื่องมือแก้รูปด้วยคลิกเดียว",
-      "short_teaser": "Google นำโมเดล Nano Banana 3 มาใส่ใน Google Pics เพื่อเพิ่มขีดความสามารถในการแก้ไขรูปภาพแบบแยกเลเยอร์และปรับแต่งรายละเอียดได้แม่นยำขึ้น",
-      "tldr_takeaways": [
-        "รองรับการแยก Layer ในการแก้ไข ช่วยให้จัดการ Object ในภาพได้อิสระโดยไม่กระทบส่วนอื่น",
-        "มีฟีเจอร์ One-click edit เช่น การลบพื้นหลัง หรือการสลับ Object ในภาพ",
-        "ใช้งานได้ใน Google Docs, Slides, Drive และ Pics โดยจำกัดกลุ่มผู้ใช้ระดับ Business และ Enterprise หรือผู้สมัคร Google AI Pro"
-      ],
-      "layman_story": [
-        "Nano Banana 3 คือการอัปเกรดโมเดลประมวลผลภาพล่าสุดของ Google ใน Google Pics ซึ่งออกแบบมาเพื่อแก้ปัญหาคอขวดของการแก้ไขภาพด้วย AI ที่แต่เดิมมักทำได้แค่ปรับแต่งทั้งภาพ แต่ตอนนี้คุณสามารถจัดการเป็นส่วนๆ ได้แล้ว",
-        "ในเชิงเทคนิค ระบบนี้ใช้การประมวลผลแบบแยกเลเยอร์ (Layer-based editing) ทำให้การแก้ไข Object หรือการนำภาพอ้างอิง (Reference images) มา Blend เข้ากับภาพต้นฉบับมีความแม่นยำสูงขึ้นมาก ช่วยลดเวลาในการแต่งภาพที่ต้องทำซ้ำซ้อน",
-        "หากเปรียบเทียบกับเครื่องมือเดิม นี่คือการก้าวกระโดดจาก 'AI สร้างภาพ' ไปสู่ 'AI ช่วยตัดต่อ' อย่างไรก็ตามยังมีข้อจำกัดเรื่องสิทธิ์การใช้งานที่ผูกกับแพ็กเกจ Google AI Pro และ Workspace กลุ่มองค์กรเท่านั้น ไม่ได้เปิดให้ผู้ใช้ทั่วไป"
-      ],
-      "impact_comparison": {
-        "before": "การปรับแต่งภาพผ่าน AI เดิมมักเป็นการแก้ไขเหมาเข่งทั้งรูป ทำให้คุมรายละเอียดเฉพาะจุดได้ยาก",
-        "after": "สามารถแยก Layer แก้ไขเฉพาะจุด เพิ่ม/ลบ/สลับวัตถุได้แม่นยำขึ้น",
-        "why_it_matters": "ช่วยให้ Developer หรือผู้ใช้สายงานสร้างสรรค์ทำงาน Workflow ใน Google Workspace ได้จบในที่เดียวโดยไม่ต้องพึ่งโปรแกรมตัดต่อแยก"
-      },
-      "actionable_playbook": [
-        {
-          "title": "เข้าใช้งานผ่าน pics.new",
-          "role": "ทดลองใช้เครื่องมือ",
-          "description": "ลองสร้างภาพหรือแก้ไขภาพด้วยฟีเจอร์ Layering ใน Google Pics",
-          "example": "ทดสอบฟีเจอร์ลบวัตถุในรูปที่มีความซับซ้อนของฉากหลัง"
-        },
-        {
-          "title": "ตรวจสอบสิทธิ์บัญชี",
-          "role": "เช็กสถานะการเข้าถึง",
-          "description": "เช็กว่าบัญชีของคุณเข้าเงื่อนไข Google AI Pro หรือ Enterprise หรือไม่",
-          "example": "ดูในหน้าจัดการ Workspace หรือสถานะ subscription"
-        },
-        {
-          "title": "ทดลองใช้งานข้าม Product",
-          "role": "ทดสอบ integration",
-          "description": "ลองใช้งานฟีเจอร์นี้ผ่าน Google Docs หรือ Slides",
-          "example": "นำรูปที่เจนด้วย Nano Banana 3 ไปแปะใน Slides เพื่อดูความเนียนของผลลัพธ์"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Layer-based editing แยกองค์ประกอบในภาพได้อิสระ",
-          "ระบบ Reference images สำหรับการนำภาพอื่นมา Blend เข้ากับงาน"
-        ],
-        "watchouts": [
-          "จำกัดเฉพาะผู้ใช้ Google AI Pro, Ultra และ Workspace Business/Enterprise",
-          "ต้นฉบับไม่ระบุตัวเลข Benchmark ความละเอียดภาพที่ทำได้จริง"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การอัปเกรดโมเดล Nano Banana 3 เพื่อเพิ่มความแม่นยำในการแต่งภาพแบบเลเยอร์ใน Google Ecosystem",
-          "prerequisite_level": "เข้าใจการทำงานของ Generative AI พื้นฐานและการจัดการเลเยอร์ในโปรแกรมกราฟิก",
-          "worth_deep_dive": "เหมาะสำหรับผู้ที่ทำงานในองค์กรที่ใช้ Google Workspace อยู่แล้ว ส่วน Developer สาย Open Source ข้ามไปได้",
-          "context_lineage": "เป็นวิวัฒนาการต่อจากเครื่องมือ AI Generation เดิมของ Google Pics"
-        },
-        "glossary": [
-          {
-            "term": "Layer-based editing",
-            "meaning": "การแก้ไขภาพโดยแบ่งส่วนประกอบออกเป็นแผ่นใสซ้อนกัน",
-            "analogy": "เหมือน Photoshop ที่มีเลเยอร์แยกกันให้แก้ไขเฉพาะส่วน"
-          },
-          {
-            "term": "Nano Banana 3",
-            "meaning": "โมเดลรุ่นที่ 3 ที่ Google พัฒนาเพื่อการประมวลผลภาพโดยเฉพาะ",
-            "analogy": "เหมือนการอัปเกรด Engine ของรถที่แรงขึ้นและควบคุมได้ละเอียดขึ้น"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การวิเคราะห์โครงสร้าง",
-            "detail": "โมเดลแตกภาพต้นฉบับออกเป็น Segmentation masks เพื่อแยก Object ออกจากกัน"
-          },
-          {
-            "step": "การประมวลผลระดับเลเยอร์",
-            "detail": "ปรับปรุงความคมชัดในเฉพาะเลเยอร์ที่เลือกโดยไม่ทำลาย Data ในเลเยอร์อื่น"
-          },
-          {
-            "step": "การรวมภาพ (Composite)",
-            "detail": "ผสานเลเยอร์กลับเข้าด้วยกันโดยคงความสอดคล้องของแสงและเงา"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Model Version",
-            "value": "Nano Banana 3",
-            "context": "เป็นรุ่นล่าสุดที่ระบุในประกาศ"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Google Workspace ที่รองรับหรือ Google AI Pro"
-          ],
-          "try_it_steps": [
-            "เข้า pics.new เพื่อเริ่มโปรเจกต์ใหม่",
-            "ลองใช้เครื่องมือ 'Remove object' บนภาพที่มีรายละเอียดซับซ้อน",
-            "ทดสอบการ Upload Reference image เข้าไป Blend กับชิ้นงานเดิม"
-          ],
-          "next_to_learn": [
-            "การจัดการ Prompt สำหรับ Image Editing เพื่อความแม่นยำในระดับเลเยอร์",
-            "นโยบายความเป็นส่วนตัวของภาพที่ Upload ใน Workspace"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google Pics อัปเกรดใหญ่! ส่ง Nano Banana 3 มายกระดับการแต่งรูปด้วย AI ให้ทำงานแบบ 'Layer-based' ได้แล้ว\n\nสิ่งที่ได้จากอัปเดตนี้:\n✅ แยกเลเยอร์แก้ไขภาพได้ละเอียดขึ้น ไม่ต้องแก้ใหม่ทั้งภาพ\n✅ One-click edits: ลบพื้นหลัง หรือสลับวัตถุได้ในคลิกเดียว\n✅ รองรับการ Blend ภาพผ่าน Reference images\n\nใครใช้งานได้บ้าง?\nตอนนี้เปิดให้กลุ่มผู้ใช้ Google AI Pro, AI Pro for Education และ Workspace (Business/Enterprise Standard/Plus) สามารถใช้งานผ่าน Google Docs, Slides หรือ pics.new ได้ทันทีครับ\n\n#GoogleAI #NanoBanana3 #GooglePics #AIEditing #WorkspaceUpdate"
-    },
-    {
-      "id": "developers-tools-kaggle-ai-evaluation-intensive--be4a6b",
-      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
-      "source": "Google DeepMind",
-      "published_date": "2026-12-07",
-      "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-19T00:49:51.793Z",
-      "first_seen_at": "2026-12-08T07:31:23.530Z",
-      "authors": [
-        "Anant Nawalgaria",
-        "Frank Guan"
-      ],
-      "rss_categories": [
-        "Developer tools",
-        "AI",
-        "Gemini models",
-        "Google Cloud",
-        "Google DeepMind"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Kaggle_Technical-Overlay_Benchm.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "Google เปิดคอร์สฟรี 5 วันสอนทำ 'AI Evaluation' เจาะลึกการทดสอบ Agent ให้แม่นยำและทำซ้ำได้",
-      "short_teaser": "Google ร่วมมือกับ Kaggle จัดคอร์ส 5-Day AI Evaluation Intensive เริ่ม 25-29 ม.ค. 2027 มุ่งเน้นการสร้าง Benchmark สำหรับ AI Agents",
-      "tldr_takeaways": [
-        "คอร์สเปิดสอนวันที่ 25-29 มกราคม 2027 ไม่มีค่าใช้จ่าย",
-        "สอนตั้งแต่การเขียน Benchmark จนถึงการวัดผลประสิทธิภาพของ AI Agent เพื่อให้ผลลัพธ์ที่เชื่อถือได้ (Rigorous, Repeatable)",
-        "เนื้อหาเน้น Platform Neutral ใช้ได้กับทุก Model/Framework/Stack ไม่ยึดติดเครื่องมือเฉพาะ"
-      ],
-      "layman_story": [
-        "ประกาศนี้คือการเปิดคอร์สสอนทำ 'Evaluation' สำหรับ AI Agent ที่ผ่านการใช้งานจริงแล้ว ซึ่งมักจะเจอปัญหาว่าเราไม่มีวิธีการวัดผลที่ชัดเจน (นอกจากการไล่ดูด้วยตา หรือ Vibe Checks)",
-        "เนื้อหาจะเจาะลึกตั้งแต่วิธีสร้าง Benchmark ที่ทำซ้ำได้ (Repeatable) โดยวิศวกรและนักวิจัยของ Google เอง เพื่อให้นักพัฒนาสามารถตรวจจับข้อผิดพลาดก่อนที่จะปล่อยให้ผู้ใช้งานจริงเจอ",
-        "คอร์สนี้เปรียบเสมือนคู่มือภาคปฏิบัติที่เน้นการทำจริงมากกว่าทฤษฎี โดยมี Case Study และ Codelab ให้ลองทำตาม ถือเป็นการอัปเกรดทักษะสำคัญสำหรับยุคที่ AI Agent กำลังแพร่หลาย"
-      ],
-      "impact_comparison": {
-        "before": "ประเมินผลผ่านการสุ่มทดสอบ (Vibe Check) ขาดตัวชี้วัดที่แม่นยำและเป็นระบบ",
-        "after": "เปลี่ยนมาใช้วิธีทางวิศวกรรมในการสร้าง Benchmark ที่วัดผลได้จริงและตรวจจับความล้มเหลวได้อัตโนมัติ",
-        "why_it_matters": "ช่วยให้ Dev ลดความเสี่ยงในการ Deploy AI Agent และสร้างมาตรฐานการวัดผลภายในทีมที่เชื่อถือได้"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ลงทะเบียนคอร์ส",
-          "role": "เรียนรู้หลักการ",
-          "description": "ลงชื่อผ่านเว็บไซต์ของโครงการเพื่อรับเนื้อหาและเข้าร่วม Livestream",
-          "example": "สมัครผ่านลิงก์บนหน้าบล็อกหลักของ Google AI"
-        },
-        {
-          "title": "เตรียม Case Study ของตัวเอง",
-          "role": "ประยุกต์ใช้",
-          "description": "นำ Agent ที่เคย Deploy แล้วมาเป็นโจทย์ในการทำ Lab",
-          "example": "เตรียม Logs หรือ Input/Output ปัจจุบันไว้สำหรับทดสอบ"
-        },
-        {
-          "title": "ศึกษาแนวทางการทำ Eval",
-          "role": "ยกระดับโปรเจกต์",
-          "description": "ทำความเข้าใจโครงสร้างการวัดผลที่เป็นกลางตามคำแนะนำในคอร์ส",
-          "example": "ลองออกแบบ Test Case สำหรับ Agent ของคุณเองโดยอิงจากมาตรฐาน Kaggle"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "คอร์สเข้มข้น 5 วันที่เน้นการทำ Eval โดยเฉพาะ",
-          "เนื้อหาออกแบบโดยวิศวกรจากทีม Kaggle และ Google"
-        ],
-        "watchouts": [
-          "คอร์สเปิดตามกำหนดการวันที่ 25-29 ม.ค. 2027",
-          "ต้นฉบับไม่ระบุจำนวนที่นั่งสูงสุดหรือเงื่อนไขพิเศษเพิ่มเติม"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "คอร์สสอนมาตรฐานการทำ AI Evaluation ที่เป็นกลางสำหรับนักพัฒนาทุกกลุ่ม",
-          "prerequisite_level": "ควรมีประสบการณ์การทำ/Deploy AI Agent หรือ LLM-based Application มาแล้ว",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev ที่ต้องการยกระดับจาก Prototype ไปเป็น Production-ready",
-          "context_lineage": "ต่อยอดจากแนวทางการทำ Benchmark บน Kaggle สู่ภาคปฏิบัติสำหรับ AI Agent"
-        },
-        "glossary": [
-          {
-            "term": "Evaluation (Eval)",
-            "meaning": "กระบวนการทดสอบและวัดผลประสิทธิภาพของโมเดลหรือ Agent อย่างเป็นระบบ",
-            "analogy": "เหมือนการทำ Unit Test สำหรับโค้ดทั่วไปแต่ใช้กับความถูกต้องของคำตอบ AI"
-          },
-          {
-            "term": "Vibe Checks",
-            "meaning": "การสุ่มทดสอบด้วยความรู้สึกว่าคำตอบที่ AI ให้มาดูดีหรือยัง ไม่ได้วัดผลเชิงปริมาณ",
-            "analogy": "เหมือนการเดาสุ่มว่าโปรแกรมจะผ่านไหมโดยไม่เขียน Test เคส"
-          },
-          {
-            "term": "AI Agent",
-            "meaning": "ระบบ AI ที่สามารถตัดสินใจและลงมือปฏิบัติภารกิจแทนมนุษย์ได้ต่อเนื่อง",
-            "analogy": "เปรียบเหมือนพนักงานดิจิทัลที่สามารถกดสั่งงานในแอปต่างๆ ได้"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "การกำหนด Benchmarks",
-            "detail": "การสร้างชุดข้อมูลมาตรฐานที่ใช้ทดสอบผลลัพธ์ของ Agent ทุกครั้งที่มีการอัปเดต"
-          },
-          {
-            "step": "การวิเคราะห์ผลลัพธ์",
-            "detail": "ใช้เครื่องมือที่เรียนรู้ในคอร์สเปรียบเทียบคำตอบของ Agent กับคำตอบที่คาดหวัง"
-          },
-          {
-            "step": "การตรวจจับข้อผิดพลาด",
-            "detail": "การตั้ง Alert หรือเงื่อนไขหยุดการทำงานเมื่อ Agent ตอบผิดพลาดในระดับความมั่นใจที่ตั้งไว้"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนผู้เข้าเรียนคอร์ส AI Intensive กับ Kaggle ที่ผ่านมา",
-            "value": "มากกว่า 2 ล้านคน",
-            "context": "อ้างอิงจากฐานข้อมูลผู้เรียนเดิมของ Google"
-          },
-          {
-            "metric": "ระยะเวลาหลักสูตร",
-            "value": "5 วัน",
-            "context": "เริ่มตั้งแต่ 25-29 มกราคม 2027"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "อินเทอร์เน็ต, อีเมลสำหรับลงทะเบียน และโปรเจกต์ AI Agent ที่ต้องการทดสอบ"
-          ],
-          "try_it_steps": [
-            "ลงทะเบียนล่วงหน้าผ่านเว็บไซต์เพื่อให้ได้สิทธิ์เข้าถึงเนื้อหา",
-            "ในวันที่คอร์สเริ่ม ให้ติดตาม Whitepaper และ Codelab ที่ปล่อยออกมาในแต่ละวัน",
-            "ทดลองทำตาม Case Study เพื่อสร้างโครงสร้างการทำ Eval ให้กับ Agent ของคุณ"
-          ],
-          "next_to_learn": [
-            "Automated Evaluation Frameworks: เพื่อทำความเข้าใจเครื่องมือทำ Eval อัตโนมัติ",
-            "Unit Testing for LLMs: เพื่อเพิ่มทักษะการเขียน Test เคสให้โมเดล"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ใครที่กำลังทำ AI Agent อยู่แล้วเจอปัญหาว่า 'มันทำงานได้จริงไหม?' หรือวัดผลยังไงให้ชัวร์ก่อนปล่อยใช้ งานนี้ห้ามพลาดครับ!\n\nGoogle จับมือกับ Kaggle เปิดคอร์สฟรี '5-Day AI Evaluation Intensive' ตั้งแต่วันที่ 25-29 ม.ค. 2027\n\nทำไมคอร์สนี้ถึงน่าสนใจ?\n✅ สอนการสร้าง Benchmark ที่ทำซ้ำได้ (Repeatable) ไม่ใช่แค่การเดาสุ่ม\n✅ เน้น Platform Neutral ใช้ได้กับทุก Model และ Framework ที่คุณใช้อยู่\n✅ สอนโดยวิศวกรและนักวิจัย Google ที่ทำระบบ Eval มาแล้วจริงๆ\n✅ มีทั้ง Podcast, Codelab, และเคสตัวอย่างให้ลองทำตาม\n\nใครเป็นสาย AI Engineer หรือ Developer ที่ต้องการยกระดับ Agent ของตัวเองให้พร้อมสู้ในระดับ Production ต้องไปลงทะเบียนด่วนครับ\n\nรายละเอียดเพิ่มเติมดูได้ที่บล็อก Google เลยครับ\n\n#GoogleAI #Kaggle #AIEvaluation #AIagent #DeveloperTools"
-    },
-    {
-      "id": "google-labs-pomelli-features-update-10a8e7",
-      "title": "Pomelli can now turn your photos and video clips into short promo videos.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/",
-      "source": "Google Labs",
-      "published_date": "2026-12-07",
-      "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-09T06:10:12.061Z",
-      "first_seen_at": "2026-12-08T07:31:23.539Z",
-      "authors": [],
-      "rss_categories": [
-        "Google Labs",
-        "Small Business"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Static_Blog_Team_Post.max-600x600.format-webp.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "Pomelli จาก Google Labs อัปเดตฟีเจอร์ใหม่: เปลี่ยนภาพนิ่งและคลิปมือถือเป็นวิดีโอโปรโมตอัตโนมัติ",
-      "short_teaser": "Pomelli เพิ่มฟีเจอร์ใหม่ 3 รูปแบบ ช่วยสร้างวิดีโอการตลาดสำหรับธุรกิจขนาดเล็กจากภาพถ่ายและวิดีโอสั้นโดยไม่ต้องพึ่งทีมตัดต่อ",
-      "tldr_takeaways": [
-        "เปลี่ยนรูปภาพสินค้าเป็นวิดีโอแนวตั้งพร้อมดนตรีประกอบและข้อความในสไตล์แบรนด์",
-        "ฟีเจอร์ Highlight Reel คัดเลือกและตัดต่อช็อตที่ดีที่สุดจากคลิปดิบให้โดยอัตโนมัติ",
-        "เปลี่ยนภาพนิ่งให้กลายเป็นภาพเคลื่อนไหว (Motion Images) สำหรับใช้ในโซเชียล"
-      ],
-      "layman_story": [
-        "Pomelli คือเครื่องมือทดลองจาก Google Labs ที่เข้ามาแก้ปัญหาคอขวดของร้านค้าขนาดเล็กที่ไม่มีทีมกราฟิกหรือตัดต่อวิดีโอ แต่ต้องการคอนเทนต์วิดีโอคุณภาพสูงเพื่อใช้ทำการตลาด",
-        "กลไกการทำงานใช้ AI วิเคราะห์เนื้อหาจากรูปและคลิปที่ผู้ใช้ Upload ขึ้นไป แล้วจัดการ stitch ตัดต่อ ใส่ดนตรี และคุมโทนสี/ฟอนต์ให้เข้ากับแบรนด์โดยอัตโนมัติ",
-        "นี่ถือเป็นทางเลือกสำหรับเจ้าของธุรกิจที่ต้องการสร้าง Social Post อย่างรวดเร็ว แต่มีข้อจำกัดเรื่องภาษา (รองรับเฉพาะภาษาอังกฤษ) และผลลัพธ์อาจจะแตกต่างกันไปตามภาพต้นฉบับ"
-      ],
-      "impact_comparison": {
-        "before": "การตัดต่อวิดีโอโปรโมตต้องพึ่งพาทักษะสูงหรือโปรแกรมซับซ้อน และใช้เวลานาน",
-        "after": "ใช้เพียงรูปถ่ายหรือวิดีโอสั้นๆ จากมือถือ Pomelli ช่วยจัดการให้จบภายในไม่กี่ขั้นตอน",
-        "why_it_matters": "ลดระยะเวลาและต้นทุนในการผลิต Content สำหรับธุรกิจรายย่อยอย่างมาก"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ลองใช้งาน Pomelli",
-          "role": "ทดสอบฟีเจอร์",
-          "description": "เข้าใช้งานผ่านแพลตฟอร์มที่ระบุ (ภาษาอังกฤษ)",
-          "example": "ทดลอง Upload ภาพถ่ายสินค้า 3-5 ภาพเพื่อให้ AI สร้างวิดีโอตัวอย่าง"
-        },
-        {
-          "title": "เตรียม Assets",
-          "role": "เตรียมความพร้อม",
-          "description": "ถ่ายรูปสินค้าในแสงที่เหมาะสมและถ่ายวิดีโอสั้นที่หลากหลายเพื่อช่วย AI เลือกช็อต",
-          "example": "ถ่ายคลิปสั้นต่อเนื่อง 5-10 วินาที เพื่อดูว่า AI เลือกจังหวะไหนไปใช้"
-        },
-        {
-          "title": "ตรวจสอบผลลัพธ์",
-          "role": "ประเมินคุณภาพ",
-          "description": "ดูความสอดคล้องของข้อความและโทนสีว่าตรงกับ Brand Identity หรือไม่",
-          "example": "เปรียบเทียบวิดีโอที่ได้กับวิดีโอที่ทำเองเบื้องต้น"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์สร้างวิดีโอโปรโมตจากรูปภาพ",
-          "ฟีเจอร์ Highlight Reel จากคลิปมือถือ",
-          "ฟีเจอร์เปลี่ยนภาพนิ่งเป็นวิดีโอวนลูป (Motion Images)"
-        ],
-        "watchouts": [
-          "รองรับเฉพาะภาษาอังกฤษเท่านั้น",
-          "ผลลัพธ์อาจแตกต่างกันขึ้นอยู่กับคุณภาพของภาพต้นฉบับ"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือสร้างวิดีโอการตลาดสำหรับธุรกิจขนาดเล็กโดยใช้ AI จาก Google Labs",
-          "prerequisite_level": "ไม่มีพื้นฐานตัดต่อก็ใช้งานได้",
-          "worth_deep_dive": "เหมาะสำหรับคนทำคอนเทนต์หรือเจ้าของธุรกิจรายย่อยที่ต้องการเครื่องมือช่วยลดเวลาการทำงาน",
-          "context_lineage": "เป็นหนึ่งในโปรเจกต์ทดลองจาก Google Labs ที่นำ Generative AI มาประยุกต์ใช้กับงาน Marketing"
-        },
-        "glossary": [
-          {
-            "term": "Motion Images",
-            "meaning": "การนำภาพนิ่งมาทำให้ดูเหมือนเคลื่อนไหวได้ด้วย AI",
-            "analogy": "เหมือนไฟล์ GIF หรือวิดีโอสั้นที่ดูสะดุดตาบนฟีดโซเชียล"
-          },
-          {
-            "term": "Highlight Reel",
-            "meaning": "วิดีโอรวมช่วงเวลาสำคัญที่ AI เลือกมาให้",
-            "analogy": "เหมือนไฮไลท์การแข่งขันกีฬาที่ AI ตัดมาเฉพาะจังหวะสำคัญ"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Input Processing",
-            "detail": "ผู้ใช้อัปโหลดรูปภาพหรือวิดีโอจากมือถือ"
-          },
-          {
-            "step": "AI Synthesis",
-            "detail": "AI วิเคราะห์ส่วนประกอบของภาพและตัดต่อตามรูปแบบ (Promo, Highlight, Motion)"
-          },
-          {
-            "step": "Branding & Export",
-            "detail": "ใส่ข้อความ ดนตรี และโทนสีตามที่ผู้ใช้กำหนด แล้วให้ดาวน์โหลดไฟล์วิดีโอ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนฟีเจอร์ใหม่ที่เพิ่มเข้ามา",
-            "value": "3 รูปแบบ",
-            "context": "promo video จากรูป, highlight reel จากคลิป, และ motion images จากภาพนิ่ง"
-          },
-          {
-            "metric": "สถานะการให้บริการ",
-            "value": "ต้นฉบับไม่ระบุตัวเลข",
-            "context": "ให้บริการฟรีสำหรับผู้ที่อายุ 18 ปีขึ้นไปในพื้นที่ที่กำหนด"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "สมาร์ทโฟนหรือคอมพิวเตอร์ และไฟล์รูปภาพ/วิดีโอธุรกิจ"
-          ],
-          "try_it_steps": [
-            "เข้าเว็บไซต์ Pomelli",
-            "เลือกโหมดที่ต้องการ (Photo-to-Video หรือ Video Highlights)",
-            "อัปโหลดสื่อและเลือกสไตล์ของแบรนด์เพื่อดูผลลัพธ์"
-          ],
-          "next_to_learn": [
-            "Generative Video Tools: ศึกษาเพิ่มเติมว่า AI เปลี่ยนภาพเป็นวิดีโอได้อย่างไร",
-            "Social Media Marketing Best Practices: เพื่อให้รู้ว่าจะเขียนคำโปรโมตอย่างไรให้เข้ากับวิดีโอ"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "เจ้าของร้านหรือคนทำคอนเทนต์ต้องดู! Pomelli เครื่องมือจาก Google Labs อัปเดตใหม่ ช่วยเปลี่ยนรูปนิ่งและคลิปมือถือให้เป็นวิดีโอโปรโมตสวยๆ ได้อัตโนมัติ!\n\nฟีเจอร์ใหม่ที่เพิ่มเข้ามา:\n✅ เปลี่ยนภาพสินค้าเป็นวิดีโอโปรโมตพร้อมดนตรี\n✅ สั่งให้ AI เลือกช่วงที่ดีที่สุดจากคลิปดิบ (Highlight Reel) มาตัดต่อให้\n✅ ทำภาพนิ่งให้ขยับได้ (Motion Images) เพิ่มจุดสนใจในฟีด\n\nใครอยากได้วิดีโอคุณภาพงานดีแต่ไม่อยากเสียเวลาตัดต่อนานๆ ลองไปเล่นกันดูครับ งานนี้ฟรี! (รองรับภาษาอังกฤษ)\n\n#GoogleLabs #Pomelli #AI #SmallBusiness #ContentCreation"
-    },
-    {
-      "id": "google-labs-try-pillowfort-f66e56",
-      "title": "Try Pillowfort, an experimental game creation tool built with game creators",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
-      "source": "Google Labs",
-      "published_date": "2026-12-03",
-      "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-09T06:10:12.061Z",
-      "first_seen_at": "2026-12-03T22:06:12.774Z",
-      "authors": [
-        "Elliott Breece"
-      ],
-      "rss_categories": [
-        "Google Labs"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_pillowfort_still.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google เปิดตัว Pillowfort เครื่องมือสร้างเกมบนเว็บด้วย AI ที่เน้นการ Remix",
-      "short_teaser": "Pillowfort เป็นเครื่องมือ Canvas ใหม่จาก Google Labs ที่ช่วยสร้างและแก้ไขเกม 2D/3D ด้วย Gemini 4 โดยเน้นการทำงานร่วมกับ AI แทนการเขียนโค้ดทั้งหมดเอง",
-      "tldr_takeaways": [
-        "ใช้ Gemini 4 model family เป็นขุมพลังเบื้องหลังในการจัดการ Setup และ Code generation",
-        "สามารถอัปโหลดภาพวาด (Sketch) หรือนำเกมของผู้อื่นมา Remix ได้ทันที",
-        "สถานะเป็นช่วงทดลอง เริ่มใช้งานได้แล้วใน 7 ประเทศ (US, India, Japan, Mexico, Nigeria, Pakistan, Philippines) สำหรับผู้ใช้งาน 18 ปีขึ้นไป"
-      ],
-      "layman_story": [
-        "Pillowfort ออกมาเพื่อแก้ปัญหาคอขวดของมือใหม่ที่อยากทำเกมแต่ติดขัดเรื่องความซับซ้อนในการตั้งค่า (Setup) และการเขียนโค้ดเบื้องต้น โดยเปลี่ยนกระบวนการทำเกมให้กลายเป็นการสนทนาและการปรับแต่งหน้าจอโดยตรง",
-        "ตัวระบบใช้สถาปัตยกรรมที่ผสานการสร้าง Asset และ Code เข้าด้วยกัน ผู้ใช้สามารถ Pause เกมแล้วใช้วิธี วง (Circle) หรือปักหมุดคอมเมนต์ (Pin) ลงบนหน้าจอเพื่อบอก AI ว่าต้องการแก้ตรงจุดไหน แทนที่จะต้องพิมพ์อธิบายเพียงอย่างเดียว",
-        "แม้จะมีเครื่องมือช่วยเยอะ แต่ Pillowfort ยังคงเน้นการให้ผู้ใช้อยู่ใน Driver's seat โดยสามารถ export งานออกมาเป็นไฟล์ ZIP ได้ ซึ่งต่างจากแพลตฟอร์มปิดทั่วไปที่มักจะล็อกงานไว้บนระบบของตัวเองเท่านั้น"
-      ],
-      "impact_comparison": {
-        "before": "การทำเกมต้นแบบต้องพึ่งพางานเขียนโค้ดจำนวนมากและเครื่องมือ Engine ที่ค่อนข้างมีความซับซ้อนสูง",
-        "after": "ใช้ Prompt-based design และ Visual feedback ในการควบคุมทิศทางของเกมได้แบบ Real-time",
-        "why_it_matters": "เป็นก้าวสำคัญของ AI-assisted game development ที่เชื่อมช่องว่างระหว่างไอเดียกับ Prototype ที่เล่นได้จริง"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบผ่าน Labs Web Interface",
-          "role": "ทดลองสร้างเกมต้นแบบ",
-          "description": "เข้าไปที่ labs.google/pillowfort เพื่อลองเล่นเกม Showcase และกด Remix",
-          "example": "เลือกเกมอย่าง Bedtime Bounce แล้วกด Remix เพื่อดูว่า AI สร้าง Object ขึ้นมาอย่างไร"
-        },
-        {
-          "title": "ศึกษาการนำเข้า Sketch",
-          "role": "Custom Assets workflow",
-          "description": "ลองวาดสเกตช์หยาบๆ ด้วยมือแล้วอัปโหลดให้ระบบสร้างเป็นวัตถุในเกม",
-          "example": "ใช้ภาพวาดจากกระดาษลองอัปโหลดเป็นตัวละครหลักของเกม"
-        },
-        {
-          "title": "ร่วมชุมชนนักพัฒนา",
-          "role": "ให้ฟีดแบค",
-          "description": "เข้าร่วม Discord ของ Google Labs เพื่อดูว่านักพัฒนาคนอื่นทำอะไรบ้าง",
-          "example": "แชร์งานที่ได้จากการ export เป็น ZIP ไปทดสอบต่อในเครื่อง"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "เครื่องมือ Visual editing ที่สามารถเขียน, วงกลม, หรือคอมเมนต์บนหน้าจอได้โดยตรง",
-          "ความสามารถในการ Remix โปรเจกต์ของผู้อื่นจาก Showcase"
-        ],
-        "watchouts": [
-          "จำกัดพื้นที่ให้บริการในกลุ่มประเทศที่กำหนด",
-          "ยังอยู่ในขั้นทดลอง (Experimental) ประสิทธิภาพและความเสถียรอาจยังไม่เท่า Engine มาตรฐาน"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เครื่องมือสร้างเกมแบบ Low-code ที่ให้ AI ช่วยจัดการงานซ้ำซากและเปิดโอกาสให้คนสร้างเน้นไปที่ Mechanics",
-          "prerequisite_level": "ไม่มีข้อบังคับทางเทคนิคสูง แต่ต้องมีทักษะในการวางโครงสร้างเกม (Game design)",
-          "worth_deep_dive": "เหมาะสำหรับสาย Experimental Game Designer ที่ต้องการ Prototype ไอเดียอย่างรวดเร็ว",
-          "context_lineage": "ต่อยอดจากแนวคิด AI-generated game canvas ของ Google Labs"
-        },
-        "glossary": [
-          {
-            "term": "Remix",
-            "meaning": "การนำงานคนอื่นมาต่อยอดหรือดัดแปลงเป็นของตนเองโดยเริ่มจากโครงสร้างเดิม",
-            "analogy": "เหมือนการ Fork Repository ใน GitHub แล้วนำมาทำโปรเจกต์ใหม่"
-          },
-          {
-            "term": "Canvas",
-            "meaning": "พื้นที่ทำงานที่รองรับการแก้ไขข้อมูลแบบโต้ตอบได้ทันที",
-            "analogy": "เหมือนบอร์ดวาดรูปที่เชื่อมกับหลังบ้านเป็น Compiler"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Ideation",
-            "detail": "ตอบคำถามนำเกี่ยวกับแนวคิด เกมเพลย์ และสไตล์ภาพ หรืออัปโหลดภาพวาด"
-          },
-          {
-            "step": "Co-creation",
-            "detail": "AI ช่วยเขียนโค้ดและสร้าง Asset โดยเราเป็นคนคอยควบคุมผ่านการสนทนาและคลิกแก้ไขบนหน้าจอ"
-          },
-          {
-            "step": "Export/Publish",
-            "detail": "Export งานเป็น ZIP ไฟล์เพื่อเอาไปทำต่อใน Environment ส่วนตัว"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "อัตราเฟรมเรตและประเภทเกม",
-            "value": "รองรับ 2D และ 3D",
-            "context": "สร้างขึ้นจาก Gemini 4 model family"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google Account",
-            "อายุ 18 ปีขึ้นไป",
-            "เบราว์เซอร์ที่รองรับ WebGL"
-          ],
-          "try_it_steps": [
-            "เข้าเว็บไซต์ labs.google/pillowfort เพื่อลงทะเบียนรอคิวหรือใช้งาน",
-            "เลือกเกมจาก Showcase ที่มีอยู่แล้วกดปุ่ม Remix",
-            "ทดลองใช้เครื่องมือวาดหรือพิมพ์คุยกับ AI เพื่อเปลี่ยนองค์ประกอบในเกม"
-          ],
-          "next_to_learn": [
-            "AI-Assisted Asset Generation เทคนิคการสร้างภาพและโมเดล 3D จาก AI",
-            "Prompt Engineering สำหรับการสร้าง Mechanic เกม"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "สายทำเกมมาทางนี้! Google Labs ปล่อย Pillowfort เครื่องมือใหม่ที่เปลี่ยนการทำเกมให้เป็นเรื่องของการสนทนาและการปรับแต่งบนหน้าจอโดยตรง \n\nทำไมถึงน่าสนใจ:\n✅ ขับเคลื่อนด้วย Gemini 4: ไม่ต้องนั่งเขียน Code ตั้งแต่บรรทัดแรก\n✅ Visual Editing: จะแก้ตรงไหน ไม่ต้องพิมพ์อธิบายเยอะ แค่ลาก วง หรือจิ้มบนจอ AI ก็เข้าใจ!\n✅ Remix ได้: นำเกม Showcase ของ Google มา Fork เป็นไอเดียใหม่ได้เลย\n\nใครอยากลอง ไปที่ labs.google/pillowfort (เริ่มเปิดให้ใช้ในบางประเทศแล้ว) ใครได้ลองเล่นแล้วเอามาแชร์กันหน่อยว่าสร้างอะไรออกมาได้บ้าง! \n\n#GoogleLabs #AI #Pillowfort #GameDev #GenerativeAI"
     }
   ]
 }
