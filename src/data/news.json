@@ -1,6 +1,144 @@
 {
-  "updated_at": "2026-12-18T00:54:15.043Z",
+  "updated_at": "2026-12-19T00:49:51.794Z",
   "articles": [
+    {
+      "id": "gemini-models-introducing-gemini-helium-30be57",
+      "title": "Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-18",
+      "published_at": "2026-12-18T16:00:00.000Z",
+      "updated_at": "2026-12-19T00:49:51.785Z",
+      "first_seen_at": "2026-12-19T00:49:51.785Z",
+      "authors": [
+        "Koray Kavukcuoglu"
+      ],
+      "rss_categories": [
+        "Gemini models"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "เปิดตัว Gemini Helium: โมเดลเน้นความเร็วและประสิทธิภาพสูงสำหรับงาน High-volume",
+      "short_teaser": "Gemini Helium ออกแบบมาเพื่อลด Latency และค่าใช้จ่ายในการทำ Code-heavy task โดยเฉพาะ พร้อมประสิทธิภาพสูงกว่า Gemini Hydrogen ในขณะที่ใช้ Token น้อยกว่า 40%",
+      "tldr_takeaways": [
+        "ประสิทธิภาพ: ประหยัด Input Token กว่า 40% เมื่อเทียบกับ Gemini Hydrogen ในการใช้งานมาตรฐาน",
+        "ต้นทุน: ประหยัดค่าใช้จ่ายในการเขียนโค้ด (Live coding) ลง 20-30% และลดจำนวนครั้งในการ Revert โค้ดได้ 40%",
+        "ราคา: คิดค่าบริการ $1.50 ต่อ 1 ล้าน Input Token และ $7.50 ต่อ 1 ล้าน Output Token พร้อม Context Window 1 ล้าน"
+      ],
+      "layman_story": [
+        "Gemini Helium คือจิ๊กซอว์ตัวใหม่ในไลน์อัพโมเดลของ Google ที่ถูกปรับจูนมาเพื่อแก้ปัญหาคอขวดด้านความเร็วและค่าใช้จ่ายในงานระดับโปรดักชันที่มีทราฟฟิกสูง โมเดลตัวนี้ไม่ได้มาแทนที่รุ่นใหญ่สุด แต่ถูกออกแบบมาเป็น 'คนทำงานที่เน้นความเร็ว' สำหรับงานซ้ำๆ หรืองานที่ต้องประมวลผลเป็นลูป",
+        "ในเชิงสถาปัตยกรรม Helium โดดเด่นด้านความฉลาดระดับที่ใกล้เคียงหรือเท่ากับ Gemini Hydrogen แต่มีประสิทธิภาพเชิงลึกในการจัดการโค้ดและการ execute คำสั่งหลายขั้นตอน (Multi-step workflows) ซึ่งช่วยให้การทำ Subagent ที่รันงานวิจัยหรือค้นหาไฟล์ทำได้ลื่นไหลขึ้นโดยไม่กิน Resource มหาศาล",
+        "ข้อควรทราบคือ Helium ถูกวางตัวเป็นโมเดลสำหรับงานเฉพาะทางที่ต้องการความ 'Disciplined' หรือการแก้ไขโค้ดแบบตรงจุด ไม่ใช่การแก้เหมาเข่ง ซึ่งช่วยลดโอกาสการสร้างโค้ดที่ผิดพลาดหรือข้อมูลที่ไม่ได้รับการตรวจสอบ (Fabricated claims) ได้มากกว่ารุ่นก่อนหน้า"
+      ],
+      "impact_comparison": {
+        "before": "โมเดลรุ่นเดิมอาจต้องใช้ Token จำนวนมากในการทำงานง่ายๆ หรือมีอาการ Hallucination ในการแก้ไขโค้ดที่ทำให้ต้องสั่งแก้ซ้ำ (Revert)",
+        "after": "Helium ช่วยลดอัตราการ Revert ได้ 40% และทำงาน coding turn ได้เร็วขึ้นสูงสุด 2 เท่าที่ระดับ xhigh thinking",
+        "why_it_matters": "เป็นตัวเลือกที่ชัดเจนสำหรับนักพัฒนาที่ต้องการทำ AI Agents หรือระบบที่ต้องรัน API call จำนวนมหาศาลแบบไม่ต้องจ่ายแพงเท่าโมเดลเรือธง"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน AI Studio",
+          "role": "ทดลองรัน Code Task",
+          "description": "เปลี่ยนโมเดลใน AI Studio เป็น Helium เพื่อเปรียบเทียบ Latency กับโมเดลตัวเดิมที่เคยใช้",
+          "example": "ทดลองยิง Prompt สั่ง Refactor ฟังก์ชัน Python สั้นๆ แล้วดูความเร็วในการตอบกลับ"
+        },
+        {
+          "title": "ตรวจสอบ Cost Efficiency",
+          "role": "ประเมินงบประมาณ",
+          "description": "นำราคา $1.50/$7.50 ต่อล้าน Token ไปคำนวณกับปริมาณการใช้งาน (Usage Volume) ของแอปพลิเคชันคุณ",
+          "example": "คำนวณส่วนต่างจากโมเดลเดิมหากต้องรัน Subagent 100 งานต่อวัน"
+        },
+        {
+          "title": "ใช้งานผ่าน API",
+          "role": "Integration",
+          "description": "ใช้ Endpoint ล่าสุดใน Gemini API เพื่อเรียกใช้ Helium ในระบบ Backend ของคุณ",
+          "example": "ทดลอง Implement Helium เป็นตัวช่วยทำ Debugging ภายใน CI/CD Pipeline"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "คะแนนบน AutomationBench v1.5 อยู่ที่ 52.0% สูงกว่าโมเดลขนาดใหญ่บางตัว",
+          "มีความสามารถในการทำ Parallel subagent execution ที่รวดเร็วและประหยัด Token"
+        ],
+        "watchouts": [
+          "ราคาต่อล้าน Token มีความเฉพาะตัว ควรเช็กกับ Billing Dashboard ของคุณ",
+          "ความเหมาะสมกับงาน Open-ended ที่ซับซ้อนมาก อาจยังต้องอาศัยโมเดลรุ่นใหญ่กว่าอย่าง Gemini Neon"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "โมเดลเน้นความเร็วและประสิทธิภาพสูงเพื่อการทำงานแบบ Agentic Workflow และงาน Coding",
+          "prerequisite_level": "เข้าใจพื้นฐานการใช้งาน LLM API และการวัดผล Token/Latency",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับสาย Dev ที่ต้องทำ AI Automation และต้องการลด OPEX",
+          "context_lineage": "เป็นหนึ่งใน Gemini Model Family ที่พัฒนาต่อยอดมาจาก Hydrogen เพื่อเน้น High-volume tasks"
+        },
+        "glossary": [
+          {
+            "term": "Subagent",
+            "meaning": "หน่วยย่อยของ AI ที่ทำหน้าที่เฉพาะทางภายใต้คำสั่งของโมเดลหลัก",
+            "analogy": "เหมือนผู้ช่วยที่คอยหาข้อมูลหรือเขียนโค้ดสั้นๆ ให้กับหัวหน้าทีม"
+          },
+          {
+            "term": "Parallel subagent execution",
+            "meaning": "ความสามารถในการสั่งให้ AI หลายตัวทำงานพร้อมกันในหลายจุดของงาน",
+            "analogy": "เหมือนการเปิดหน้าต่าง Browser หลายแท็บเพื่อหาคำตอบพร้อมกัน"
+          },
+          {
+            "term": "Context Window",
+            "meaning": "ขอบเขตของข้อมูลที่โมเดลสามารถรับเข้าไปประมวลผลได้ในครั้งเดียว",
+            "analogy": "เปรียบเสมือนขนาดกระดาษโน้ตที่จดรายละเอียดงานได้มากที่สุดก่อนที่โมเดลจะลืมข้อมูลเก่า"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Input Processing",
+            "detail": "รับคำสั่งจากผู้ใช้หรือซอฟต์แวร์ต้นทาง พร้อมจำกัด Token ให้เกิดประสิทธิภาพสูงสุด"
+          },
+          {
+            "step": "Disciplined Execution",
+            "detail": "โมเดลจะวิเคราะห์ code base เดิมเพื่อหาจุดที่ต้องแก้ไขจริง (Targeted change) แทนการเขียนใหม่ทั้งหมด"
+          },
+          {
+            "step": "Output Verification",
+            "detail": "ตรวจสอบความถูกต้องของผลลัพธ์ผ่าน internal benchmarks ก่อนส่งมอบเพื่อลดอัตราการ Revert"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ราคา (Input/Output)",
+            "value": "$1.50 / $7.50 ต่อ 1 ล้าน Token",
+            "context": "สำหรับ Gemini Helium ในระดับราคามาตรฐาน"
+          },
+          {
+            "metric": "Latency Performance",
+            "value": "เร็วกว่า Gemini Hydrogen สูงสุด 2 เท่า",
+            "context": "จากการทดสอบในระดับ xhigh thinking coding turns"
+          },
+          {
+            "metric": "Benchmark Score (AutomationBench v1.5)",
+            "value": "52.0%",
+            "context": "ประสิทธิภาพในงาน multi-step business workflows"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Gemini API Key, Google AI Studio access, Python SDK"
+          ],
+          "try_it_steps": [
+            "เข้าไปที่ Google AI Studio และเลือกโมเดล Gemini Helium จาก Model Selector",
+            "เตรียม Prompt ที่เกี่ยวกับงาน Coding หรืองานที่มีหลายขั้นตอน (Multi-step) เพื่อทดสอบความเร็ว",
+            "วัดผลลัพธ์ว่าใช้เวลาตอบสนอง (Latency) ต่างจากโมเดลเดิมอย่างไร"
+          ],
+          "next_to_learn": [
+            "Agentic Workflow Design: เพื่อศึกษาการใช้ Helium ในฐานะตัวจัดการ Subagent",
+            "API Token Cost Optimization: เพื่อทำความเข้าใจการประหยัดค่าใช้จ่ายผ่าน Helium ในระยะยาว"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สาย Dev ห้ามพลาด! Google ปล่อย 'Gemini Helium' โมเดลใหม่สายสปีดที่คุ้มกว่าเดิม\n\nใครที่กำลังมองหาโมเดลสำหรับทำ AI Agents หรืองาน Coding ที่ต้องรันซ้ำๆ และเน้นความเร็ว ต้องดูตัวนี้เลยครับ Gemini Helium ถูกออกแบบมาเพื่อ High-volume workloads โดยเฉพาะ\n\nจุดเด่นที่น่าสนใจ:\n✅ เร็วขึ้น: ทำ Coding turns ได้เร็วสูงสุด 2 เท่า\n✅ คุ้มค่า: ใช้ Output Token น้อยกว่า Hydrogen 40% และประหยัดค่าใช้จ่ายในการทำ Live coding ถึง 20-30%\n✅ ฉลาด: สกอร์บน AutomationBench v1.5 อยู่ที่ 52.0% เหมาะกับงาน Multi-step ที่ต้องการความแม่นยำ\n✅ ลดงานแก้: ลดอัตราการ Revert โค้ดลงถึง 40% เพราะโมเดลทำงานได้ Disciplined กว่าเดิมมาก\n\nราคาเริ่มต้น $1.50 (Input) และ $7.50 (Output) ต่อล้าน Token รองรับ Context Window 1 ล้านครับ\n\nลองเล่นได้แล้ววันนี้ที่ Google AI Studio ใครลองแล้วผลเป็นยังไงมาแชร์กันครับ!\n\n#GeminiHelium #GoogleAI #AIModel #DeveloperTools #AIAutomation"
+    },
     {
       "id": "google-research-green-light-traffic-reduction-7414a3",
       "title": "Inside our project to curb stop-and-go traffic",
@@ -8,7 +146,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.037Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -142,7 +280,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Sam Bright"
@@ -265,7 +403,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -401,13 +539,137 @@
       "facebook_post": "สาย HealthTech ห้ามพลาด! Google ปล่อย 'EmbeddingGemma for Biomedicine' โมเดล Embeddings เฉพาะทางที่เข้าใจทั้งภาพ X-ray, Clinical notes และยีนส์! \n\nทำไมตัวนี้ถึงน่าสนใจสำหรับ Developer:\n✅ ความเป็นส่วนตัว: รัน Offline ในเครื่องได้เลย ข้อมูลผู้ป่วยไม่หลุดออกข้างนอก\n✅ สเปกเทพ: กินแรมแค่ 550MB-880MB รันบน Server ทั่วไปหรือ Workstation ได้สบายๆ\n✅ แม่นยำ: ทุบสถิติ 32/33 Benchmark ทางการแพทย์\n\nตัวนี้ออกแบบมาเพื่อทำระบบ Search/Classification/RAG โดยเฉพาะ เหมาะมากถ้าใครกำลังพัฒนาระบบโรงพยาบาลที่ต้องการทั้งความปลอดภัยและความเร็วสูง \n\nรายละเอียดเพิ่มเติม: [link]\n\n#GoogleAI #HealthTech #Gemma #BioMed #AIForGood"
     },
     {
+      "id": "search-google-finance-ios-app-839530",
+      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-17",
+      "published_at": "2026-12-17T17:00:00.000Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
+      "first_seen_at": "2026-12-19T00:49:51.793Z",
+      "authors": [
+        "Barine Tee"
+      ],
+      "rss_categories": [
+        "Search",
+        "AI"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784.max-600x600.format-webp_7tnTmM5.webp",
+      "reading_time_minutes": 2,
+      "hook_headline": "Google Finance แอปฯ การเงินลง iOS แล้ว พ่วงระบบ AI วิเคราะห์ข้อมูลตลาดแบบ Real-time",
+      "short_teaser": "Google นำแอป Finance มาลง iOS แล้วหลังจากเปิดตัวบน Android โดยเน้นการติดตามพอร์ตแบบ Real-time และใช้ AI ช่วยวิเคราะห์เหตุผลเบื้องหลังการเคลื่อนไหวของราคาหุ้น",
+      "tldr_takeaways": [
+        "รองรับการติดตามพอร์ตและข้อมูลตลาดแบบ Real-time บนอุปกรณ์ iOS พร้อมซิงค์ข้อมูลกับเว็บ",
+        "มีระบบ AI-powered insights ให้ผู้ใช้ถามตอบเกี่ยวกับแนวโน้มตลาดและข้อมูลหุ้นได้โดยตรง",
+        "แสดงผลข้อมูลเจาะลึก เช่น Asset allocation และความเสี่ยงในการถือครองสินทรัพย์"
+      ],
+      "layman_story": [
+        "แอป Google Finance บน iOS นี้ถูกออกแบบมาเพื่อแก้ปัญหาความยุ่งยากในการติดตามพอร์ตและหาข้อมูลข่าวสารทางการเงินในที่เดียว โดยผสานข้อมูลจากเครื่องมือค้นหาของ Google เข้ากับฟีเจอร์ AI ที่ช่วยสรุปประเด็นสำคัญ",
+        "ตัวแอปสามารถแสดง Interactive charts ที่ระบุ 'Key moments' หรือช่วงเวลาสำคัญที่ทำให้ราคาหุ้นเปลี่ยนไป ช่วยให้เราไม่ต้องไล่หาข่าวเอง นอกจากนี้ยังมีระบบ AI สรุปข้อมูลตอบคำถามผู้ใช้เรื่องแนวโน้มการลงทุนพร้อมลิงก์ข้อมูลอ้างอิงจากเว็บ",
+        "เมื่อเทียบกับแอปการเงินทั่วไป แอปนี้มีจุดแข็งที่การเชื่อมต่อกับระบบ Ecosystem ของ Google และการใช้ AI เข้ามาช่วย Unpack ข้อมูลเชิงลึก แต่ข้อจำกัดคือเป็นเครื่องมือที่เน้นการอ่านข้อมูลมากกว่าการทำธุรกรรมเทรดหุ้นโดยตรงผ่านแอป"
+      ],
+      "impact_comparison": {
+        "before": "ต้องสลับหน้าจอระหว่างแอปข่าว แอปตลาดหุ้น และ Google Search เพื่อหาคำอธิบายว่าทำไมหุ้นตัวหนึ่งถึงราคาตกหรือขึ้น",
+        "after": "ได้ข้อมูลและบทวิเคราะห์จาก AI อยู่ในแอปเดียว ช่วยลดเวลาในการรีเสิร์ชข้อมูลพื้นฐาน",
+        "why_it_matters": "เป็นตัวอย่างของการใช้ Generative AI เข้ามาทำหน้าที่เป็นผู้ช่วยส่วนตัววิเคราะห์ข้อมูลเชิงปริมาณ (Quantitative Data) ให้เป็นภาษาที่เข้าใจง่าย"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบฟีเจอร์ AI ถามตอบ",
+          "role": "วิเคราะห์ข้อมูล",
+          "description": "ทดลองป้อนคำถามเกี่ยวกับหุ้นตัวใดตัวหนึ่งในพอร์ตเพื่อดูความสามารถในการสรุปข่าว",
+          "example": "ถามว่า 'Why did [Stock Name] move today?' เพื่อดูความแม่นยำของคำตอบ"
+        },
+        {
+          "title": "จัดการพอร์ตโฟลิโอ",
+          "role": "บริหารความเสี่ยง",
+          "description": "ลองเชื่อมต่อบัญชีเพื่อดูภาพรวมการกระจายสินทรัพย์",
+          "example": "ตรวจสอบ Asset Allocation ว่ากระจุกตัวเกินไปหรือไม่"
+        },
+        {
+          "title": "ติดตามสถานะแบบ Real-time",
+          "role": "เฝ้าระวังตลาด",
+          "description": "ตั้งค่า Watchlist เพื่อรับข่าวสารและข้อมูลอัปเดตแบบเรียลไทม์",
+          "example": "เปรียบเทียบข้อมูลที่ได้กับแหล่งข่าวอื่น"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "แอป Google Finance เวอร์ชัน iOS เปิดให้ดาวน์โหลดแล้ว",
+          "ฟีเจอร์ AI-powered insights สำหรับวิเคราะห์เทรนด์และบริบทของหุ้น"
+        ],
+        "watchouts": [
+          "แอปมีไว้เพื่อการศึกษาข้อมูล (Informative) ไม่ใช่แอปสำหรับส่งคำสั่งซื้อขายหลักทรัพย์ (Trading App)",
+          "ต้นฉบับไม่ระบุรายละเอียดเชิงเทคนิคของ Model ที่ใช้หลังบ้าน"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "แอปการเงินจาก Google ที่ใช้ AI ช่วยวิเคราะห์ข้อมูลตลาดเชิงลึกสำหรับผู้ใช้ iOS",
+          "prerequisite_level": "ทั่วไป (ความเข้าใจการเงินพื้นฐาน)",
+          "worth_deep_dive": "เหมาะสำหรับผู้ที่สนใจการประยุกต์ใช้ AI ในผลิตภัณฑ์ User-facing",
+          "context_lineage": "ต่อยอดจาก Google Finance เว็บไซต์และแอปบน Android"
+        },
+        "glossary": [
+          {
+            "term": "Asset Allocation",
+            "meaning": "การแบ่งสัดส่วนการลงทุนในสินทรัพย์ประเภทต่างๆ",
+            "analogy": "เหมือนการจัดสัดส่วนวัตถุดิบในการทำอาหารเพื่อไม่ให้รสชาติใดรสชาติหนึ่งโดดจนเกินไป"
+          },
+          {
+            "term": "Key Moments",
+            "meaning": "จุดสำคัญในกราฟราคาที่มีเหตุการณ์ข่าวสารมากระทบ",
+            "analogy": "เหมือนจุด Bookmark ในวิดีโอที่สรุปว่าช่วงนั้นเกิดอะไรขึ้น"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Data Aggregation",
+            "detail": "แอปดึงข้อมูลตลาดแบบ Real-time เข้ามาประมวลผลพร้อมข่าวสารที่เกี่ยวข้อง"
+          },
+          {
+            "step": "AI Reasoning",
+            "detail": "ระบบวิเคราะห์ข้อมูลราคาควบคู่กับข่าวเพื่อระบุความสัมพันธ์เชิงเหตุผล"
+          },
+          {
+            "step": "UI/UX Presentation",
+            "detail": "แสดงผลสรุปบน Interactive charts พร้อมลิงก์ที่มาข้อมูลเพื่อให้ผู้ใช้อ่านต่อ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "สถานะการรองรับ",
+            "value": "พร้อมใช้งานบน iOS ทั่วโลก",
+            "context": "หลังจากการเปิดตัวบน Android"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "อุปกรณ์ iOS ที่รองรับ App Store"
+          ],
+          "try_it_steps": [
+            "ดาวน์โหลดแอป Google Finance จาก App Store",
+            "เพิ่มหุ้นที่คุณสนใจใน Watchlist เพื่อทดลองฟีเจอร์ Real-time data",
+            "ลองเลือกหุ้นสักตัวแล้วแตะดูที่ Interactive Chart เพื่อตรวจสอบฟีเจอร์ Key moments"
+          ],
+          "next_to_learn": [
+            "การวิเคราะห์ข้อมูลทางการเงินด้วย LLM (Financial Sentiment Analysis)",
+            "วิธีการเชื่อมต่อ API ข้อมูลการเงินสำหรับทำ Dashboard ส่วนตัว"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "สายลงทุนที่ใช้ iPhone ห้ามพลาด! Google Finance ลง iOS อย่างเป็นทางการแล้วครับ\n\nสิ่งที่ได้จากอัปเดตนี้:\n✅ Real-time Market Data: ดูราคาหุ้นแบบนาทีต่อนาที\n✅ AI-powered Insights: ถาม-ตอบเรื่องหุ้นได้ทันที มี AI ช่วยวิเคราะห์ว่าทำไมราคาวันนี้ถึงขยับ\n✅ Portfolio Tracking: ซิงค์พอร์ตการลงทุนกับเว็บอัตโนมัติ เช็กได้ชัดเจนว่า Asset Allocation ของเราเป็นยังไง\n\nใครอยากได้ตัวช่วยตัดสินใจแบบสรุปจบในที่เดียว ลองไปโหลดมาลองกันได้เลยครับ\n\n#GoogleFinance #iOS #AI #Investing #FinTech"
+    },
+    {
       "id": "gemini-models-gemini-live-duplex-1-05865f",
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -548,7 +810,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -674,7 +936,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -800,7 +1062,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Kelly Lau-Kee"
@@ -923,7 +1185,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:16:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Chris Phillips"
@@ -1046,7 +1308,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -1180,7 +1442,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T14:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [],
       "rss_categories": [
@@ -1300,7 +1562,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -1438,7 +1700,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -1574,7 +1836,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -1708,7 +1970,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -1837,7 +2099,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -1967,7 +2229,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -2102,7 +2364,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -2876,7 +3138,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -3012,7 +3274,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3143,7 +3405,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3269,7 +3531,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -3516,7 +3778,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -3921,7 +4183,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -4203,7 +4465,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -4327,7 +4589,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -4715,7 +4977,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -4838,7 +5100,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -5095,7 +5357,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-12T11:17:05.126Z",
       "authors": [],
       "rss_categories": [
@@ -5216,7 +5478,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-07",
       "published_at": "2026-12-07T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
+      "updated_at": "2026-12-19T00:49:51.793Z",
       "first_seen_at": "2026-12-08T07:31:23.530Z",
       "authors": [
         "Anant Nawalgaria",
@@ -5599,267 +5861,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "สายทำเกมมาทางนี้! Google Labs ปล่อย Pillowfort เครื่องมือใหม่ที่เปลี่ยนการทำเกมให้เป็นเรื่องของการสนทนาและการปรับแต่งบนหน้าจอโดยตรง \n\nทำไมถึงน่าสนใจ:\n✅ ขับเคลื่อนด้วย Gemini 4: ไม่ต้องนั่งเขียน Code ตั้งแต่บรรทัดแรก\n✅ Visual Editing: จะแก้ตรงไหน ไม่ต้องพิมพ์อธิบายเยอะ แค่ลาก วง หรือจิ้มบนจอ AI ก็เข้าใจ!\n✅ Remix ได้: นำเกม Showcase ของ Google มา Fork เป็นไอเดียใหม่ได้เลย\n\nใครอยากลอง ไปที่ labs.google/pillowfort (เริ่มเปิดให้ใช้ในบางประเทศแล้ว) ใครได้ลองเล่นแล้วเอามาแชร์กันหน่อยว่าสร้างอะไรออกมาได้บ้าง! \n\n#GoogleLabs #AI #Pillowfort #GameDev #GenerativeAI"
-    },
-    {
-      "id": "developers-tools-gemini-api-mid-conversation-upd-cc1f90",
-      "title": "Introducing mid-conversation instructions in the Gemini API",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-      "source": "Google Developers",
-      "published_date": "2026-12-03",
-      "published_at": "2026-12-03T18:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
-      "first_seen_at": "2026-12-03T22:06:12.781Z",
-      "authors": [
-        "Trey Nguyen",
-        "Daniel Kyme"
-      ],
-      "rss_categories": [
-        "Developer tools",
-        "AI"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "Gemini API อัปเดตใหม่: ปรับ System Instruction ได้กลางคันโดยไม่เสีย Prompt Cache",
-      "short_teaser": "การใช้ Interactions API แบบใหม่ช่วยให้นักพัฒนาเปลี่ยนคำสั่งและ Tool ได้ทันทีกลาง Session โดยไม่ต้องเริ่มคำนวณ Prompt Cache ใหม่ ประหยัดทั้งเงินและเวลา",
-      "tldr_takeaways": [
-        "ใช้ `system_input` ใน Interactions API เพื่อเปลี่ยนกฎได้โดยไม่ต้องรีเซ็ตประวัติการสนทนา",
-        "ระบบรองรับการใช้ `added_tools` และ `removed_tools` เปลี่ยนเครื่องมือกลาง Session ได้",
-        "ช่วยลด Latency และค่าใช้จ่าย (Cost) เนื่องจากการเก็บ Cache เดิมไว้ได้"
-      ],
-      "layman_story": [
-        "ในอดีต การเปลี่ยนกฎของ AI กลางคันมักบังคับให้เราต้องส่งประวัติทั้งหมดใหม่ ซึ่งทำให้เสีย Prompt Cache และเปลืองค่า Token แต่วิธีใหม่นี้แยก Layer ของ System Instruction ออกมา ทำให้เราใส่กฎใหม่เข้าไปได้เรื่อยๆ โดยที่ Token ของประวัติเก่าถูกเก็บไว้ที่เดิม",
-        "นักพัฒนาสามารถใช้ `previous_interaction_id` เพื่อเชื่อมต่อ Context และใช้ `system_input` เพื่อแทรกคำสั่งที่มีความสำคัญสูงสุด (Override กฎเก่าในกรณีที่ขัดแย้งกัน) โดยที่ตัว Prompt ยังคงความเสถียรของ Cache ไว้ได้",
-        "การปรับจูนเครื่องมือ (Tool Updates) ทำได้ง่ายขึ้นด้วยการใช้ `added_tools` และ `removed_tools` ซึ่งรองรับการเปลี่ยน Function Calling ภายใน Session เดียว ทำให้ AI มีความยืดหยุ่นสูงเหมือนมนุษย์ที่ค่อยๆ เรียนรู้กฎใหม่ระหว่างทำงาน"
-      ],
-      "impact_comparison": {
-        "before": "การเปลี่ยน System Prompt ต้องส่ง History ใหม่ทั้งหมด ส่งผลให้ Latency สูงและค่า Cost พุ่งเพราะต้อง Re-process ประวัติทั้งหมด",
-        "after": "สามารถปรับปรุงกฎและเครื่องมือได้ตลอดเวลาโดยที่ Prompt Cache ของประวัติเดิมยังคงอยู่",
-        "why_it_matters": "ช่วยให้ Agent ใช้งานในระยะยาว (Long-running) ได้มีประสิทธิภาพมากขึ้นโดยเฉพาะแอปพลิเคชันที่ต้องเปลี่ยน Context บ่อย"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดลองใช้ Interactions API",
-          "role": "อัปเดตระบบ",
-          "description": "เปลี่ยนมาใช้ `client.interactions.create` แทนการส่ง List ของ History แบบเดิม",
-          "example": "ใช้ `previous_interaction_id` ในการส่งคำสั่งต่อจาก Turn เดิม"
-        },
-        {
-          "title": "จัดการ Tool Lifecycle",
-          "role": "ปรับแต่ง Function Call",
-          "description": "ใช้ `added_tools` / `removed_tools` เพื่อจัดการ Function ให้เหมาะสมกับ Context ปัจจุบัน",
-          "example": "ลบ Tool `issue_refund` เมื่อบัญชีถูกระงับ และเพิ่ม `create_escalation_ticket` เข้าไปแทน"
-        },
-        {
-          "title": "ตรวจสอบโครงสร้าง API",
-          "role": "Audit",
-          "description": "ตรวจสอบความถูกต้องของ Trace โดยเรียกดู `client.interactions.get`",
-          "example": "ดูประวัติว่า `system_input` ถูกแทรกเข้าไปในจุดที่ต้องการจริงหรือไม่"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "การเพิ่ม `system_input` step ที่สามารถเปลี่ยนกฎการทำงานกลาง Session",
-          "รองรับการปรับแต่ง Tool List ผ่าน `added_tools` และ `removed_tools`"
-        ],
-        "watchouts": [
-          "ปัจจุบันรองรับแค่ Function Tools ยังไม่รองรับ MCP server tools",
-          "การเปลี่ยนกฎที่ขัดแย้งกัน ระบบจะให้ความสำคัญกับคำสั่งล่าสุดเป็นหลัก"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "อัปเดตประสิทธิภาพสำหรับ Agent ที่ต้องรันนานๆ ให้สามารถปรับเปลี่ยนทิศทางได้โดยไม่ต้องเริ่มนับหนึ่งใหม่",
-          "prerequisite_level": "เข้าใจการใช้งาน Google GenAI SDK (Python) และแนวคิด Prompt Cache/API State",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev ที่ทำ Agent/Chatbot ที่มีความซับซ้อนและต้องเปลี่ยนกฎบ่อยๆ",
-          "context_lineage": "ต่อยอดจากการจัดการ Prompt Cache ของ Gemini API"
-        },
-        "glossary": [
-          {
-            "term": "Prompt Cache",
-            "meaning": "การเก็บข้อมูลประวัติที่ผ่านการคำนวณแล้วไว้ใน Memory เพื่อใช้ซ้ำ",
-            "analogy": "เหมือนการทำ 'Save Game' ในจุดที่ไม่ต้องคำนวณใหม่"
-          },
-          {
-            "term": "Interactions API",
-            "meaning": "รูปแบบการเรียก API ใหม่ที่จัดการลำดับของการสนทนาเป็น Turn-based",
-            "analogy": "เหมือนบันทึกการสนทนาที่จัดเก็บเป็นจุดๆ (Checkpoint)"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Initialize Session",
-            "detail": "เริ่มการสนทนาด้วยค่ามาตรฐานผ่าน client.interactions.create"
-          },
-          {
-            "step": "Insert system_input",
-            "detail": "แทรกคำสั่งใหม่ใน Turn ถัดไปโดยส่ง previous_interaction_id และ system_input"
-          },
-          {
-            "step": "Update Tools",
-            "detail": "ใช้ added_tools/removed_tools เพื่ออัปเดตความสามารถของ AI ใน Turn นั้น"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "API Version",
-            "value": "v1beta",
-            "context": "ฟีเจอร์นี้อยู่ในสถานะ preview ผ่าน Interaction API"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google GenAI SDK (v1beta)",
-            "API Key สำหรับ Gemini"
-          ],
-          "try_it_steps": [
-            "เขียนโค้ดเริ่มต้น Turn 1 ด้วยคำสั่งงานทั่วไป",
-            "สร้าง Turn 2 โดยใส่ `system_input` เพื่อสั่งห้ามทำบางอย่าง (เช่น ห้ามออกคำสั่ง Deploy)",
-            "เช็กผลลัพธ์ว่า AI ตอบสนองตามคำสั่งใหม่หรือไม่"
-          ],
-          "next_to_learn": [
-            "Long-running Agents, วิธีจัดการ Context ให้คงอยู่ยาวนานที่สุดโดยไม่เสีย Cache",
-            "Function Calling Best Practices สำหรับการบริหารเครื่องมือ"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Developer ที่ทำ AI Agent ห้ามพลาด! ล่าสุด Gemini API เปิดตัวฟีเจอร์ใหม่ 'Mid-conversation instructions' ช่วยให้ปรับกฎการทำงานและ Tool ได้กลางคันโดยไม่เสีย Prompt Cache!\n\nทำไมมันถึงเจ๋ง?\n⚡️ ประหยัดค่า Token: ไม่ต้องส่ง History เดิมซ้ำๆ ทุกครั้งที่เปลี่ยนกฎ\n⚡️ Latency ต่ำลง: AI ตอบสนองกฎใหม่ได้ไวขึ้น เพราะ Cache ยังอยู่ครบ\n⚡️ ยืดหยุ่นสูง: เพิ่ม/ลบ Function (Tool) ได้ตามจังหวะของบทสนทนา\n\nใครที่ต้องทำบอทสาย Long-horizon หรือ Agent ที่ต้องเปลี่ยน Permissions บ่อยๆ เข้าไปเช็กวิธีใช้งานใน Docs ได้เลยครับ\n\n#GeminiAPI #GoogleAI #DevTips #GenerativeAI #Coding"
-    },
-    {
-      "id": "ai-google-ai-updates-november-2026-37e2b0",
-      "title": "The latest AI news we announced in November 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
-      "source": "Google DeepMind",
-      "published_date": "2026-12-03",
-      "published_at": "2026-12-03T17:00:00.000Z",
-      "updated_at": "2026-12-18T00:54:15.042Z",
-      "first_seen_at": "2026-12-03T22:06:12.782Z",
-      "authors": [
-        "News from Google Team"
-      ],
-      "rss_categories": [
-        "AI",
-        "Google DeepMind",
-        "Gemini models",
-        "Gemini App",
-        "Global Network",
-        "Google Labs"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_Recap_November_hero.max-600x600.format-webp.webp",
-      "reading_time_minutes": 5,
-      "hook_headline": "Google เปิดตัว Gemini 4 ซีรีส์ใหม่ Neon, Carbon และ Hydrogen พร้อมยกระดับงาน Agentic",
-      "short_teaser": "การอัปเดตโมเดล Gemini 4 นำเสนอ 3 รุ่นย่อยเพื่อตอบโจทย์ที่แตกต่าง พร้อม Genie 4 สำหรับการสร้างโลกเสมือน และ Gemini Omni 1.2 Flash ที่สร้างวิดีโอได้ดีขึ้น",
-      "tldr_takeaways": [
-        "Gemini 4 Neon: เน้นความสมดุลและความเร็ว มาพร้อม 1M Context Window สำหรับงานวิเคราะห์ไฟล์หนาๆ",
-        "Gemini 4 Carbon: รุ่นท็อปสุด เน้นงานวิจัยและการวิเคราะห์เชิงลึกระยะยาว",
-        "Gemini 4 Hydrogen: รุ่นเน้นความคุ้มค่าและความเร็วสำหรับงานเขียนโปรแกรมและงาน Agent ทั่วไป"
-      ],
-      "layman_story": [
-        "การเปิดตัว Gemini 4 ครั้งนี้แบ่งโมเดลออกเป็น 3 เฉดสี เพื่อเจาะกลุ่มงานที่ต่างกันอย่างชัดเจน: Neon สำหรับคนทำงานทั่วไปที่ต้องการความเร็วแต่ยังต้องการ Context ยาว, Carbon สำหรับงานโหดหินที่ต้องการ Reasoning สูง และ Hydrogen สำหรับงาน Agent/Coding ที่ต้องการความไว",
-        "นอกจากตัวโมเดลหลัก ยังมีการอัปเดต Genie 4 ที่สามารถสร้างสภาพแวดล้อม 2D/3D (World Generation) ได้แบบ Real-time 24 FPS และ Gemini Omni 1.2 Flash ที่ลดค่าใช้จ่ายลง 30% พร้อมความสามารถสร้างวิดีโอ 15 วินาที",
-        "ความสามารถของโมเดลถูกผนวกเข้ากับ Ecosystem ของ Google เต็มตัว ตั้งแต่การค้นหา (Search), งาน Workspace, ไปจนถึงการใช้งานบนอุปกรณ์อัจฉริยะ แต่ก็ยังมีข้อควรระวังเรื่องการกระจายตัวของฟีเจอร์ที่บางอย่างอาจจำกัดแค่ภูมิภาค U.S. เท่านั้น"
-      ],
-      "impact_comparison": {
-        "before": "ความสับสนในการเลือกโมเดลรุ่น Flash vs Pro และข้อจำกัดของ Context ในบางสถานการณ์",
-        "after": "โมเดลถูกออกแบบมาเฉพาะทางมากขึ้น (Reasoning, Speed, Deep Research) ตอบโจทย์ Developer ที่ต้องการความคุ้มค่า",
-        "why_it_matters": "สร้างมาตรฐานใหม่สำหรับ AI-driven Development ที่ให้ความสำคัญกับการเลือก Tool ให้เหมาะกับความยากของงาน"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดลองใช้ใน AI Studio",
-          "role": "Developer/Tester",
-          "description": "ใช้ Gemini AI Studio ทดสอบโมเดลทั้ง 3 รุ่น (Neon, Carbon, Hydrogen) กับโจทย์ที่ต่างกัน",
-          "example": "ใช้ Carbon วิเคราะห์เอกสารวิจัยยาวๆ เทียบกับ Neon"
-        },
-        {
-          "title": "เปรียบเทียบประสิทธิภาพ",
-          "role": "Benchmarking",
-          "description": "ทดสอบ Latency ของงาน Coding ระหว่าง Hydrogen กับโมเดลอื่นๆ",
-          "example": "วัดเวลาตอบกลับของโมเดลเมื่อต้องเขียน Function ซับซ้อน"
-        },
-        {
-          "title": "อัปเกรดระบบวิดีโอ",
-          "role": "Integrator",
-          "description": "ใช้งาน Gemini Omni 1.2 Flash ในโปรเจกต์งานวิดีโอเพื่อลด Cost 30%",
-          "example": "เปลี่ยน Endpoint มาใช้ Omni 1.2 Flash"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Gemini 4 Series (Neon, Carbon, Hydrogen)",
-          "Genie 4 สำหรับการสร้างโลกจำลอง Real-time",
-          "Gemini Omni 1.2 Flash ลดค่าใช้จ่าย 30%"
-        ],
-        "watchouts": [
-          "ฟีเจอร์บางอย่างเช่น Tasks in Gemini จำกัดประเทศที่เปิดให้บริการ",
-          "ต้นฉบับไม่ระบุตัวเลข Benchmark เป๊ะๆ ของแต่ละรุ่น"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การปรับไลน์อัปโมเดล Gemini 4 ให้ตรงตามความต้องการของ User และ Dev ในปี 2026",
-          "prerequisite_level": "พื้นฐาน LLM ทั่วไป",
-          "worth_deep_dive": "เหมาะมากสำหรับคนที่กำลังวางแผน Scale งาน AI ในโปรเจกต์ปีหน้า",
-          "context_lineage": "ต่อยอดจากซีรีส์ Gemini 1.5 และ Gemini 3"
-        },
-        "glossary": [
-          {
-            "term": "Agentic workflows",
-            "meaning": "ระบบที่ AI ทำงานต่อเนื่องเป็นขั้นตอนจนจบงานด้วยตัวเอง",
-            "analogy": "เหมือนจ้างพนักงานที่จัดการงานเองได้ตั้งแต่ต้นจนจบ"
-          },
-          {
-            "term": "World Generation",
-            "meaning": "ความสามารถในการสร้างสภาพแวดล้อมหรือโลก 3D จากข้อความ",
-            "analogy": "เหมือน Engine เกมที่สร้างฉากให้เราได้ทันทีโดยไม่ต้องเขียนแบบ"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Model Selection",
-            "detail": "เลือกโมเดลรุ่นที่เหมาะสมกับงาน (Neon=Balanced, Carbon=Frontier, Hydrogen=Fast/Agent)"
-          },
-          {
-            "step": "Context Processing",
-            "detail": "โมเดลรับข้อมูลผ่าน 1M Context Window เพื่อวิเคราะห์เอกสารขนาดใหญ่"
-          },
-          {
-            "step": "Real-time generation",
-            "detail": "Genie 4 เจนสภาพแวดล้อมที่ 24 FPS จาก Text prompt"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Gemini Omni 1.2 Flash Cost",
-            "value": "30% Lower Cost",
-            "context": "เทียบกับเวอร์ชันก่อนหน้า"
-          },
-          {
-            "metric": "Genie 4 Generation",
-            "value": "720p at 24 frames per second",
-            "context": "จากการทดสอบใน Google AI Studio"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google AI Studio account",
-            "เครือข่ายที่รองรับ Google Cloud AI API"
-          ],
-          "try_it_steps": [
-            "เข้าใช้งาน AI Studio เพื่อเลือก model ID ของซีรีส์ Gemini 4",
-            "อัปโหลดไฟล์ PDF หรือ Spreadsheet เพื่อทดสอบความแม่นยำของ Neon/Carbon",
-            "ทดสอบสร้างโลกผ่าน Genie 4 ในโปรเจกต์ทดลอง"
-          ],
-          "next_to_learn": [
-            "Agent Swarm concept, การทำงานของ Agent หลายตัวร่วมกัน",
-            "Advanced Video Synthesis ด้วย Omni 1.2 Flash"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google อัปเดตครั้งใหญ่พฤศจิกายน 2026! เปิดตัว Gemini 4 ซีรีส์ใหม่ที่ออกแบบมาเฉพาะตัว:\n\n🔥 Neon: เร็ว แรง สมดุล พร้อม Context 1M\n💎 Carbon: ตัวท็อปสุด สำหรับงานวิจัยยากๆ\n⚡️ Hydrogen: ตัวเน้นความเร็ว สำหรับงาน Coding และ Agent\n\nไฮไลต์เด็ด:\n- Genie 4: สร้างโลก 2D/3D ได้แบบ Real-time (24 FPS) โหดจัด\n- Omni 1.2 Flash: งานวิดีโอถูกลง 30% \n\nใครเป็นสาย Dev ที่ต้องการโมเดลที่ตอบโจทย์งานเฉพาะทางมากกว่าเดิม ต้องรีบไปลองใน AI Studio แล้วครับ\n\n#Gemini4 #GoogleAI #Developer #AIResearch #TechUpdate"
     }
   ]
 }
