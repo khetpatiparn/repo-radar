@@ -211,6 +211,8 @@ export async function fetchArxivFrontierPapers(
   maxPapers = MAX_ARXIV_FRONTIER_PAPERS
 ): Promise<ArxivRawPaper[]> {
   const allCandidates: ArxivRawPaper[] = [];
+  const maxAttempts = 2;
+  const timeoutMs = 18_000;
 
   for (let i = 0; i < ARXIV_QUERIES.length; i++) {
     const { bucket, query, maxResults } = ARXIV_QUERIES[i];
@@ -218,31 +220,42 @@ export async function fetchArxivFrontierPapers(
       query
     )}&sortBy=submittedDate&sortOrder=descending&max_results=${maxResults}`;
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-    try {
-      const res = await fetch(url, {
-        headers: {
-          "User-Agent": "RepoRadar-PaperSync/2.0 (AIoT & Frontier Tech Digest)",
-          Accept: "application/atom+xml, application/xml, text/xml",
-        },
-        signal: controller.signal,
-      });
-      if (!res.ok) {
-        console.warn(`arXiv API (${bucket}) returned ${res.status}`);
-      } else {
-        const xml = await res.text();
-        const parsed = parseArxivAtomFeed(xml, bucket);
-        allCandidates.push(...parsed);
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "User-Agent": "RepoRadar-PaperSync/2.0 (AIoT & Frontier Tech Digest)",
+            Accept: "application/atom+xml, application/xml, text/xml",
+          },
+          signal: controller.signal,
+        });
+        if (res.ok) {
+          const xml = await res.text();
+          const parsed = parseArxivAtomFeed(xml, bucket);
+          allCandidates.push(...parsed);
+          break;
+        }
+        console.warn(
+          `arXiv API (${bucket}) attempt ${attempt}/${maxAttempts} returned ${res.status}`
+        );
+        if (res.status < 500 && res.status !== 429) {
+          break;
+        }
+      } catch (error) {
+        console.warn(
+          `Error fetching arXiv (${bucket}) attempt ${attempt}/${maxAttempts}:`,
+          error instanceof Error ? error.message : String(error)
+        );
+      } finally {
+        clearTimeout(timer);
       }
-    } catch (error) {
-      console.warn(
-        `Error fetching arXiv (${bucket}):`,
-        error instanceof Error ? error.message : String(error)
-      );
-    } finally {
-      clearTimeout(timer);
+
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 3500));
+      }
     }
 
     // Respect arXiv API rate-limit guidelines (3s between requests)

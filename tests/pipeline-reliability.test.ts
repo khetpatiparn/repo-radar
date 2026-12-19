@@ -1,10 +1,12 @@
 import { describe, it, expect, vi } from "vitest";
 import {
+  buildTelegramMessage,
+  detectFeedHealthWarnings,
   isQuietHoursBangkok,
   sendTelegramMessage,
 } from "../scripts/notify-telegram";
 import { selectNewsToSummarize } from "../scripts/fetch-news";
-import type { NewsArticleData } from "../src/types";
+import type { NewsArticleData, SyncStatusData } from "../src/types";
 
 describe("Pipeline Reliability: Telegram Quiet Hours & Retries", () => {
   it("detects Bangkok quiet hours (21:00–05:59 ICT) accurately", () => {
@@ -64,6 +66,52 @@ describe("Pipeline Reliability: Telegram Quiet Hours & Retries", () => {
 
     expect(ok).toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("detects stale or empty feeds and renders health warnings in Telegram digest", () => {
+    const syncDate = new Date("2026-12-19T01:00:00.000Z");
+    const healthy = detectFeedHealthWarnings({
+      syncDate,
+      reposUpdatedAt: "2026-12-19T00:55:00.000Z",
+      papersUpdatedAt: "2026-12-19T00:56:00.000Z",
+      newsUpdatedAt: "2026-12-19T00:58:00.000Z",
+      reposTodayCount: 12,
+      papersTodayCount: 50,
+      newsTotalCount: 45,
+    });
+    expect(healthy).toEqual([]);
+
+    const warnings = detectFeedHealthWarnings({
+      syncDate,
+      reposUpdatedAt: "2026-12-09T05:56:05.000Z", // stale (10 days old)
+      papersUpdatedAt: "2026-12-19T00:56:00.000Z",
+      newsUpdatedAt: "2026-12-19T00:58:00.000Z",
+      reposTodayCount: 12,
+      papersTodayCount: 50,
+      newsTotalCount: 0, // empty
+    });
+    expect(warnings).toHaveLength(2);
+    expect(warnings[0]).toContain("GitHub Trending Repos");
+    expect(warnings[1]).toContain("Google AI News");
+
+    const dummyStatus: SyncStatusData = {
+      last_sync_at: syncDate.toISOString(),
+      last_sync_date_ict: "2026-12-19",
+      new_counts: { repos: 0, papers: 5, news: 0, total: 5 },
+      total_counts: { repos_today: 12, papers_today: 50, news_total: 0 },
+      new_ids: { repos: [], papers: ["2612.00001"], news: [] },
+      highlights: { top_paper: null, top_repo: null, top_news: null },
+      telegram_sent_at: null,
+      run_source: "github-actions",
+    };
+
+    const msg = buildTelegramMessage(dummyStatus, {
+      siteUrl: "https://repo-radar-lyart.vercel.app",
+      healthWarnings: warnings,
+    });
+    expect(msg).toContain("แจ้งเตือนสุขภาพระบบ");
+    expect(msg).toContain("GitHub Trending Repos");
+    expect(msg).toContain("Google AI News");
   });
 });
 

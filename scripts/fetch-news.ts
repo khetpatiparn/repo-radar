@@ -398,9 +398,9 @@ async function processBatchWithGemini(
     httpOptions: { timeout: 90_000 },
   });
   const modelsToTry = [
-    "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
+    "gemini-helium",
   ];
 
   const newsInput = items.map((item) => ({
