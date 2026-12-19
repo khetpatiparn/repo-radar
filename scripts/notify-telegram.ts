@@ -139,34 +139,100 @@ export function buildTelegramMessage(
   return lines.join("\n");
 }
 
-async function sendTelegramMessage(text: string): Promise<boolean> {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+export function isQuietHoursBangkok(
+  date: Date,
+  startHour = 21,
+  endHour = 6
+): boolean {
+  const rawHour = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Bangkok",
+    hour: "2-digit",
+    hour12: false,
+  }).format(date);
+  const hour = Number(rawHour) % 24;
+  if (Number.isNaN(hour)) return false;
+  return hour >= startHour || hour < endHour;
+}
+
+export async function sendTelegramMessage(
+  text: string,
+  options?: {
+    silent?: boolean;
+    maxAttempts?: number;
+    timeoutMs?: number;
+    fetchImpl?: typeof fetch;
+    delayMs?: number;
+    botToken?: string;
+    chatId?: string;
+  }
+): Promise<boolean> {
+  const token = options?.botToken ?? TELEGRAM_BOT_TOKEN;
+  const chatId = options?.chatId ?? TELEGRAM_CHAT_ID;
+  if (!token || !chatId) {
     console.log(
       "ℹ️ TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured — skipping Telegram push."
     );
     return false;
   }
 
-  const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: TELEGRAM_CHAT_ID,
-      text,
-      parse_mode: "HTML",
-      disable_web_page_preview: false,
-    }),
-  });
+  const maxAttempts = options?.maxAttempts ?? 3;
+  const timeoutMs = options?.timeoutMs ?? 15_000;
+  const delayMs = options?.delayMs ?? 2000;
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  const silent = Boolean(options?.silent);
+  const endpoint = `https://api.telegram.org/bot${token}/sendMessage`;
 
-  if (!res.ok) {
-    const body = await res.text();
-    console.error(`❌ Telegram API error (${res.status}): ${body}`);
-    return false;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetchImpl(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: "HTML",
+          disable_web_page_preview: false,
+          disable_notification: silent,
+        }),
+        signal: controller.signal,
+      });
+
+      if (res.ok) {
+        console.log(
+          `✅ Telegram daily notification sent successfully!${silent ? " (quiet hours: silent)" : ""}`
+        );
+        return true;
+      }
+
+      const body = await res.text();
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+        console.error(`❌ Telegram API error (${res.status}): ${body}`);
+        return false;
+      }
+      console.warn(
+        `⚠️ Telegram API attempt ${attempt}/${maxAttempts} returned ${res.status}: ${body}`
+      );
+    } catch (error) {
+      console.warn(
+        `⚠️ Telegram send attempt ${attempt}/${maxAttempts} failed: ${
+          error instanceof Error ? error.message : String(error)
+        }`
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (attempt < maxAttempts && delayMs > 0) {
+      await new Promise((r) => setTimeout(r, delayMs * attempt));
+    }
   }
 
-  console.log("✅ Telegram daily notification sent successfully!");
-  return true;
+  console.error(
+    `❌ Telegram notification failed after ${maxAttempts} attempts — preserving synced data and continuing.`
+  );
+  return false;
 }
 
 async function main() {
@@ -287,7 +353,8 @@ async function main() {
   }
 
   if (!isInitStatus) {
-    const sent = await sendTelegramMessage(message);
+    const isSilent = !isTest && isQuietHoursBangkok(new Date());
+    const sent = await sendTelegramMessage(message, { silent: isSilent });
     if (sent) {
       statusDraft.telegram_sent_at = new Date().toISOString();
     }

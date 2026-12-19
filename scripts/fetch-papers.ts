@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import fs from "fs/promises";
 import path from "path";
 import {
@@ -174,6 +174,19 @@ async function fetchArxivHtmlText(arxivId: string): Promise<string> {
   }
 }
 
+let githubReadmeAuthDisabled = false;
+
+function buildPaperGitHubHeaders(): HeadersInit {
+  const headers: HeadersInit = {
+    Accept: "application/vnd.github.v3+json",
+    "User-Agent": "RepoRadar-PaperSync/2.0",
+  };
+  if (GITHUB_TOKEN && !githubReadmeAuthDisabled) {
+    headers["Authorization"] = `Bearer ${GITHUB_TOKEN}`;
+  }
+  return headers;
+}
+
 async function fetchPaperGithubReadme(githubUrl: string | undefined): Promise<string> {
   if (!githubUrl) return "";
   const match = githubUrl.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
@@ -181,21 +194,25 @@ async function fetchPaperGithubReadme(githubUrl: string | undefined): Promise<st
   const owner = match[1];
   const repo = match[2].replace(/\.git$/i, "");
 
-  const headers: HeadersInit = {
-    Accept: "application/vnd.github.v3+json",
-    "User-Agent": "RepoRadar-PaperSync/2.0",
-  };
-  if (GITHUB_TOKEN) {
-    headers["Authorization"] = `token ${GITHUB_TOKEN}`;
-  }
-
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 7000);
   try {
-    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
-      headers,
+    const url = `https://api.github.com/repos/${owner}/${repo}/readme`;
+    const hadAuth = Boolean(GITHUB_TOKEN && !githubReadmeAuthDisabled);
+    let res = await fetch(url, {
+      headers: buildPaperGitHubHeaders(),
       signal: controller.signal,
     });
+    if (res.status === 401 && hadAuth) {
+      githubReadmeAuthDisabled = true;
+      console.warn(
+        "GitHub token returned 401 Unauthorized — falling back to unauthenticated README fetch."
+      );
+      res = await fetch(url, {
+        headers: buildPaperGitHubHeaders(),
+        signal: controller.signal,
+      });
+    }
     if (!res.ok) return "";
     const data = (await res.json()) as { content?: string };
     if (!data?.content) return "";
@@ -268,7 +285,10 @@ async function processBatchWithGemini(
   const resultMap = new Map<string, Record<string, unknown>>();
   if (!GEMINI_API_KEY || items.length === 0) return resultMap;
 
-  const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+  const ai = new GoogleGenAI({
+    apiKey: GEMINI_API_KEY,
+    httpOptions: { timeout: 90_000 },
+  });
   const modelsToTry = [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
@@ -380,15 +400,20 @@ Return a JSON array where each element matches this exact structure:
 `;
 
   for (const modelName of modelsToTry) {
-    const model = genAI.getGenerativeModel({
-      model: modelName,
-      generationConfig: { responseMimeType: "application/json" },
-    });
-
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const res = await model.generateContent(prompt);
-        const parsed = JSON.parse(res.response.text());
+        const res = await ai.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+          },
+        });
+        const responseText = res.text ?? "";
+        if (!responseText.trim()) {
+          throw new Error("Empty response text from Gemini API");
+        }
+        const parsed = JSON.parse(responseText);
         const arr = Array.isArray(parsed) ? parsed : parsed?.papers || [];
         for (const item of arr) {
           if (item && item.id) {
@@ -402,10 +427,11 @@ Return a JSON array where each element matches this exact structure:
         const errObj = error as { status?: number; message?: string };
         const status = errObj?.status;
         const isFatal = status === 404 || status === 401 || status === 403;
+        const shouldFailOverFast = status === 503 && attempt >= 2;
         console.warn(
           `[${modelName}] Paper batch attempt ${attempt} failed (${status ?? "error"}): ${errObj?.message || String(error)}`
         );
-        if (!isFatal && attempt < 3) {
+        if (!isFatal && !shouldFailOverFast && attempt < 3) {
           await new Promise((r) => setTimeout(r, 2500 * attempt));
         } else {
           break;

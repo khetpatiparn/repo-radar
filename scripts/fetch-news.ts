@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
@@ -393,7 +393,10 @@ async function processBatchWithGemini(
   const resultMap = new Map<string, GeminiNewsPayload>();
   if (!GEMINI_API_KEY || items.length === 0) return resultMap;
 
-  const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+  const ai = new GoogleGenAI({
+    apiKey: GEMINI_API_KEY,
+    httpOptions: { timeout: 90_000 },
+  });
   const modelsToTry = [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
@@ -496,15 +499,20 @@ Return a JSON array matching this exact structure:
 `;
 
   for (const modelName of modelsToTry) {
-    const model = genAI.getGenerativeModel({
-      model: modelName,
-      generationConfig: { responseMimeType: "application/json" },
-    });
-
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const res = await model.generateContent(prompt);
-        const parsed = JSON.parse(res.response.text());
+        const res = await ai.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+          },
+        });
+        const responseText = res.text ?? "";
+        if (!responseText.trim()) {
+          throw new Error("Empty response text from Gemini API");
+        }
+        const parsed = JSON.parse(responseText);
         const arr = Array.isArray(parsed) ? parsed : parsed?.articles || [];
         for (const item of arr) {
           if (item && item.id) {
@@ -518,10 +526,11 @@ Return a JSON array matching this exact structure:
         const errObj = error as { status?: number; message?: string };
         const status = errObj?.status;
         const isFatal = status === 404 || status === 401 || status === 403;
+        const shouldFailOverFast = status === 503 && attempt >= 2;
         console.warn(
           `[${modelName}] News batch attempt ${attempt} failed (${status ?? "error"}): ${errObj?.message || String(error)}`
         );
-        if (!isFatal && attempt < 3) {
+        if (!isFatal && !shouldFailOverFast && attempt < 3) {
           await new Promise((r) => setTimeout(r, 2500 * attempt));
         } else {
           break;
@@ -647,6 +656,43 @@ function buildNewsObject(
   return NewsArticleSchema.parse(built);
 }
 
+export function selectNewsToSummarize(
+  rssItems: RawRSSItem[],
+  cachedByUrl: Map<string, NewsArticleData>,
+  maxArticles = MAX_ARTICLES,
+  maxNewPerRun = MAX_NEW_PER_RUN
+): RawRSSItem[] {
+  // Build unified timeline of valid cached articles + live RSS items so older
+  // RSS entries that will be evicted by slice(0, maxArticles) are never sent to Gemini.
+  const combinedDates = new Map<string, string>();
+  for (const [url, art] of cachedByUrl.entries()) {
+    if (isRelevantAITechItem(art.title, art.short_teaser, art.rss_categories, art.url)) {
+      combinedDates.set(url, art.published_at);
+    }
+  }
+  for (const item of rssItems) {
+    const existingDate = combinedDates.get(item.url);
+    if (!existingDate || item.published_at.localeCompare(existingDate) > 0) {
+      combinedDates.set(item.url, item.published_at);
+    }
+  }
+
+  const survivingUrls = new Set(
+    Array.from(combinedDates.entries())
+      .sort((a, b) => b[1].localeCompare(a[1]))
+      .slice(0, maxArticles)
+      .map(([url]) => url)
+  );
+
+  return rssItems
+    .filter((item) => {
+      if (!survivingUrls.has(item.url)) return false;
+      const cached = cachedByUrl.get(item.url);
+      return !cached || cached.layman_story.length < 2 || !cached.reading_guide;
+    })
+    .slice(0, maxNewPerRun);
+}
+
 async function main() {
   const refreshLatest = hasRefreshLatestFlag();
   const backfill3Pass = hasBackfill3PassFlag();
@@ -718,15 +764,12 @@ async function main() {
       })
       .slice(0, MAX_NEW_PER_RUN);
   } else {
-    // Only consider the newest MAX_ARTICLES items that can actually survive the final slice;
-    // otherwise older RSS items outside the top 45 get scraped & summarized on every run and discarded.
-    toSummarize = rssItems
-      .slice(0, MAX_ARTICLES)
-      .filter((item) => {
-        const cached = cachedByUrl.get(item.url);
-        return !cached || cached.layman_story.length < 2 || !cached.reading_guide;
-      })
-      .slice(0, MAX_NEW_PER_RUN);
+    toSummarize = selectNewsToSummarize(
+      rssItems,
+      cachedByUrl,
+      MAX_ARTICLES,
+      MAX_NEW_PER_RUN
+    );
   }
 
   console.log(`Articles to fetch full body & summarize: ${toSummarize.length}`);
