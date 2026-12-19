@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import fs from "fs/promises";
 import path from "path";
 import { RepositorySchema, type RepositoryData } from "../src/types";
@@ -134,6 +134,32 @@ function countEligibleCandidates(
   };
 }
 
+let githubAuthDisabled = false;
+
+function buildGitHubHeaders(): HeadersInit {
+  const headers: HeadersInit = {
+    Accept: "application/vnd.github.v3+json",
+    "User-Agent": "RepoRadar-Script",
+  };
+  if (GITHUB_TOKEN && !githubAuthDisabled) {
+    headers["Authorization"] = `Bearer ${GITHUB_TOKEN}`;
+  }
+  return headers;
+}
+
+async function fetchGitHubApi(url: string): Promise<Response> {
+  const hadAuth = Boolean(GITHUB_TOKEN && !githubAuthDisabled);
+  const res = await fetch(url, { headers: buildGitHubHeaders() });
+  if (res.status === 401 && hadAuth) {
+    githubAuthDisabled = true;
+    console.warn(
+      "GitHub token returned 401 Unauthorized — falling back to unauthenticated public GitHub API requests."
+    );
+    return fetch(url, { headers: buildGitHubHeaders() });
+  }
+  return res;
+}
+
 /**
  * Fetch trending & breakout repositories using a 4-tier waterfall with 14-day cooldown rotation:
  * Tier 1: https://github.com/trending?since=daily (all articles, real stars today)
@@ -146,15 +172,6 @@ async function fetchGitHubTrending(
   seenHistory: RepoHistoryMap,
   todayIct: string
 ): Promise<GitHubSearchRepoItem[]> {
-  const headers: HeadersInit = {
-    Accept: "application/vnd.github.v3+json",
-    "User-Agent": "RepoRadar-Script",
-  };
-
-  if (GITHUB_TOKEN) {
-    headers["Authorization"] = `token ${GITHUB_TOKEN}`;
-  }
-
   // Buffer extra candidates so topic-filtering or metadata fetch errors still leave >= TARGET_REPO_COUNT
   const desiredEligibleBuffer = TARGET_REPO_COUNT + 4;
 
@@ -251,9 +268,7 @@ async function fetchGitHubTrending(
       if (seen.has(key)) continue;
 
       try {
-        const metaRes = await fetch(`https://api.github.com/repos/${candidate.fullName}`, {
-          headers,
-        });
+        const metaRes = await fetchGitHubApi(`https://api.github.com/repos/${candidate.fullName}`);
         if (
           metaRes.status === 429 ||
           (metaRes.status === 403 && metaRes.headers.get("x-ratelimit-remaining") === "0")
@@ -330,7 +345,7 @@ async function fetchGitHubTrending(
     const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=30`;
 
     try {
-      const res = await fetch(url, { headers });
+      const res = await fetchGitHubApi(url);
       if (res.ok) {
         const data = (await res.json()) as GithubSearchRepoResponse;
         for (const repo of data.items || []) {
@@ -393,19 +408,9 @@ async function fetchGitHubTrending(
  * Fetch GitHub README, root directory tree, and top Issues
  */
 async function fetchRepoDetails(owner: string, repo: string) {
-  const headers: HeadersInit = {
-    Accept: "application/vnd.github.v3+json",
-    "User-Agent": "RepoRadar-Script",
-  };
-  if (GITHUB_TOKEN) {
-    headers["Authorization"] = `token ${GITHUB_TOKEN}`;
-  }
-
   let readme = "";
   try {
-    const readmeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
-      headers,
-    });
+    const readmeRes = await fetchGitHubApi(`https://api.github.com/repos/${owner}/${repo}/readme`);
     if (readmeRes.ok) {
       const readmeData = (await readmeRes.json()) as { content?: string };
       if (readmeData.content) {
@@ -418,9 +423,7 @@ async function fetchRepoDetails(owner: string, repo: string) {
 
   let rootTree = "";
   try {
-    const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents`, {
-      headers,
-    });
+    const treeRes = await fetchGitHubApi(`https://api.github.com/repos/${owner}/${repo}/contents`);
     if (treeRes.ok) {
       const entries = (await treeRes.json()) as Array<{ name: string; type: string }>;
       if (Array.isArray(entries)) {
@@ -436,9 +439,8 @@ async function fetchRepoDetails(owner: string, repo: string) {
 
   let issuesContext = "";
   try {
-    const issuesRes = await fetch(
-      `https://api.github.com/repos/${owner}/${repo}/issues?state=all&sort=comments&direction=desc&per_page=5`,
-      { headers }
+    const issuesRes = await fetchGitHubApi(
+      `https://api.github.com/repos/${owner}/${repo}/issues?state=all&sort=comments&direction=desc&per_page=5`
     );
     if (issuesRes.ok) {
       const issuesData = (await issuesRes.json()) as Array<{ title?: string; body?: string }>;
@@ -493,7 +495,10 @@ async function processWithGemini(
     return null;
   }
 
-  const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+  const ai = new GoogleGenAI({
+    apiKey: GEMINI_API_KEY,
+    httpOptions: { timeout: 90_000 },
+  });
   const modelsToTry = [
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
@@ -562,15 +567,19 @@ Provide the output strictly in the following JSON structure:
 `;
 
   for (const modelName of modelsToTry) {
-    const model = genAI.getGenerativeModel({
-      model: modelName,
-      generationConfig: { responseMimeType: "application/json" },
-    });
-
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const result = await model.generateContent(prompt);
-        const responseText = result.response.text();
+        const result = await ai.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+          },
+        });
+        const responseText = result.text ?? "";
+        if (!responseText.trim()) {
+          throw new Error("Empty response text from Gemini API");
+        }
 
         const aiData = JSON.parse(responseText);
         if (aiData?.human_vibe_check) {
@@ -616,10 +625,11 @@ Provide the output strictly in the following JSON structure:
         const errObj = error as { status?: number; message?: string };
         const status = errObj?.status;
         const isFatalModelError = status === 404 || status === 401 || status === 403;
+        const shouldFailOverFast = status === 503 && attempt >= 2;
         console.warn(
           `[${modelName}] Attempt ${attempt} failed for ${repo.full_name} (status: ${status ?? "parse/validation"}): ${errObj?.message || String(error)}`
         );
-        if (!isFatalModelError && attempt < 3) {
+        if (!isFatalModelError && !shouldFailOverFast && attempt < 3) {
           const delayMs = 2500 * attempt;
           console.log(`Waiting ${delayMs}ms before retrying ${modelName}...`);
           await new Promise((r) => setTimeout(r, delayMs));
@@ -703,15 +713,20 @@ async function main() {
     }`
   );
 
-  if (!GITHUB_TOKEN || !GEMINI_API_KEY) {
+  if (!GEMINI_API_KEY) {
     console.warn(
-      "Missing GITHUB_TOKEN or GEMINI_API_KEY. The pipeline requires both to fetch and process real data."
+      "Missing GEMINI_API_KEY. The pipeline requires GEMINI_API_KEY to summarize trending repos."
     );
-    console.warn("Make sure they are set in .env.local or environment variables.");
+    console.warn("Make sure it is set in .env.local or environment variables.");
     if (!process.env.CI) {
       console.log("Exiting gracefully. Mock data will be used.");
       return;
     }
+  }
+  if (!GITHUB_TOKEN) {
+    console.warn(
+      "GITHUB_TOKEN not set — falling back to unauthenticated public GitHub API requests (lower rate limit)."
+    );
   }
 
   const { yesterdayRepos, cachedById, seenHistory } = await loadPreviousFeed(todayIct);
