@@ -8,18 +8,26 @@ if (typeof window !== "undefined") {
 
 // Polyfill Notification API
 if (typeof window !== "undefined" && !("Notification" in window)) {
-  (window as any).Notification = class MockNotification {
-    static permission: NotificationPermission = "default";
-    static requestPermission = vi.fn().mockResolvedValue("granted");
-    constructor(public title: string, public options?: any) {}
-  };
+  Object.defineProperty(window, "Notification", {
+    writable: true,
+    configurable: true,
+    value: class MockNotification {
+      static permission: NotificationPermission = "default";
+      static requestPermission = vi.fn().mockResolvedValue("granted");
+      constructor(public title: string, public options?: NotificationOptions) {}
+    },
+  });
 }
 
 // Polyfill navigator.clipboard
 if (typeof navigator !== "undefined" && !navigator.clipboard) {
-  (navigator as any).clipboard = {
-    writeText: vi.fn().mockResolvedValue(undefined),
-  };
+  Object.defineProperty(navigator, "clipboard", {
+    writable: true,
+    configurable: true,
+    value: {
+      writeText: vi.fn().mockResolvedValue(undefined),
+    },
+  });
 }
 
 // Clear localStorage before each test
