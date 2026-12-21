@@ -1,11 +1,11 @@
 {
-  "last_sync_at": "2026-12-19T23:59:31.976Z",
-  "last_sync_date_ict": "2026-12-20",
+  "last_sync_at": "2026-12-21T00:32:32.982Z",
+  "last_sync_date_ict": "2026-12-21",
   "new_counts": {
-    "repos": 12,
+    "repos": 9,
     "papers": 0,
-    "news": 4,
-    "total": 16
+    "news": 0,
+    "total": 9
   },
   "total_counts": {
     "repos_today": 12,
@@ -14,32 +14,24 @@
   },
   "new_ids": {
     "repos": [
-      "1189671154",
-      "1393935935",
-      "1043885575",
-      "74627617",
-      "900550981",
-      "593782352",
-      "1231148626",
-      "1017550802",
-      "341208122",
-      "455229168",
-      "1151113612",
-      "1198306812"
+      "979392131",
+      "1128204614",
+      "1407951147",
+      "1172273835",
+      "1247321833",
+      "1421477087",
+      "1206390571",
+      "1217040185",
+      "1121759870"
     ],
     "papers": [],
-    "news": [
-      "ai-2026-google-year-in-review-2311d6",
-      "google-research-green-light-ask-a-scientist-vide-9cc7c3",
-      "ai-ai-economy-atlas-december-2026-77ed80",
-      "developers-tools-google-ai-ultra-eligible-coding-ede7fc"
-    ]
+    "news": []
   },
   "highlights": {
-    "top_paper": "ARC-AGI-3D: สนามทดสอบใหม่ที่วัดว่า AI จะทำงานบ้านได้จริงไหม ไม่ใช่แค่ในกระดาษ",
-    "top_repo": "google/GNM: GNM คือโมเดล 3D หัวมนุษย์แบบพาราเมตริกความละเอียดสูงพร้อมชุดประมวลผลการอนุมาน (Perception Stack) จาก Google ที่รองรับการทำงานข้ามหลายเฟรมเวิร์กทั้ง NumPy, JAX, PyTorch และ TensorFlow",
-    "top_news": "สรุปผลงาน Google AI ปี 2026: เปิดตัว Gemini Helium, ตระกูล TPU รุ่นที่ 8 และความก้าวหน้าสู่ยุค Agentic Era"
+    "top_paper": "ทำไม Detector ตรวจจับ Deepfake เสียงถึงพัง? AASIST4 เผยความลับการ Train โมเดลให้แม่นจริงทั่วโลก",
+    "top_repo": "ag-ui-protocol/ag-ui: โปรโตคอลเปิดแบบ event-based ที่ทำหน้าที่เป็นมาตรฐานกลางในการเชื่อมต่อระหว่าง AI agent ทุกเฟรมเวิร์กเข้ากับแอปพลิเคชันฝั่งผู้ใช้งานในทุกแพลตฟอร์ม",
+    "top_news": "เปิดตัว Gemini Helium: โมเดลเน้นความเร็วและประสิทธิภาพสูงสำหรับงาน High-volume"
   },
-  "telegram_sent_at": "2026-12-19T23:59:33.230Z",
+  "telegram_sent_at": "2026-12-21T00:32:34.095Z",
   "run_source": "github-actions"
 }
