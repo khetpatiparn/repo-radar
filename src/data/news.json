@@ -1,6 +1,149 @@
 {
-  "updated_at": "2026-12-21T00:32:32.700Z",
+  "updated_at": "2026-12-22T03:05:05.937Z",
   "articles": [
+    {
+      "id": "ai-google-ai-tips-2026-7bf893",
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-21",
+      "published_at": "2026-12-21T16:00:00.000Z",
+      "updated_at": "2026-12-22T03:05:05.930Z",
+      "first_seen_at": "2026-12-22T03:05:05.930Z",
+      "authors": [
+        "Molly McHugh-Johnson"
+      ],
+      "rss_categories": [
+        "AI",
+        "Gemini",
+        "Search",
+        "Google Workspace"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tips-2026-social-share-helpful-.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "สรุป 70 ฟีเจอร์และพรอมต์จาก Google ประจำปี 2026: ตั้งแต่ Gemini 4 Live Translate ไปจนถึงการจัดการเซลล์ใน Sheets ด้วย AI",
+      "short_teaser": "รวมฮิตเทคนิคการใช้งานเครื่องมือ AI และ Gemini จาก Google ทั้ง Google Meet, Sheets, Docs และ Chrome พร้อมสเปกและฟีเจอร์ใหม่ที่อัปเดตในปี 2026",
+      "tldr_takeaways": [
+        "Google Meet รองรับ real-time speech translation ข้าม 63 ภาษา ขับเคลื่อนด้วยโมเดล Gemini 4 Live Translate",
+        "Google Sheets รองรับฟังก์ชัน =AI และ Fill with Gemini เพื่อเติมข้อมูลและค้นหาข้อมูลพร้อมเว็บซีทูชันสูงสุด 3,000 เซลล์ต่อคำขอ",
+        "Google Vids อัปเกรดความสามารถด้วย Gemini Omni 1.2 Flash รองรับการสร้างวิดีโอ 1080p และเพิ่มโควตาฟรี 6 เท่าถึง 31 มกราคม 2027"
+      ],
+      "layman_story": [
+        "บทความนี้รวบรวมเทคนิค คำสั่งพรอมต์ และฟีเจอร์เด่นกว่า 70 รายการที่ Google เปิดตัวในปี 2026 เพื่อช่วยให้ผู้ใช้และนักพัฒนาสามารถนำเครื่องมือต่างๆ เช่น Gemini, Search, Google Docs และ Workspace มาประยุกต์ใช้ในการทำงานจริงได้อย่างมีประสิทธิภาพ ทั้งการร่างเอกสาร การสรุปข้อมูล การเขียนโค้ดต้นแบบ และการแปลภาษาแบบเรียลไทม์",
+        "ในแง่ของสเปกและเทคโนโลยี ตัวบทความได้ชูฟีเจอร์เด่น เช่น การแปลภาษาใน Google Meet ที่ทำงานได้ถึง 63 ภาษาผ่าน Gemini 4 Live Translate, ฟังก์ชันใน Google Sheets ที่สามารถดึงข้อมูลและอ้างอิงเว็บลิงก์ได้สูงสุด 3,000 เซลล์ต่อหนึ่งคำขอ, ตลอดจนการใช้งาน Gemini Omni 1.2 Flash บน Google Vids สำหรับสร้างคลิปวิดีโอคุณภาพสูงพร้อมการอัปสเกลถึงระดับ 1080p",
+        "แม้ฟีเจอร์เหล่านี้จะช่วยอำนวยความสะดวกในชีวิตประจำวันและงานเอกสารเป็นอย่างมาก แต่นักพัฒนาและผู้ใช้องค์กรยังคงต้องคำนึงถึงเงื่อนไขการใช้งานแพลตฟอร์ม ข้อจำกัดของบัญชีแต่ละประเภท (เช่น บัญชีส่วนตัว vs บัญชี Workspace) และการตรวจสอบความถูกต้องของข้อมูลที่ AI สร้างขึ้นผ่านลิงก์อ้างอิงที่แนบมาด้วย"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนอัปเดต: ผู้ใช้อาจต้องใช้งานเครื่องมือแยกกัน คัดลอกข้อความไปมาระหว่างแอป หรือพิมพ์คำสั่งซ้ำๆ และต้องแปลภาษาด้วยเครื่องมือภายนอก",
+        "after": "หลังอัปเดต: ทำงานข้ามแอป Workspace ได้อย่างไร้รอยต่อ เช่น แปลภาษาใน Meet ข้าม 63 ภาษา หรือประมวลผลข้อมูล 3,000 เซลล์ใน Sheets ผ่านฟังก์ชัน AI ได้ทันที",
+        "why_it_matters": "ช่วยลดเวลา คอขวดในการจัดการข้อมูลปริมาณมาก และเพิ่มความสามารถในการทำงานอัตโนมัติ (Automation) ผ่านเครื่องมือมาตรฐานของ Google"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบฟังก์ชัน AI ใน Workspace",
+          "role": "ทดลองใช้งานจริง",
+          "description": "ทดลองใช้ฟังก์ชันคำสั่ง AI หรือการเติมเซลล์ใน Google Sheets และ Docs ตามที่บทความแนะนำ",
+          "example": "ทดลองใช้คำสั่ง =AI หรือ Fill with Gemini ใน Google Sheets เพื่อจัดหมวดหมู่ข้อมูล"
+        },
+        {
+          "title": "ประเมินขีดจำกัดเครื่องมือ",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "ตรวจสอบข้อจำกัดของโควตา เช่น จำนวนวิดีโอใน Google Vids หรือขีดจำกัดเซลล์ใน Sheets",
+          "example": "ตรวจสอบโควตาวิดีโอ 25 คลิปต่อเดือนใน Google Vids จนถึง 31 มกราคม 2027"
+        },
+        {
+          "title": "ศึกษาการใช้งาน Markdown และ Skills",
+          "role": "ต่อยอดความรู้",
+          "description": "ลองใช้งาน Markdown ใน Google Docs และตั้งค่า Skills ใน Chrome เพื่อความสะดวกรวดเร็วในการทำงาน",
+          "example": "สร้าง Skill บน Chrome สำหรับเรียกใช้พรอมต์บ่อยๆ ด้วยการพิมพ์ /"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini 4 Live Translate ใน Google Meet แปลเสียงพูดและแคปชันข้าม 63 ภาษาได้แบบเรียลไทม์",
+          "Google Sheets ฟังก์ชัน =AI และ Fill with Gemini รองรับการเติมข้อมูลสูงสุด 3,000 เซลล์ พร้อมเว็บซีทูชันคลิกได้",
+          "Google Vids ขับเคลื่อนด้วย Gemini Omni 1.2 Flash รองรับการสร้างคลิปวิดีโอ 1080p และเพิ่มโควตาเป็น 25 วิดีโอต่อเดือนถึงสิ้นเดือนมกราคม 2027"
+        ],
+        "watchouts": [
+          "เงื่อนไขการใช้โควตาพิเศษใน Google Vids สิ้นสุดวันที่ 31 มกราคม 2027",
+          "ฟีเจอร์บางตัวจำกัดการใช้งานเฉพาะบัญชีส่วนตัวหรือเงื่อนไขแพลตฟอร์มเฉพาะ (เช่น Pixel สำหรับฟีเจอร์ widget บางตัว)"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "รวบรวมทิปส์และฟีเจอร์เด่น 70 ข้อของการใช้ AI และ Gemini ในระบบนิเวศ Google ประจำปี 2026",
+          "prerequisite_level": "ผู้ใช้งานทั่วไปหรือนักพัฒนาที่ใช้เครื่องมือ Google Workspace, Chrome และ Gemini อยู่เป็นประจำ",
+          "worth_deep_dive": "เหมาะสำหรับผู้ที่ต้องการอัปเดตฟีเจอร์ใหม่ๆ ของ Google เพื่อนำไปปรับใช้กับการทำงานประจำวันและการพัฒนาแอปพลิเคชัน",
+          "context_lineage": "เป็นการต่อยอดความสามารถของโมเดล Gemini และ Gemini Omni เข้าสู่ผลิตภัณฑ์ต่างๆ ของ Google เช่น Search, Meet, Sheets, Docs และ Vids"
+        },
+        "glossary": [
+          {
+            "term": "Gemini 4 Live Translate",
+            "meaning": "ระบบแปลภาษาพูดและแคปชันแบบเรียลไทม์ใน Google Meet ที่รองรับการสลับภาษาไปมา",
+            "analogy": "เหมือนมีล่ามแปลภาษาคอยแปลเสียงพูดในการประชุมให้ฟังทันทีทีละคน"
+          },
+          {
+            "term": "Gemini Omni 1.2 Flash",
+            "meaning": "โมเดลรุ่นย่อยของ Google ที่ออกแบบมาให้ประมวลผลมัลติมีเดียและวิดีโอได้อย่างรวดเร็ว",
+            "analogy": "เหมือนเครื่องยนต์เทอร์โบที่ออกแบบมาเพื่อเร่งการเรนเดอร์และสร้างวิดีโอให้เสร็จไวขึ้น"
+          },
+          {
+            "term": "Fill with Gemini",
+            "meaning": "ฟังก์ชันใน Google Sheets ที่ใช้ AI ช่วยเติมข้อมูล ค้นหา หรือจัดหมวดหมู่ตารางข้อมูลจำนวนมาก",
+            "analogy": "เหมือนมีผู้ช่วยคีย์ข้อมูลและเช็กข้อเท็จจริงลงตาราง Excel ให้เป็นพันๆ ช่องในพริบตา"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การประมวลผลภาษาพูด (Speech Translation)",
+            "detail": "Gemini 4 Live Translate แปลงเสียงพูดใน Google Meet และแสดงผลเป็นเสียงหรือซับไตเติลตามภาษาที่ผู้ใช้เลือกแบบเรียลไทม์"
+          },
+          {
+            "step": "การสร้างข้อมูลตาราง (Spreadsheet Automation)",
+            "detail": "ผู้ใช้ป้อนคำสั่งผ่านฟังก์ชัน =AI หรือ Fill with Gemini ใน Google Sheets เพื่อเรียก AI ค้นหาและเติมข้อมูลลงในเซลล์สูงสุด 3,000 เซลล์พร้อมแหล่งอ้างอิงเว็บ"
+          },
+          {
+            "step": "การสร้างวิดีโอ (Video Generation)",
+            "detail": "Google Vids ใช้โมเดล Gemini Omni 1.2 Flash ในการประมวลผลและสร้างคลิปวิดีโอความละเอียดสูงพร้อมอัปสเกลถึง 1080p"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนภาษาที่รองรับใน Google Meet (Gemini 4 Live Translate)",
+            "value": "63 ภาษา",
+            "context": "รองรับการแปลเสียงพูดและแคปชันในทุกรูปแบบการผสมผสานระหว่างผู้เข้าร่วมประชุม"
+          },
+          {
+            "metric": "ขีดจำกัดการเติมเซลล์ใน Google Sheets",
+            "value": "สูงสุด 3,000 เซลล์ต่อคำขอ",
+            "context": "ใช้งานผ่านฟังก์ชัน Fill with Gemini และ =AI พร้อมเว็บซีทูชันระดับเซลล์"
+          },
+          {
+            "metric": "โควตากลุ่มวิดีโอใน Google Vids",
+            "value": "25 วิดีโอต่อเดือน (เพิ่มจาก 4 วิดีโอ)",
+            "context": "มีผลถึงวันที่ 31 มกราคม 2027 สำหรับผู้มีบัญชี Google ทุกท่าน"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "บัญชี Google Account (หรือ Workspace ตามเงื่อนไขฟีเจอร์)",
+            "เข้าใช้งาน Google Meet, Sheets, Docs, หรือ Gemini บนเว็บ/แอปพลิเคชัน"
+          ],
+          "try_it_steps": [
+            "เปิด Google Sheets และทดลองใช้ฟังก์ชัน =AI หรือ Fill with Gemini เพื่อเติมข้อมูลลงในตารางทดสอบ",
+            "เข้าไปที่ Google Meet และทดลองเปิดฟังก์ชันแปลภาษาแบบเรียลไทม์เพื่อดูการทำงานของ Gemini 4 Live Translate",
+            "ทดลองสร้างคลิปวิดีโอใน Google Vids และสังเกตการทำงานของโมเดล Gemini Omni 1.2 Flash"
+          ],
+          "next_to_learn": [
+            "ศึกษาการใช้งาน Workspace Studio และ Google API เพิ่มเติมสำหรับการสร้างระบบอัตโนมัติ",
+            "เรียนรู้เทคนิคการเขียน Prompt สำหรับ Google Sheets และเอกสาร Markdown"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🔥 สรุปไฮไลท์เด็ดจาก Google ประจำปี 2026 รวม 70 ทิปส์และฟีเจอร์ AI ที่สายเทคและคนทำงานต้องรู้!\n\n• Google Meet ยกระดับด้วย Gemini 4 Live Translate แปลเสียงพูดและแคปชันแบบเรียลไทม์ครอบคลุมถึง 63 ภาษา\n• Google Sheets จัดเต็มด้วยฟังก์ชัน =AI และ Fill with Gemini เติมข้อมูล ค้นหา และทำเว็บซีทูชันได้สูงสุด 3,000 เซลล์ต่อคำขอ\n• Google Vids ขับเคลื่อนด้วย Gemini Omni 1.2 Flash รองรับการสร้างวิดีโอ 1080p และเพิ่มโควตาฟรีให้ถึง 25 คลิป/เดือน (มีผลถึง 31 มกราคม 2027)\n• ฟีเจอร์อำนวยความสะดวกอื่นๆ เช่น การรองรับ Markdown ใน Docs, การสร้าง Skills บน Chrome และผู้ช่วย Gemini agent\n\nใครใช้งานเครื่องมือไหนอยู่ ลองหยิบไปประยุกต์ใช้ในการทำงานกันดูครับ!\n\n#Google #Gemini #AI #GoogleWorkspace #TechNews"
+    },
     {
       "id": "gemini-models-introducing-gemini-helium-30be57",
       "title": "Introducing Gemini Helium",
@@ -8,7 +151,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-19T00:49:51.785Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -146,7 +289,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-19T23:59:31.521Z",
       "authors": [
         "James Manyika",
@@ -283,7 +426,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -417,7 +560,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Sam Bright"
@@ -540,7 +683,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -682,7 +825,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-19T00:49:51.793Z",
       "authors": [
         "Barine Tee"
@@ -806,7 +949,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [],
       "rss_categories": [
@@ -928,7 +1071,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -1069,7 +1212,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1195,7 +1338,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1321,7 +1464,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Kelly Lau-Kee"
@@ -1444,7 +1587,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:16:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Chris Phillips"
@@ -1567,7 +1710,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -1701,7 +1844,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T14:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [],
       "rss_categories": [
@@ -1821,7 +1964,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -1959,7 +2102,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -2095,7 +2238,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -2229,7 +2372,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -2358,7 +2501,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -2488,7 +2631,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -2623,7 +2766,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.936Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -2760,7 +2903,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T14:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [
         "Zanna Iscenko",
@@ -3526,7 +3669,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -3662,7 +3805,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3793,7 +3936,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3919,7 +4062,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -4166,7 +4309,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -4571,7 +4714,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Spencer Low",
@@ -4853,7 +4996,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T22:30:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-19T23:59:31.530Z",
       "authors": [
         "Seth Odoom",
@@ -4996,7 +5139,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -5120,7 +5263,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -5508,7 +5651,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-09T06:10:12.061Z",
       "authors": [],
       "rss_categories": [
@@ -5631,7 +5774,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-08",
       "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-21T00:32:32.700Z",
+      "updated_at": "2026-12-22T03:05:05.937Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [],
       "rss_categories": [
@@ -5745,141 +5888,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google อัปเดตโมเดลสร้างภาพ 'Nano Banana 3' ใน Google Search แล้ว! รอบนี้เน้นเรื่องความแม่นยำและการควบคุมที่ทำได้แบบ Step-by-step มากขึ้น \n\nสิ่งที่สาย Content ต้องถูกใจ:\n• รองรับภาพพื้นหลังโปร่งใส (Transparent Backgrounds) เอาไปวางในงานดีไซน์ต่อได้เลยไม่ต้องเสียเวลาไดคัท\n• Character consistency ดีขึ้น ช่วยให้รักษาหน้าตาตัวละครในภาพต่อๆ ไปได้นิ่งขึ้น\n• ใช้งานง่ายผ่าน Search box หรือ Google Lens แค่กดเมนู (+) ก็สั่งแก้ภาพได้ทันที\n\nใครชอบใช้ Google เป็นเครื่องมือร่างไอเดีย ลองเข้าไปเล่นดูครับ เห็นเขาว่าเก่งกว่ารุ่นก่อนเยอะเลย!\n\n#GoogleSearch #AIImageGeneration #NanoBanana3 #ContentCreator #GraphicDesign"
-    },
-    {
-      "id": "gemini-app-nano-banana-3-gemini-app-279f74",
-      "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
-      "source": "Google DeepMind",
-      "published_date": "2026-12-08",
-      "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
-      "first_seen_at": "2026-12-11T15:37:38.448Z",
-      "authors": [
-        "Kate Trono",
-        "Johnnie Manzari"
-      ],
-      "rss_categories": [
-        "Gemini App",
-        "Google DeepMind"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/yt_thumbnail_blur3.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "Google เปิดตัว Nano Banana 3 อัปเกรดความสามารถด้าน Image Generation และการแก้ไขระดับ Precision Object",
-      "short_teaser": "Nano Banana 3 คือโมเดลสร้างภาพใหม่ของ Google ที่มาพร้อมเครื่องมือแก้ไขภาพแบบแยกเลเยอร์และการปรับแต่งสไตล์เฉพาะตัวผ่าน Gemini app",
-      "tldr_takeaways": [
-        "เปิดตัว Nano Banana 3 โมเดลสร้างภาพใหม่ล่าสุดที่เน้นความแม่นยำสูงและการทำความเข้าใจภาพที่ดีขึ้น",
-        "รองรับการปรับแต่งภาพแบบเจาะจงวัตถุ (Object-level edits) และการสร้างภาพที่มีพื้นหลังโปร่งใส (Transparent backgrounds)",
-        "ทุกผลลัพธ์มีการฝัง SynthID watermark และ C2PA content credentials เพื่อยืนยันแหล่งที่มาของข้อมูล"
-      ],
-      "layman_story": [
-        "Nano Banana 3 ถูกออกแบบมาเพื่อแก้ปัญหาคอขวดของการแก้ไขภาพด้วย AI ที่เดิมมักจะเปลี่ยนทั้งภาพเมื่อสั่งแก้ไขเพียงจุดเดียว ทำให้ผู้ใช้เสียเวลาและคุมผลลัพธ์ได้ยาก",
-        "สถาปัตยกรรมใหม่นี้รองรับการระบุวัตถุแยกชิ้นบน Canvas ทำให้สามารถเลือกแก้ไขเฉพาะส่วนได้โดยไม่กระทบองค์ประกอบอื่น พร้อมระบบ Custom Styles ที่จดจำสี ฟอนต์ และสไตล์ที่ผู้ใช้กำหนดผ่านการอัปโหลด Reference images",
-        "ในแง่ของคู่แข่ง Google เน้นความโปร่งใสด้วยระบบยืนยันตัวตนดิจิทัล แต่ข้อจำกัดคือตัวเลขสเปกเชิงลึกเช่น Latency หรือพารามิเตอร์ของโมเดลยังไม่ถูกเปิดเผยอย่างเป็นทางการ"
-      ],
-      "impact_comparison": {
-        "before": "การแก้ไขภาพผ่าน AI มักเป็นแบบ 'ทั้งหมดหรือไม่มีเลย' และขาดความสม่ำเสมอของสไตล์หากไม่พิมพ์ prompt ซ้ำๆ",
-        "after": "รองรับการเลือกแก้ไขวัตถุแบบ Layer-based และการสร้าง Custom Styles ที่เรียกใช้งานผ่าน @mention เพื่อคุมโทนงาน",
-        "why_it_matters": "ช่วยลดขั้นตอนใน workflow งานออกแบบสำหรับนักพัฒนาสาย Frontend หรือ Creative ที่ต้องการสร้าง Assets รวดเร็วแต่คุมธีมได้"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบฟีเจอร์ Custom Style",
-          "role": "ทดลองสร้าง Asset",
-          "description": "อัปโหลด Reference images เข้าไปใน Gemini เพื่อสร้างสไตล์ส่วนตัว",
-          "example": "ใช้คำสั่ง @stylename เพื่อทดสอบการนำสไตล์ที่เซฟไว้ไปใช้กับ prompt ใหม่"
-        },
-        {
-          "title": "ประเมินความแม่นยำของ Object Editing",
-          "role": "ทดสอบ Editor",
-          "description": "ลองใช้เครื่องมือเลือกวัตถุ (Selection tool) ในภาพที่ Generate ขึ้นมา",
-          "example": "ลองสั่งลบหรือเปลี่ยนสีเฉพาะวัตถุชิ้นหนึ่งแล้วดูผลกระทบต่อพื้นหลัง"
-        },
-        {
-          "title": "ตรวจสอบสิทธิการใช้งาน",
-          "role": "ประเมินความเป็นไปได้",
-          "description": "เช็กสถานะบัญชี (Free vs Google AI Pro/Ultra)",
-          "example": "ทดสอบสร้างภาพ 4 ภาพพร้อมกัน (Free) เทียบกับ 10 ภาพ (Pro/Ultra)"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "การแก้ไขภาพแบบแบ่ง Layer ที่แยกวัตถุออกจากกันได้ชัดเจน",
-          "การสร้างภาพพร้อมพื้นหลังโปร่งใสสำหรับทำ Stickers หรือ Icons"
-        ],
-        "watchouts": [
-          "จำกัดการสร้างภาพสูงสุดต่อครั้งแตกต่างกันตามระดับสมาชิก (4 หรือ 10 ภาพ)",
-          "ต้นฉบับไม่ระบุข้อมูลทางเทคนิคของ VRAM หรือ Latency benchmarks"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การยกระดับโมเดลสร้างภาพด้วย Nano Banana 3 ที่เน้นการควบคุมระดับ Object และสไตล์",
-          "prerequisite_level": "ผู้ใช้ทั่วไปที่มีพื้นฐานการใช้ Prompt Engineering",
-          "worth_deep_dive": "เหมาะสำหรับผู้ที่ต้องการใช้งานภาพในงาน Production แต่ยังไม่ต้องเจาะลึกถึงสถาปัตยกรรมภายใน",
-          "context_lineage": "เป็นวิวัฒนาการต่อจากโมเดลตระกูล Imagen เดิมของ Google ที่ผสานเข้ากับ Gemini App"
-        },
-        "glossary": [
-          {
-            "term": "SynthID",
-            "meaning": "ลายน้ำดิจิทัลที่มองไม่เห็นด้วยตาเปล่า ใช้ระบุว่าภาพนี้สร้างจาก AI",
-            "analogy": "เปรียบเสมือนลายเซ็นดิจิทัลที่ฝังอยู่ในไฟล์ภาพ"
-          },
-          {
-            "term": "C2PA",
-            "meaning": "มาตรฐานอุตสาหกรรมสำหรับการยืนยันที่มาของเนื้อหาดิจิทัล",
-            "analogy": "เหมือนใบรับรองแหล่งกำเนิดสินค้าสำหรับรูปภาพ"
-          },
-          {
-            "term": "Object-level editing",
-            "meaning": "การแก้ไขภาพโดยสามารถเลือกวัตถุใดวัตถุหนึ่งได้แยกจากภาพรวม",
-            "analogy": "เหมือนการใช้ Layer ใน Photoshop แทนการแก้ไฟล์ Flat image"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Feature Extraction",
-            "detail": "โมเดลวิเคราะห์ภาพและแบ่ง Segment วัตถุต่างๆ บน Canvas"
-          },
-          {
-            "step": "Custom Style Binding",
-            "detail": "ดึง Reference images ของผู้ใช้มาประมวลผลเป็น Style embeddings"
-          },
-          {
-            "step": "Iterative Refinement",
-            "detail": "ผู้ใช้เลือกวัตถุที่ต้องการแก้ไขและปรับค่าผ่าน Editor ตามสไตล์ที่กำหนดไว้"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวนภาพที่สร้างได้ต่อครั้ง (Free)",
-            "value": "สูงสุด 4 ภาพ",
-            "context": "สำหรับการเปรียบเทียบ Layout และมุมมอง"
-          },
-          {
-            "metric": "จำนวนภาพที่สร้างได้ต่อครั้ง (Pro/Ultra)",
-            "value": "สูงสุด 10 ภาพ",
-            "context": "ความแตกต่างตามระดับการสมัครสมาชิก"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Google ที่มีสิทธิ์ใช้งาน Gemini"
-          ],
-          "try_it_steps": [
-            "สร้างภาพต้นแบบจาก prompt ปกติ",
-            "เปิดโหมด Editor เพื่อเลือกวัตถุที่ต้องการแก้ไข",
-            "ลองใช้ Custom style ด้วยการอัปโหลด Reference image แล้วลองสังเกตผลลัพธ์เทียบกับต้นฉบับ"
-          ],
-          "next_to_learn": [
-            "การจัดการ C2PA metadata เพื่อทำความเข้าใจการตรวจสอบความถูกต้องของภาพ",
-            "เทคนิค Prompting เพื่อสร้างภาพพื้นหลังโปร่งใส"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google อัปเดต Gemini ครั้งใหญ่ด้วยโมเดล 'Nano Banana 3'! รอบนี้เน้นการแก้ไขภาพที่ละเอียดขึ้นแบบ Object-level editing เลือกแก้เป็นชิ้นได้โดยไม่ต้องสร้างใหม่ทั้งภาพ แถมทำภาพพื้นหลังใสได้เลย!\n\nไฮไลต์เด็ด:\n- ปรับแต่งภาพด้วย Custom Styles อัปโหลดเรฟไปคุมโทนสี/ฟอนต์ได้\n- แก้ไขภาพได้แม่นยำขึ้น เลือกวัตถุแยก Layer ได้\n- มั่นใจด้วย SynthID & C2PA ยืนยันต้นทางจาก AI\n- สร้างได้สูงสุด 10 ภาพต่อรอบ (สำหรับสมาชิก Pro/Ultra)\n\nใครสายงาน Visual งานกราฟิก ลองเข้าไปเทสต์ฟีเจอร์ใหม่ในแอป Gemini ได้ตั้งแต่วันนี้ครับ\n\n#GoogleAI #Gemini #NanoBanana3 #AIArt #DeveloperUpdates"
     }
   ]
 }
