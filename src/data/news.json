@@ -1,6 +1,404 @@
 {
-  "updated_at": "2026-12-22T03:05:05.937Z",
+  "updated_at": "2026-12-23T01:47:15.620Z",
   "articles": [
+    {
+      "id": "google-deepmind-gemini-post-training-qa-melvin-j-5bc965",
+      "title": "How we got Gemini back to the frontier",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-22",
+      "published_at": "2026-12-22T19:20:00.000Z",
+      "updated_at": "2026-12-23T01:47:15.614Z",
+      "first_seen_at": "2026-12-23T01:47:15.614Z",
+      "authors": [
+        "News from Google Team"
+      ],
+      "rss_categories": [
+        "Google DeepMind",
+        "Gemini models",
+        "Safety & Security"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Thought_Leadership_Roundtable_O.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google DeepMind เผยเบื้องหลังยกเครื่อง Post-Training ของตระกูล Gemini พร้อมเปิดตัว Gemini Helium รุ่นเน้นความเร็วและลดต้นทุน token",
+      "short_teaser": "Melvin Johnson รองประธานฝ่าย Post-Training เผยวิธีแก้ปัญหาคอขวดตอน agentic coding พร้อมปล่อยโมเดล Helium ที่กิน output token น้อยลงและลดค่าใช้จ่ายลง 20-30%",
+      "tldr_takeaways": [
+        "เปิดตัว Gemini Helium โมเดลใหม่ที่เน้นความเร็วและประสิทธิภาพสูง เหมาะสำหรับงานปริมาณมากและรันเป็น subagent ควบคู่กับรุ่นใหญ่",
+        "ทดสอบผ่านวิศวกร Google กว่า 100,000 คน ใช้ระบบฝึกพฤติกรรมเพื่อลดอาการ Under-service และ Overreach ลงอย่างมีนัยสำคัญ",
+        "Helium มีค่า default thinking เทียบเท่าคะแนนความฉลาดของ Hydrogen แต่ใช้ output token น้อยลงกว่า 40%"
+      ],
+      "layman_story": [
+        "การแข่งขันในตลาดเอไอช่วงที่ผ่านมาทำให้ทีม Google DeepMind พบช่องว่างเมื่อโมเดลต้องเจอกับงานประเภท agentic coding พวกเขาจึงตัดสินใจรื้อกระบวนการ post-training และท่อประมวลผลการประเมิน (evaluation pipelines) ขึ้นมาใหม่ทั้งหมด เพื่อแก้ไขปัญหาความสามารถในการทำงานร่วมกับมนุษย์แบบวนลูป",
+        "ผลลัพธ์จากการปรับปรุงทำให้เกิดโมเดลซีรีส์ใหม่ๆ เช่น Neon, Carbon และล่าสุดคือ Gemini Helium ซึ่งถูกออกแบบมาให้ฉลาดต่อ token สูงสุด ที่ค่า default thinking สามารถทำคะแนนความฉลาดเทียบเท่า Hydrogen แต่ประหยัด output token ไปกว่า 40% และช่วยลดต้นทุนการทดสอบลง 20% ถึง 30% ในการทดสอบการเขียนโค้ดภายใน",
+        "ในแง่ของข้อจำกัด ทีมงานเน้นการควบคุมพฤติกรรมความปลอดภัยอย่างเข้มงวด โดยลดการกระทำที่ผิดพลาด (misaligned actions) ให้น้อยกว่า 1 ใน 1,000 สำหรับการรัน multi-step agent โดย Helium พร้อมใช้งานแล้วในแอพ Gemini, AI Mode ใน Search และเครื่องมือสำหรับนักพัฒนา"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนหน้านี้โมเดล Gemini มีข้อจำกัดในเรื่อง agentic coding เมื่อต้องทำงานยาวๆ และบางครั้งเกิดปัญหา overreach หรือ under-service บ่อย",
+        "after": "หลังปรับปรุงโพสต์ทرینิ่ง Gemini Neon ลด under-service ลง 43% และ overreach ลง 13% ส่วน Helium ช่วยประหยัด token และลดการยกเลิกแก้ไขงานจากนักพัฒนาลง 40%",
+        "why_it_matters": "นักพัฒนาได้รับโมเดลที่ทำงานอัตโนมัติได้แม่นยำขึ้น ต้นทุน token ถูกลง และลดการทำงานซ้ำซ้อนของโค้ดที่โมเดลเขียนผิดพลาด"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบ Helium ใน AI Studio / API",
+          "role": "ทดลองใช้งานจริง",
+          "description": "ลองเรียกใช้งาน Gemini Helium ผ่านแพลตฟอร์มสำหรับนักพัฒนา เพื่อทดสอบความเร็วและปริมาณ output token ที่ลดลง",
+          "example": "ทดสอบสั่งงานเขียนสคริปต์หรือค้นหาไฟล์ย่อยเทียบกับรุ่นก่อนหน้า"
+        },
+        {
+          "title": "ประเมินต้นทุน Token และ Thinking Settings",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "วัดผลประหยัดต้นทุน 20-30% ตามที่ Google ระบุ โดยปรับโหมดคิดให้เหมาะสมกับงาน high-volume",
+          "example": "เปรียบเทียบค่าใช้จ่ายรายเดือนระหว่าง Hydrogen และ Helium บนงานรูปแบบเดียวกัน"
+        },
+        {
+          "title": "ศึกษา Agentic Safety Suite",
+          "role": "ต่อยอดความรู้",
+          "description": "อ่านรายงานความปลอดภัยและวิธีการเซ็ต sandbox ป้องกัน agent ทำงานนอกกรอบ",
+          "example": "จำลองการรัน agent ในสภาพแวดล้อมที่จำกัดสิทธิ์การเข้าถึงไฟล์ระบบ"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini Helium โมเดลเน้นความเร็ว ประสิทธิภาพ และการทำงานแบบ high-volume workloads",
+          "การทดสอบและฟีดแบคแบบเรียลไทม์จากวิศวกร Google กว่า 100,000 คน"
+        ],
+        "watchouts": [
+          "ต้องตั้งค่าขอบเขตการทำงานของ agent (sandbox) ให้รัดกุมเพื่อป้องกันข้อผิดพลาด",
+          "ต้นฉบับไม่ระบุรายละเอียดราคาต่อล้าน Token เป็นตัวเลขเงินสดที่แน่ชัด ระบุเพียงสัดส่วนที่ลดลง"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google รื้อระบบ Post-Training ของตระกูล Gemini ใหม่ทั้งหมด ปล่อย Helium เพื่อลดต้นทุน token และเพิ่มความแม่นยำให้ Agent",
+          "prerequisite_level": "มีความเข้าใจพื้นฐานเกี่ยวกับ LLM Inference, Token Economy และการใช้งาน Agentic Workflows",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับ Dev ที่กำลังมองหาโมเดลขนาดกลางที่รวดเร็วและประหยัดค่า Token สำหรับทำระบบ Automation",
+          "context_lineage": "ต่อยอดจากการพัฒนาโมเดล Flash 3.5 ถึง 3.8 และการผสานสถาปัตยกรรม TPU รุ่นใหม่เข้ากับ Reinforcement Learning"
+        },
+        "glossary": [
+          {
+            "term": "Post-training",
+            "meaning": "กระบวนการปรับแต่งโมเดลหลังจากผ่าน pre-training มาแล้ว เพื่อให้โมเดลทำตามคำสั่ง ปลอดภัย และใช้งานได้จริง",
+            "analogy": "เหมือนการส่งบัณฑิตจบใหม่เข้าคอร์สฝึกอบรมหน้างานจริงก่อนปล่อยให้ทำงาน"
+          },
+          {
+            "term": "Under-service",
+            "meaning": "อาการที่ AI ทำงานไม่ครบตามที่สั่ง หรือหยุดทำงานเร็วเกินไป",
+            "analogy": "เหมือนลูกน้องที่ขี้เกียจและส่งงานไม่ครบตามโจทย์"
+          },
+          {
+            "term": "Overreach",
+            "meaning": "อาการที่ AI ทำงานเกินขอบเขตที่สั่ง หรือทำในสิ่งที่ไม่ควรทำ",
+            "analogy": "เหมือนพนักงานที่แต่งเติมระบบเองจนพังโดยไม่ได้ขออนุญาต"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Rebuilding Post-Training Recipe",
+            "detail": "ปรับปรุงชุดข้อมูลสำหรับการเขียนโค้ดและกระบวนการฝึกอบรม (post-training) ใหม่ทั้งหมดจากศูนย์"
+          },
+          {
+            "step": "Internal Scale Testing",
+            "detail": "ให้วิศวกร Google กว่า 100,000 คนทดสอบใช้งานจริงผ่าน IDE ภายใน เพื่อเก็บข้อผิดพลาดมาเป็นโจทย์ฝึกซ้อมประจำวัน"
+          },
+          {
+            "step": "Agentic Safety & Sandbox Deployment",
+            "detail": "จำกัดขอบเขตการทำงานของ agent ในสภาพแวดล้อมที่ปลอดภัย พร้อมตรวจจับการละเมิดกฎก่อนรันคำสั่งจริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Under-service reduction (Neon vs Carbon)",
+            "value": "ลดลง 43%",
+            "context": "เปรียบเทียบระหว่างโมเดล Gemini Neon และ Gemini Carbon ตามรายงานความปลอดภัย"
+          },
+          {
+            "metric": "Overreach reduction (Neon vs Carbon)",
+            "value": "ลดลง 13%",
+            "context": "เปรียบเทียบระหว่างโมเดล Gemini Neon และ Gemini Carbon ตามรายงานความปลอดภัย"
+          },
+          {
+            "metric": "Output token reduction (Helium vs Hydrogen)",
+            "value": "ใช้ output token น้อยลงกว่า 40%",
+            "context": "เมื่อตั้งค่า default thinking โดยยังคงรักษาคะแนนความฉลาดเท่ากับ Hydrogen"
+          },
+          {
+            "metric": "Cost reduction (Helium vs Hydrogen)",
+            "value": "ลดลง 20% ถึง 30%",
+            "context": "จากการทดสอบการเขียนโค้ดภายในที่ระดับ medium thinking"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google AI Studio API Key หรือสิทธิ์การเข้าถึง Google Cloud Vertex AI"
+          ],
+          "try_it_steps": [
+            "เลือกโมเดล Gemini Helium ใน AI Studio หรือผ่าน API endpoint ที่รองรับ",
+            "ทดสอบตั้งค่าระดับ Thinking Settings ให้สอดคล้องกับความซับซ้อนของงาน (เช่น ปรับระดับปานกลางสำหรับงานโค้ด)",
+            "วัดผลลัพธ์จำนวน Token ที่ถูกใช้จริงและเปรียบเทียบเวลาในการประมวลผล (Latency) กับรุ่นก่อนหน้า"
+          ],
+          "next_to_learn": [
+            "Agentic Workflow Design และการจัดการ Subagent บนสถาปัตยกรรมมัลติโมเดล",
+            "Security Oversight Mechanisms สำหรับป้องการ Prompt Injection ในระบบอัตโนมัติ"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🛠️ Google DeepMind งัดไม้ตายปรับระบบ Post-Training ของ Gemini ใหม่ทั้งหมด พร้อมเปิดตัว 'Gemini Helium'!\n\nหลังจากเผชิญโจทย์เรื่อง Agentic Coding ทีมงานได้รื้อท่อประมวลผลและระบบประเมินใหม่ จนได้ผลลัพธ์เป็นซีรีส์ใหม่ที่ทรงพลัง โดยไฮไลท์สำคัญมีดังนี้ครับ:\n\n• Gemini Helium: โมเดลเน้นความเร็วและประสิทธิภาพสูง เหมาะสำหรับงาน High-volume และการรันเป็น Subagent ร่วมกับรุ่นใหญ่\n• ประหยัด Token: ที่ค่า default thinking ทำคะแนนความฉลาดเท่า Hydrogen แต่ใช้ output token น้อยกว่า 40%\n• ประหยัดต้นทุน: ผลทดสอบภายในช่วยลดค่าใช้จ่ายลง 20-30% และนักพัฒนาต้องแก้โค้ดน้อยลง 40%\n• ทดสอบจริงจัง: ผ่านมือวิศวกร Google กว่า 100,000 คนในสภาพแวดล้อมจริง พร้อมคุมเข้มความปลอดภัย ลดความผิดพลาดของ Agent ลงอย่างมหาศาล\n\nHelium พร้อมให้ใช้งานแล้วในแอพ Gemini, AI Mode ใน Search และฝั่ง Developer Tools ครับ!\n\n#GoogleDeepMind #GeminiHelium #AI101 #Developer #LLM"
+    },
+    {
+      "id": "google-cloud-gm-onstar-gemini-cadillac-lyriq-26f1f8",
+      "title": "GM is building its new in-car OnStar assistant with Google Cloud and Gemini",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+      "source": "Google Cloud",
+      "published_date": "2026-12-22",
+      "published_at": "2026-12-22T16:00:00.000Z",
+      "updated_at": "2026-12-23T01:47:15.619Z",
+      "first_seen_at": "2026-12-23T01:47:15.619Z",
+      "authors": [],
+      "rss_categories": [
+        "Google Cloud"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/resized2_OSAI_LYRIQ-HERO_2.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "General Motors จับมือ Google Cloud นำ Gemini ขับเคลื่อนผู้ช่วยอัจฉริยะ OnStar ในรถยนต์ เริ่มต้นที่ Cadillac LYRIQ ปี 2027",
+      "short_teaser": "GM ยกระดับระบบรถยนต์ด้วย Automotive agent ใน Gemini for customer experience (GCX) รองรับการใช้งานแบบ Hybrid AI แม้ในจุดอับสัญญาณ",
+      "tldr_takeaways": [
+        "ระบบ OnStar AI Assistant ขับเคลื่อนด้วย Gemini frontier models เชื่อมโยงข้อมูลตัวรถเข้ากับความรู้รอบตัว",
+        "รองรับสถาปัตยกรรม Hybrid AI ช่วยให้การสนทนาต่อเนื่องได้แม้ขับผ่านจุดอับสัญญาณอินเทอร์เน็ต (connectivity dead zones)",
+        "ประเดิมใช้รุ่นแรกใน 2027 Cadillac LYRIQ และเตรียมขยายไปยังรถรุ่นอื่นๆ ของ GM ในปี 2027"
+      ],
+      "layman_story": [
+        "การนำ AI เข้ามาอยู่ในรถยนต์ไม่ใช่เรื่องใหม่ แต่ความร่วมมือระหว่าง Google Cloud และ General Motors (GM) รอบนี้เป็นการยกระดับผู้ช่วย OnStar แบบครบวงจร โดยใช้สถาปัตยกรรม Automotive agent ใน Gemini for customer experience (GCX) เพื่อให้ระบบเข้าใจบริบททั้งภายในตัวรถและโลกภายนอกไปพร้อมกัน",
+        "ผู้ขับขี่สามารถพูดคุยสื่อสารได้อย่างเป็นธรรมชาติเพื่อควบคุมระบบปรับอากาศ ค้นหาจุดหมายปลายทางใหม่ๆ หรือจัดการระบบความบันเทิง โดยไม่ต้องละสายตาจากการขับรถและไม่ต้องละมือจากพวงมาลัย ซึ่งช่วยเพิ่มความปลอดภัยในยามเดินทาง",
+        "จุดเด่นสำคัญสำหรับงานวิศวกรรมคือการใช้ Hybrid AI ทำให้ผู้ช่วยตัวนี้ยังคงทำงานสนทนาต่อได้แม้ยานพาหนะจะวิ่งผ่านจุดอับสัญญาณอินเทอร์เน็ต และตัวชุดคำสั่งสำเร็จรูปที่มีมาให้ใน GCX ช่วยให้ทีมงาน GM สามารถส่งฟีเจอร์ใหม่ๆ สู่มือลูกค้าได้อย่างรวดเร็ว โดยประเดิมในรุ่น 2027 Cadillac LYRIQ"
+      ],
+      "impact_comparison": {
+        "before": "ระบบสั่งการด้วยเสียงในรถยนต์รุ่นเก่ามักจะแข็งทื่อ รองรับเฉพาะคำสั่งตายตัว และใช้งานไม่ได้เมื่อขาดสัญญาณอินเทอร์เน็ต",
+        "after": "ใช้ Gemini frontier models ผ่าน GCX รองรับภาษาธรรมชาติ ควบคุมรถ ค้นหาข้อมูล และทำงานแบบ Hybrid AI ได้แม้ไม่มีเน็ต",
+        "why_it_matters": "แสดงให้เห็นการนำ LLM ไปใช้งานจริงในระบบ Edge/Automotive ที่ต้องการความเสถียรสูงและความปลอดภัยขั้นสูงสุด"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ศึกษา Google Cloud GCX",
+          "role": "ทดลองใช้งานจริง",
+          "description": "ทำความรู้จักกับแพลตฟอร์ม Gemini for customer experience (GCX) และเครื่องมือ Automotive agent",
+          "example": "อ่านเอกสารประกอบสถาปัตยกรรม Conversational AI บน Google Cloud สำหรับภาคอุตสาหกรรม"
+        },
+        {
+          "title": "ประเมินสถาปัตยกรรม Hybrid AI",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "ศึกษาวิธีการออกแบบระบบ AI ที่ผสมผสานการประมวลผลบนคลาวด์และอุปกรณ์ปลายทาง (Edge)",
+          "example": "ออกแบบ Fallback mechanism สำหรับกรณีที่เครือข่ายหลุดการเชื่อมต่อ"
+        },
+        {
+          "title": "ติดตามไทม์ไลน์การใช้งานจริง",
+          "role": "ต่อยอดความรู้",
+          "description": "ติดตามการเปิดตัวของ 2027 Cadillac LYRIQ และฟีดแบคการใช้งานจริง",
+          "example": "ศึกษาแนวทางการเชื่อมต่อ CAN bus หรือ Vehicle API เข้ากับระบบ LLM"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "OnStar AI Assistant ขับเคลื่อนด้วย Gemini บนโครงสร้าง Google Cloud GCX",
+          "รองรับ Hybrid AI ใช้งานได้ต่อเนื่องแม้ไม่มีสัญญาณอินเทอร์เน็ต"
+        ],
+        "watchouts": [
+          "กำหนดการเปิดตัวเริ่มในรถยนต์ปี 2027 (เช่น Cadillac LYRIQ)",
+          "ต้นฉบับไม่ระบุรายละเอียดทางเทคนิคเชิงลึกของฮาร์ดแวร์ประมวลผลในตัวรถ"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "GM จับมือ Google Cloud นำ Gemini ฝังในระบบ OnStar ของรถยนต์รุ่นใหม่ เริ่มต้นปี 2027",
+          "prerequisite_level": "ความเข้าใจเบื้องต้นเกี่ยวกับ Cloud Architecture, Conversational AI และระบบ IoT ในยานยนต์",
+          "worth_deep_dive": "เหมาะสำหรับ Dev ที่สนใจงานฝั่ง Automotive Tech หรือ Edge-Cloud Hybrid System",
+          "context_lineage": "ต่อยอดมาจาก Google Cloud Automotive solutions และ Gemini for Customer Experience (GCX)"
+        },
+        "glossary": [
+          {
+            "term": "GCX",
+            "meaning": "Gemini for customer experience แพลตฟอร์มสำเร็จรูปของ Google Cloud สำหรับสร้างระบบบริการลูกค้าด้วย AI",
+            "analogy": "เหมือนชุดเครื่องมือสำเร็จรูปสำหรับทำแชทบอทบริการลูกค้าที่มีสมองกล Gemini หนุนหลัง"
+          },
+          {
+            "term": "Hybrid AI architecture",
+            "meaning": "สถาปัตยกรรมที่กระจายการประมวลผลระหว่างระบบคลาวด์และตัวอุปกรณ์ เพื่อให้ระบบทำงานได้แม้ขาดการเชื่อมต่อ",
+            "analogy": "เหมือนสมาร์ตโฟนที่ยังแปลภาษาหรือใช้งานบางอย่างได้แม้ไม่มีเน็ต"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Vehicle Integration",
+            "detail": "เชื่อมโยงระบบ Automotive agent ใน GCX เข้ากับระบบควบคุมภายในรถของ GM เช่น ระบบปรับอากาศและความบันเทิง"
+          },
+          {
+            "step": "Contextual Grounding",
+            "detail": "ผสมผสานข้อมูลสถานะตัวรถเข้ากับ world knowledge ของ Gemini เพื่อตอบคำถามและแนะนำเส้นทางแบบเรียลไทม์"
+          },
+          {
+            "step": "Hybrid Fallback Execution",
+            "detail": "สลับการทำงานระหว่างระบบคลาวด์และออฟไลน์เมื่อรถขับผ่านพื้นที่อับสัญญาณ"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "First deployment vehicle model",
+            "value": "2027 Cadillac LYRIQ",
+            "context": "รถยนต์คันแรกที่จะได้ใช้งาน OnStar AI Assistant ที่ขับเคลื่อนด้วย Gemini"
+          },
+          {
+            "metric": "Fleet rollout timeline",
+            "value": "ปี 2027",
+            "context": "กำหนดการขยายผลใช้งานทั่วทั้งกองทัพยานยนต์ของ GM"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ความเข้าใจเรื่อง Google Cloud AI และ Enterprise Agentic Frameworks"
+          ],
+          "try_it_steps": [
+            "ศึกษาเอกสาร Google Cloud Automotive solutions เพื่อดูรูปแบบการเชื่อมต่อ API",
+            "ทดลองสร้าง Prototype แชทบอทควบคุมอุปกรณ์ IoT จำลองผ่าน Gemini API",
+            "ออกแบบสถาปัตยกรรมจำลองการจัดการสถานะเมื่อขาดการเชื่อมต่ออินเทอร์เน็ต"
+          ],
+          "next_to_learn": [
+            "Edge AI Computing และมาตรฐานความปลอดภัยในยานยนต์เชื่อมต่อเครือข่าย",
+            "Enterprise Customer Experience Agent Design"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🚗 ข่าวใหญ่สายยานยนต์และเอไอ! General Motors (GM) ประกาศจับมือกับ Google Cloud เตรียมนำ Gemini มาขับเคลื่อนผู้ช่วยอัจฉริยะ 'OnStar AI Assistant' รุ่นใหม่\n\nไฮไลท์สำคัญของโปรเจกต์นี้:\n• ขับเคลื่อนด้วย Gemini frontier models ผ่านแพลตฟอร์ม GCX (Gemini for customer experience)\n• ควบคุมระบบรถยนต์ ทั้งแอร์ ความบันเทิง และนำทาง ได้อย่างเป็นธรรมชาติผ่านเสียงพูด\n• รองรับ Hybrid AI คุยต่อเนื่องได้ไม่มีสะดุด แม้ขับรถผ่านจุดอับสัญญาณอินเทอร์เน็ต\n• ประเดิมคันแรกในรุ่น 2027 Cadillac LYRIQ และเตรียมขยายไปยังรถรุ่นอื่นๆ ของ GM ในปี 2027\n\nนี่คืออีกก้าวสำคัญของการนำ LLM ไปฝังไว้ในระบบปฏิบัติการของยานยนต์เพื่อความสะดวกและปลอดภัยที่มากขึ้นครับ!\n\n#GoogleCloud #GM #Gemini #AutomotiveAI #OnStar"
+    },
+    {
+      "id": "google-deepmind-security-oversight-ai-agents-9b20e6",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+      "source": "Google DeepMind",
+      "published_date": "2026-12-22",
+      "published_at": "2026-12-22T14:30:00.000Z",
+      "updated_at": "2026-12-23T01:47:15.619Z",
+      "first_seen_at": "2026-12-23T01:47:15.619Z",
+      "authors": [],
+      "rss_categories": [
+        "Google DeepMind",
+        "Safety & Security"
+      ],
+      "category": "Google Research & Labs",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/real_time_security_oversight_as.max-600x600.format-webp.webp",
+      "reading_time_minutes": 3,
+      "hook_headline": "Google DeepMind เปิดตัว Security Oversight Agent ยามเฝ้าระวังแบบเรียลไทม์ ช่วยลด Prompt Injection บน Gemini ได้เกือบ 3 เท่า",
+      "short_teaser": "ระบบป้องกันเชิงรุกที่ผสานกฎ Rule-based และเครื่องมือ Open Source Insights ตรวจสอบคำสั่งก่อนรันจริง โดยปล่อยผ่านเวิร์กโฟลว์ปกติถึง 99%",
+      "tldr_takeaways": [
+        "พัฒนา Security Oversight Agent เพื่อตรวจสอบการกระทำของ AI Agent แบบเรียลไทม์ก่อนเริ่มปฏิบัติงานจริง",
+        "ผสานการทำงานระหว่าง Rule-based code, เครื่องมือ Open Source Insights และการใช้ AI reasoning แบบคัดเลือกเฉพาะจุด",
+        "ผลทดสอบร่วมกับ Gray Swan AI บน Gemini 3.8 Flash สามารถลดความสำเร็จของการโจมตีแบบ Prompt Injection ลงได้เกือบ 3 เท่า พร้อมปล่อยผ่านงานปกติถึง 99%"
+      ],
+      "layman_story": [
+        "เมื่อ AI Agent เริ่มมีบทบาทในการทำงานและสั่งการระบบต่างๆ มากขึ้น ความเสี่ยงเรื่อง Prompt Injection หรือการถูกหลอกให้ทำคำสั่งอันตรายก็เพิ่มสูงขึ้นตามไปด้วย Google DeepMind จึงพัฒนา Security Oversight Agent ขึ้นมาทำหน้าที่เป็นหน่วยรักษาความปลอดภัยคอยตรวจตรารายละเอียดก่อนที่คำสั่งใดๆ จะถูกรันจริง",
+        "ระบบนี้ใช้การผสมผสานระหว่างชุดกฎแบบกำหนดตายตัว (rule-based code), เครื่องมืออย่าง Open Source Insights และการใช้เหตุผลของ AI (AI reasoning) เฉพาะในจุดที่จำเป็น ทำให้สามารถดักจับคำสั่งแปลกปลอมได้อย่างรวดเร็วโดยไม่ทำให้ระบบโดยรวมทำงานช้าลง",
+        "จากการทดสอบร่วมกับ Gray Swan AI บนโมเดล Gemini 3.8 Flash ระบบป้องกันนี้สามารถตัดการโจมตีแบบ Prompt Injection ลงได้เกือบ 3 เท่า ขณะเดียวกันก็มีความแม่นยำสูงจนอนุญาตให้เวิร์กโฟลว์การทำงานภายในของ Google ผ่านไปได้อย่างไร้รอยต่อถึง 99% ถือเป็นแนวทางสำคัญในการสร้างความปลอดภัยให้ Agent ยุคใหม่"
+      ],
+      "impact_comparison": {
+        "before": "การป้องกัน Prompt Injection มักพึ่งพาแค่ระบบคัดกรองข้อความเบื้องต้น ซึ่งยังมีความเสี่ยงเมื่อ AI Agent ต้องทำงานหลายขั้นตอนอัตโนมัติ",
+        "after": "มี Security Oversight Agent คอยตรวจสอบการกระทำก่อนรันจริง ลดการเจาะระบบแบบ Prompt Injection ได้เกือบ 3 เท่า และไม่ขัดขวางการทำงานปกติ",
+        "why_it_matters": "ช่วยให้ Developer กล้าใช้งาน AI Agent กับระบบที่มีความอ่อนไหวสูงได้มากขึ้น ด้วยระบบความปลอดภัยแบบเรียลไทม์ที่ไว้ใจได้"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ศึกษา White Paper และแนวคิด Oversight",
+          "role": "ทดลองใช้งานจริง",
+          "description": "อ่านเอกสารและรายงานขาว (white paper) ของ Google DeepMind เกี่ยวกับการสร้างยามเฝ้าระวัง AI Agent",
+          "example": "ศึกษาโครงสร้างการใช้ Rule-based code ร่วมกับ AI reasoning เพื่อตรวจสอบความปลอดภัย"
+        },
+        {
+          "title": "ทดสอบระบบกรองคำสั่งบน Gemini 3.8 Flash",
+          "role": "ประเมินก่อนใช้ในโปรเจกต์",
+          "description": "จำลองสถานการณ์ Prompt Injection ในสภาวะแวดล้อมทดสอบเพื่อดูประสิทธิภาพของระบบกรองคำสั่ง",
+          "example": "ทดลองยิง Payload หลอกลวงใส่ Agent และเช็กว่าระบบสามารถดักจับก่อนรันโค้ดได้หรือไม่"
+        },
+        {
+          "title": "ประยุกต์ใช้ Open Source Insights",
+          "role": "ต่อยอดความรู้",
+          "description": "สำรวจเครื่องมือวิเคราะห์โค้ดและไลบรารีโอเพน소스ที่ Google นำมาใช้ประกอบในระบบความปลอดภัย",
+          "example": "นำเครื่องมือตรวจสอบ dependency หรือสิทธิ์การเข้าถึงไฟล์มาผสานในโปรเจกต์ AI ของตัวเอง"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Security Oversight Agent ยามเฝ้าระวังตัวใหม่จาก Google DeepMind",
+          "การผสาน Rule-based code เข้ากับการใช้เหตุผลแบบเลือกสรร (selective AI reasoning)"
+        ],
+        "watchouts": [
+          "ผลทดสอบอ้างอิงจากการทดสอบร่วมกับ Gray Swan AI บน Gemini 3.8 Flash",
+          "ต้นฉบับไม่ได้เปิดเผยโค้ดต้นฉบับแบบสำเร็จรูปในโพสต์นี้ แนะนำให้อ่าน white paper เพิ่มเติม"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google DeepMind เปิดตัว Security Oversight Agent ยามเฝ้าระวังที่ช่วยลด Prompt Injection บน Gemini ลงเกือบ 3 เท่า",
+          "prerequisite_level": "เข้าใจแนวคิด Prompt Injection, Agentic Pipelines และระบบความปลอดภัยพื้นฐานของ LLM",
+          "worth_deep_dive": "แนะนำอย่างยิ่งสำหรับ Dev ที่กำลังสร้างระบบ AI Agent และกังวลเรื่องความปลอดภัยและการถูกเจาะระบบ",
+          "context_lineage": "ต่อยอดจากงานวิจัยด้านความปลอดภัย AI ของ Google DeepMind และการทดสอบร่วมกับ Gray Swan AI บน Gemini 3.8 Flash"
+        },
+        "glossary": [
+          {
+            "term": "Prompt Injection",
+            "meaning": "การแฮก AI ผ่านข้อความหลอกลวงเพื่อให้มันทำตามคำสั่งอันตรายที่ผู้พัฒนาไม่ได้ตั้งใจ",
+            "analogy": "เหมือนการหลอกสะกดจิตยามหน้าประตูให้ปล่อยโจรเข้าตึกเพราะคิดว่าเป็นเจ้าของ"
+          },
+          {
+            "term": "Security oversight agent",
+            "meaning": "ระบบ AI หรือโปรแกรมเสริมที่ทำหน้าที่ตรวจสอบการกระทำของ AI ตัวหลักอีกชั้นหนึ่งก่อนอนุญาตให้ทำงาน",
+            "analogy": "เหมือนผู้จัดการฝ่ายตรวจสอบภายในที่คอยเซ็นอนุมัติเอกสารทุกฉบับก่อนพนักงานส่งออกไป"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Action Inspection",
+            "detail": "ยามเฝ้าระวังจะดักจับการกระทำหรือคำสั่งที่ AI Agent กำลังจะสั่งรันก่อนดำเนินการจริง"
+          },
+          {
+            "step": "Rule & Tool Cross-Check",
+            "detail": "ตรวจสอบซ้ำด้วย rule-based code และเครื่องมือวิเคราะห์ เช่น Open Source Insights เพื่อหาความผิดปกติ"
+          },
+          {
+            "step": "Selective Reasoning & Verdict",
+            "detail": "ใช้ AI reasoning เฉพาะจุดเพื่อตัดสินใจว่าจะบล็อก (เช่น กรณี Prompt Injection) หรือปล่อยผ่าน (99% ของงานปกติ)"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "Prompt injection reduction",
+            "value": "ลดลงเกือบ 3 เท่า",
+            "context": "จากการทดสอบร่วมกับ Gray Swan AI บนโมเดล Gemini 3.8 Flash ควบคู่กับมาตรการเดิม"
+          },
+          {
+            "metric": "Legitimate action pass rate",
+            "value": "เกือบ 99%",
+            "context": "อัตราการปล่อยให้เวิร์กโฟลว์การทำงานปกติภายใน Google ผ่านไปได้โดยไม่ถูกขัดขวาง"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ความเข้าใจพื้นฐานเรื่อง Vulnerabilities ใน LLM และการทำ Agent Guardrails"
+          ],
+          "try_it_steps": [
+            "ศึกษา White Paper ของ Google DeepMind เกี่ยวกับ Security Oversight Agent",
+            "ออกแบบชั้นตรวจสอบคำสั่ง (Guardrail Layer) ในระบบ Agent ของคุณด้วยการใช้ Rule-based checks ผสมกับ LLM validation",
+            "ทดสอบยิงชุดคำสั่งจำลอง Prompt Injection เพื่อวัดอัตราการตรวจจับของระบบคุณเอง"
+          ],
+          "next_to_learn": [
+            "Gray Swan AI testing methodologies และหลักการป้องกัน Agentic Misalignment",
+            "Advanced Input/Output Guardrails สำหรับ Enterprise LLM Applications"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🛡️ ปัญหา AI โดนหลอกสั่งงาน (Prompt Injection) กำลังจะลดลง! Google DeepMind เปิดตัว 'Security Oversight Agent' ยามเฝ้าระวังอัจฉริยะสำหรับตรวจสอบ AI Agent แบบเรียลไทม์\n\nสรุปประเด็นสำคัญทางเทคนิค:\n• ทำงานอย่างไร: ผสาน Rule-based code, เครื่องมือ Open Source Insights และ Selective AI Reasoning เพื่อตรวจการกระทำก่อนรันจริง\n• ผลลัพธ์ทรงพลัง: ทดสอบร่วมกับ Gray Swan AI บน Gemini 3.8 Flash สามารถลดความสำเร็จของการทำ Prompt Injection ลงได้เกือบ 3 เท่า\n• ไม่กวนงานระบบ: มีความแม่นยำสูงจนปล่อยให้เวิร์กโฟลว์การทำงานภายในของ Google ผ่านไปได้ถึง 99% โดยไม่สะดุด\n\nใครทำระบบ AI Agent สาย Automation ต้องอ่าน White Paper ตัวนี้เพื่อยกระดับความปลอดภัยให้ระบบเลยครับ!\n\n#GoogleDeepMind #AI101 #Security #Gemini #PromptInjection #DevSecurity"
+    },
     {
       "id": "ai-google-ai-tips-2026-7bf893",
       "title": "70 of our most helpful tips and prompts of 2026",
@@ -8,7 +406,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-21",
       "published_at": "2026-12-21T16:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.930Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-22T03:05:05.930Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -151,7 +549,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-19T00:49:51.785Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -289,7 +687,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-19T23:59:31.521Z",
       "authors": [
         "James Manyika",
@@ -426,7 +824,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -560,7 +958,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Sam Bright"
@@ -683,7 +1081,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -825,7 +1223,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-19T00:49:51.793Z",
       "authors": [
         "Barine Tee"
@@ -949,7 +1347,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [],
       "rss_categories": [
@@ -1071,7 +1469,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -1212,7 +1610,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1338,7 +1736,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1464,7 +1862,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [
         "Kelly Lau-Kee"
@@ -1710,7 +2108,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -1964,7 +2362,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -2102,7 +2500,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -2238,7 +2636,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -2372,7 +2770,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -2501,7 +2899,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -2631,7 +3029,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -2766,7 +3164,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.936Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -2903,7 +3301,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T14:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [
         "Zanna Iscenko",
@@ -3669,7 +4067,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -3805,7 +4203,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -3936,7 +4334,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4062,7 +4460,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -4309,7 +4707,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -4708,148 +5106,6 @@
       "facebook_post": "แว่นอัจฉริยะรุ่นใหม่มาแล้ว! รวมร่าง Gemini ไว้บนหน้าคุณ 👓✨\n\nGoogle จับมือกับ Gentle Monster และ Warby Parker เปิดขายแว่นตาอัจฉริยะที่มี Gemini ในตัว:\n✅ แปลภาษาแบบเรียลไทม์กว่า 70 ภาษาผ่านหูฟัง\n✅ มีกล้อง 12MP ถ่ายวิดีโอระดับ 3K/2K HDR\n✅ เชื่อมต่อ Google Apps: ถามตารางงาน ค้นหาอีเมล หรือนำทางได้โดยไม่ต้องหยิบมือถือ!\n\nการใช้งานเป็นแบบ Hands-free เต็มรูปแบบ เหมาะสำหรับสายลุยที่ต้องการผู้ช่วยส่วนตัวติดตัวตลอดเวลา ดีไซน์แฟชั่นแต่อัดแน่นด้วย AI ระดับท็อป!\n\n#Google #Gemini #IntelligentEyewear #WearableAI #GentleMonster #WarbyParker"
     },
     {
-      "id": "google-deepmind-ai-planet-accelerator-demo-day-2-922324",
-      "title": "These organizations are applying AI to climate and nature solutions",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/",
-      "source": "Google DeepMind",
-      "published_date": "2026-12-10",
-      "published_at": "2026-12-10T02:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
-      "first_seen_at": "2026-12-11T15:37:38.447Z",
-      "authors": [
-        "Spencer Low",
-        "Dr. Ramine Tinati"
-      ],
-      "rss_categories": [
-        "Google DeepMind",
-        "Google in Asia",
-        "Sustainability"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_Climate_Nature_hero.max-600x600.format-webp.webp",
-      "reading_time_minutes": 5,
-      "hook_headline": "สรุปงาน DeepMind Demo Day: เมื่อ AI 16 ทีมใช้ AlphaFold & Gemini แก้ปัญหาภูมิอากาศและเกษตรกรรม",
-      "short_teaser": "16 ทีมจากเอเชียแปซิฟิกนำโมเดล AI ขั้นสูงมาประยุกต์ใช้จริงในการเกษตรและอนุรักษ์ธรรมชาติ ผลลัพธ์ยืนยันว่าลดการใช้ปุ๋ยได้จริงถึง 30% และเพิ่มผลผลิตได้ 20-30%",
-      "tldr_takeaways": [
-        "ทีม Living Roots ใช้ AlphaFold และ Gemini พัฒนาสารชีวภาพทดแทนปุ๋ยเคมี ช่วยลดการใช้ไนโตรเจนได้ 30% ในพื้นที่ทดลอง",
-        "Edufarmers พัฒนา AI อะกริโนมิสต์บน WhatsApp ให้คำแนะนำเกษตรกรกว่า 90,000 ราย พร้อมระบบตรวจจับศัตรูพืชผ่านภาพถ่าย",
-        "Kumi Analytics และ TelePIX เปลี่ยนวิธีการติดตามพื้นที่ป่าและป่าชายเลนจากภาพถ่ายดาวเทียม จากเดิมที่ต้องรอหลายสัปดาห์เหลือเพียงไม่กี่วินาที"
-      ],
-      "layman_story": [
-        "ประกาศนี้คือการโชว์เคสผลลัพธ์จากโครงการ Google DeepMind Accelerator ซึ่งเน้นการนำโมเดล AI ระดับโลกมาแก้ปัญหาคอขวดในภาคเกษตรกรรมและสิ่งแวดล้อมที่ทำได้ยากด้วยวิธีดั้งเดิม เช่น การรอภาพถ่ายดาวเทียมเพื่อประเมินป่าไม้หรือการรอผลวิจัยทางชีวภาพนานหลายเดือน",
-        "ความสามารถของระบบใช้โมเดลอย่าง AlphaFold, AlphaEarth Foundations, และ Gemini ในการประมวลผลข้อมูลมหาศาล โดยเคสที่เห็นได้ชัดคือการเปลี่ยนการค้นคว้าสารชีวภาพจาก 8 เดือนเหลือเพียง 2 เดือน และการแปลงข้อมูลภาพถ่ายดาวเทียมที่ซับซ้อนให้เป็นข้อมูลอ่านง่ายเพื่อเฝ้าระวังป่าชายเลน",
-        "นี่เป็นการพิสูจน์ว่า AI ไม่ได้มีไว้แค่ทำแชทบอท แต่มีประสิทธิภาพสูงในการจัดการทรัพยากรธรรมชาติและลดต้นทุนให้เกษตรกรรายย่อย อย่างไรก็ตาม นี่คือโปรเจกต์ที่ต้องใช้ความเชี่ยวชาญเฉพาะทางสูงในการปรับจูนโมเดลให้เข้ากับหน้างานจริง"
-      ],
-      "impact_comparison": {
-        "before": "การวิจัยสารชีวภาพต้องใช้เวลานาน (8 เดือน) และการทำแผนที่ป่าไม้จากดาวเทียมต้องใช้เวลาประมวลผลหลายสัปดาห์",
-        "after": "ใช้ AI-assisted discovery ย่นเวลาวิจัยเหลือ 2 เดือน และสร้างแผนที่ภาพถ่ายดาวเทียมระดับประเทศได้ในเวลาไม่กี่วินาที",
-        "why_it_matters": "แสดงให้เห็นว่าโมเดลอย่าง AlphaFold และ AlphaEarth สามารถสร้าง Impact เชิงเศรษฐกิจและสังคมในพื้นที่จริงได้ทันที"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ศึกษาการประยุกต์ใช้ Google Earth Engine",
-          "role": "วิศวกรข้อมูล/GIS",
-          "description": "ลองใช้ Google Earth Engine ร่วมกับ Gemini ในการวิเคราะห์ข้อมูลเชิงพื้นที่",
-          "example": "ลองโหลดชุดข้อมูลดาวเทียมสาธารณะแล้วใช้ Gemini ช่วยสรุปเทรนด์การเปลี่ยนแปลงของพื้นที่สีเขียว"
-        },
-        {
-          "title": "วิเคราะห์ Use Case ของ AlphaFold",
-          "role": "Bio-Tech Developer",
-          "description": "ศึกษาเอกสารวิธีที่นักวิจัยนำ AlphaFold ไปใช้ในการออกแบบโมเลกุล",
-          "example": "อ่านกรณีศึกษาของ Living Roots เพื่อดู Workflow การเปลี่ยนจาก Lab biology เป็น AI-assisted discovery"
-        },
-        {
-          "title": "ติดตาม Demo Day Recordings",
-          "role": "ทุกสายงาน",
-          "description": "ดูการนำเสนอของทั้ง 16 ทีมเพื่อเข้าใจปัญหาหน้างาน (Field Testing)",
-          "example": "ดูวิธีการที่ TelePIX ใช้แก้ปัญหาเมฆบดบังดาวเทียมในการติดตามป่าชายเลน"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "การผนวก AnthroKrishi และ WeatherNext เข้ากับบริการ Messaging (WhatsApp/LINE/Zalo)",
-          "การประยุกต์ใช้ Perch (Bioacoustics) ในการตรวจจับเสียงสัตว์ป่าแบบ Real-time"
-        ],
-        "watchouts": [
-          "โซลูชันส่วนใหญ่เป็นโครงการเฉพาะทางที่ต้องมีข้อมูลเฉพาะถิ่นสูง",
-          "การทำ Field deployment มีปัจจัยด้านโครงสร้างพื้นฐานในพื้นที่ที่ไม่เอื้ออำนวย"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "การโชว์ศักยภาพโมเดล DeepMind ในงานจริงด้านการเกษตรและสิ่งแวดล้อมโดยสตาร์ทอัพ APAC",
-          "prerequisite_level": "เข้าใจแนวคิดของ AI Applications และ Data Analysis พื้นฐาน",
-          "worth_deep_dive": "เหมาะสำหรับผู้ที่สนใจการนำ AI ไปใช้แก้ปัญหาสังคม (AI for Social Good)",
-          "context_lineage": "ต่อยอดจากโครงการ Google DeepMind Accelerator และโมเดล Alpha-series"
-        },
-        "glossary": [
-          {
-            "term": "AlphaFold",
-            "meaning": "ระบบ AI ที่ทำนายโครงสร้างโปรตีนได้แม่นยำสูง",
-            "analogy": "เหมือนนักวิจัยที่อ่านพิมพ์เขียวของชีวิตได้เร็วกว่ามนุษย์พันเท่า"
-          },
-          {
-            "term": "AlphaEarth Foundations",
-            "meaning": "ชุดโมเดลที่ออกแบบมาเพื่อทำความเข้าใจข้อมูลทางภูมิศาสตร์และสภาพอากาศจากภาพถ่ายดาวเทียม",
-            "analogy": "เปรียบเสมือนดวงตา AI ที่เห็นการเปลี่ยนแปลงบนพื้นโลกในระดับพิกเซล"
-          },
-          {
-            "term": "Bioacoustics",
-            "meaning": "การบันทึกและวิเคราะห์เสียงทางธรรมชาติ",
-            "analogy": "ไมโครโฟนอัจฉริยะที่ฟังเสียงป่าแล้วรู้ว่าตัวอะไรกำลังเดินผ่าน"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Data Integration",
-            "detail": "รวบรวมข้อมูลจากแหล่งต่างๆ (เช่น ดาวเทียม, เสียงป่า, ดิน) เข้าสู่โมเดลเฉพาะทาง"
-          },
-          {
-            "step": "Model Inference",
-            "detail": "ใช้โมเดลอย่าง Gemini หรือ AlphaFold ประมวลผลและให้คำแนะนำหรือวิเคราะห์ผล"
-          },
-          {
-            "step": "Field Deployment",
-            "detail": "ผลลัพธ์จาก AI ถูกส่งผ่าน Interface ที่เข้าถึงได้ง่าย (WhatsApp, LINE, หรือระบบ Alert อัตโนมัติ)"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "อัตราการลดปุ๋ยไนโตรเจน",
-            "value": "30%",
-            "context": "จากการใช้งานจริงในพื้นที่ 1,000 เอเคอร์"
-          },
-          {
-            "metric": "ความเร็วในการสร้างแผนที่",
-            "value": "วินาที แทนที่จะเป็นสัปดาห์",
-            "context": "เทียบกับการสำรวจพื้นที่แบบเดิม"
-          },
-          {
-            "metric": "ผลผลิตที่เพิ่มขึ้น",
-            "value": "20–30%",
-            "context": "ครอบคลุมพืชข้าว ข้าวโพด และองุ่น"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "อินเทอร์เน็ตเพื่อรับชมคลิป Demo Day",
-            "พื้นฐานความเข้าใจในปัญหาทางเกษตรหรือสิ่งแวดล้อมในภูมิภาค"
-          ],
-          "try_it_steps": [
-            "รับชมวิดีโอ Demo Day เพื่อดึง Workflow ของแต่ละทีมที่น่าสนใจ",
-            "เลือก 1 โซลูชันที่ใกล้ตัวคุณที่สุด (เช่น ปัญหาสภาพอากาศกับเกษตรกร)",
-            "สำรวจ API หรือเครื่องมือที่เกี่ยวข้องใน Google Cloud ที่แต่ละทีมใช้ (เช่น Google Earth Engine)"
-          ],
-          "next_to_learn": [
-            "Google Earth Engine: หัวใจสำคัญของการวิเคราะห์พื้นที่ดาวเทียม",
-            "Bioacoustics Analysis: หากสนใจด้านอนุรักษ์สัตว์ป่า"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "จบไปแล้วกับ Google DeepMind Demo Day! 🚀 ใครว่า AI มีไว้แค่แชท? รอบนี้ 16 ทีมจาก APAC โชว์ของจริงในการแก้ปัญหา Climate & Nature! \n\nจุดที่น่าสนใจ:\n✅ Living Roots ใช้ AlphaFold ลดปุ๋ยได้ 30% เพิ่มผลผลิต 20-30%\n✅ Edufarmers ทำ AI อะกริโนมิสต์ผ่าน LINE/WhatsApp ช่วยเกษตรกร 90,000 ราย\n✅ Kumi Analytics ทำแผนที่จากดาวเทียมได้ใน 'วินาที' จากปกติที่รอเป็น 'สัปดาห์'\n\nAI ไม่ได้มีไว้แค่ช่วยเขียนโค้ด แต่กำลังช่วยกู้โลกและยกระดับเกษตรกรจริงๆ ใครกำลังทำโปรเจกต์ด้าน Impact หรือ Environment ต้องไปศึกษา Workflow ของแต่ละทีมไว้เลยครับ\n\n#GoogleDeepMind #AIforPlanet #AlphaFold #GeminiAI #Sustainability"
-    },
-    {
       "id": "gemini-notebook-better-quality-speed-gemini-note-25d2b2",
       "title": "Raising the bar on quality in Gemini Notebook",
       "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/",
@@ -4996,7 +5252,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T22:30:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-19T23:59:31.530Z",
       "authors": [
         "Seth Odoom",
@@ -5139,7 +5395,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -5263,7 +5519,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
+      "updated_at": "2026-12-23T01:47:15.620Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -5643,251 +5899,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "Google เปิดตัว Nano Banana 3 แล้ว! นี่ไม่ใช่แค่ Image Generator ธรรมดา แต่เน้น 'Precision Editing' เพื่อชาว Dev และ Designer โดยเฉพาะ \n\nจุดเด่นที่น่าสนใจ:\n✅ แยก Object เป็น Layer ได้: แก้ไขเฉพาะจุดได้เป๊ะๆ ไม่ต้องเริ่มใหม่\n✅ พื้นหลังโปร่งใส (Transparent Background): จบงานสติกเกอร์/Icon ได้ทันที\n✅ ความละเอียดถึง 8K: รองรับงานระดับมืออาชีพ\n✅ Subject Consistency: แก้ภาพกี่รอบตัวละครก็ไม่เพี้ยน\n\nเหมาะมากสำหรับใครที่กำลังทำ Workflow อัตโนมัติและต้องการคุมงานดีไซน์ให้คงที่ผ่าน API \n\nทดลองเล่นได้แล้วผ่าน Gemini และ Google AI Studio \n\n#GoogleAI #NanoBanana3 #GenerativeAI #Gemini #WebDev"
-    },
-    {
-      "id": "analytics-end-of-year-analytics-253973",
-      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
-      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-08",
-      "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
-      "first_seen_at": "2026-12-09T06:10:12.061Z",
-      "authors": [],
-      "rss_categories": [
-        "Analytics",
-        "AI",
-        "Google Ads"
-      ],
-      "category": "Cloud & Developer Tools",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Trends_and_Holiday_Google_Analy.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google Analytics เปิดตัว Ask Advisor: ใช้ Gemini วิเคราะห์ข้อมูลย้อนหลังปี 2026 แบบ Agentic",
-      "short_teaser": "Google นำความสามารถของ Gemini มาใส่ใน Google Analytics ช่วยให้วิเคราะห์ประสิทธิภาพการตลาดผ่านการพิมพ์ถาม-ตอบโดยไม่ต้องเขียน Query เอง",
-      "tldr_takeaways": [
-        "เป็น Agentic Conversational Experience ที่ช่วยดึง Insight จากข้อมูลปี 2026",
-        "สามารถวินิจฉัยปัญหา (Diagnose) เช่น ทำไม Conversion Rate ถึงตกในช่วง Cyber Week",
-        "รองรับการถามคำถามเชิงปฏิบัติการ เช่น วิธีสร้าง Audience หรือเช็ก Data Streams"
-      ],
-      "layman_story": [
-        "นักการตลาดมักเจอปัญหาคอขวดเวลาต้องขุดข้อมูลมหาศาลเพื่อหาคำตอบว่าปีที่ผ่านมา 'อะไรเวิร์ก อะไรไม่เวิร์ก' Ask Advisor จึงเข้ามาแก้ปัญหานี้โดยการทำหน้าที่เป็นคู่หูวิเคราะห์ข้อมูลผ่าน Gemini",
-        "สถาปัตยกรรมนี้เปลี่ยนจากการดู Dashboard แบบ Passive เป็น Agent ที่โต้ตอบได้ คุณสามารถถามคำถามต่อเนื่อง (Follow-up) เพื่อไล่ระดับการวิเคราะห์จากภาพรวมไปถึงสาเหตุที่แท้จริงได้ทันที",
-        "อย่างไรก็ตาม ฟีเจอร์นี้จำกัดการใช้งานเฉพาะ English-language properties เท่านั้น และปัจจุบันสถานะยังเป็น Beta นักพัฒนาควรเช็กข้อจำกัดการเชื่อมต่อข้อมูลก่อนนำไปวางแผนกลยุทธ์สำคัญ"
-      ],
-      "impact_comparison": {
-        "before": "ต้องสร้าง Custom Reports หรือ Query ข้อมูลเองผ่าน UI ซึ่งซับซ้อนและเสียเวลา",
-        "after": "ใช้ภาษาธรรมชาติสั่งการให้ AI วิเคราะห์และวินิจฉัยปัญหาทางธุรกิจได้ทันที",
-        "why_it_matters": "ช่วยให้การทำ Data Interpretation เร็วขึ้นและลดการพึ่งพา Data Analyst สำหรับคำถามพื้นฐาน"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบฟีเจอร์ผ่าน Google Analytics",
-          "role": "ทดลองใช้เครื่องมือ",
-          "description": "ลองใช้งานผ่าน Interface ของ Google Analytics",
-          "example": "ทดสอบด้วยคำถาม 'Show me 2026 revenue by month' เพื่อดูความแม่นยำของคำตอบ"
-        },
-        {
-          "title": "ตรวจสอบเอกสารใน Help Center",
-          "role": "ศึกษาเทคนิค Prompting",
-          "description": "เรียนรู้วิธีการเขียน Prompt ที่เหมาะสมเพื่อให้ได้ Insight ที่ลึกขึ้น",
-          "example": "ลองไล่ถามแบบเจาะจง (Follow-up) เช่น 'Why did conversion rate fall?'"
-        },
-        {
-          "title": "ตรวจสอบสิทธิ์การเข้าถึง",
-          "role": "การจัดการระบบ",
-          "description": "เช็กว่า Property ของคุณเป็นภาษาอังกฤษหรือไม่ เพราะเป็นข้อจำกัดหลักตอนนี้",
-          "example": "ตรวจสอบ Setting ภาษาของ Google Analytics Property"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ฟีเจอร์ Ask Advisor ที่ขับเคลื่อนด้วย Gemini ใน Google Analytics",
-          "ความสามารถในการวินิจฉัยปัญหาแทนการสรุปผลเชิงตัวเลขเพียงอย่างเดียว"
-        ],
-        "watchouts": [
-          "ปัจจุบันรองรับเฉพาะ English-language properties เท่านั้น",
-          "สถานะปัจจุบันเป็น Beta อาจมีการเปลี่ยนแปลงหรือข้อจำกัดด้านความแม่นยำ"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "ใช้ Gemini ทำงานเป็น Agent วิเคราะห์ข้อมูลปี 2026 ใน Google Analytics",
-          "prerequisite_level": "มีความเข้าใจพื้นฐานเกี่ยวกับ Marketing Analytics และการใช้ Prompt เบื้องต้น",
-          "worth_deep_dive": "เหมาะสำหรับ Data Marketer หรือนักพัฒนาที่ดูแลระบบ Analytics",
-          "context_lineage": "เป็นส่วนหนึ่งของการนำโมเดล Gemini มาฝัง (Embed) ลงในผลิตภัณฑ์ Google Workspace และ Cloud"
-        },
-        "glossary": [
-          {
-            "term": "Agentic Experience",
-            "meaning": "ระบบที่สามารถดำเนินการหรือแก้ปัญหาต่อเนื่องให้ผู้ใช้ได้เองโดยอัตโนมัติ",
-            "analogy": "เหมือนมีพนักงานวิเคราะห์ข้อมูลส่วนตัวที่ถามอะไรตอบได้และรู้วิธีขุดข้อมูลให้เรา"
-          },
-          {
-            "term": "Data Streams",
-            "meaning": "ช่องทางการรับส่งข้อมูลเข้าสู่ระบบ Google Analytics",
-            "analogy": "ท่อส่งน้ำที่ต่อจากเว็บไซต์/แอปมาที่ถังเก็บข้อมูลเพื่อรอวิเคราะห์"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "รับ Input คำถาม",
-            "detail": "ผู้ใช้พิมพ์คำถามเป็นภาษาธรรมชาติเกี่ยวกับประสิทธิภาพข้อมูลปี 2026"
-          },
-          {
-            "step": "Diagnostic Analysis",
-            "detail": "Gemini วิเคราะห์ข้อมูลย้อนหลังเพื่อหาความสัมพันธ์ของสาเหตุและผลกระทบ"
-          },
-          {
-            "step": "Interactive Follow-up",
-            "detail": "ระบบเปิดโอกาสให้ผู้ใช้ถามคำถามเจาะลึกเพิ่มเติมจากคำตอบที่ได้"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ข้อมูลที่รองรับ",
-            "value": "ปี 2026",
-            "context": "เป็นข้อมูลย้อนหลังสำหรับการวางแผนปี 2027"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "Google Analytics Property ที่เป็นภาษาอังกฤษ"
-          ],
-          "try_it_steps": [
-            "เข้าหน้า Google Analytics และมองหาเมนู Ask Advisor",
-            "ทดลองตั้งคำถามเรื่อง Revenue และการแปลงกลุ่มเป้าหมาย",
-            "ตรวจสอบคำแนะนำจาก Help Center เพื่อดูเทคนิคการเขียน Prompt ที่ดีขึ้น"
-          ],
-          "next_to_learn": [
-            "การปรับปรุงคุณภาพข้อมูล (Data Quality) เพราะผลวิเคราะห์ของ AI ขึ้นอยู่กับความสะอาดของข้อมูลต้นทาง",
-            "การใช้งาน Gemini ใน Google Marketing Platform ตัวอื่น"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "เตรียมวางแผนปี 2027 ให้แม่นยำกว่าเดิม! Google Analytics อัปเดตใหม่ เปิดให้ใช้ 'Ask Advisor' ที่มีขุมพลัง Gemini ช่วยวิเคราะห์ผลการดำเนินงานของปี 2026 แบบเจาะลึก 📊✨\n\nสิ่งที่ทำได้:\n✅ สั่งวิเคราะห์ข้อมูลย้อนหลังด้วยภาษาธรรมชาติ ไม่ต้องนั่งเขียน Query เอง\n✅ วินิจฉัยปัญหา (Diagnose) ได้ว่าทำไม Conversion ถึงลด หรือยอดขายหายช่วงไหน\n✅ ถามได้ละเอียดแบบ Follow-up ขุดลึกถึงสาเหตุที่แท้จริง\n\nเหมาะมากสำหรับคนทำ Data ที่ต้องการ Insight แบบรวดเร็วทันใจ แต่หมายเหตุว่าตอนนี้รองรับเฉพาะ Properties ที่เป็นภาษาอังกฤษและยังเป็นสถานะ Beta นะครับ\n\nใครลองแล้วผลลัพธ์เป็นยังไง มาแลกเปลี่ยนกันได้!\n#GoogleAnalytics #GeminiAI #DataAnalytics #MarketingTech #GoogleAI"
-    },
-    {
-      "id": "search-nano-banana-3-search-6beea8",
-      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-08",
-      "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-22T03:05:05.937Z",
-      "first_seen_at": "2026-12-11T15:37:38.448Z",
-      "authors": [],
-      "rss_categories": [
-        "Search",
-        "AI"
-      ],
-      "category": "AI Products & Ecosystem",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/1920x1080_Holiday_Sweaters.max-600x600.format-webp.webp",
-      "reading_time_minutes": 2,
-      "hook_headline": "Google เปิดตัว Nano Banana 3 ใน Search: สร้างและแก้ไขภาพด้วย AI พร้อมฟีเจอร์ Transparent Backgrounds",
-      "short_teaser": "โมเดล Nano Banana 3 เปิดตัวใน Google Search แล้ว ยกระดับความแม่นยำในการสร้างภาพและแก้ไขภาพแบบทีละขั้นตอน (Step-by-step)",
-      "tldr_takeaways": [
-        "Nano Banana 3 คือโมเดลสร้างภาพที่แม่นยำและควบคุมได้สูงที่สุดของ Google ณ ขณะนี้",
-        "รองรับการแก้ไขภาพแบบต่อเนื่อง และสามารถสร้างพื้นหลังโปร่งใส (Transparent Backgrounds) ได้",
-        "เปิดให้ใช้งานแล้วใน Google Search โดยสามารถเรียกใช้ผ่านเมนู (+) หรือ AI Mode"
-      ],
-      "layman_story": [
-        "Nano Banana 3 ถูกออกแบบมาเพื่อแก้ปัญหาการสร้างภาพที่ 'คุมไม่อยู่' โดยเน้นให้ผู้ใช้ปรับแต่งและแก้ไขได้แม่นยำขึ้น ทำให้การ mock-up งานดีไซน์หรือแนวคิดต่างๆ ทำได้รวดเร็วภายในช่อง Search",
-        "โมเดลตัวนี้เก่งเรื่องการทำตามคำสั่ง (Instruction following) และการรักษาความต่อเนื่องของตัวละคร (Character consistency) รวมถึงรองรับเทคนิคขั้นสูงอย่างการลบพื้นหลังออกให้เหลือพื้นหลังโปร่งใส",
-        "การใช้งานทำได้ง่ายผ่านฟีเจอร์ AI Mode ใน Search หรือ Google Lens ทำให้ผู้ใช้สามารถอัปโหลดภาพเดิมเข้าไปเพื่อแก้ไขต่อได้โดยไม่ต้องออกไปเปิดโปรแกรมแต่งรูปแยก"
-      ],
-      "impact_comparison": {
-        "before": "การสร้างภาพผ่าน Search อาจได้ภาพที่ตรงใจบ้างไม่ตรงใจบ้าง และแก้ไขลำบาก",
-        "after": "ปรับแต่งภาพได้ละเอียดยิ่งขึ้นตามคำสั่ง (Step-by-step) และได้ไฟล์ที่มีพื้นหลังโปร่งใสสำหรับการใช้งานต่อ",
-        "why_it_matters": "ทำให้การสร้าง Content ในระดับทั่วไปสามารถทำได้มืออาชีพขึ้นผ่านเบราว์เซอร์ Google Search โดยไม่ต้องพึ่งเครื่องมือระดับสูง"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ลองเล่นผ่าน Search",
-          "role": "User/Developer",
-          "description": "ลองใช้ฟีเจอร์ Create ใน Google Search หรือ Google Lens",
-          "example": "ลองพิมพ์ว่า 'Create a cat with transparent background'"
-        },
-        {
-          "title": "ทดสอบ Instruction Following",
-          "role": "Prompt Engineer",
-          "description": "ลองทดสอบความสามารถในการแก้ไขภาพเดิมด้วยคำสั่งต่อเนื่อง",
-          "example": "สร้างภาพ -> อัปโหลดใหม่ -> สั่งให้เปลี่ยนสีหรือเพิ่มองค์ประกอบ"
-        },
-        {
-          "title": "ศึกษา Case study ของ Nano Banana 3",
-          "role": "Creator",
-          "description": "ศึกษาข้อจำกัดและความแม่นยำของโมเดลนี้",
-          "example": "ทดสอบสร้างภาพที่มีตัวละครเดิมซ้ำๆ เพื่อเช็ก Character consistency"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "โมเดลภาพ Nano Banana 3 ที่เก่งกว่าเดิม",
-          "รองรับพื้นหลังโปร่งใส (Transparent Backgrounds)"
-        ],
-        "watchouts": [
-          "โมเดลเน้นไปที่การใช้งานทั่วไปผ่าน Search (ไม่ใช่ API สำหรับ Dev โดยตรง)",
-          "ความแม่นยำอาจขึ้นอยู่กับความซับซ้อนของคำสั่ง (ต้นฉบับไม่ระบุตัวเลขความแม่นยำ)"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Google อัปเกรดโมเดลสร้างภาพ Nano Banana 3 ลงใน Search ให้แก้ไขภาพได้แม่นยำขึ้น",
-          "prerequisite_level": "เข้าใจการใช้งาน AI Image Generation เบื้องต้น",
-          "worth_deep_dive": "เหมาะสำหรับผู้ที่ใช้ Google Search บ่อยในการหาไอเดียหรือทำภาพประกอบ",
-          "context_lineage": "เป็นวิวัฒนาการต่อจากเครื่องมือสร้างภาพ AI ของ Google ในโปรดักต์ Search"
-        },
-        "glossary": [
-          {
-            "term": "Character consistency",
-            "meaning": "ความสามารถของ AI ที่ทำให้ตัวละครเดิม หน้าตาเหมือนเดิมในภาพใหม่หลายๆ ภาพ",
-            "analogy": "เหมือนการรักษาใบหน้าของตัวเอกให้คงที่ในหนังเรื่องเดียวกัน"
-          },
-          {
-            "term": "Transparent backgrounds",
-            "meaning": "การสร้างภาพโดยลบพื้นหลังทิ้ง ให้เหลือเฉพาะวัตถุหลัก (มักใช้ไฟล์ PNG)",
-            "analogy": "เหมือนการตัดรูปวัตถุออกมาแปะลงบนสไลด์โดยไม่มีสีขาวติดมาด้วย"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Prompt Processing",
-            "detail": "รับคำสั่งจากผู้ใช้และแยกแยะความต้องการแก้ไขภาพทีละส่วน"
-          },
-          {
-            "step": "Model Generation",
-            "detail": "โมเดล Nano Banana 3 นำคำสั่งมาคำนวณและปรับเปลี่ยนพิกเซลตามเงื่อนไขที่กำหนด"
-          },
-          {
-            "step": "Refinement",
-            "detail": "การบังคับให้ผลลัพธ์ที่ได้ยังคงความต่อเนื่อง (Consistency) ตามบริบทเดิมของภาพ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ชื่อโมเดล",
-            "value": "Nano Banana 3",
-            "context": "เป็นเวอร์ชันที่ดีที่สุดและแม่นยำที่สุดของ Google ในขณะนี้"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "เข้าใช้งาน Google Search ในโหมดที่เปิดฟีเจอร์ AI"
-          ],
-          "try_it_steps": [
-            "ลองสร้างภาพจากคำสั่ง Text-to-Image ปกติ",
-            "อัปโหลดภาพนั้นเข้าไปใหม่แล้วสั่งแก้ไข (เช่น เปลี่ยนเสื้อผ้า หรือเพิ่มองค์ประกอบ)",
-            "สั่งให้ออกภาพเป็นไฟล์ที่ไม่มีพื้นหลัง"
-          ],
-          "next_to_learn": [
-            "Prompt Engineering สำหรับงานภาพ",
-            "การจัดการกับไฟล์ที่สร้างจาก AI เพื่อนำไปใช้ต่อในโปรเจกต์กราฟิก"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google อัปเดตโมเดลสร้างภาพ 'Nano Banana 3' ใน Google Search แล้ว! รอบนี้เน้นเรื่องความแม่นยำและการควบคุมที่ทำได้แบบ Step-by-step มากขึ้น \n\nสิ่งที่สาย Content ต้องถูกใจ:\n• รองรับภาพพื้นหลังโปร่งใส (Transparent Backgrounds) เอาไปวางในงานดีไซน์ต่อได้เลยไม่ต้องเสียเวลาไดคัท\n• Character consistency ดีขึ้น ช่วยให้รักษาหน้าตาตัวละครในภาพต่อๆ ไปได้นิ่งขึ้น\n• ใช้งานง่ายผ่าน Search box หรือ Google Lens แค่กดเมนู (+) ก็สั่งแก้ภาพได้ทันที\n\nใครชอบใช้ Google เป็นเครื่องมือร่างไอเดีย ลองเข้าไปเล่นดูครับ เห็นเขาว่าเก่งกว่ารุ่นก่อนเยอะเลย!\n\n#GoogleSearch #AIImageGeneration #NanoBanana3 #ContentCreator #GraphicDesign"
     }
   ]
 }
