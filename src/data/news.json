@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T01:47:15.620Z",
+  "updated_at": "2026-12-24T01:55:17.652Z",
   "articles": [
     {
       "id": "google-deepmind-gemini-post-training-qa-melvin-j-5bc965",
@@ -8,7 +8,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T19:20:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.614Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-23T01:47:15.614Z",
       "authors": [
         "News from Google Team"
@@ -153,7 +153,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T16:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.619Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-23T01:47:15.619Z",
       "authors": [],
       "rss_categories": [
@@ -279,7 +279,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T14:30:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.619Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-23T01:47:15.619Z",
       "authors": [],
       "rss_categories": [
@@ -406,7 +406,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-21",
       "published_at": "2026-12-21T16:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-22T03:05:05.930Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -549,7 +549,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-19T00:49:51.785Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -687,7 +687,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-19T23:59:31.521Z",
       "authors": [
         "James Manyika",
@@ -824,7 +824,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -1081,7 +1081,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -1223,7 +1223,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-19T00:49:51.793Z",
       "authors": [
         "Barine Tee"
@@ -1347,7 +1347,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [],
       "rss_categories": [
@@ -1469,7 +1469,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -1610,7 +1610,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1736,7 +1736,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -2108,7 +2108,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -2362,7 +2362,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -2500,7 +2500,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -2636,7 +2636,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -2770,7 +2770,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -2899,7 +2899,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -3029,7 +3029,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -3164,7 +3164,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -3301,7 +3301,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T14:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [
         "Zanna Iscenko",
@@ -4067,7 +4067,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -4203,7 +4203,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4334,7 +4334,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4460,7 +4460,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -4707,7 +4707,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.651Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -5252,7 +5252,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T22:30:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.652Z",
       "first_seen_at": "2026-12-19T23:59:31.530Z",
       "authors": [
         "Seth Odoom",
@@ -5395,7 +5395,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.652Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -5519,7 +5519,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-23T01:47:15.620Z",
+      "updated_at": "2026-12-24T01:55:17.652Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
