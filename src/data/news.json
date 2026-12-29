@@ -1,6 +1,149 @@
 {
-  "updated_at": "2026-12-28T01:22:42.079Z",
+  "updated_at": "2026-12-29T04:10:32.916Z",
   "articles": [
+    {
+      "id": "search-new-years-resolutions-tips-2027-4489be",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-28",
+      "published_at": "2026-12-28T16:00:00.000Z",
+      "updated_at": "2026-12-29T04:10:32.911Z",
+      "first_seen_at": "2026-12-29T04:10:32.911Z",
+      "authors": [
+        "Blog Team"
+      ],
+      "rss_categories": [
+        "Search",
+        "AI",
+        "Shopping",
+        "Travel"
+      ],
+      "category": "AI Products & Ecosystem",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "Google เปิดตัวฟีเจอร์ใหม่ใน AI Mode ของ Search ช่วยดันเป้าหมายปี 2027 ให้เป็นจริงผ่านการเชื่อมต่อ App และเครื่องมือจัดการชีวิต",
+      "short_teaser": "Google นำ AI Mode ใน Search มาช่วยจัดการเป้าหมายปีใหม่ ทั้งการเงิน, ออกกำลังกาย, วางแผนท่องเที่ยว และทำอาหาร โดยเชื่อมต่อกับ Google Wallet, Calendar และ YouTube Music",
+      "tldr_takeaways": [
+        "เชื่อมต่อ Google Wallet เข้ากับ Personal Intelligence ใน AI Mode (รองรับการลิงก์บัญชีผ่าน Plaid เฉพาะในสหรัฐอเมริกา) เพื่อช่วยวางแผนการเงินและตัดรายจ่ายที่ไม่จำเป็น",
+        "ใช้ Canvas ใน AI Mode สร้างตารางออกกำลังกายเฉพาะบุคคล และเชื่อมต่อ YouTube Music สร้างเพลย์ลิสต์ออกกำลังกาย",
+        "ใช้ Google Translate บน iOS และ Android เพื่อฝึกฝนทักษะภาษาแบบปรับระดับความยากได้ตามต้องการ"
+      ],
+      "layman_story": [
+        "ประกาศนี้เป็นการขยายขีดความสามารถของ Google Search ไปสู่อีกขั้นด้วย AI Mode ที่ไม่ได้ทำหน้าที่แค่ค้นหาข้อมูลบนเว็บอีกต่อไป แต่เข้ามาช่วยแก้ปัญหาคอขวดในชีวิตประจำวันของผู้ใช้ที่มักจะตั้งเป้าหมายปีใหม่แล้วทำไม่สำเร็จ โดยเปลี่ยนเป้าหมายนามธรรมให้กลายเป็นแผนปฏิบัติงานจริงที่เชื่อมโยงกับแอปพลิเคชันและเครื่องมือต่างๆ ในชีวิตประจำวัน",
+        "ในแง่ของสถาปัตยกรรมและฟีเจอร์ ระบบได้ผสานความสามารถของ Personal Intelligence เข้ากับบริการภายนอก เช่น การเชื่อมต่อ Google Wallet ผ่าน Plaid เพื่อตรวจสอบการใช้จ่ายและสิทธิ์ประโยชน์บัตรเครดิต รวมถึงการใช้ Canvas ใน AI Mode เพื่อร่างตารางฝึกซ้อมออกกำลังกายหรือจัดทำแผนท่องเที่ยว พร้อมทั้งดึงข้อมูลตารางเวลาลง Google Calendar ได้ทันที",
+        "แม้ฟีเจอร์เหล่านี้จะช่วยอำนวยความสะดวกอย่างมาก แต่ข้อจำกัดสำคัญคือการใช้งานฟีเจอร์เชิงลึกบางส่วน เช่น การเชื่อมต่อกระเป๋าเงินผ่าน Plaid หรือการจองตั๋ว/โรงแรม อาจมีข้อจำกัดด้านพื้นที่ให้บริการ (เช่น ในสหรัฐอเมริกา) หรือขึ้นอยู่กับการรองรับของบริการภายนอกที่ผู้ใช้เชื่อมต่อ"
+      ],
+      "impact_comparison": {
+        "before": "ก่อนอัปเดต: ผู้ใช้ออกค้นหาข้อมูลเป้าหมายปีใหม่บน Search แบบแยกส่วน ต้องสลับแอปไปมาเพื่อจดบันทึก ตารางออกกำลังกาย หรือวางแผนการเงินด้วยตัวเอง",
+        "after": "หลังอัปเดต: ใช้ AI Mode ตัวเดียวเพื่อสร้างตารางออกกำลังกาย, จัดทำแผนท่องเที่ยว, วางแผนมื้ออาหารพร้อมรายการซื้อของ และจัดการการเงินผ่านการเชื่อมต่อแอป",
+        "why_it_matters": "ทำไมนักพัฒนาควรสนใจหรือเก็บไว้ในเรดาร์: สะท้อนทิศทางของ Search ที่เปลี่ยนจาก Information Retrieval สู่ Agentic Workflow ที่เชื่อมต่อบริการต่างๆ เข้าด้วยกันผ่าน API และ AI interface"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบผ่าน AI Mode / Google App",
+          "role": "ทดลองใช้งานจริง",
+          "description": "ลองเปิด AI Mode ใน Google Search หรือ Google Translate เพื่อทดลองใช้ฟีเจอร์สร้างแผนการออกกำลังกายหรือโหมดฝึกภาษา",
+          "example": "พิมพ์คำสั่งใน AI Mode เช่น 'Design a 3-day meal prep plan featuring healthy, budget-friendly lunches'"
+        },
+        {
+          "title": "เช็กสเปกและบริการที่รองรับ",
+          "role": "ประเมินก่อนใช้",
+          "description": "ตรวจสอบฟีเจอร์การเชื่อมต่อบัญชีการเงินหรือ Google Wallet ว่ารองรับในภูมิภาคของคุณหรือไม่",
+          "example": "ตรวจสอบการเชื่อมต่อ Google Wallet กับ Personal Intelligence และการลิงก์ผ่าน Plaid"
+        },
+        {
+          "title": "ศึกษาแนวคิด Agentic Search",
+          "role": "ต่อยอดความรู้",
+          "description": "ศึกษาวิธีที่ Google นำ LLM มาผสานกับ Personal Data และ Third-party Services เพื่อออกแบบ UX รูปแบบใหม่",
+          "example": "อ่านแนวทางการใช้ Canvas และ Search Live สำหรับงานจัดการชีวิตประจำวัน"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "เชื่อมต่อ Google Wallet กับ Personal Intelligence ใน AI Mode เพื่อวิเคราะห์การใช้จ่าย (รองรับ Plaid)",
+          "ใช้ Canvas ใน AI Mode สร้างตารางออกกำลังกายและแผนการท่องเที่ยว",
+          "Google Translate เพิ่มฟีเจอร์ฝึกพูดและฟังที่ปรับระดับทักษะได้บน iOS และ Android"
+        ],
+        "watchouts": [
+          "ต้นฉบับไม่ระบุตัวเลข (ต้นฉบับไม่ระบุตัวเลขราคาหรือสเปกฮาร์ดแวร์)",
+          "ฟีเจอร์บางตัว เช่น การเชื่อมต่อ Google Wallet ผ่าน Plaid อาจจำกัดการใช้งานในสหรัฐอเมริกา"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google อัปเดตฟีเจอร์ใน AI Mode และ Search เพื่อช่วยผู้ใช้ทำเป้าหมายปีใหม่ให้สำเร็จผ่านการเชื่อมต่อแอปและเครื่องมือวางแผน",
+          "prerequisite_level": "บุคคลทั่วไปหรือนักพัฒนาที่สนใจการใช้งาน Generative AI ในชีวิตประจำวันและฟีเจอร์ Ecosystem ของ Google",
+          "worth_deep_dive": "เหมาะสำหรับผู้ที่ต้องการอัปเดตทิศทางฟีเจอร์ Consumer AI ของ Google ในส่วนของ Search และ Assistant",
+          "context_lineage": "เป็นการต่อยอดจาก Google Search, Google Translate, Google Calendar และระบบ Personal Intelligence"
+        },
+        "glossary": [
+          {
+            "term": "AI Mode",
+            "meaning": "โหมดการทำงานใน Google Search ที่ขับเคลื่อนด้วย Generative AI เพื่อช่วยจัดการเป้าหมายและวางแผนงานต่างๆ",
+            "analogy": "เหมือนมีผู้ช่วยส่วนตัวคอยคิดและรวบรวมข้อมูลให้ในหน้าค้นหาเดียว"
+          },
+          {
+            "term": "Personal Intelligence",
+            "meaning": "ระบบภายในของ Google ที่ช่วยเชื่อมโยงข้อมูลส่วนตัวและแอปพลิเคชันเข้ากับผลลัพธ์การค้นหา",
+            "analogy": "เปรียบเสมือนสะพานเชื่อมระหว่างข้อมูลบัญชีของเรากับระบบ AI ของ Search"
+          },
+          {
+            "term": "Canvas",
+            "meaning": "เครื่องมือทำงานร่วมกับ AI ในการสร้างและแก้ไขเนื้อหา เช่น ตารางฝึกซ้อมหรือแผนการเดินทาง",
+            "analogy": "เหมือนกระดานไวท์บอร์ดอัจฉริยะที่ช่วยเขียนแผนงานให้เราอัตโนมัติ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "Goal Input & Parsing",
+            "detail": "ผู้ใช้ป้อนเป้าหมายหรือความต้องการผ่าน AI Mode เช่น การออกกำลังกายหรือการควบคุมงบประมาณ"
+          },
+          {
+            "step": "Tool & Data Integration",
+            "detail": "ระบบดึงข้อมูลและเชื่อมต่อกับเครื่องมือที่เกี่ยวข้อง เช่น Google Calendar, Wallet ผ่าน Plaid หรือ YouTube Music"
+          },
+          {
+            "step": "Actionable Plan Generation",
+            "detail": "AI สร้างแผนปฏิบัติงาน ตารางเวลา หรือรายการซื้อของที่พร้อมนำไปใช้จริง"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "ช่วงเวลาสถิติความสนใจ New Year’s Resolutions ในสหรัฐอเมริกา",
+            "value": "พุ่งสูงสุดช่วงสัปดาห์สุดท้ายของเดือนธันวาคม และเริ่มลดลงสัปดาห์ที่สองของมกราคม",
+            "context": "ข้อมูลสถิติพฤติกรรมการค้นหาของผู้ใช้ในสหรัฐอเมริกาปี 2026"
+          },
+          {
+            "metric": "สถิติการค้นหาคำว่า 'on a budget'",
+            "value": "แตะระดับสูงสุดเป็นประวัติการณ์ในปี 2026",
+            "context": "สะท้อนแนวโน้มความใส่ใจเรื่องการประหยัดเงินของผู้ใช้"
+          },
+          {
+            "metric": "สถิติการค้นหาคำว่า 'language courses'",
+            "value": "แตะระดับสูงสุดเป็นประวัติการณ์ในเดือนมกราคม 2026",
+            "context": "ข้อมูลจากพฤติกรรมการค้นหาบน Google Search"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "อุปกรณ์ที่ติดตั้ง Google App หรือเข้าใช้งาน Google Search บนเบราว์เซอร์",
+            "บัญชี Google สำหรับทดลองใช้งาน AI Mode และ Google Translate"
+          ],
+          "try_it_steps": [
+            "เปิด AI Mode ใน Google Search แล้วลองพิมพ์คำสั่งสร้างแผนออกกำลังกายหรือวางแผนมื้ออาหาร",
+            "ทดลองใช้ฟีเจอร์ 'Practice' ในแอปพลิเคชัน Google Translate บน iOS หรือ Android เพื่อฝึกสนทนา",
+            "ทดลองใช้ Search Live บนแอป Google เพื่อขอคำแนะนำแบบเรียลไทม์"
+          ],
+          "next_to_learn": [
+            "การใช้งาน AI Agents ในการเชื่อมต่อบริการภายนอก (Third-party integrations)",
+            "การออกแบบ Prompt สำหรับการวางแผนชีวิตประจำวัน (Life management prompting)"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "📌 อัปเดตใหม่ Google Search ขยับสู่ AI Mode เต็มตัว ช่วยดันเป้าหมายปี 2027 ให้เป็นจริง!\n\nGoogle ประกาศฟีเจอร์ใหม่ใน AI Mode ของ Search ที่ออกแบบมาเพื่อช่วยแก้ปัญหาทำเป้าหมายปีใหม่ไม่สำเร็จ โดยผสานเครื่องมือต่างๆ เข้าด้วยกัน:\n\n• 💰 จัดการการเงิน: เชื่อมต่อ Google Wallet เข้ากับ Personal Intelligence (ผ่าน Plaid ในสหรัฐฯ) เพื่อวางแผนการเงินและตัดรายจ่าย\n• 🏋️ ฟิตเนส & สุขภาพ: ใช้ Canvas ใน AI Mode สร้างตารางออกกำลังกาย พร้อมดึง YouTube Music มาสร้างเพลย์ลิสต์\n• 🗺️ ท่องเที่ยว & ไลฟ์สไตล์: ค้นหาคลาสเรียน จองตั๋วคอนเสิร์ต และวางแผนทริปท่องเที่ยวพร้อมแทร็กราคาตั๋วเครื่องบิน\n• 🗣️ ฝึกภาษา: ใช้ฟีเจอร์ Practice ใน Google Translate บน iOS และ Android เพื่อจำลองสถานการณ์สนทนาตามระดับสกิล\n• 🍳 ทำอาหาร: สั่ง AI Mode ให้จัดทำเมนูอาหารเพื่อสุขภาพพร้อมรายการซื้อของแยกตามโซนในซูเปอร์มาร์เก็ต\n\nใครอยากจัดระเบียบชีวิตปีนี้ ลองเข้าไปใช้งาน AI Mode ใน Google Search กันดูครับ!\n\n#Google #Search #AIMode #GenerativeAI #GoogleTranslate"
+    },
     {
       "id": "google-deepmind-gemini-post-training-qa-melvin-j-5bc965",
       "title": "How we got Gemini back to the frontier",
@@ -8,7 +151,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T19:20:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-23T01:47:15.614Z",
       "authors": [
         "News from Google Team"
@@ -153,7 +296,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T16:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-23T01:47:15.619Z",
       "authors": [],
       "rss_categories": [
@@ -279,7 +422,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T14:30:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-23T01:47:15.619Z",
       "authors": [],
       "rss_categories": [
@@ -406,7 +549,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-21",
       "published_at": "2026-12-21T16:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-22T03:05:05.930Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -549,7 +692,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-19T00:49:51.785Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -687,7 +830,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-19T23:59:31.521Z",
       "authors": [
         "James Manyika",
@@ -824,7 +967,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -958,7 +1101,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Sam Bright"
@@ -1081,7 +1224,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -1223,7 +1366,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-19T00:49:51.793Z",
       "authors": [
         "Barine Tee"
@@ -1347,7 +1490,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [],
       "rss_categories": [
@@ -1469,7 +1612,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -1610,7 +1753,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1736,7 +1879,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -2108,7 +2251,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -2362,7 +2505,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -2500,7 +2643,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -2636,7 +2779,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -2770,7 +2913,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -2899,7 +3042,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -3029,7 +3172,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -3164,7 +3307,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -3301,7 +3444,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T14:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [
         "Zanna Iscenko",
@@ -4067,7 +4210,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.079Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -4203,7 +4346,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4334,7 +4477,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.078Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4460,7 +4603,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.079Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -4707,7 +4850,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.079Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -5252,7 +5395,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T22:30:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.079Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-19T23:59:31.530Z",
       "authors": [
         "Seth Odoom",
@@ -5395,7 +5538,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.079Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [],
       "rss_categories": [
@@ -5519,7 +5662,7 @@
       "source": "Google Research",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-28T01:22:42.079Z",
+      "updated_at": "2026-12-29T04:10:32.916Z",
       "first_seen_at": "2026-12-11T15:37:38.448Z",
       "authors": [
         "Hartmut Neven"
@@ -5770,135 +5913,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "สายกราฟิก/Designer ห้ามพลาด! Google ปล่อยโมเดล Nano Banana 3 แล้ว ความแม่นยำสูงขึ้นมาก คุมสไตล์ได้เป๊ะ\n\nไฮไลท์เด็ด:\n- รองรับ Reference Images ถึง 14 ภาพ คงความต่อเนื่องของคาแรคเตอร์ได้ดีสุดๆ\n- แยก Layer ให้เลย! ปรับแก้ฉากหลัง ตัวละคร หรือข้อความแยกกันได้\n- Upscale ได้สูงสุดถึง 8K\n- มีเครื่องมือ Flow Tools ใหม่ 8 ตัวช่วยเรื่อง Vector SVG\n\nใครเป็นสาย Content Creator หรือชอบเล่น AI ลองไปเทสต์กันได้ที่ flow.google.com ครับ (บางฟีเจอร์เฉพาะ Pro/Ultra นะ)\n\n#GoogleAI #NanoBanana3 #GenerativeAI #GraphicDesign #AItools"
-    },
-    {
-      "id": "gemini-models-nano-banana-3-e57e32",
-      "title": "Nano Banana 3 brings precise creative control to your images",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-      "source": "Google Official Blog",
-      "published_date": "2026-12-08",
-      "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
-      "first_seen_at": "2026-12-09T06:10:12.061Z",
-      "authors": [
-        "Bea Alessio",
-        "Nicole Segaran"
-      ],
-      "rss_categories": [
-        "Gemini models"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header-no-bra.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "Google เปิดตัว Nano Banana 3: โมเดลสาย Image Generation ที่รองรับการแก้ไข Layer และ Object-level อย่างแม่นยำ",
-      "short_teaser": "Nano Banana 3 ยกระดับการคุมงานดีไซน์ด้วยฟีเจอร์แยก Layer, ปรับแต่งวัตถุเฉพาะจุด, และความสามารถในการทำ Transparent background แบบ Native",
-      "tldr_takeaways": [
-        "รองรับการแยกองค์ประกอบภาพ (Segmentation) ออกเป็น Layer เพื่อแก้ไขเฉพาะจุดโดยไม่กระทบส่วนอื่น",
-        "รองรับการ Export ไฟล์แบบโปร่งใส (Transparent backgrounds) สำหรับทำ Asset เช่น สติกเกอร์หรือไอคอน",
-        "รองรับการทำ Multi-turn consistency และ Character consistency เพื่อให้ตัวละครหรือสไตล์คงที่ข้ามช็อต"
-      ],
-      "layman_story": [
-        "ในเชิงวิศวกรรม Nano Banana 3 แก้ปัญหาคอขวดของการทำ Generative AI แบบเดิมที่มักจะ 'แก้ไขภาพยาก' คือต้อง Generate ใหม่หมดหากไม่พอใจจุดเล็กๆ การที่โมเดลนี้แยกวัตถุเป็น Layer ทำให้เราแก้ไขเฉพาะส่วนได้แม่นยำขึ้นมาก",
-        "สถาปัตยกรรมของรุ่นนี้ใช้ความเข้าใจเชิงพื้นที่ (Spatial intelligence) เพื่อระบุขอบเขตพิกเซลของวัตถุ ทำให้สามารถเลือกวัตถุด้วยการ Prompt หรือวาดทับได้ และรองรับ SVG outputs ในระดับ API ซึ่งช่วยให้งานดีไซน์มีความเป็น Vector มากขึ้น",
-        "เมื่อเทียบกับโมเดลเดิม ข้อจำกัดที่หายไปคือความยุ่งยากในการคุมความต่อเนื่องของตัวละคร (Subject consistency) และการต้องรีเจนภาพใหม่เพียงเพราะต้องการเปลี่ยนสีหรือข้อความ ซึ่งตัวนี้เข้ามาตอบโจทย์การทำงานในระดับมืออาชีพมากขึ้น"
-      ],
-      "impact_comparison": {
-        "before": "การแก้ไขภาพทำได้เพียงจำกัด มักติดปัญหาเรื่องภาพหลุดสไตล์เดิมเมื่อแก้ไข (Inconsistency) และไม่สามารถแยก Layer ได้",
-        "after": "สามารถแยก Layer, แก้ไขเฉพาะวัตถุได้โดยที่ฉากหลังยังเหมือนเดิม, รองรับการใส่ Hex codes สีที่แม่นยำ และสร้างภาพพื้นหลังโปร่งใสได้ทันที",
-        "why_it_matters": "ช่วยให้โปรแกรมเมอร์และดีไซน์เนอร์สามารถใช้ AI ใน Workflow งานจริงที่ต้องมีการแก้ไขซ้ำๆ (Iterative control) ได้โดยไม่ต้องเริ่มนับหนึ่งใหม่ทุกรอบ"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบผ่าน AI Studio / API",
-          "role": "ทดลองใช้งานจริง",
-          "description": "ลองใช้งานผ่านเครื่องมือที่มีการเชื่อมต่อ Nano Banana 3",
-          "example": "ลองใช้ฟีเจอร์ 'Split image into layers' ใน Google AI Studio เพื่อดูความแม่นยำในการแยก Background ออกจาก Subject"
-        },
-        {
-          "title": "เช็กสเปกและ Workflow",
-          "role": "ประเมินก่อนใช้ในโปรเจกต์",
-          "description": "วัดเทียบคุณภาพการคงที่ของวัตถุ (Subject consistency) เมื่อมีการเปลี่ยน Prompt หลายรอบ",
-          "example": "ทดสอบการส่ง Multi-turn prompts เพื่อแก้ไขเฉพาะสีของวัตถุเดิม 3-4 ครั้ง"
-        },
-        {
-          "title": "เตรียมจุดเชื่อมต่อ API",
-          "role": "ต่อยอดความรู้",
-          "description": "ศึกษาการเรียกใช้งานในระดับ API สำหรับงาน Vector และ SVG",
-          "example": "ลองศึกษาการเรียกใช้ output แบบ SVG เพื่อนำไปปรับแก้ Text หรือ Layout ในฝั่ง Frontend ต่อ"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "Spatial awareness ที่สามารถแยกวัตถุด้วยการแตะหรือวาด",
-          "ความสามารถในการสร้าง Transparent backgrounds แบบ Native"
-        ],
-        "watchouts": [
-          "ต้นฉบับไม่ระบุราคาที่แน่ชัด ขึ้นอยู่กับแพลนการใช้งาน",
-          "ฟีเจอร์ที่ได้รับอาจแตกต่างกันไปตามแต่ละผลิตภัณฑ์ (Gemini, Adobe, Figma)"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Nano Banana 3 คือโมเดลภาพที่เน้นความสามารถในการ 'แก้ไข' (Editing) มากกว่าแค่ 'สร้าง' (Generation) ด้วยการเข้าใจเลเยอร์และวัตถุในภาพ",
-          "prerequisite_level": "เข้าใจการเรียก API และพื้นฐาน Generative AI (Prompt engineering)",
-          "worth_deep_dive": "คุ้มค่าสำหรับสายงานกราฟิกและ Workflow ที่ต้องทำ Automate assets",
-          "context_lineage": "เป็นวิวัฒนาการของ Gemini Image models ที่เน้นความเป็นเครื่องมือสำหรับมืออาชีพ (Professional Tooling)"
-        },
-        "glossary": [
-          {
-            "term": "Spatial Intelligence",
-            "meaning": "ความเข้าใจของโมเดลต่อตำแหน่งและขอบเขตของวัตถุในภาพ",
-            "analogy": "เหมือนการที่ Photoshop รู้ว่าวัตถุไหนคืออะไร ไม่ใช่แค่พิกเซลรวมๆ กัน"
-          },
-          {
-            "term": "C2PA Credentials",
-            "meaning": "ข้อมูลรับรองที่ฝังอยู่ในไฟล์เพื่อยืนยันว่าภาพนี้ถูกสร้างหรือแก้ไขด้วย AI",
-            "analogy": "เหมือนลายเซ็นดิจิทัลที่บอกที่มาของภาพ"
-          },
-          {
-            "term": "Multi-turn consistency",
-            "meaning": "ความสามารถของโมเดลที่คงสภาพเดิมไว้ได้ในการคุยต่อเนื่องหลายรอบ",
-            "analogy": "เหมือนการย้ำคำสั่งกับกราฟิกดีไซน์เนอร์แล้วเขาไม่เผลอทำตัวละครเปลี่ยนหน้า"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Spatial Identification",
-            "detail": "โมเดลใช้ Spatial understanding ระบุพิกเซลที่เป็นวัตถุหลักออกจากพื้นหลัง"
-          },
-          {
-            "step": "Layer Decomposition",
-            "detail": "แยกภาพออกมาเป็นเลเยอร์ Background, Object, และ Text เพื่อจัดการแยกส่วน"
-          },
-          {
-            "step": "Iterative Editing",
-            "detail": "ผู้ใช้แก้ไขเฉพาะเลเยอร์ที่ต้องการ แล้วโมเดลจะซ่อมแซมส่วนที่หายไป (Inpainting) ให้เนียน"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "Resolution support",
-            "value": "1K, 2K native output; upscaling to 4K and 8K",
-            "context": "ตัวเลขความละเอียดมาตรฐานที่รองรับสำหรับการผลิตชิ้นงาน"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "เข้าถึง Gemini App หรือ Google AI Studio ที่เปิดให้ใช้งาน Nano Banana 3"
-          ],
-          "try_it_steps": [
-            "ลองสร้างภาพขึ้นมาหนึ่งภาพแล้วทดลองสั่งลบพื้นหลังให้เป็น Transparent",
-            "ทดลองใช้การลากหรือเลือกวัตถุเพื่อเปลี่ยนสีเฉพาะจุด (Color control)",
-            "ทดสอบสร้างสไตล์ของตัวเองโดยการอัปโหลด Reference images เพื่อให้โมเดลจำสไตล์"
-          ],
-          "next_to_learn": [
-            "C2PA Standards: ศึกษาเรื่องความปลอดภัยและลิขสิทธิ์ภาพ AI",
-            "Vector output workflow: การใช้ไฟล์ SVG ที่ได้จากโมเดลในงานออกแบบจริง"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "Google เปิดตัว Nano Banana 3 แล้ว! นี่ไม่ใช่แค่ Image Generator ธรรมดา แต่เน้น 'Precision Editing' เพื่อชาว Dev และ Designer โดยเฉพาะ \n\nจุดเด่นที่น่าสนใจ:\n✅ แยก Object เป็น Layer ได้: แก้ไขเฉพาะจุดได้เป๊ะๆ ไม่ต้องเริ่มใหม่\n✅ พื้นหลังโปร่งใส (Transparent Background): จบงานสติกเกอร์/Icon ได้ทันที\n✅ ความละเอียดถึง 8K: รองรับงานระดับมืออาชีพ\n✅ Subject Consistency: แก้ภาพกี่รอบตัวละครก็ไม่เพี้ยน\n\nเหมาะมากสำหรับใครที่กำลังทำ Workflow อัตโนมัติและต้องการคุมงานดีไซน์ให้คงที่ผ่าน API \n\nทดลองเล่นได้แล้วผ่าน Gemini และ Google AI Studio \n\n#GoogleAI #NanoBanana3 #GenerativeAI #Gemini #WebDev"
     }
   ]
 }
