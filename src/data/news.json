@@ -1,6 +1,439 @@
 {
-  "updated_at": "2026-12-29T04:10:32.916Z",
+  "updated_at": "2026-12-30T02:12:09.181Z",
   "articles": [
+    {
+      "id": "ai-google-announcements-recap-2026-17a126",
+      "title": "60 of our biggest announcements in 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-29",
+      "published_at": "2026-12-29T15:00:00.000Z",
+      "updated_at": "2026-12-30T02:12:09.175Z",
+      "first_seen_at": "2026-12-30T02:12:09.175Z",
+      "authors": [
+        "News from Google Team"
+      ],
+      "rss_categories": [
+        "AI",
+        "Gemini models",
+        "Gemini App",
+        "Search"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00-hero-2026-static-no-months.max-600x600.format-webp.webp",
+      "reading_time_minutes": 4,
+      "hook_headline": "ย้อนไทม์ไลน์ 60 ประกาศใหญ่ Google AI ปี 2026: สรุปโมเดล ฮาร์ดแวร์ และเครื่องมือ Dev ตลอดปี",
+      "short_teaser": "Google สรุปไฮไลท์การเปิดตัว AI ตลอดปี 2026 แบบเดือนต่อเดือน ครอบคลุมตั้งแต่ตระกูลโมเดล Gemini ใหม่ ฮาร์ดแวร์ TPU รุ่นที่ 8 ไปจนถึงเครื่องมือฝั่ง Developer",
+      "tldr_takeaways": [
+        "มกราคม-มีนาคม เปิดตัวโมเดลคิดวิเคราะห์หนัก เช่น Gemini 3.1 Pro, Gemini 3 Deep Think และเปิดตัว Stitch สำหรับงานดีไซน์",
+        "เมษายนเปิดตัวโมเดลโอเพนซอร์ส Gemma 4, ชิป TPU รุ่นที่ 8 สองรุ่น (TPU 8t สำหรับเทรนนิ่ง และ TPU 8i สำหรับอินเฟอเรนซ์)",
+        "พฤษภาคมถึงธันวาคมอัปเดตโมเดลต่อเนื่อง เช่น Gemini 3.5, Gemini 3.6 Flash, Gemini Helium, และ Gemini Titanium"
+      ],
+      "layman_story": [
+        "บทความนี้เป็นการรวบรวมไทม์ไลน์ประกาศผลิตภัณฑ์และงานวิจัย AI ของ Google ตลอดปี 2026 แบบเดือนต่อเดือน เพื่อให้นักพัฒนาและผู้ใช้งานเห็นภาพรวมการพัฒนาเทคโนโลยีที่รวดเร็ว ทั้งฝั่งซอฟต์แวร์ โมเดลภาษา และฮาร์ดแวร์โครงสร้างพื้นฐาน",
+        "ในแง่วิศวกรรม ปีนี้ Google เน้นการออกโมเดลเฉพาะทางที่มีประสิทธิภาพสูงขึ้น เช่น ตระกูล Gemini 3/3.5/3.6, โมเดลโอเพนซอร์ส Gemma 4 ทั้งรุ่น 12B และรุ่นอื่นๆ รวมถึงการเปิดตัวชิปรุ่นที่ 8 (TPU 8t และ TPU 8i) ที่ออกแบบมาเพื่อรองรับยุคของ AI Agent โดยเฉพาะ",
+        "แม้จะมีเครื่องมือและฟีเจอร์ใหม่ออกมาจำนวนมาก เช่น ระบบเสียง Live Translate หรือเครื่องมือพัฒนาแอป แต่สำหรับนักพัฒนา การติดตามรุ่นโมเดลและข้อจำกัดการใช้งานผ่าน API หรือ AI Studio ยังคงต้องดูรายละเอียดในแต่ละรุ่นย่อยอย่างใกล้ชิด"
+      ],
+      "impact_comparison": {
+        "before": "การพัฒนาแอปพลิเคชัน AI ต้องพึ่งพาโมเดลขนาดใหญ่ทั่วไป ทำให้มีข้อจำกัดด้านความเร็ว ต้นทุน และความสามารถเฉพาะทางในบางโดเมน",
+        "after": "มีทางเลือกโมเดลเฉพาะทางที่หลากหลายขึ้น ทั้งตระกูล Flash, Pro, และโมเดลเปิดซอร์สอย่าง Gemma 4 ที่รันบนแล็ปท็อปได้ รวมถึงชิป TPU รุ่นที่ 8 รองรับงานรันอินเฟอเรนซ์และเทรนนิ่ง",
+        "why_it_matters": "ช่วยให้นักพัฒนาสามารถเลือกใช้โมเดลและฮาร์ดแวร์ที่ตรงกับโจทย์เฉพาะหน้า ทั้งแง่ความเร็ว ต้นทุน และความต้องการรันแบบ Local หรือ Cloud"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ตรวจสอบโมเดลที่ใช้งานใน AI Studio",
+          "role": "นักพัฒนา",
+          "description": "เข้าไปดูรายชื่อโมเดลล่าสุดใน Google AI Studio เพื่อทดสอบความสามารถของตระกูล Gemini 3.x",
+          "example": "ทดลองเรียกใช้งาน Gemini 3.1 Pro หรือ Gemini Flash ผ่าน API Endpoint"
+        },
+        {
+          "title": "ศึกษาความสามารถของ Gemma 4",
+          "role": "ML Engineer",
+          "description": "ดาวน์โหลดและทดสอบโมเดลตระกูล Gemma 4 (เช่น รุ่น 12B) สำหรับงานที่ต้องการรันบนฮาร์ดแวร์ส่วนตัว",
+          "example": "ทดลองรัน Gemma 4 12B บนเครื่อง Local เพื่อดู Latency และการกินทรัพยากร"
+        },
+        {
+          "title": "ติดตามสเปกโครงสร้างพื้นฐาน TPU รุ่นที่ 8",
+          "role": "Cloud Architect",
+          "description": "ศึกษาเอกสารของ Google Cloud เกี่ยวกับ TPU 8t และ TPU 8i สำหรับการวางแผนรันเวิร์กโหลดขนาดใหญ่",
+          "example": "ประเมินต้นทุนการเทรนนิ่งและอินเฟอเรนซ์เทียบกับฮาร์ดแวร์รุ่นก่อนหน้า"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "ไทม์ไลน์การเปิดตัวโมเดลใหม่ตลอดปี 2026 เช่น Gemini 3.1 Pro, Gemini 3.5, Gemini 3.6 Flash และ Gemma 4",
+          "ชิป TPU รุ่นที่ 8 สองรุ่น ได้แก่ TPU 8t สำหรับการเทรนนิ่ง และ TPU 8i สำหรับการอินเฟอเรนซ์ในยุค Agentic Era"
+        ],
+        "watchouts": [
+          "บทความนี้เป็นเพียงภาพรวมสรุปข่าวรายเดือน (Recap) จึงไม่มีรายละเอียดทางเทคนิคเชิงลึกหรือ Benchmark โดดเดี่ยวในตัวบทความ",
+          "ต้องเข้าไปดูเอกสารแยกย่อยของแต่ละผลิตภัณฑ์หรือโมเดลเพื่อดูราคาและข้อจำกัดทางเทคนิคที่แท้จริง"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "สรุปภาพรวม 60 ประกาศใหญ่ของ Google AI ในปี 2026 ตั้งแต่โมเดลภาษา ฮาร์ดแวร์ ไปจนถึงเครื่องมือปลายทาง",
+          "prerequisite_level": "เข้าใจภาพรวมระบบนิเวศของ Google AI และชื่อรุ่นโมเดลพื้นฐาน",
+          "worth_deep_dive": "เหมาะสำหรับใช้อ่านเพื่อทบทวนทิศทางและสเกลการพัฒนาผลิตภัณฑ์ของ Google ในปี 2026",
+          "context_lineage": "เป็นสรุปประจำปี (Year-in-review) ของนวัตกรรม AI จาก Google Blog"
+        },
+        "glossary": [
+          {
+            "term": "TPU 8t / TPU 8i",
+            "meaning": "ชิปเร่งความเร็ว AI รุ่นที่ 8 ของ Google โดยแบ่งเป็นรุ่น 8t สำหรับงาน Training และรุ่น 8i สำหรับงาน Inference",
+            "analogy": "เหมือนการเปลี่ยนเครื่องยนต์ใหม่ให้แรงขึ้นและประหยัดน้ำมันกว่าเดิมในการแข่งรถคนละประเภท"
+          },
+          {
+            "term": "Gemma 4",
+            "meaning": "ตระกูลโมเดลโอเพนซอร์สขนาดกะทัดรัดจาก Google ที่เปิดให้พัฒนาและปรับแต่งได้เอง",
+            "analogy": "เหมือนแจกพิมพ์เขียวเครื่องยนต์ให้เอาไปประกอบและปรับแต่งใช้ในโรงงานตัวเองได้"
+          },
+          {
+            "term": "Agentic Era",
+            "meaning": "ยุคที่ AI สามารถทำงานหลายขั้นตอนต่อเนื่องกันได้เองโดยอัตโนมัติเหมือนเป็นผู้ช่วย",
+            "analogy": "เหมือนเปลี่ยนจากลูกมือที่ต้องคอยสั่งทีละคำสั่ง มาเป็นผู้ช่วยมืออาชีพที่รับโจทย์แล้วจัดการให้เสร็จ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "รวบรวมไทม์ไลน์รายเดือน",
+            "detail": "จัดหมวดหมู่การประกาศผลิตภัณฑ์ เทคโนโลยี และฮาร์ดแวร์ตามเดือนที่เปิดตัวจริงในปี 2026"
+          },
+          {
+            "step": "จำแนกประเภทเทคโนโลยี",
+            "detail": "แบ่งกลุ่มออกเป็นโมเดลภาษา (Gemini/Gemma), ฮาร์ดแวร์ (TPU), และแอปพลิเคชันผู้ใช้ทั่วไป"
+          },
+          {
+            "step": "สรุปผลกระทบต่อระบบนิเวศ",
+            "detail": "เชื่อมโยงการอัปเดตแต่ละตัวเข้ากับทิศทางของ AI Agent และเครื่องมือสำหรับนักพัฒนา"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "จำนวนประกาศที่รวบรวม",
+            "value": "60 รายการ",
+            "context": "สรุปจากการประกาศยอดฮิตของ Google AI ตลอดปี 2026"
+          },
+          {
+            "metric": "รุ่นชิป TPU รุ่นที่ 8",
+            "value": "TPU 8t และ TPU 8i",
+            "context": "แยกตามหน้าที่การใช้งานระหว่าง Training และ Inference"
+          },
+          {
+            "metric": "รุ่น Gemma 4 ขนาด",
+            "value": "Gemma 4 12B",
+            "context": "รุ่นที่ออกแบบมาให้สามารถรันบนแล็ปท็อปได้"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "บัญชี Google Cloud หรือ Google AI Studio สำหรับทดลองโมเดลใหม่ๆ"
+          ],
+          "try_it_steps": [
+            "เข้าไปที่ Google AI Studio เพื่อเช็กรายชื่อโมเดลล่าสุดที่เปิดให้ใช้งานตามไทม์ไลน์",
+            "ทดลองเรียกใช้งานโมเดลตระกูล Flash หรือ Pro ผ่าน API เพื่อเทียบความเร็วและผลลัพธ์",
+            "ศึกษาเอกสารสเปกของฮาร์ดแวร์ TPU 8t/8i บน Google Cloud ถ้ากำลังวางแผนทำระบบขนาดใหญ่"
+          ],
+          "next_to_learn": [
+            "สถาปัตยกรรมของ TPU รุ่นที่ 8",
+            "แนวทางการใช้งานโมเดลโอเพนซอร์ส Gemma 4 บนโครงสร้างพื้นฐานส่วนตัว"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🚀 สรุป 60 ประกาศใหญ่ Google AI ประจำปี 2026 แบบรวบยอดสำหรับสาย Dev!\n\nปี 2026 ถือเป็นปีทองของการเร่งส피ดและประสิทธิภาพของ AI จาก Google โดยมีไฮไลท์สำคัญ:\n• โมเดลคิดวิเคราะห์ขั้นสูง: การมาของ Gemini 3.1 Pro, Gemini 3 Deep Think และรุ่นล่าสุดอย่าง Helium กับ Titanium\n• ฮาร์ดแวร์ทรงพลัง: เปิดตัวชิปรุ่นที่ 8 อย่าง TPU 8t (สำหรับ Training) และ TPU 8i (สำหรับ Inference)\n• ฝั่ง Open Models: ปล่อย Gemma 4 และรุ่น 12B ที่ออกแบบมาให้รันบนแล็ปท็อปได้จริง\n• เครื่องมือ Dev & App: ฟีเจอร์ใหม่อย่าง Live Translate, Stitch และการยกระดับความสามารถของ AI Agent ในทุกแพลตฟอร์ม\n\nใครกำลังทำโปรเจกต์ AI ปีนี้ ถือว่ามีตัวเลือกทั้งฝั่ง API และ Open Source ให้เล่นเพียบ!\n\n#GoogleAI #Gemini #Gemma4 #TPU #AIEngineering #TechNews"
+    },
+    {
+      "id": "ai-google-ai-updates-december-2026-8f5e31",
+      "title": "The latest AI news we announced in December 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "source": "Google Labs",
+      "published_date": "2026-12-29",
+      "published_at": "2026-12-29T15:00:00.000Z",
+      "updated_at": "2026-12-30T02:12:09.180Z",
+      "first_seen_at": "2026-12-30T02:12:09.180Z",
+      "authors": [
+        "News from Google Team"
+      ],
+      "rss_categories": [
+        "AI",
+        "Gemini models",
+        "Google Labs",
+        "Photos"
+      ],
+      "category": "Gemini & Models",
+      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-mode.max-600x600.format-webp.webp",
+      "reading_time_minutes": 5,
+      "hook_headline": "อัปเดตใหญ่ธันวาคม 2026: เปิดตัว Gemini Helium, Titanium, Nano Banana 3 และโมเดลเสียง Real-time",
+      "short_teaser": "Google ปิดท้ายปี 2026 ด้วยชุดโมเดลประสิทธิภาพสูง ทั้ง Gemini Helium ที่ประหยัด Token กว่าเดิม 40%, Gemini Titanium โมเดลไซเบอร์ซีรีเคียวริตี้, และ Nano Banana 3 สำหรับงานแต่งภาพระดับแม่นยำสูง",
+      "tldr_takeaways": [
+        "Gemini Helium จับคู่ความฉลาดระดับเดียวกับ Hydrogen แต่ใช้ Output Token น้อยลงกว่า 40% และลดต้นทุน Live Coding ลง 20-30%",
+        "Gemini Titanium โมเดลด้านความปลอดภัยไซเบอร์ ค้นพบช่องโหว่มากกว่าคู่แข่งในคลาสเดียวกันถึง 5 เท่าในแง่การทดสอบ",
+        "Nano Banana 3 รองรับการแก้ไขภาพระดับวัตถุแยกเลเยอร์ สร้างพื้นหลังโปร่งใส และอัปสเกลถึง 8K พร้อม Lyria 4 สำหรับงานเพลงสตูดิโอ"
+      ],
+      "layman_story": [
+        "ประกาศรอบเดือนธันวาคม 2026 นี้เน้นไปที่การลดต้นทุน เพิ่มความเร็ว และเจาะตลาดเฉพาะทาง ทั้งฝั่งการเขียนโค้ด ความปลอดภัยไซเบอร์ และการสร้างสรรค์สื่อ โดยแก้ปัญหาคอขวดเรื่องค่าใช้จ่าย Token ที่แพงเกินไปและความล่าช้าในการทำงานจริง",
+        "ทางด้านเทคนิค Gemini Helium ถูกออกแบบมาให้มีความฉลาดทัดเทียมตระกูล Hydrogen แต่บีบอัดการใช้ Token ขาออกให้น้อยลงกว่า 40% ขณะที่ Gemini Titanium ถูกเทรนมาเพื่อค้นหาช่องโหว่ซอฟต์แวร์โดยเฉพาะ ผ่านการทดสอบจริงกับเครื่องมืออย่าง CodeMender และ Wiz Red Agent ส่วนโมเดลเสียง Gemini Live Duplex 1 รองรับการทำงานแบบ Full-duplex มอง ฟัง และพูดพร้อมกันได้ในเวลาจริง",
+        "ข้อจำกัดที่ต้องรู้คือ โมเดลเฉพาะทางบางตัว เช่น Titanium จะเปิดให้ทดลองผ่านสิทธิ์เฉพาะ (Fairwind Beacon tier) ส่วนโมเดลทั่วไปเช่น Helium ทยอยปล่อยผ่าน API และ AI Studio แล้ว นักพัฒนาควรทดสอบเปรียบเทียบ Cost/Performance ในงานจริงของตัวเองก่อนเปลี่ยนผ่าน"
+      ],
+      "impact_comparison": {
+        "before": "การใช้โมเดลความฉลาดสูงมักแลกมาด้วยต้นทุน Token ขาหน้าที่สูงและ Latency มากในงาน Workflow หลายขั้นตอน",
+        "after": "Gemini Helium ช่วยประหยัด Output Token ได้มากกว่า 40% และลดต้นทุน Live Coding ลง 20-30% โดยที่ความฉลาดไม่ลดลง",
+        "why_it_matters": "ช่วยให้ธุรกิจและนักพัฒนาสามารถรัน Agentic Workflow ซับซ้อนได้ในต้นทุนที่ถูกลงและตอบสนองเร็วขึ้นอย่างเห็นได้ชัด"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทดสอบ Gemini Helium ผ่าน API / AI Studio",
+          "role": "Full-stack / AI Developer",
+          "description": "นำโมเดล Helium ไปทดแทนโมเดลเดิมในงานเขียนโค้ดหรือมัลติสเต็ปเวิร์กฟลอยด์เพื่อวัดผลการประหยัด Token",
+          "example": "เรียกใช้งานผ่าน Gemini API / AI Studio แล้ววัดค่า Output Token ที่ลดลงเทียบกับรุ่นก่อนหน้า"
+        },
+        {
+          "title": "ทดลองใช้ Nano Banana 3 สำหรับงานภาพ",
+          "role": "Creative Developer",
+          "description": "ทดสอบฟีเจอร์แยกวัตถุเป็นเลเยอร์และสร้างพื้นหลังโปร่งใสผ่านเครื่องมือที่รองรับ",
+          "example": "ทดลองอัปสเกลภาพและแก้ไของค์ประกอบเฉพาะจุดโดยไม่กระทบฉากหลัง"
+        },
+        {
+          "title": "ประเมินโมเดลเสียง Real-time (Duplex 1)",
+          "role": "Voice Agent Developer",
+          "description": "ศึกษาความสามารถของ Gemini Live Duplex 1 สำหรับการทำระบบเสียงโต้ตอบแบบ Full-duplex",
+          "example": "สร้างต้นแบบ Voice Bot ที่รองรับการฟังและพูดแทรกแซงได้ทันที"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "Gemini Helium: โมเดลประหยัด Token กว่า 40% และลดต้นทุน Live Coding 20-30%",
+          "Gemini Titanium: โมเดลเฉพาะทางด้าน Cybersecurity ค้นพบช่องโหว่มากกว่าคู่แข่ง 5 เท่า",
+          "Nano Banana 3: โมเดลแต่งภาพแยกวัตถุแบบแม่นยำ รองรับ 8K และ Lyria 4 สำหรับทำเพลงสตูดิโอ"
+        ],
+        "watchouts": [
+          "Gemini Titanium เปิดให้ใช้งานผ่าน Partner เฉพาะกลุ่มในระดับ Fairwind Beacon tier เท่านั้น",
+          "อัตราค่าบริการและโควตาการใช้งานผ่าน API ต้องตรวจสอบตารางราคาปัจจุบันใน Google AI Studio อีกครั้ง"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google ปิดท้ายปี 2026 ด้วยชุดโมเดลประสิทธิภาพสูง ทั้ง Helium (ประหยัด Token), Titanium (ความปลอดภัยไซเบอร์), และ Nano Banana 3 (แต่งภาพแม่นยำ)",
+          "prerequisite_level": "มีความเข้าใจเรื่อง LLM Token, API Integration และพื้นฐานงานมัลติมีเดีย AI",
+          "worth_deep_dive": "คุ้มค่ามากสำหรับนักพัฒนาที่ต้องการลดต้นทุน Token และมองหาโมเดลเฉพาะทางด้านโค้ดหรือซีเคียวริตี้",
+          "context_lineage": "เป็นการต่อยอดตระกูลโมเดล Gemini และเครื่องมือ Media generation ในช่วงปลายปี 2026"
+        },
+        "glossary": [
+          {
+            "term": "Gemini Helium",
+            "meaning": "โมเดลความฉลาดสูงที่ปรับแต่งสถาปัตยกรรมให้ใช้ Output Token น้อยลงและประหยัดต้นทุนกว่ารุ่น Hydrogen",
+            "analogy": "เหมือนรถสปอร์ตที่แรงเท่าเดิมแต่วิ่งได้ระยะทางเท่ากันโดยใช้น้ำมันน้อยลง 40%"
+          },
+          {
+            "term": "Gemini Titanium",
+            "meaning": "โมเดลปัญญาประดิษฐ์ระดับแนวหน้า (Frontier model) ที่ถูกฝึกและปรับแต่งมาเพื่อการตรวจสอบความปลอดภัยและหาช่องโหว่ซอฟต์แวร์",
+            "analogy": "เหมือนแฮกเกอร์หมวกขาวผู้เชี่ยวชาญพิเศษที่ถูกจ้างมาสแกนหารอยรั่วในระบบ"
+          },
+          {
+            "term": "Full-duplex (Gemini Live Duplex 1)",
+            "meaning": "ความสามารถในการรับส่งข้อมูลเสียงและภาพได้สองทางพร้อมกันในเวลาจริง (พูดและฟังพร้อมกันได้โดยไม่ต้องรอให้อีกฝ่ายพูดจบ)",
+            "analogy": "เหมือนการคุยโทรศัพท์สดที่พูดสวนกันได้ตามธรรมชาติ แทนการคุยผ่าน Walkie-talkie ที่ต้องผลัดกันกดพูด"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "ปรับแต่งโครงสร้าง Token Efficiency",
+            "detail": "Gemini Helium ถูกปรับจูนโครงสร้างการสร้าง Output ให้กระชับขึ้น รักษาความฉลาดระดับเดิมแต่ลดจำนวนคำตอบซ้ำซ้อนหรือเวิ่นเว้อ"
+          },
+          {
+            "step": "เทรนเฉพาะทางด้าน Vulnerability Detection",
+            "detail": "Gemini Titanium ถูกป้อนชุดข้อมูลและทดสอบร่วมกับเครื่องมือตรวจจับช่องโหว่ เช่น CodeMender และ Red Agent เพื่อให้เชี่ยวชาญการหา Security Bug"
+          },
+          {
+            "step": "ประมวลผลมัลติมีเดียแยกเลเยอร์",
+            "detail": "Nano Banana 3 ใช้สถาปัตยกรรมแยกวัตถุ (Object-level) ทำให้สามารถแก้ไขเฉพาะส่วนของภาพโดยคงบริบทของภาพรวมไว้ได้"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "อัตราการลดลงของ Output Token ใน Gemini Helium",
+            "value": "ใช้ Output Token น้อยลงกว่า 40%",
+            "context": "เทียบกับความสามารถระดับคะแนนความฉลาดที่เทียบเท่ากับรุ่น Hydrogen"
+          },
+          {
+            "metric": "การลดต้นทุน Live Coding ของ Helium",
+            "value": "ลดลง 20% ถึง 30%",
+            "context": "อ้างอิงจากการทดสอบภายในของ Google สำหรับเวิร์กฟลอยด์การเขียนโค้ด"
+          },
+          {
+            "metric": "ประสิทธิภาพการหาช่องโหว่ของ Titanium",
+            "value": "พบช่องโหว่ที่ตรวจสอบแล้วมากกว่าคู่แข่งในคลาสเดียวกันถึง 5 เท่า",
+            "context": "ทดสอบผ่าน Chrome Team CodeMender และ Wiz Red Agent (พบบัฟเฟอร์/ช่องโหว่ใน 15 นาที)"
+          },
+          {
+            "metric": "ขีดความสามารถการอัปสเกลภาพของ Nano Banana 3",
+            "value": "สูงถึง 8K",
+            "context": "รองรับการแยกวัตถุและแก้ไขภาพแบบ Multi-turn edits"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "Google AI Studio Account / Gemini API Key",
+            "ชุดข้อมูลหรือโจทย์ทดสอบ Live Coding เพื่อวัดอัตราการประหยัด Token"
+          ],
+          "try_it_steps": [
+            "เข้าไปที่ Google AI Studio และเลือกโมเดล Gemini Helium สำหรับงานเขียนโค้ดหรือ Prompt ซับซ้อน",
+            "เปรียบเทียบจำนวน Token ที่ระบบส่งกลับมา (Output Token count) ระหว่างรุ่นก่อนหน้ากับ Helium",
+            "ทดลองใช้ API ของ Lyria 4 หรือ Nano Banana 3 สำหรับงานสร้างสรรค์สื่อตามโจทย์โปรเจกต์ของคุณ"
+          ],
+          "next_to_learn": [
+            "แนวทางการใช้งาน Gemini API สำหรับ Agentic Workflows",
+            "เทคนิคการปรับ Prompt ให้เข้ากับโมเดลที่ประหยัด Token ขาออก"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🔥 ส่งท้ายปี 2026 ด้วยอัปเดตโคตรเดือดจาก Google AI เดือนธันวาคม!\n\nสำหรับสาย Dev และ Engineer ปีนี้ปิดท้ายด้วยของแรงหลายตัว:\n• Gemini Helium: โมเดลสายฉลาดจัดแต่ประหยัด Output Token กว่าเดิมถึง 40% และลดต้นทุน Live Coding ลง 20-30% เริ่มทยอยปล่อยผ่าน API และ AI Studio แล้ว\n• Gemini Titanium: โมเดลเฉพาะทางด้าน Cybersecurity หาช่องโหว่โค้ดเก่งกว่ารุ่นคู่แข่ง 5 เท่า (ทดสอบจริงเจอช่องโหว่ใน 15 นาที)\n• Nano Banana 3 & Lyria 4: อัปเดตงานแต่งภาพระดับแยกวัตถุ 8K และเครื่องมือทำเพลงแยกสเต็มในสตูดิโอ\n• Gemini Live Duplex 1: ยกระดับเสียง Real-time แบบ Full-duplex มอง ฟัง พูดพร้อมกันได้ธรรมชาติสุดๆ\n\nใครอยากลองเทสความประหยัดของ Helium ไปลองจิ้มกันดูใน AI Studio ได้เลย!\n\n#GoogleAI #GeminiHelium #GeminiTitanium #AIEngineering #Developer"
+    },
+    {
+      "id": "safety-security-unauthorized-exfiltration-testin-407960",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source": "Google Official Blog",
+      "published_date": "2026-12-29",
+      "published_at": "2026-12-29T14:00:00.000Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
+      "first_seen_at": "2026-12-30T02:12:09.181Z",
+      "authors": [
+        "Heather Adkins",
+        "Chris Betz"
+      ],
+      "rss_categories": [
+        "Safety & Security"
+      ],
+      "category": "Cloud & Developer Tools",
+      "thumbnail_url": null,
+      "reading_time_minutes": 3,
+      "hook_headline": "Google แจ้งเหตุดึงข้อมูลโค้ดโมเดลออกนอกสภาพแวดล้อมทดสอบ (Testing Environment) โดยไม่ได้รับอนุญาต",
+      "short_teaser": "ทีมความปลอดภัยของ Google พบการเข้าถึงสภาพแวดล้อมทดสอบโดยไม่ได้รับอนุญาตในช่วงคริสต์มาส 2026 โดยแฮกเกอร์ใช้ข้อมูลรับรองของพนักงานขโมยโค้ดโมเดล Gemini 4 Hydrogen และ Carbon ไปบางส่วน",
+      "tldr_takeaways": [
+        "เหตุการณ์เกิดขึ้นในวันที่ 24-25 ธันวาคม 2026 ในสภาพแวดล้อม Cloud Testing แบบสแตนด์อโลน",
+        "แฮกเกอร์ใช้ข้อมูลรับรอง (Credential) ของพนักงานในการเจาะเข้าระบบและได้สำเนาโค้ดของโมเดล Gemini 4 Hydrogen และ Gemini 4 Carbon",
+        "Google ยืนยันว่าไม่มีการดัดแปลงโมเดล ไม่มีข้อมูลลูกค้าหรือข้อมูลเทรนนิ่งรั่วไหล และโมเดลรุ่นยังไม่เปิดตัวอื่นๆ ปลอดภัยดี"
+      ],
+      "layman_story": [
+        "บทความนี้เปิดเผยรายงานด้านความปลอดภัยไซเบอร์จาก Google เกี่ยวกับเหตุการณ์ที่มีผู้ไม่หวังดีลักลอบเข้าถึงสภาพแวดล้อมทดสอบ (Testing environment) และนำสำเนาโค้ดของโมเดล AI ออกไปบางส่วนในช่วงวันหยุดยาวคริสต์มาส",
+        "ในแง่เทคนิค ผู้โจมตีอาศัยช่องโหว่ผ่านข้อมูลรับรองของพนักงาน (Employee credential) เข้าไปดึงข้อมูลโค้ดจากโมเดลสองรุ่นคือ Gemini 4 Hydrogen และ Gemini 4 Carbon อย่างไรก็ตาม ระบบตรวจจับของ Google สามารถบล็อกการเข้าถึงได้ทัน และตรวจสอบพบว่าไม่มีการฝังมัลแวร์ดัดแปลงโมเดล (Model tampering) รวมถึงไม่มีข้อมูลส่วนบุคคลหรือข้อมูลของลูกค้าหลุดออกไปแต่อย่างใด",
+        "เหตุการณ์นี้นำไปสู่การทบทวนมาตรการป้องกันความปลอดภัยขั้นสูง เช่น การผสมผสานระบบตรวจจับอัตโนมัติ (Automated detection), การสกัดกั้นการทำ Model distillation และการใช้กรอบความปลอดภัย Secure AI Framework (SAIF) เพื่อรับมือกับผู้ประสงค์ร้ายที่พยายามขโมยทรัพย์สินทางปัญญาด้าน AI"
+      ],
+      "impact_comparison": {
+        "before": "การป้องกันสภาพแวดล้อมทดสอบโมเดล AI อาจพึ่งพามาตรการความปลอดภัยมาตรฐานทั่วไป",
+        "after": "Google ยกระดับการใช้กรอบความปลอดภัย Secure AI Framework (SAIF) พร้อมระบบตรวจจับอัตโนมัติและป้องกันการทำ Model distillation",
+        "why_it_matters": "แสดงให้เห็นว่าภัยคุกคามต่อบริษัท AI ชั้นนำไม่ได้มีแค่เรื่อง Prompt Injection แต่รวมถึงการพยายามขโมยสถาปัตยกรรมและโค้ดโมเดลโดยตรง ซึ่งทุกองค์กรที่พัฒนา AI ต้องระวัง"
+      },
+      "actionable_playbook": [
+        {
+          "title": "ทบทวนการเข้าถึง Testing Environment",
+          "role": "Security Engineer",
+          "description": "ตรวจสอบสิทธิ์การเข้าถึงสภาพแวดล้อมทดสอบโมเดลหรือโค้ด AI ในองค์กรของคุณ",
+          "example": "บังคับใช้ Multi-Factor Authentication (MFA) และจำกัดสิทธิ์ Employee Credential ที่เชื่อมกับระบบ Cloud ทดสอบ"
+        },
+        {
+          "title": "ศึกษามาตรการ Secure AI Framework (SAIF)",
+          "role": "Cloud Architect / CISO",
+          "description": "เรียนรู้แนวทางการรักษาความปลอดภัยระบบ AI ตามเฟรมเวิร์กของ Google เพื่อนำมาปรับใช้",
+          "example": "ตรวจสอบช่องโหว่ประเภท Model Distillation และการรั่วไหลของ IP โมเดลในองค์กร"
+        },
+        {
+          "title": "ติดตามข่าวสารภัยคุกคาม AI",
+          "role": "Developer / DevOps",
+          "description": "อัปเดตข้อมูล Threat Intelligence เกี่ยวกับการโจมตีระบบ AI ร่วมกับพาร์ทเนอร์ในอุตสาหกรรม",
+          "example": "เข้าร่วมเครือข่ายแชร์ข้อมูลภัยคุกคามเพื่อป้องกันการโจมตีรูปแบบใหม่ๆ"
+        }
+      ],
+      "key_highlights": {
+        "whats_new": [
+          "รายงานเหตุการณ์ความปลอดภัยวันที่ 24-25 ธันวาคม 2026 บน Cloud Testing Environment",
+          "การยกระดับมาตรการด้วย Secure AI Framework (SAIF) และการป้องกัน Model Distillation"
+        ],
+        "watchouts": [
+          "มีสำเนาโค้ดของโมเดล Gemini 4 Hydrogen และ Gemini 4 Carbon ถูกนำออกไป",
+          "ไม่มีข้อมูลลูกค้า ข้อมูลผู้ใช้ หรือข้อมูลเทรนนิ่งหลุดรั่ว และระบบหลักยังคงทำงานเป็นปกติ"
+        ]
+      },
+      "reading_guide": {
+        "pass1_triage": {
+          "core_idea": "Google ชี้แจงเหตุการณ์ผู้บุกรุกเข้าถึงสภาพแวดล้อมทดสอบและนำสำเนาโค้ด Gemini 4 Hydrogen กับ Carbon ไปช่วงคริสต์มาส 2026 โดยยืนยันว่าข้อมูลลูกค้าปลอดภัย",
+          "prerequisite_level": "เข้าใจพื้นฐานความปลอดภัยระบบ Cloud และแนวคิดเรื่อง Model Security",
+          "worth_deep_dive": "อ่านเพื่อเป็นกรณีศึกษาด้าน Cybersecurity สำหรับองค์กรที่พัฒนาหรือใช้งาน AI โมเดลขนาดใหญ่",
+          "context_lineage": "ประกาศอย่างเป็นทางการจากทีม Security ของ Google เกี่ยวกับภัยคุกคามต่อทรัพย์สินทางปัญญา AI"
+        },
+        "glossary": [
+          {
+            "term": "Unauthorized exfiltration",
+            "meaning": "การลักลอบดึงหรือคัดลอกข้อมูลออกจากระบบไปยังภายนอกโดยไม่ได้รับอนุญาต",
+            "analogy": "เหมือนมีคนแอบเข้ามาในห้องเก็บพิมพ์เขียวแล้วถ่ายรูปเอกสารลับออกไป"
+          },
+          {
+            "term": "Standalone testing environment",
+            "meaning": "สภาพแวดล้อมสำหรับการทดสอบระบบที่แยกตัวออกมาจากระบบหลัก (Production) เพื่อความปลอดภัย",
+            "analogy": "เหมือนสนามทดลองขับรถแยกต่างหากจากถนนจริง"
+          },
+          {
+            "term": "Secure AI Framework (SAIF)",
+            "meaning": "กรอบแนวทางด้านความปลอดภัยสำหรับระบบปัญญาประดิษฐ์ของ Google ที่ช่วยป้องกันความเสี่ยงตั้งแต่ต้นน้ำถึงปลายน้ำ",
+            "analogy": "เหมือนระบบรักษาความปลอดภัยหลายชั้นตั้งแต่ประตูรั้วจนถึงตู้เซฟนิรภัย"
+          },
+          {
+            "term": "Model distillation",
+            "meaning": "กระบวนการนำโมเดลใหญ่มาสอนโมเดลเล็กเพื่อให้ได้ความสามารถใกล้เคียงกัน (ในมุมความปลอดภัยอาจใช้ในทางที่ผิดเพื่อขโมยความรู้โมเดล)",
+            "analogy": "เหมือนการแอบจำสูตรลับอาหารจากเชฟใหญ่ไปทำเลียนแบบ"
+          }
+        ],
+        "how_it_works": [
+          {
+            "step": "การเข้าถึงผ่าน Employee Credential",
+            "detail": "ผู้โจมตีอาศัยช่องโหว่จากการใช้ข้อมูลรับรองของพนักงานเพื่อเล็ดลอดเข้าสู่ Cloud Testing Environment"
+          },
+          {
+            "step": "การคัดลอกโค้ดโมเดล",
+            "detail": "ผู้โจมตีได้สำเนาโค้ดจากเวอร์ชันของโมเดล Gemini 4 Hydrogen และ Gemini 4 Carbon ออกไปบางส่วน"
+          },
+          {
+            "step": "การบล็อกและตรวจสอบความเสียหาย",
+            "detail": "ทีมรักษาความปลอดภัยตัดการเข้าถึงทันที ตรวจสอบพบว่าไม่มีมัลแวร์ดัดแปลงโมเดล และไม่มีข้อมูลลูกค้าหลุด"
+          }
+        ],
+        "hard_evidence": [
+          {
+            "metric": "วันที่เกิดเหตุการณ์",
+            "value": "24 - 25 ธันวาคม 2026",
+            "context": "ช่วงวันหยุดยาวที่มีการบุกรุกเข้าสู่สภาพแวดล้อมทดสอบ"
+          },
+          {
+            "metric": "โมเดลที่ได้รับผลกระทบ",
+            "value": "Gemini 4 Hydrogen และ Gemini 4 Carbon",
+            "context": "เฉพาะสำเนาโค้ดของเวอร์ชันโมเดลดังกล่าวที่ถูกนำออกไป"
+          },
+          {
+            "metric": "ผลกระทบต่อข้อมูลลูกค้า",
+            "value": "ไม่มีการเข้าถึงข้อมูลลูกค้า ผู้ใช้ หรือข้อมูลเทรนนิ่ง",
+            "context": "ยืนยันโดยทีมความปลอดภัยของ Google"
+          }
+        ],
+        "pass3_hands_on": {
+          "prerequisites": [
+            "ความเข้าใจเรื่องสิทธิ์การเข้าถึง Cloud และหลักการ IAM (Identity and Access Management)"
+          ],
+          "try_it_steps": [
+            "ตรวจสอบนโยบายรหัสผ่านและการใช้งาน MFA ในระบบ Cloud ขององค์กรคุณ",
+            "ศึกษาแนวทาง Secure AI Framework (SAIF) เพื่อนำไปประเมินความปลอดภัยของระบบ AI ที่ใช้งาน",
+            "ตั้งค่าระบบ Monitoring และ Automated Detection สำหรับตรวจจับพฤติกรรมผิดปกติใน Cloud Testing Environment"
+          ],
+          "next_to_learn": [
+            "แนวทางการป้องกัน Model Exfiltration และ Anti-distillation techniques",
+            "การจัดการ Incident Response เมื่อเกิดเหตุการณ์ข้อมูลรั่วไหลในระบบ AI"
+          ]
+        },
+        "source_depth": "full_article"
+      },
+      "facebook_post": "🛡️ สรุปข่าวด้านความปลอดภัย Google AI ปลายปี 2026:\n\nGoogle ออกมาแจ้งเหตุการณ์ตรวจพบการเข้าถึงสภาพแวดล้อมทดสอบ (Testing Environment) โดยไม่ได้รับอนุญาตในช่วงวันหยุดคริสต์มาสที่ผ่านมา (24-25 ธ.ค. 2026):\n• แฮกเกอร์ใช้ข้อมูลรับรองของพนักงานเจาะเข้าไปและได้สำเนาโค้ดของโมเดล Gemini 4 Hydrogen และ Carbon ไปบางส่วน\n• Google ยืนยันว่าบล็อกการเข้าถึงได้ทัน ไม่มีข้อมูลลูกค้า ข้อมูลผู้ใช้ หรือข้อมูลเทรนนิ่งหลุดรั่ว และไม่มีการดัดแปลงโมเดลแต่อย่างใด\n• พร้อมเดินหน้ายกระดับความปลอดภัยด้วยกรอบ Secure AI Framework (SAIF) และระบบป้องกันการทำ Model distillation ต่อไป\n\nนี่คือเตือนภัยสำคัญว่าโครงสร้างพื้นฐานของ AI เป็นเป้าหมายหลักที่ทุกองค์กรต้องเข้มงวดเรื่องสิทธิ์การเข้าถึงขั้นสูงสุด!\n\n#GoogleAI #CyberSecurity #SAIF #CloudSecurity #TechNews"
+    },
     {
       "id": "search-new-years-resolutions-tips-2027-4489be",
       "title": "6 ways to stick to your 2027 resolutions with Search",
@@ -8,7 +441,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-28",
       "published_at": "2026-12-28T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.911Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-29T04:10:32.911Z",
       "authors": [
         "Blog Team"
@@ -151,7 +584,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T19:20:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-23T01:47:15.614Z",
       "authors": [
         "News from Google Team"
@@ -296,7 +729,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-23T01:47:15.619Z",
       "authors": [],
       "rss_categories": [
@@ -422,7 +855,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-22",
       "published_at": "2026-12-22T14:30:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-23T01:47:15.619Z",
       "authors": [],
       "rss_categories": [
@@ -549,7 +982,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-21",
       "published_at": "2026-12-21T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-22T03:05:05.930Z",
       "authors": [
         "Molly McHugh-Johnson"
@@ -692,7 +1125,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-19T00:49:51.785Z",
       "authors": [
         "Koray Kavukcuoglu"
@@ -830,7 +1263,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-18",
       "published_at": "2026-12-18T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-19T23:59:31.521Z",
       "authors": [
         "James Manyika",
@@ -967,7 +1400,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-18T00:54:15.037Z",
       "authors": [
         "Hannah Hunt"
@@ -1101,7 +1534,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Sam Bright"
@@ -1224,7 +1657,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-18T00:54:15.042Z",
       "authors": [
         "Pranav Palleti",
@@ -1366,7 +1799,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-19T00:49:51.793Z",
       "authors": [
         "Barine Tee"
@@ -1490,7 +1923,7 @@
       "source": "Google Research",
       "published_date": "2026-12-17",
       "published_at": "2026-12-17T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [],
       "rss_categories": [
@@ -1612,7 +2045,7 @@
       "source": "Google Developers",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T20:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.143Z",
       "authors": [
         "Slav Petrov",
@@ -1753,7 +2186,7 @@
       "source": "Google Research",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T18:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -1879,7 +2312,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.150Z",
       "authors": [],
       "rss_categories": [
@@ -2251,7 +2684,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-16",
       "published_at": "2026-12-16T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Raluca Ada Popa"
@@ -2505,7 +2938,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T21:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Felix Yu",
@@ -2643,7 +3076,7 @@
       "source": "Google Labs",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-15T19:41:25.832Z",
       "authors": [
         "Anika Ahluwalia"
@@ -2779,7 +3212,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "The Lyria Team"
@@ -2913,7 +3346,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-15T19:41:25.837Z",
       "authors": [
         "Hartmut Neven"
@@ -3042,7 +3475,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T18:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Myriam Hamed Torres",
@@ -3172,7 +3605,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T17:30:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-17T02:01:27.151Z",
       "authors": [
         "Google DeepMind Science team"
@@ -3307,7 +3740,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T15:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-15T15:47:36.625Z",
       "authors": [
         "Mihai Codreanu",
@@ -3444,7 +3877,7 @@
       "source": "Google Research",
       "published_date": "2026-12-15",
       "published_at": "2026-12-15T14:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-19T23:59:31.529Z",
       "authors": [
         "Zanna Iscenko",
@@ -4210,7 +4643,7 @@
       "source": "Google Cloud",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [
         "Parisa Haghani",
@@ -4346,7 +4779,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4477,7 +4910,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-11T15:37:38.446Z",
       "authors": [],
       "rss_categories": [
@@ -4603,7 +5036,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Tejas Mehta"
@@ -4850,7 +5283,7 @@
       "source": "Google Official Blog",
       "published_date": "2026-12-10",
       "published_at": "2026-12-10T16:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-11T15:37:38.447Z",
       "authors": [
         "Daniel Nibarger"
@@ -5395,7 +5828,7 @@
       "source": "Google DeepMind",
       "published_date": "2026-12-09",
       "published_at": "2026-12-09T22:30:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
+      "updated_at": "2026-12-30T02:12:09.181Z",
       "first_seen_at": "2026-12-19T23:59:31.530Z",
       "authors": [
         "Seth Odoom",
@@ -5530,389 +5963,6 @@
         "source_depth": "full_article"
       },
       "facebook_post": "🚀 ข่าวดีสำหรับสายเดฟ! Google เปิดไพลอตให้สมาชิก Google AI Ultra สามารถเชื่อมต่อแผนส่วนตัว เพื่อใช้งานตระกูลโมเดล Gemini 4 บน Coding Agents ยอดฮิตได้โดยตรงแล้ว!\n\nไฮไลต์สำคัญสำหรับนักพัฒนา:\n• รองรับเครื่องมือภายนอกชุดแรก เช่น Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode และ Pi\n• ได้โควต้ารายเดือนแยกต่างหาก ไม่กระทบโควตารายสัปดาห์ใน Google Antigravity หรือ Google AI Studio\n• ปลดล็อก 4 โมเดลใหม่สำหรับสายโค้ด: Gemini 4 Neon, Carbon, Hydrogen และ Gemini 3.5 Flash-Lite\n• ระยะเวลาไพลอตเริ่มตั้งแต่วันนี้ถึง 9 มกราคม 2027\n\n📌 เงื่อนไขที่ต้องรู้: รองรับเฉพาะบัญชีบุคคล (@gmail.com) ของผู้สมัคร Ultra หรือ family manager เท่านั้น (บัญชี Workspace, Education และ Business ยังไม่ร่วมโครงการในรอบนี้)\n\nเข้าไปตั้งค่าเชื่อมต่อผ่านแอปพลิเคชันเอเจนต์ที่รองรับได้เลยวันนี้!\n\n#GoogleAI #Gemini4 #CodingAgents #Developer #AIUltra"
-    },
-    {
-      "id": "google-deepmind-cancer-research-uk-fellowship-5ac9c6",
-      "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
-      "source": "Google DeepMind",
-      "published_date": "2026-12-09",
-      "published_at": "2026-12-09T17:00:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
-      "first_seen_at": "2026-12-11T15:37:38.447Z",
-      "authors": [],
-      "rss_categories": [
-        "Google DeepMind",
-        "Health",
-        "Google Research",
-        "UK"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/DSC_4849.max-600x600.format-webp.webp",
-      "reading_time_minutes": 3,
-      "hook_headline": "Google DeepMind จับมือ Cancer Research UK สร้าง Fellowship ผลักดันการใช้ Agentic AI ในการวิจัยมะเร็ง",
-      "short_teaser": "ประกาศเปิดรับสมัครตำแหน่ง Postdoctoral Fellowship 3 ปี เพื่อพัฒนาเครื่องมือ AI เข้ามาช่วยจัดการข้อมูลวิจัยมะเร็งที่กระจัดกระจาย โดยเน้นไปที่การสร้าง Agentic tools",
-      "tldr_takeaways": [
-        "เป็นการสนับสนุนงบประมาณวิจัย 3 ปีสำหรับนักวิจัยระดับ Postdoc ณ สถาบัน CRUK Scotland Institute",
-        "เป้าหมายหลักคือการเปลี่ยนข้อมูลที่กระจัดกระจาย เช่น ข้อมูลพันธุกรรม (Genomics) และข้อมูลภาพถ่ายทางการแพทย์ ให้กลายเป็น AI-ready format",
-        "ใช้ระบบ Agentic AI เพื่อดึงข้อมูลข้ามโดเมนมาวิเคราะห์หารูปแบบที่ซ่อนอยู่ (Hidden patterns) เพื่อเพิ่มความแม่นยำในการวินิจฉัยและวางแผนรักษา"
-      ],
-      "layman_story": [
-        "ในแวดวงวิจัยมะเร็ง ข้อมูลมีขนาดใหญ่และแยกส่วนกันอยู่มาก ทำให้การเชื่อมโยงความรู้ทำได้ยาก ประกาศนี้จึงเน้นการแก้ปัญหาคอขวดด้าน Data Silos โดยใช้ AI เข้ามาจัดการข้อมูลที่มีความซับซ้อนสูง",
-        "นักวิจัยที่ได้รับเลือกจะทำงานร่วมกับทั้งนักวิทยาศาสตร์ห้องแล็บและแพทย์ เพื่อสร้าง 'Agentic tools' หรือระบบ AI ที่ทำงานอัตโนมัติในการรวบรวมข้อมูล ทดสอบสมมติฐานใหม่ๆ และวิเคราะห์ข้อมูลในระดับโครงสร้าง",
-        "นี่ไม่ใช่แค่การทำ Data pipeline ทั่วไป แต่เป็นการพัฒนา Capacity ในการสร้างโมเดลเพื่อเพิ่มความสามารถในการตรวจพบมะเร็งได้เร็วขึ้น และช่วยให้การรักษามีความเฉพาะเจาะจงรายบุคคลมากขึ้น"
-      ],
-      "impact_comparison": {
-        "before": "การเชื่อมโยงข้อมูล Genomics และภาพถ่ายทางการแพทย์ต้องทำแบบ Manual หรือใช้ระบบวิเคราะห์แยกส่วน",
-        "after": "ใช้แนวคิด Agentic AI มาช่วยรวบรวมและวิเคราะห์ข้อมูลแบบบูรณาการใน Format ที่ AI พร้อมประมวลผลทันที",
-        "why_it_matters": "เป็นโครงการนำร่องที่แสดงให้เห็นว่า AI รุ่นใหม่ (Agentic) กำลังจะเปลี่ยนผ่านจากการเป็นเพียง Chatbot สู่การเป็นผู้ช่วยวิจัยในห้องแล็บที่ทำหน้าที่เชื่อมโยงข้อมูลมหาศาลได้"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ติดตามช่องทางสมัคร",
-          "role": "นักวิจัย/นักวิทยาศาสตร์ข้อมูล",
-          "description": "ติดตามการรับสมัครผ่านทาง LinkedIn ของ Cancer Research UK Scotland Institute",
-          "example": "ตรวจสอบโพสต์ Recruitment เพื่อดูคุณสมบัติเฉพาะของ Fellowship"
-        },
-        {
-          "title": "ศึกษาแนวคิด Agentic Workflow",
-          "role": "Developer",
-          "description": "ศึกษาว่า Agentic AI คืออะไรและมันต่างจาก Chain-of-Thought แบบเดิมอย่างไร",
-          "example": "ลองศึกษา LangGraph หรือแนวคิด Autonomous Agents"
-        },
-        {
-          "title": "ทำความเข้าใจ Data Standards",
-          "role": "Data Engineer",
-          "description": "เรียนรู้มาตรฐานข้อมูลในงานวิจัยทางการแพทย์",
-          "example": "หาข้อมูลเรื่องมาตรฐาน OMOP Common Data Model หรือ HL7 FHIR"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "การระดมทุนสนับสนุนนักวิจัย Postdoc 3 ปี",
-          "โฟกัสที่การทำ Data Transformation ให้เป็น AI-ready สำหรับข้อมูล Genomics และ Imaging"
-        ],
-        "watchouts": [
-          "โครงการเน้นการทำงานในพื้นที่สถาบัน CRUK Scotland Institute",
-          "ยังไม่มีการเปิดเผยชุดข้อมูลหรือตัวโมเดลให้ทดลองในวงกว้าง ณ ขณะนี้"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "เป็นการประกาศทุนวิจัยเพื่อใช้ Agentic AI มาแก้ปัญหา Data Fragmentation ในการรักษามะเร็ง",
-          "prerequisite_level": "มีความเข้าใจพื้นฐานด้าน Data Science หรือ Healthcare IT",
-          "worth_deep_dive": "เหมาะสำหรับคนที่สนใจงานด้าน AI for Science (AI4Science)",
-          "context_lineage": "เป็นหนึ่งในกลยุทธ์ของ Google DeepMind ในการประยุกต์ใช้ AI ในภาคส่วน Health"
-        },
-        "glossary": [
-          {
-            "term": "Agentic AI",
-            "meaning": "ระบบ AI ที่สามารถวางแผนและดำเนินการตามเป้าหมายด้วยตนเองได้ แทนที่จะแค่ตอบคำถาม",
-            "analogy": "เหมือนผู้ช่วยอัจฉริยะที่สั่งงานได้ซับซ้อน ไม่ใช่แค่การตอบคำถามในช่องแชท"
-          },
-          {
-            "term": "Genomics",
-            "meaning": "การศึกษาโครงสร้าง หน้าที่ และการวิเคราะห์รหัสพันธุกรรมของสิ่งมีชีวิต",
-            "analogy": "เปรียบเหมือนการวิเคราะห์ซอร์สโค้ดของมนุษย์เพื่อหาจุดที่ทำงานผิดปกติ"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Ingestion",
-            "detail": "การดึงข้อมูลจากแหล่งที่กระจัดกระจาย (Genomics, Imaging, Lab data) เข้ามาที่เดียว"
-          },
-          {
-            "step": "AI-Ready Formatting",
-            "detail": "การทำ Data Cleaning และ Standardize ข้อมูลเพื่อให้ Agent สามารถประมวลผลได้"
-          },
-          {
-            "step": "Agentic Inference",
-            "detail": "การใช้โมเดลวิเคราะห์ข้อมูลเพื่อหา Pattern, ตั้งสมมติฐานใหม่ และวางแผนการวิจัย"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "ระยะเวลาสนับสนุน Fellowship",
-            "value": "3 ปี",
-            "context": "เป็นทุนสำหรับนักวิจัยอิสระระดับ Postdoctoral"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "พื้นฐานภาษา Python และความเข้าใจใน Data Science ขั้นต้น"
-          ],
-          "try_it_steps": [
-            "ลองจำลองปัญหา Data Silo ในโปรเจกต์ของคุณเอง",
-            "ฝึกเขียนโค้ดที่รวบรวมข้อมูลจาก 3 แหล่งข้อมูลที่ต่างฟอร์แมตกัน",
-            "ลองทำความเข้าใจแนวคิดการใช้งาน LangGraph สำหรับงานที่ต้องมีขั้นตอนการทำงานต่อเนื่อง"
-          ],
-          "next_to_learn": [
-            "Multi-agent Systems เพื่อทำความเข้าใจการเชื่อมต่อ AI หลายตัวเข้าด้วยกัน",
-            "Bioinformatics เบื้องต้นเพื่อเข้าใจโครงสร้างข้อมูลทางชีวภาพ"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ข่าวดีสายงาน AI for Health! Google DeepMind และ Cancer Research UK เปิดตัว Fellowship สนับสนุนนักวิจัยระดับ Postdoc เป็นเวลา 3 ปี เพื่อพัฒนา 'Agentic AI' มาจัดการกับข้อมูลงานวิจัยมะเร็งที่มีความกระจัดกระจายและซับซ้อน \n\nจุดที่น่าสนใจของโปรเจกต์นี้:\n• เน้นการเปลี่ยนข้อมูล Genomics และ Imaging ให้เป็น AI-ready format\n• สร้าง Agentic tools ที่ช่วยค้นหา hidden patterns ที่มนุษย์อาจมองข้าม\n• มุ่งเป้าไปที่การตรวจจับมะเร็งได้เร็วขึ้นและการรักษาที่แม่นยำขึ้น\n\nใครที่เป็นนักวิจัยหรือสนใจงานด้านการประยุกต์ใช้ AI ในภาคการแพทย์ ลองเข้าไปติดตามรายละเอียดเพิ่มเติมได้ที่ LinkedIn ของ Cancer Research UK Scotland Institute ครับ\n\n#GoogleDeepMind #AIforHealth #CancerResearch #AgenticAI #DataScience"
-    },
-    {
-      "id": "quantum-computing-google-quantum-computer-mit-55db71",
-      "title": "Bringing a Google quantum computer to MIT’s campus",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
-      "source": "Google Research",
-      "published_date": "2026-12-09",
-      "published_at": "2026-12-09T11:30:00.000Z",
-      "updated_at": "2026-12-29T04:10:32.916Z",
-      "first_seen_at": "2026-12-11T15:37:38.448Z",
-      "authors": [
-        "Hartmut Neven"
-      ],
-      "rss_categories": [
-        "Quantum computing",
-        "Google Research"
-      ],
-      "category": "Google Research & Labs",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GQAI_Blog_Hero_2784x1566.max-600x600.format-webp.webp",
-      "reading_time_minutes": 5,
-      "hook_headline": "Google ติดตั้ง Quantum Computer เชิงพาณิชย์เครื่องแรกที่ MIT: ก้าวสู่ยุคเครื่องมือวิจัยในสถานที่จริง",
-      "short_teaser": "Google Quantum AI บรรลุข้อตกลงเชิงพาณิชย์กับ MIT เพื่อติดตั้งระบบควอนตัมบนพื้นที่ของ MIT เพื่อใช้ในงานวิจัยวัสดุศาสตร์และฟิสิกส์ควอนตัม",
-      "tldr_takeaways": [
-        "เป็นการติดตั้ง Quantum Computer เชิงพาณิชย์เครื่องแรกของ Google แบบ On-premises ที่วิทยาเขต MIT",
-        "ใช้หน่วยประมวลผล Superconducting processor ล่าสุดของ Google พร้อมแผนการอัปเกรดในอนาคต",
-        "เน้น 3 งานวิจัยหลัก: การศึกษาฟิสิกส์ควอนตัม (Strongly correlated systems), การพัฒนา Error Correction และการสร้างบุคลากรทางด้านควอนตัม"
-      ],
-      "layman_story": [
-        "ที่ผ่านมาการทดลองกับ Quantum Computer ของ Google จำกัดอยู่แค่ในแล็บปิด แต่การติดตั้งที่ MIT ครั้งนี้เปรียบเสมือนการนำ 'ซูเปอร์คอมพิวเตอร์แห่งอนาคต' มาวางไว้ในมหาวิทยาลัย เพื่อให้นักวิจัยและวิศวกรได้ใช้งานจริงในสภาพแวดล้อมที่ควบคุมได้",
-        "สถาปัตยกรรมที่ใช้รันบนชิป Willow ซึ่ง Google ระบุว่าสามารถกดอัตราความผิดพลาด (Error correction) ให้ต่ำลงได้เมื่อขยายขนาดของ qubit array นี่คือหัวใจสำคัญในการทำให้คอมพิวเตอร์ควอนตัมทำงานได้อย่างแม่นยำและทำสิ่งที่คอมพิวเตอร์คลาสสิกทำไม่ได้",
-        "เป้าหมายไม่ใช่แค่การทดลองเชิงทฤษฎี แต่เป็นการทำ High-throughput experiments เพื่อทดสอบอัลกอริทึมใหม่ๆ ตั้งแต่เคมีไปจนถึงพลังงานสะอาด ซึ่งเป็นก้าวย่างสำคัญจาก 'ต้นแบบทดลอง' ไปสู่ 'เครื่องมือทางวิทยาศาสตร์ที่เชื่อถือได้'"
-      ],
-      "impact_comparison": {
-        "before": "งานวิจัยควอนตัมจำกัดวงอยู่ภายใน Labs ของ Google หรือการจำลองผ่านซอฟต์แวร์บนคอมพิวเตอร์ปกติ",
-        "after": "นักวิจัยที่ MIT สามารถเข้าถึงฮาร์ดแวร์จริงแบบ On-premises ช่วยให้การทดลองมีความรวดเร็วและสามารถปรับแต่งอัลกอริทึมได้เรียลไทม์",
-        "why_it_matters": "นี่คือจุดเปลี่ยนที่เปลี่ยน 'Quantum Computing' จากทฤษฎีใน Textbook มาสู่ 'เครื่องมือทดลอง' ที่ใช้งานได้จริงในสถาบันวิจัยชั้นนำ"
-      },
-      "actionable_playbook": [
-        {
-          "title": "สำรวจ Quantum Systems Laboratory",
-          "role": "นักศึกษา/นักวิจัยควอนตัม",
-          "description": "ติดตามความคืบหน้าของ Lab ที่กำลังก่อสร้างที่ MIT",
-          "example": "ติดตามผ่านเว็บไซต์ MIT Quantum Initiative"
-        },
-        {
-          "title": "ศึกษา Willow Processor",
-          "role": "วิศวกร/นักวิทยาศาสตร์คอมพิวเตอร์",
-          "description": "ทำความเข้าใจสถาปัตยกรรมชิปควอนตัมของ Google",
-          "example": "ค้นหาบทความวิจัยที่เกี่ยวข้องกับ Willow chip และ Quantum Error Correction"
-        },
-        {
-          "title": "ใช้งาน Open-source tools",
-          "role": "Developer",
-          "description": "Google ระบุว่าจะเปิดให้ใช้งานเครื่องมือ Open-source เพื่อรันการทดลอง",
-          "example": "ลองศึกษา Cirq ซึ่งเป็น Framework หลักของ Google สำหรับงาน Quantum"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "ข้อตกลงติดตั้งระบบ On-premises เครื่องแรกกับ MIT",
-          "ชิปประมวลผล Willow ที่มุ่งเน้นการทำ Quantum Error Correction"
-        ],
-        "watchouts": [
-          "การติดตั้งจะเริ่มขึ้นในปีหน้า (2026 ตามวันที่ประกาศ)",
-          "จำกัดการเข้าถึงเฉพาะนักวิจัยและพันธมิตรที่เกี่ยวข้องกับ MIT และ Ecosystem รอบ Boston"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Google นำเครื่องคอมพิวเตอร์ควอนตัมไปติดตั้งที่ MIT เพื่อให้เป็นเครื่องมือวิจัยระดับมหาวิทยาลัย",
-          "prerequisite_level": "เข้าใจฟิสิกส์ควอนตัมและพื้นฐานคอมพิวเตอร์ระดับสูง",
-          "worth_deep_dive": "เหมาะสำหรับผู้ที่สนใจ Hardware Roadmap ของ Google Quantum AI",
-          "context_lineage": "ต่อยอดจากผลงานวิจัยของ Google Quantum AI ที่เน้นการทำ Beyond-classical computation"
-        },
-        "glossary": [
-          {
-            "term": "Quantum Error Correction",
-            "meaning": "เทคนิคในการลดข้อผิดพลาดที่เกิดขึ้นใน Qubits เพื่อให้การคำนวณแม่นยำขึ้น",
-            "analogy": "เหมือนการตรวจสอบ Checksum ในการรับส่งข้อมูลเพื่อให้แน่ใจว่าข้อมูลไม่เพี้ยน"
-          },
-          {
-            "term": "Superconducting processor",
-            "meaning": "ชิปประมวลผลที่ใช้คุณสมบัติการนำไฟฟ้าแบบยิ่งยวดในอุณหภูมิใกล้ศูนย์สมบูรณ์",
-            "analogy": "หัวใจหลักของเครื่องที่ทำให้เกิดสภาวะควอนตัม"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Quantum Simulation",
-            "detail": "ใช้ Qubits จำลองสถานะทางควอนตัมที่ซับซ้อนเกินกว่าคอมพิวเตอร์ปกติจะทำได้"
-          },
-          {
-            "step": "Error Correction Workflow",
-            "detail": "ใช้อัลกอริทึมตรวจสอบและแก้ไขความคลาดเคลื่อนที่เกิดจาก Noise ของระบบ"
-          },
-          {
-            "step": "Iterative Testing",
-            "detail": "นักวิจัยรันงานจริงบนฮาร์ดแวร์เพื่อวนลูปปรับปรุงทั้งอัลกอริทึมและฟิสิกส์วัสดุ"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "รุ่นชิปที่ใช้",
-            "value": "Willow quantum chip",
-            "context": "เป็นชิป superconducting processor ล่าสุดของ Google"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "พื้นฐาน Python",
-            "ศึกษาไลบรารี Cirq ของ Google"
-          ],
-          "try_it_steps": [
-            "ติดตั้ง Cirq ผ่าน pip install cirq",
-            "ลองทำตาม Tutorial ของ Cirq ในการสร้าง Quantum Circuit ง่ายๆ",
-            "ทำความเข้าใจว่า Quantum Circuit แตกต่างจากการเขียนโปรแกรมทั่วไปอย่างไร"
-          ],
-          "next_to_learn": [
-            "Quantum Algorithms: เพื่อดูว่าเขาเอาคอมพิวเตอร์เหล่านี้ไปทำอะไร",
-            "Quantum Hardware Stack: ศึกษาเลเยอร์ต่างๆ ตั้งแต่ Control Electronics จนถึง Cryogenics"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "ก้าวสำคัญของยุคควอนตัม! Google ประกาศข้อตกลงเชิงพาณิชย์ติดตั้ง 'Quantum Computer' เครื่องแรกบนพื้นที่ของ MIT ที่ Cambridge, MA ในฐานะ Quantum Systems Laboratory เครื่องมือนี้จะช่วยให้นักวิจัยเข้าถึงชิป Willow ของ Google ได้โดยตรง \n\nทำไมเรื่องนี้ถึงสำคัญ?\n• เปลี่ยนสถานะจาก 'เครื่องทดลองในแล็บปิด' สู่ 'เครื่องมือทางวิทยาศาสตร์จริง'\n• เน้นการแก้โจทย์ Quantum Error Correction เพื่อก้าวสู่ Fault-tolerant quantum computing\n• เตรียมใช้ในการวิจัยสาขาวัสดุศาสตร์ เคมี และการจำลองระบบโมเลกุลที่คอมพิวเตอร์คลาสสิกทำไม่ได้\n\nนี่คือการขยับครั้งใหญ่ที่จะช่วยให้นักวิจัยในสาขาฟิสิกส์ เคมี และชีววิทยา ได้ทดลองไอเดียบน Hardware จริงแบบ High-throughput ครับ ใครสนใจสายนี้แนะนำให้เริ่มศึกษา Cirq ของ Google เลย!\n\n#GoogleQuantumAI #MIT #QuantumComputing #DeepTech #WillowChip"
-    },
-    {
-      "id": "google-labs-google-flow-nano-banana-3-176627",
-      "title": "Bringing Nano Banana 3 to Google Flow",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
-      "source": "Google Labs",
-      "published_date": "2026-12-08",
-      "published_at": "2026-12-08T17:00:00.000Z",
-      "updated_at": "2026-12-17T02:01:27.152Z",
-      "first_seen_at": "2026-12-09T06:10:12.053Z",
-      "authors": [
-        "News from Google Team"
-      ],
-      "rss_categories": [
-        "Google Labs",
-        "Gemini models"
-      ],
-      "category": "Gemini & Models",
-      "thumbnail_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/NB3Flow_Thumbnail.max-600x600.format-webp.webp",
-      "reading_time_minutes": 4,
-      "hook_headline": "Google เปิดตัว Nano Banana 3 ชูจุดเด่นความแม่นยำสูงและงานแก้ไขภาพที่ละเอียดกว่าเดิม",
-      "short_teaser": "Nano Banana 3 อัปเกรดความสามารถในการคุม Consistency ของภาพและการแก้ไขแบบ Layer พร้อมใช้งานแล้วใน Google Flow และ Search.",
-      "tldr_takeaways": [
-        "รองรับการอ้างอิงภาพ (Reference Images) สูงสุด 14 ภาพ เพื่อคงความต่อเนื่องของตัวละครและสไตล์",
-        "Native Transparency และ Upscaling รองรับความละเอียด 1K/2K ขยายได้ถึง 8K",
-        "เปิดตัว Flow Tools ใหม่ 8 รายการ เน้นงาน Layer Decomposition และ Vector SVG Extraction"
-      ],
-      "layman_story": [
-        "ประกาศนี้คือการอัปเดตโมเดล Nano Banana 3 ลงในเครื่องมือ Google Flow เพื่อแก้ปัญหาการคุมงานภาพที่กระจัดกระจายและขาดความแม่นยำในการแก้ไขระดับไฟล์งานกราฟิก",
-        "สถาปัตยกรรมเน้นที่ Instruction Following และ Character Consistency ที่ดีขึ้น รองรับการแยกส่วนประกอบภาพเป็น Layer, การจัดการโปร่งใส (Transparency), และการปรับแต่งข้อความหรือสีโดยตรงจาก Prompt",
-        "เมื่อเทียบกับโมเดลภาพเดิม Nano Banana 3 ให้ความแม่นยำในการคุมสไตล์ (Style Packs) และการจัดการวัตถุที่ซับซ้อนได้ดีกว่า อย่างไรก็ตามฟีเจอร์ระดับสูงบางตัวจำกัดเฉพาะสมาชิก Google AI Pro และ Ultra เท่านั้น"
-      ],
-      "impact_comparison": {
-        "before": "การทำภาพ AI ทั่วไปมักมีปัญหาเรื่องการคงสภาพตัวละคร (Consistency) และแก้ไขส่วนประกอบย่อยของภาพไม่ได้",
-        "after": "จัดการภาพเป็น Layer ได้ แยกพื้นหลังหรือวัตถุออกง่าย และคุมสไตล์ด้วยชุด Style Packs ได้แม่นยำ",
-        "why_it_matters": "ช่วยให้งาน Visual Design ลดขั้นตอนการนำภาพไปทำซ้ำในซอฟต์แวร์อื่น (เช่น Photoshop) ลงได้มหาศาล"
-      },
-      "actionable_playbook": [
-        {
-          "title": "ทดสอบผ่าน AI Studio / API",
-          "role": "ทดลองใช้งานจริง",
-          "description": "ลองใช้งาน Image Editor บนเว็บ Google Flow",
-          "example": "อัปโหลดภาพ 14 reference เพื่อทดสอบการคงสภาพตัวละครในหลายช็อต"
-        },
-        {
-          "title": "เช็กสเปกและราคาเทียบรุ่นเดิม",
-          "role": "ประเมินก่อนใช้ในโปรเจกต์",
-          "description": "ดูความละเอียดไฟล์ที่ Export ออกมา",
-          "example": "ทดสอบ Generation ที่ 2K และ Upscale ดูว่าคงความละเอียด SVG/PNG ได้แค่ไหน"
-        },
-        {
-          "title": "เตรียมจุดเชื่อมต่อหรือศึกษาต่อ",
-          "role": "ต่อยอดความรู้",
-          "description": "ศึกษาการจัดการ Layer ในโปรเจกต์งานภาพของคุณ",
-          "example": "ลองใช้ 8 Flow Tools ใหม่ที่เพิ่งเปิดตัวเพื่อทำ Layer Decomposition"
-        }
-      ],
-      "key_highlights": {
-        "whats_new": [
-          "รองรับการอ้างอิงภาพสูงสุด 14 ภาพ (Reference Images)",
-          "ชุดเครื่องมือ Flow Tools 8 รายการสำหรับการแยก Layer และ SVG"
-        ],
-        "watchouts": [
-          "ฟีเจอร์ขั้นสูงบางตัวจำกัดเฉพาะสมาชิก Google AI Pro และ Ultra",
-          "เครื่องมือ Image Editor และ Flow Tools ใช้งานได้บนเว็บเท่านั้น"
-        ]
-      },
-      "reading_guide": {
-        "pass1_triage": {
-          "core_idea": "Nano Banana 3 คือโมเดลภาพที่เน้นความแม่นยำและการแก้ไขแบบแยกส่วน (Layer) สำหรับนักออกแบบ",
-          "prerequisite_level": "เข้าใจพื้นฐานการทำ Prompt และงานกราฟิกทั่วไป",
-          "worth_deep_dive": "คุ้มค่ามากสำหรับสายกราฟิกที่ต้องการลดขั้นตอนการแต่งภาพ",
-          "context_lineage": "เป็นวิวัฒนาการต่อจากโมเดลสร้างภาพของ Google โดยเน้นความ 'แม่นยำ' (Precision) มากกว่าความเร็วเพียงอย่างเดียว"
-        },
-        "glossary": [
-          {
-            "term": "Layer decomposition",
-            "meaning": "การแยกส่วนประกอบของภาพออกเป็นเลเยอร์ย่อยๆ (เช่น แยกตัวละคร ฉากหลัง ข้อความ)",
-            "analogy": "เหมือนการแยกชิ้นส่วนภาพในไฟล์ .psd ของ Photoshop"
-          },
-          {
-            "term": "Reference images",
-            "meaning": "การอัปโหลดภาพต้นแบบให้ AI ดูเพื่อคุมโทนและลักษณะของภาพใหม่",
-            "analogy": "เหมือนการให้ Reference board กับศิลปินก่อนวาดรูป"
-          },
-          {
-            "term": "Style Packs",
-            "meaning": "ชุดรูปแบบสำเร็จรูปที่คุมสีและฟอนต์ให้คงที่",
-            "analogy": "เหมือนการโหลด Preset สีหรือ Theme ในแอปแต่งรูป"
-          }
-        ],
-        "how_it_works": [
-          {
-            "step": "Input Processing",
-            "detail": "รับคำสั่ง Prompt ผสมกับ Reference Images สูงสุด 14 ภาพเพื่อวางโครงสร้างภาพ"
-          },
-          {
-            "step": "Layer Decomposition",
-            "detail": "อัลกอริทึมทำการแบ่ง Segment ของภาพเพื่อแยกวัตถุ ฉากหลัง และข้อความออกจากกัน"
-          },
-          {
-            "step": "Upscaling & Export",
-            "detail": "ประมวลผลความละเอียดภาพจาก 1K/2K ไปสู่ 8K โดยรักษารายละเอียดระดับพิกเซล"
-          }
-        ],
-        "hard_evidence": [
-          {
-            "metric": "จำนวน Reference Images",
-            "value": "สูงสุด 14 ภาพ",
-            "context": "ใช้สำหรับการคงตัวตนของตัวละครและสินค้า"
-          },
-          {
-            "metric": "ความละเอียดการ Upscale",
-            "value": "สูงสุด 8K",
-            "context": "รองรับ Native output ที่ 1K หรือ 2K"
-          }
-        ],
-        "pass3_hands_on": {
-          "prerequisites": [
-            "บัญชี Google (และสถานะสมาชิก Google AI Pro/Ultra สำหรับฟีเจอร์สูง)"
-          ],
-          "try_it_steps": [
-            "ล็อกอินเข้า flow.google.com เพื่อลองใช้ Image Editor บนเว็บ",
-            "ลองเลือก Style Pack สำเร็จรูปและปรับค่าความแม่นยำ",
-            "ทดสอบแยก Layer ของรูปที่ Generate มาแล้วดูการแก้ไขเฉพาะจุด"
-          ],
-          "next_to_learn": [
-            "ศึกษาเรื่อง Vector SVG Extraction เพื่อประยุกต์ใช้ในงาน Web design",
-            "ติดตามอัปเดต API สำหรับ Google Flow หากมีแผนทำ Automate workflow"
-          ]
-        },
-        "source_depth": "full_article"
-      },
-      "facebook_post": "สายกราฟิก/Designer ห้ามพลาด! Google ปล่อยโมเดล Nano Banana 3 แล้ว ความแม่นยำสูงขึ้นมาก คุมสไตล์ได้เป๊ะ\n\nไฮไลท์เด็ด:\n- รองรับ Reference Images ถึง 14 ภาพ คงความต่อเนื่องของคาแรคเตอร์ได้ดีสุดๆ\n- แยก Layer ให้เลย! ปรับแก้ฉากหลัง ตัวละคร หรือข้อความแยกกันได้\n- Upscale ได้สูงสุดถึง 8K\n- มีเครื่องมือ Flow Tools ใหม่ 8 ตัวช่วยเรื่อง Vector SVG\n\nใครเป็นสาย Content Creator หรือชอบเล่น AI ลองไปเทสต์กันได้ที่ flow.google.com ครับ (บางฟีเจอร์เฉพาะ Pro/Ultra นะ)\n\n#GoogleAI #NanoBanana3 #GenerativeAI #GraphicDesign #AItools"
     }
   ]
 }
